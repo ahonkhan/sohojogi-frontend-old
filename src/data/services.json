@@ -1,0 +1,189 @@
+[
+  {
+    "category": "eShastho",
+    "icon": "fa-solid fa-heart-pulse",
+    "services": [
+      {
+        "name": "Doctor Appointment",
+        "icon": "fa-solid fa-user-doctor",
+        "url": "/eshastho/doctors"
+      },
+      {
+        "name": "Blood Donor",
+        "icon": "fa-solid fa-droplet",
+        "url": "/eshastho/blood-donors"
+      },
+      {
+        "name": "Blood Bank",
+        "icon": "fa-solid fa-house-medical",
+        "url": "/eshastho/blood-banks"
+      },
+      {
+        "name": "Home Pathology",
+        "icon": "fa-solid fa-vial",
+        "url": "/eshastho/home-collection-tests"
+      },
+      {
+        "name": "Caregivers",
+        "icon": "fa-solid fa-hands-holding-child",
+        "url": "/eshastho/caregivers"
+      },
+      {
+        "name": "Health Card",
+        "icon": "fa-solid fa-id-card",
+        "url": "/eshastho/health-card"
+      },
+      {
+        "name": "Physiotherapist",
+        "icon": "fa-solid fa-person-walking",
+        "url": "/eshastho/physiotherapy"
+      },
+      {
+        "name": "Hospital",
+        "icon": "fa-solid fa-hospital",
+        "url": "/eshastho/hospitals"
+      },
+      {
+        "name": "Diagnostic",
+        "icon": "fa-solid fa-microscope",
+        "url": "/eshastho/diagnostic-centers"
+      },
+      {
+        "name": "Home Care",
+        "icon": "fa-solid fa-user-nurse",
+        "url": "/eshastho/home-care"
+      }
+    ]
+  },
+  {
+    "category": "eSheba",
+    "icon": "fa-solid fa-house-user",
+    "services": [
+      {
+        "name": "Family Associate",
+        "icon": "fa-solid fa-users",
+        "url": "/esheba/family-associate"
+      },
+      {
+        "name": "Tution",
+        "icon": "fa-solid fa-chalkboard-user",
+        "url": "/esheba/tuitions"
+      },
+      {
+        "name": "To-Let",
+        "icon": "fa-solid fa-house-flag",
+        "url": "/esheba/to-let"
+      },
+      {
+        "name": "Photographer",
+        "icon": "fa-solid fa-camera-retro",
+        "url": "/esheba/photographer"
+      },
+      {
+        "name": "Event Boy",
+        "icon": "fa-solid fa-people-carry-box",
+        "url": "/esheba/event-boy"
+      },
+      {
+        "name": "Buy Sell",
+        "icon": "fa-solid fa-cart-shopping",
+        "url": "/esheba/buy-sell"
+      },
+      {
+        "name": "Car Rental",
+        "icon": "fa-solid fa-car-side",
+        "url": "/esheba/car-rental"
+      }
+    ]
+  },
+  {
+    "category": "eProjukti",
+    "icon": "fa-solid fa-laptop-code",
+    "services": [
+      {
+        "name": "Website Development",
+        "icon": "fa-solid fa-code",
+        "url": "/esheba/software-services?category=website-development"
+      },
+      {
+        "name": "Software Development",
+        "icon": "fa-solid fa-window-restore",
+        "url": "/esheba/software-services?category=software-development"
+      },
+      {
+        "name": "Mobile App Development",
+        "icon": "fa-solid fa-mobile-screen",
+        "url": "/esheba/software-services?category=mobile-app-development"
+      },
+      {
+        "name": "Graphic Design",
+        "icon": "fa-solid fa-pen-nib",
+        "url": "/esheba/software-services?category=graphic-design"
+      },
+      {
+        "name": "Digital Marketing",
+        "icon": "fa-solid fa-bullhorn",
+        "url": "/esheba/software-services?category=digital-marketing"
+      },
+      {
+        "name": "Facebook Boosting",
+        "icon": "fa-brands fa-facebook",
+        "url": "/esheba/software-services?category=facebook-boosting"
+      }
+    ]
+  },
+  {
+    "category": "eSurokkha",
+    "icon": "fa-solid fa-shield-halved",
+    "services": [
+      {
+        "name": "CCTV Installation",
+        "icon": "fa-solid fa-video",
+        "url": "/eshurokkha/cctv"
+      },
+      {
+        "name": "Security Guard Service",
+        "icon": "fa-solid fa-user-shield",
+        "url": "/eshurokkha/guards"
+      }
+    ]
+  },
+  {
+    "category": "Ecareer",
+    "icon": "fa-solid fa-briefcase",
+    "services": [
+      {
+        "name": "Job Search",
+        "icon": "fa-solid fa-briefcase",
+        "url": "/career/jobs"
+      },
+      {
+        "name": "Freelance",
+        "icon": "fa-solid fa-laptop-code",
+        "url": "/career/freelance"
+      }
+    ]
+  },
+  {
+    "category": "Biyesadi",
+    "icon": "fa-solid fa-ring",
+    "services": [
+      {
+        "name": "Biyesadhi / Matrimonial Service",
+        "icon": "fa-solid fa-heart",
+        "url": "/biyeshadi"
+      }
+    ]
+  },
+  {
+    "category": "Onushondhan",
+    "icon": "fa-solid fa-magnifying-glass",
+    "services": [
+      {
+        "name": "Onushondhan Service",
+        "icon": "fa-solid fa-magnifying-glass",
+        "url": "/onushondhan"
+      }
+    ]
+  }
+]
