@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
@@ -49,7 +49,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eShastho',
     title: 'eShastho',
-    bnSubtitle: 'স্বাস্থ্য সেবা',
+    bnSubtitle: 'à¦¸à§à¦¬à¦¾à¦¸à§à¦¥à§à¦¯ à¦¸à§‡à¦¬à¦¾',
     mainIcon: 'ecg_heart',
     services: [
       { name: 'Doctor Appointment', icon: 'user-doctor', iconType: 'fa', url: '/doctor' },
@@ -68,7 +68,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eSheba',
     title: 'eSheba',
-    bnSubtitle: 'হোম সার্ভিস',
+    bnSubtitle: 'à¦¹à§‹à¦® à¦¸à¦¾à¦°à§à¦­à¦¿à¦¸',
     mainIcon: 'home',
     services: [
       { name: 'Family Associate', icon: 'users', iconType: 'fa', url: '/esheba/family-associate' },
@@ -83,7 +83,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eProjukti',
     title: 'eProjukti',
-    bnSubtitle: 'টেক সেবা',
+    bnSubtitle: 'à¦Ÿà§‡à¦• à¦¸à§‡à¦¬à¦¾',
     mainIcon: 'desktop_windows',
     services: [
       { name: 'Website Development', icon: 'code', iconType: 'fa', url: '/esheba/software-services?category=website-development' },
@@ -97,7 +97,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eSurokkha',
     title: 'eSurokkha',
-    bnSubtitle: 'নিরাপত্তা সেবা',
+    bnSubtitle: 'à¦¨à¦¿à¦°à¦¾à¦ªà¦¤à§à¦¤à¦¾ à¦¸à§‡à¦¬à¦¾',
     mainIcon: 'shield',
     services: [
       { name: 'CCTV Installation', icon: 'video', iconType: 'fa', url: '/eshurokkha/cctv' },
@@ -107,7 +107,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'Career',
     title: 'Career',
-    bnSubtitle: 'চাকরি ও ট্রেনিং',
+    bnSubtitle: 'à¦šà¦¾à¦•à¦°à¦¿ à¦“ à¦Ÿà§à¦°à§‡à¦¨à¦¿à¦‚',
     mainIcon: 'business_center',
     services: [
       { name: 'Job Search', icon: 'briefcase', iconType: 'fa', url: '/career/jobs' },
@@ -118,7 +118,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'Biyeshadi',
     title: 'Biyeshadi',
-    bnSubtitle: 'বিবাহ সেবা',
+    bnSubtitle: 'à¦¬à¦¿à¦¬à¦¾à¦¹ à¦¸à§‡à¦¬à¦¾',
     mainIcon: 'favorite',
     services: [
       { name: 'Matrimonial Service', icon: 'heart', iconType: 'fa', url: '/biyeshadi/matchmaking' },
@@ -413,8 +413,8 @@ export default function HomePage() {
     const docName = doc?.name || 'Dr. Specialist';
     const chamber = doc?.chambers?.[0];
     const specText = doc?.specializations?.length > 0
-      ? doc.specializations.map((s: any) => s.bn_name ? `${s.name} — ${s.bn_name}` : s.name).join(', ')
-      : (doc?.department ? `${doc.department} — বিশেষজ্ঞ` : 'Gynecology & Obstetrics — স্ত্রীরোগ ও প্রসূতি বিশেষজ্ঞ');
+      ? doc.specializations.map((s: any) => s.bn_name ? `${s.name} â€” ${s.bn_name}` : s.name).join(', ')
+      : (doc?.department ? `${doc.department} â€” à¦¬à¦¿à¦¶à§‡à¦·à¦œà§à¦ž` : 'Gynecology & Obstetrics â€” à¦¸à§à¦¤à§à¦°à§€à¦°à§‹à¦— à¦“ à¦ªà§à¦°à¦¸à§‚à¦¤à¦¿ à¦¬à¦¿à¦¶à§‡à¦·à¦œà§à¦ž');
 
     return {
       id: doc.id || idx,
@@ -520,7 +520,7 @@ export default function HomePage() {
           <div className="min-w-0 flex-1 text-center sm:text-left">
             {/* Primary Tagline in Green */}
             <div className="mb-1 truncate text-[0.95rem] font-bold" style={{ color: '#14532D' }}>
-              {item.designation || 'বিশেষায়িত সেবা'}
+              {item.designation || 'à¦¬à¦¿à¦¶à§‡à¦·à¦¾à¦¯à¦¼à¦¿à¦¤ à¦¸à§‡à¦¬à¦¾'}
             </div>
 
             {/* Category / Subtitle */}
@@ -528,7 +528,7 @@ export default function HomePage() {
               className="mb-3 truncate text-[0.82rem] leading-snug text-slate-500"
               title={item.category}
             >
-              {item.category || 'সোসাইটি ও জনকল্যাণমূলক সেবা'}
+              {item.category || 'à¦¸à§‹à¦¸à¦¾à¦‡à¦Ÿà¦¿ à¦“ à¦œà¦¨à¦•à¦²à§à¦¯à¦¾à¦£à¦®à§‚à¦²à¦• à¦¸à§‡à¦¬à¦¾'}
             </div>
 
             {/* Meta Rows with Icons */}
@@ -609,10 +609,10 @@ export default function HomePage() {
               {/* Trust Badge */}
               <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full border border-slate-200/80 bg-white px-3 py-1 shadow-sm">
                 <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-success text-[0.68rem] text-white">
-                  ✓
+                  âœ“
                 </span>
                 <span className="font-bold" style={{ color: '#14532D', fontSize: '0.82rem' }}>
-                  সব সেবা এক প্লাটফর্মে
+                  à¦¸à¦¬ à¦¸à§‡à¦¬à¦¾ à¦à¦• à¦ªà§à¦²à¦¾à¦Ÿà¦«à¦°à§à¦®à§‡
                 </span>
               </div>
 
@@ -621,13 +621,13 @@ export default function HomePage() {
                 className="mb-2.5 font-extrabold tracking-tight text-slate-900"
                 style={{ fontSize: 'clamp(1.45rem, 2.45vw, 2.15rem)', lineHeight: 1.22 }}
               >
-                দেশের সেরা স্মার্ট <span style={{ color: '#16a34a' }}>প্ল্যাটফর্ম</span>
+                à¦¦à§‡à¦¶à§‡à¦° à¦¸à§‡à¦°à¦¾ à¦¸à§à¦®à¦¾à¦°à§à¦Ÿ <span style={{ color: '#16a34a' }}>à¦ªà§à¦²à§à¦¯à¦¾à¦Ÿà¦«à¦°à§à¦®</span>
               </h1>
 
               <p
                 className="mb-4 text-slate-600 text-sm sm:text-[0.95rem] leading-relaxed max-w-[580px]"
               >
-                ডাক্তার, ব্লাড ডোনার, অ্যাম্বুলেন্স, হোম প্যাথলজি, টিউটর সহ অজস্র সেবা একদম হাতের মুঠোয়।
+                à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°, à¦¬à§à¦²à¦¾à¦¡ à¦¡à§‹à¦¨à¦¾à¦°, à¦…à§à¦¯à¦¾à¦®à§à¦¬à§à¦²à§‡à¦¨à§à¦¸, à¦¹à§‹à¦® à¦ªà§à¦¯à¦¾à¦¥à¦²à¦œà¦¿, à¦Ÿà¦¿à¦‰à¦Ÿà¦° à¦¸à¦¹ à¦…à¦œà¦¸à§à¦° à¦¸à§‡à¦¬à¦¾ à¦à¦•à¦¦à¦® à¦¹à¦¾à¦¤à§‡à¦° à¦®à§à¦ à§‹à¦¯à¦¼à¥¤
               </p>
 
               {/* Service Type Chips */}
@@ -674,16 +674,16 @@ export default function HomePage() {
                       className="w-full border-0 bg-transparent px-2.5 py-1.5 text-sm text-slate-900 outline-none placeholder:text-slate-400"
                       placeholder={
                         searchTab === 'doctor'
-                          ? 'ডাক্তারের নাম, স্পেশালিটি বা চেম্বার...'
+                          ? 'à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°à§‡à¦° à¦¨à¦¾à¦®, à¦¸à§à¦ªà§‡à¦¶à¦¾à¦²à¦¿à¦Ÿà¦¿ à¦¬à¦¾ à¦šà§‡à¦®à§à¦¬à¦¾à¦°...'
                           : searchTab === 'donor'
-                            ? 'রক্তের গ্রুপ (যেমন: O+, A+, B+) বা এলাকা...'
+                            ? 'à¦°à¦•à§à¦¤à§‡à¦° à¦—à§à¦°à§à¦ª (à¦¯à§‡à¦®à¦¨: O+, A+, B+) à¦¬à¦¾ à¦à¦²à¦¾à¦•à¦¾...'
                             : searchTab === 'home-collection'
-                              ? 'প্যাথলজি টেস্টের নাম যেমন RBS, CBC, Lipid Profile...'
+                              ? 'à¦ªà§à¦¯à¦¾à¦¥à¦²à¦œà¦¿ à¦Ÿà§‡à¦¸à§à¦Ÿà§‡à¦° à¦¨à¦¾à¦® à¦¯à§‡à¦®à¦¨ RBS, CBC, Lipid Profile...'
                               : searchTab === 'caregiver'
-                                ? 'কেয়ারগিভার বা নার্সিং সেবা খুঁজুন...'
+                                ? 'à¦•à§‡à¦¯à¦¼à¦¾à¦°à¦—à¦¿à¦­à¦¾à¦° à¦¬à¦¾ à¦¨à¦¾à¦°à§à¦¸à¦¿à¦‚ à¦¸à§‡à¦¬à¦¾ à¦–à§à¦à¦œà§à¦¨...'
                                 : searchTab === 'tutor'
-                                  ? 'শ্রেণী, বিষয় বা এলাকা দিয়ে টিউটর খুঁজুন...'
-                                  : 'সার্চ করুন ডাক্তার, রক্তদাতা, কেয়ারগিভার...'
+                                  ? 'à¦¶à§à¦°à§‡à¦£à§€, à¦¬à¦¿à¦·à¦¯à¦¼ à¦¬à¦¾ à¦à¦²à¦¾à¦•à¦¾ à¦¦à¦¿à¦¯à¦¼à§‡ à¦Ÿà¦¿à¦‰à¦Ÿà¦° à¦–à§à¦à¦œà§à¦¨...'
+                                  : 'à¦¸à¦¾à¦°à§à¦š à¦•à¦°à§à¦¨ à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°, à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾, à¦•à§‡à¦¯à¦¼à¦¾à¦°à¦—à¦¿à¦­à¦¾à¦°...'
                       }
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
@@ -898,7 +898,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. TRENDING SPECIALISTS SECTION (ডাক্তার সিরিয়াল ও চেম্বার) */}
+      {/* 4. TRENDING SPECIALISTS SECTION (à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° à¦¸à¦¿à¦°à¦¿à¦¯à¦¼à¦¾à¦² à¦“ à¦šà§‡à¦®à§à¦¬à¦¾à¦°) */}
       <section className="bg-slate-50 py-5 sm:py-6">
         <div className="page-container">
           <div className="relative mb-6 sm:mb-8">
@@ -907,11 +907,11 @@ export default function HomePage() {
               <div className="mb-1 flex items-center justify-center gap-2">
                 <span className="badge border border-emerald-200 bg-emerald-50 !px-2.5 !py-1 text-[0.72rem] font-semibold text-emerald-700">
                   <i className="bi bi-calendar2-check mr-1" />
-                  লাইভ চেম্বার শিডিউল
+                  à¦²à¦¾à¦‡à¦­ à¦šà§‡à¦®à§à¦¬à¦¾à¦° à¦¶à¦¿à¦¡à¦¿à¦‰à¦²
                 </span>
               </div>
               <h2 className="mb-0 text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem]">
-                শীর্ষ বিশেষজ্ঞ ডাক্তারবৃন্দ
+                à¦¶à§€à¦°à§à¦· à¦¬à¦¿à¦¶à§‡à¦·à¦œà§à¦ž à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°à¦¬à§ƒà¦¨à§à¦¦
               </h2>
             </div>
 
@@ -942,7 +942,7 @@ export default function HomePage() {
                 href="/doctor"
                 className="btn-sm inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-white px-3 py-2 font-bold text-emerald-700 shadow-sm transition hover:border-emerald-500 hover:bg-emerald-50"
               >
-                <span>সকল ডাক্তার ({featuredDoctors.length})</span>
+                <span>à¦¸à¦•à¦² à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° ({featuredDoctors.length})</span>
                 <i className="bi bi-arrow-right" />
               </Link>
             </div>
@@ -1008,238 +1008,1054 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. EMERGENCY BLOOD DONOR QUICK SEARCH */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#f2faf5]/80 via-[#f9fdfa] to-white py-6 sm:py-8" id="blood-donors">
-        {/* Decorative subtle medical heart background accents matching reference */}
-        <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 text-emerald-100/50">
-          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full">
-            <path d="M100 170s-70-45-70-95a45 45 0 0 1 70-35 45 45 0 0 1 70 35c0 50-70 95-70 95z" stroke="currentColor" strokeWidth="6" strokeDasharray="6 6" />
-            <path d="M70 100h20l10-20 15 35 15-25 10 10h20" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+}
+"use client";
+
+import React, { useEffect, useState, useRef } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as SwiperType } from 'swiper';
+import { Autoplay } from 'swiper/modules';
+import 'swiper/css';
+import DoctorCard from '@/components/DoctorCard';
+import BloodDonorCard from '@/components/cards/BloodDonorCard';
+import CaregiverCard from '@/components/cards/CaregiverCard';
+import HospitalCard from '@/components/cards/HospitalCard';
+import DiagnosticCard from '@/components/cards/DiagnosticCard';
+import { DoctorCardSkeleton } from '@/components/common/Skeleton';
+import Modal from '@/components/common/Modal';
+import PathologyHomeCollectionSection from '@/components/home/PathologyHomeCollectionSection';
+import ServiceStripSection from '@/components/home/ServiceStripSection';
+import SoftwareShowcaseSection from '@/components/home/SoftwareShowcaseSection';
+import {
+  doctorApi,
+  hospitalApi,
+  diagnosticApi,
+  bloodBankApi,
+  bloodDonorApi,
+  serviceCategoryApi,
+  healthCardApi,
+  tuitionApi,
+  caregiverApi,
+  esurokkhaApi,
+  eshebaApi,
+  heroShowcaseApi,
+  getFullImageUrl
+} from '@/lib/api';
+
+interface SubService {
+  name: string;
+  icon: string;
+  iconType: 'fa' | 'bi' | 'material';
+  url: string;
+}
+
+interface MainCategory {
+  id: string;
+  title: string;
+  bnSubtitle: string;
+  mainIcon: string;
+  services: SubService[];
+}
+
+const MAIN_CATEGORIES: MainCategory[] = [
+  {
+    id: 'eShastho',
+    title: 'eShastho',
+    bnSubtitle: 'à¦¸à§à¦¬à¦¾à¦¸à§à¦¥à§à¦¯ à¦¸à§‡à¦¬à¦¾',
+    mainIcon: 'ecg_heart',
+    services: [
+      { name: 'Doctor Appointment', icon: 'user-doctor', iconType: 'fa', url: '/doctor' },
+      { name: 'Blood Donor', icon: 'droplet', iconType: 'fa', url: '/eshastho/blood-donors' },
+      { name: 'Blood Bank', icon: 'house-medical', iconType: 'fa', url: '/eshastho/blood-banks' },
+      { name: 'Home Pathology', icon: 'vial', iconType: 'fa', url: '/eshastho/home-collection-tests' },
+      { name: 'Caregivers', icon: 'hands-holding-child', iconType: 'fa', url: '/eshastho/caregivers' },
+      { name: 'Health Card', icon: 'id-card', iconType: 'fa', url: '/eshastho/health-card' },
+      { name: 'Physiotherapist', icon: 'person-walking', iconType: 'fa', url: '/eshastho/physiotherapy' },
+      { name: 'Hospital', icon: 'hospital', iconType: 'fa', url: '/eshastho/hospitals' },
+      { name: 'Diagnostic', icon: 'microscope', iconType: 'fa', url: '/eshastho/diagnostic-centers' },
+      { name: 'Home Care', icon: 'user-nurse', iconType: 'fa', url: '/eshastho/home-care' },
+    ],
+  },
+  {
+    id: 'eSheba',
+    title: 'eSheba',
+    bnSubtitle: 'à¦¹à§‹à¦® à¦¸à¦¾à¦°à§à¦­à¦¿à¦¸',
+    mainIcon: 'home',
+    services: [
+      { name: 'Family Associate', icon: 'users', iconType: 'fa', url: '/esheba/family-associate' },
+      { name: 'Tuition', icon: 'chalkboard-user', iconType: 'fa', url: '/esheba/tuitions' },
+      { name: 'To-Let', icon: 'house-flag', iconType: 'fa', url: '/esheba/to-let' },
+      { name: 'Photographer', icon: 'camera-retro', iconType: 'fa', url: '/esheba/photographer' },
+      { name: 'Event Boy', icon: 'people-carry-box', iconType: 'fa', url: '/esheba/event-boy' },
+      { name: 'Buy Sell', icon: 'cart-shopping', iconType: 'fa', url: '/esheba/buy-sell' },
+      { name: 'Car Rental', icon: 'car-side', iconType: 'fa', url: '/esheba/car-rental' },
+    ],
+  },
+  {
+    id: 'eProjukti',
+    title: 'eProjukti',
+    bnSubtitle: 'à¦Ÿà§‡à¦• à¦¸à§‡à¦¬à¦¾',
+    mainIcon: 'desktop_windows',
+    services: [
+      { name: 'Website Development', icon: 'code', iconType: 'fa', url: '/esheba/software-services?category=website-development' },
+      { name: 'Software Development', icon: 'window-restore', iconType: 'fa', url: '/esheba/software-services?category=software-development' },
+      { name: 'Mobile App Development', icon: 'mobile-screen', iconType: 'fa', url: '/esheba/software-services?category=mobile-app-development' },
+      { name: 'Graphic Design', icon: 'pen-nib', iconType: 'fa', url: '/esheba/software-services?category=graphic-design' },
+      { name: 'Digital Marketing', icon: 'bullhorn', iconType: 'fa', url: '/esheba/software-services?category=digital-marketing' },
+      { name: 'Facebook Boosting', icon: 'chart-line', iconType: 'fa', url: '/esheba/software-services?category=facebook-boosting' },
+    ],
+  },
+  {
+    id: 'eSurokkha',
+    title: 'eSurokkha',
+    bnSubtitle: 'à¦¨à¦¿à¦°à¦¾à¦ªà¦¤à§à¦¤à¦¾ à¦¸à§‡à¦¬à¦¾',
+    mainIcon: 'shield',
+    services: [
+      { name: 'CCTV Installation', icon: 'video', iconType: 'fa', url: '/eshurokkha/cctv' },
+      { name: 'Security Guard Service', icon: 'user-shield', iconType: 'fa', url: '/eshurokkha/guards' },
+    ],
+  },
+  {
+    id: 'Career',
+    title: 'Career',
+    bnSubtitle: 'à¦šà¦¾à¦•à¦°à¦¿ à¦“ à¦Ÿà§à¦°à§‡à¦¨à¦¿à¦‚',
+    mainIcon: 'business_center',
+    services: [
+      { name: 'Job Search', icon: 'briefcase', iconType: 'fa', url: '/career/jobs' },
+      { name: 'Freelance', icon: 'laptop-code', iconType: 'fa', url: '/career/freelance' },
+      { name: 'Skill Training', icon: 'graduation-cap', iconType: 'fa', url: '/career/training' },
+    ],
+  },
+  {
+    id: 'Biyeshadi',
+    title: 'Biyeshadi',
+    bnSubtitle: 'à¦¬à¦¿à¦¬à¦¾à¦¹ à¦¸à§‡à¦¬à¦¾',
+    mainIcon: 'favorite',
+    services: [
+      { name: 'Matrimonial Service', icon: 'heart', iconType: 'fa', url: '/biyeshadi/matchmaking' },
+      { name: 'Wedding Planner', icon: 'ring', iconType: 'fa', url: '/biyeshadi/planning' },
+      { name: 'Bridal Makeover', icon: 'wand-magic-sparkles', iconType: 'fa', url: '/biyeshadi/makeover' },
+    ],
+  },
+];
+
+const hideScrollbarCls =
+  '[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden';
+
+// Fallback Image Assets & Data for Hospital & Diagnostic Cards (matching reference)
+const DEFAULT_HOSPITAL_IMAGES = [
+  '/assets/images/hospital-1.jpg',
+  '/assets/images/hospital-2.jpg',
+  '/assets/images/hospital-3.jpg',
+];
+
+const DEFAULT_DIAGNOSTIC_IMAGES = [
+  '/assets/images/diagnostic-1.jpg',
+  '/assets/images/diagnostic-2.jpg',
+  '/assets/images/diagnostic-3.jpg',
+];
+
+export default function HomePage() {
+  const router = useRouter();
+  const doctorSliderRef = useRef<HTMLDivElement>(null);
+  const categorySliderRef = useRef<HTMLDivElement>(null);
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
+  const [selectedCategoryModal, setSelectedCategoryModal] = useState<MainCategory | null>(null);
+
+  const [searchTab, setSearchTab] = useState<'all' | 'doctor' | 'donor' | 'home-collection' | 'caregiver' | 'tutor'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeHeroDoctorIndex, setActiveHeroDoctorIndex] = useState(0);
+  const [heroSwiper, setHeroSwiper] = useState<SwiperType | null>(null);
+  const [trendingSwiper, setTrendingSwiper] = useState<SwiperType | null>(null);
+  const [categorySwiper, setCategorySwiper] = useState<SwiperType | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // Data states
+  const [heroShowcaseItems, setHeroShowcaseItems] = useState<any[]>([]);
+  const [featuredDoctors, setFeaturedDoctors] = useState<any[]>([]);
+  const [hospitals, setHospitals] = useState<any[]>([]);
+  const [diagnostics, setDiagnostics] = useState<any[]>([]);
+  const [bloodBanks, setBloodBanks] = useState<any[]>([]);
+  const [bloodDonors, setBloodDonors] = useState<any[]>([]);
+  const [tutors, setTutors] = useState<any[]>([]);
+  const [guardPackages, setGuardPackages] = useState<any[]>([]);
+  const [caregivers, setCaregivers] = useState<any[]>([]);
+  const [eventBoys, setEventBoys] = useState<any[]>([]);
+  const [healthCardPlan, setHealthCardPlan] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  // Quick blood group search state
+  const [selectedBloodGroup, setSelectedBloodGroup] = useState<string>('all');
+  const [revealedBloodPhones, setRevealedBloodPhones] = useState<Record<string | number, boolean>>({});
+
+  const formatMaskedPhone = (phone?: string) => {
+    if (!phone) return '01*********';
+    const cleaned = phone.trim();
+    if (cleaned.length >= 7) {
+      return cleaned.slice(0, 7) + '****';
+    }
+    return cleaned.slice(0, 3) + '*****';
+  };
+
+  useEffect(() => {
+    async function loadHomeData() {
+      try {
+        setLoading(true);
+        const [showcaseRes, docsRes, hospsRes, diagsRes, banksRes, donorsRes, plan, tutorsRes, guardsRes, caregiversRes, eventBoysRes] = await Promise.allSettled([
+          heroShowcaseApi.getAll(),
+          doctorApi.getAll({ is_featured: true, page: 1 }),
+          hospitalApi.getAll({ page: 1 }),
+          diagnosticApi.getAll({ page: 1 }),
+          bloodBankApi.getAll({ page: 1 }),
+          bloodDonorApi.getAll({ page: 1, per_page: 50 }),
+          healthCardApi.getPlan(),
+          tuitionApi.getAll({ page: 1 }),
+          esurokkhaApi.getGuardPackages(),
+          caregiverApi.getAll({ page: 1 }),
+          eshebaApi.getEventBoys(),
+        ]);
+
+        if (showcaseRes.status === 'fulfilled' && Array.isArray(showcaseRes.value) && showcaseRes.value.length > 0) {
+          setHeroShowcaseItems(showcaseRes.value);
+        }
+
+        if (docsRes.status === 'fulfilled') {
+          let list = docsRes.value?.data || [];
+          // Only show selected/featured doctors in hero slider
+          list = list.filter((d: any) => Boolean(d.is_featured));
+          setFeaturedDoctors(list);
+        }
+        if (hospsRes.status === 'fulfilled') setHospitals(hospsRes.value?.data || []);
+        if (diagsRes.status === 'fulfilled') setDiagnostics(diagsRes.value?.data || []);
+        if (banksRes.status === 'fulfilled') setBloodBanks(banksRes.value?.data || []);
+        if (donorsRes.status === 'fulfilled') setBloodDonors(donorsRes.value?.data || []);
+        if (plan.status === 'fulfilled') setHealthCardPlan(plan.value || null);
+        if (tutorsRes.status === 'fulfilled') {
+          const t = tutorsRes.value as any;
+          setTutors(t?.tuitions?.data || t?.tuitions || t?.data || []);
+        }
+        if (guardsRes.status === 'fulfilled') setGuardPackages((guardsRes.value as any)?.data || []);
+        if (caregiversRes.status === 'fulfilled') {
+          const c = caregiversRes.value as any;
+          setCaregivers(c?.data?.caregivers?.data || c?.caregivers?.data || c?.data?.caregivers || c?.caregivers || c?.data || []);
+        }
+        if (eventBoysRes.status === 'fulfilled') setEventBoys((eventBoysRes.value as any)?.packages || []);
+      } catch (err) {
+        console.error("Error loading home data:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadHomeData();
+  }, []);
+
+  // Category Slider Controls
+  const scrollCategoryLeft = () => {
+    categorySwiper?.slidePrev();
+  };
+
+  const scrollCategoryRight = () => {
+    categorySwiper?.slideNext();
+  };
+
+  const handleCategoryScroll = () => {
+    if (categorySliderRef.current) {
+      const scrollLeft = categorySliderRef.current.scrollLeft;
+      const cardWidth = 191; // 175px width + 16px gap
+      const index = Math.round(scrollLeft / cardWidth);
+      setActiveCategoryIndex(Math.min(Math.max(index, 0), MAIN_CATEGORIES.length - 1));
+    }
+  };
+
+  // Doctor Slider Controls
+  const scrollDoctorsLeft = () => {
+    if (trendingSwiper) {
+      trendingSwiper.slidePrev();
+    } else if (doctorSliderRef.current) {
+      doctorSliderRef.current.scrollBy({ left: -320, behavior: 'smooth' });
+    }
+  };
+
+  const scrollDoctorsRight = () => {
+    if (trendingSwiper) {
+      trendingSwiper.slideNext();
+    } else if (doctorSliderRef.current) {
+      doctorSliderRef.current.scrollBy({ left: 320, behavior: 'smooth' });
+    }
+  };
+
+  const handlePrevHeroDoctor = () => {
+    if (heroSwiper) {
+      heroSwiper.slidePrev();
+    } else if (effectiveHeroItems.length > 0) {
+      setActiveHeroDoctorIndex((prev) => (prev > 0 ? prev - 1 : effectiveHeroItems.length - 1));
+    }
+  };
+
+  const handleNextHeroDoctor = () => {
+    if (heroSwiper) {
+      heroSwiper.slideNext();
+    } else if (effectiveHeroItems.length > 0) {
+      setActiveHeroDoctorIndex((prev) => (prev < effectiveHeroItems.length - 1 ? prev + 1 : 0));
+    }
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const raw = searchQuery.trim();
+    const q = encodeURIComponent(raw);
+    if (searchTab === 'doctor') {
+      router.push(`/doctor${q ? `?search=${q}` : ''}`);
+    } else if (searchTab === 'donor') {
+      router.push(`/eshastho/blood-donors${q ? `?blood_group=${q}&search=${q}` : ''}`);
+    } else if (searchTab === 'home-collection') {
+      router.push(`/eshastho/home-collection-tests${q ? `?search=${q}` : ''}`);
+    } else if (searchTab === 'caregiver') {
+      router.push(`/eshastho/caregivers${q ? `?search=${q}` : ''}`);
+    } else if (searchTab === 'tutor') {
+      router.push(`/esheba/tuitions${q ? `?search=${q}` : ''}`);
+    } else {
+      if (/^(A|B|AB|O)[+-]$/i.test(raw)) {
+        router.push(`/eshastho/blood-donors?blood_group=${encodeURIComponent(raw.toUpperCase())}`);
+      } else {
+        router.push(`/doctor${q ? `?search=${q}` : ''}`);
+      }
+    }
+  };
+
+  // Build fallback hero showcase items from featured doctors
+  const fallbackHeroItems = (featuredDoctors || []).map((doc: any, idx: number) => {
+    const docName = doc?.name || 'Dr. Specialist';
+    const chamber = doc?.chambers?.[0];
+    const specText = doc?.specializations?.length > 0
+      ? doc.specializations.map((s: any) => s.bn_name ? `${s.name} â€” ${s.bn_name}` : s.name).join(', ')
+      : (doc?.department ? `${doc.department} â€” à¦¬à¦¿à¦¶à§‡à¦·à¦œà§à¦ž` : 'Gynecology & Obstetrics â€” à¦¸à§à¦¤à§à¦°à§€à¦°à§‹à¦— à¦“ à¦ªà§à¦°à¦¸à§‚à¦¤à¦¿ à¦¬à¦¿à¦¶à§‡à¦·à¦œà§à¦ž');
+
+    return {
+      id: doc.id || idx,
+      service_type: 'doctor',
+      badge_text: 'Doctor',
+      badge_color: '#10b981',
+      name: docName,
+      designation: doc.designation || 'Consultant & Specialist',
+      category: specText,
+      image_url: doc.profile_photo || (doc.image ? `/uploads/doctors/${doc.image}` : null),
+      meta_1_icon: 'bi-star',
+      meta_1_text: `${doc.experience_years || doc.experience || 10} Years Experience`,
+      meta_2_icon: 'bi-hospital',
+      meta_2_text: chamber?.hospital?.name || chamber?.name || 'Evercare Hospital Dhaka',
+      meta_3_icon: 'bi-geo-alt-fill',
+      meta_3_text: chamber?.upazila?.name ? `${chamber.upazila.name}, ${chamber.district?.name || 'Dhaka'}` : (chamber?.address || 'Dohar, Dhaka'),
+      action_text: 'View Profile',
+      action_url: `/doctor/${doc.slug || doc.id}`,
+    };
+  });
+
+  const effectiveHeroItems = heroShowcaseItems.length > 0 ? heroShowcaseItems : fallbackHeroItems;
+  const currentHeroItem = effectiveHeroItems.length > 0 ? effectiveHeroItems[activeHeroDoctorIndex % effectiveHeroItems.length] : null;
+
+  const getInitials = (name: string) => {
+    if (!name) return 'SJ';
+    const clean = name.replace(/^(dr\.|prof\.|dr|prof|md|mrs|ms)\s+/i, '').trim();
+    const parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+    return clean.slice(0, 2).toUpperCase() || 'SJ';
+  };
+
+  const renderHeroCard = (item: any) => {
+    if (!item) return null;
+
+    const resolvedImage = item.image_url ? getFullImageUrl(item.image_url) : null;
+    const badgeText = item.badge_text || 'Featured';
+    const badgeColor = item.badge_color || '#0F6B4A';
+    const initials = getInitials(item.name || '');
+
+    return (
+      <div className="p-3.5 sm:p-5">
+        {/* Top: Title & Service Badge */}
+        <div className="mb-3 flex items-center justify-between gap-2.5 border-b border-slate-100 pb-2">
+          <h4
+            className="truncate text-base sm:text-[1.2rem] font-extrabold tracking-tight text-navy"
+            title={item.name}
+          >
+            {item.name}
+          </h4>
+          <span
+            className="shrink-0 rounded-full border px-2.5 py-0.5 text-[0.72rem] sm:text-[0.76rem] font-bold tracking-[0.2px]"
+            style={{
+              color: badgeColor,
+              backgroundColor: `${badgeColor}14`,
+              borderColor: `${badgeColor}30`,
+            }}
+          >
+            {badgeText}
+          </span>
         </div>
-        <div className="pointer-events-none absolute -left-12 -bottom-12 h-56 w-56 text-emerald-100/40">
-          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full">
-            <circle cx="100" cy="100" r="80" stroke="currentColor" strokeWidth="4" strokeDasharray="4 6" />
-            <path d="M100 50v100M50 100h100" stroke="currentColor" strokeWidth="12" strokeLinecap="round" />
+
+        {/* Card Body: Left Photo & Right Details (compact horizontal layout on mobile too) */}
+        <div className="flex flex-row items-center gap-3.5 sm:gap-5">
+          {/* Left: Photo Container */}
+          <div className="relative shrink-0">
+            <div className="relative flex h-[126px] w-[100px] sm:h-[185px] sm:w-[150px] items-center justify-center overflow-hidden rounded-xl border border-emerald-900/10 bg-[#F2F9F6] shadow-xs">
+              {/* Fallback Doctor / Service Identity Block */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-2 sm:p-3 text-center">
+                <div className="mb-1.5 sm:mb-2 flex h-10 w-10 sm:h-13 sm:w-13 items-center justify-center rounded-full bg-[#0F6B4A]/12 text-base sm:text-xl font-black tracking-wider text-[#0F6B4A]">
+                  {initials}
+                </div>
+                <div className="text-[0.68rem] sm:text-[0.75rem] font-bold text-[#0F6B4A]">
+                  <i className={`bi ${item.service_type === 'doctor' ? 'bi-heart-pulse-fill' : item.service_type === 'blood_donor' ? 'bi-droplet-fill' : 'bi-shield-check'} mr-1`} />
+                  {item.badge_text || 'Specialist'}
+                </div>
+              </div>
+
+              {/* Real Photo if available */}
+              {resolvedImage && (
+                <img
+                  src={resolvedImage}
+                  alt={item.name || ''}
+                  className="relative z-10 h-full w-full object-cover transition-opacity duration-300"
+                  onError={(e: any) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              )}
+            </div>
+          </div>
+
+          {/* Right: Info & Details */}
+          <div className="min-w-0 flex-1 text-left">
+            {/* Primary Tagline in Brand Green */}
+            <div className="mb-0.5 sm:mb-1 truncate text-sm sm:text-[0.95rem] font-bold text-[#0F6B4A]">
+              {item.designation || 'à¦¬à¦¿à¦¶à§‡à¦·à¦¾à¦¯à¦¼à¦¿à¦¤ à¦¸à§‡à¦¬à¦¾'}
+            </div>
+
+            {/* Category / Subtitle */}
+            <div
+              className="mb-2 sm:mb-3 truncate text-[0.76rem] sm:text-[0.82rem] leading-snug text-bodytext"
+              title={item.category}
+            >
+              {item.category || 'à¦¸à§‹à¦¸à¦¾à¦‡à¦Ÿà¦¿ à¦“ à¦œà¦¨à¦•à¦²à§à¦¯à¦¾à¦£à¦®à§‚à¦²à¦• à¦¸à§‡à¦¬à¦¾'}
+            </div>
+
+            {/* Meta Rows with Icons */}
+            <div className="mb-2.5 sm:mb-3.5 flex flex-col gap-1 sm:gap-1.5 text-[11px] sm:text-[0.84rem]">
+              {/* 1. Meta 1 */}
+              <div className="flex items-center justify-start gap-1.5 sm:gap-2">
+                <i className={`bi ${item.meta_1_icon || 'bi-star-fill'} shrink-0 text-[#F26D0D]`} style={{ fontSize: '0.84rem' }} />
+                <span className="truncate text-bodytext">{item.meta_1_text || 'Verified Member'}</span>
+              </div>
+
+              {/* 2. Meta 2 */}
+              <div className="flex items-center justify-start gap-1.5 sm:gap-2">
+                <i className={`bi ${item.meta_2_icon || 'bi-hospital'} shrink-0 text-[#0F6B4A]`} style={{ fontSize: '0.84rem' }} />
+                <span className="truncate text-bodytext" title={item.meta_2_text}>
+                  {item.meta_2_text || 'Available on Sohojogi'}
+                </span>
+              </div>
+
+              {/* 3. Meta 3 */}
+              <div className="flex items-center justify-start gap-1.5 sm:gap-2">
+                <i className={`bi ${item.meta_3_icon || 'bi-geo-alt-fill'} shrink-0 text-[#0F6B4A]`} style={{ fontSize: '0.84rem' }} />
+                <span className="truncate text-bodytext">{item.meta_3_text || 'Bangladesh'}</span>
+              </div>
+            </div>
+
+            {/* Action Button */}
+            <Link
+              href={item.action_url || '#'}
+              className="btn w-full rounded-xl bg-[#0F6B4A] py-2 sm:py-2.5 text-xs sm:text-[0.92rem] font-bold text-white transition-colors hover:bg-[#0B4F37] active:scale-[0.98]"
+            >
+              {item.action_text || 'View Profile'}
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="overflow-x-clip bg-white">
+      {/* 1. HERO SECTION (EDITORIAL SPLIT + 2D PANORAMIC BACKDROP + DOUBLE-BEZEL SPOTLIGHT) */}
+      <section
+        id="home"
+        className="relative overflow-hidden bg-[#F7FBF9] pt-10 pb-20 lg:pt-16 lg:pb-28"
+      >
+        {/* 2D Bangladeshi Community & Healthcare Landscape Backdrop */}
+        <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+          <img
+            src="/assets/images/hero-bg-2d.png"
+            alt=""
+            className="h-full w-full object-cover object-bottom opacity-45 sm:opacity-55"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/45 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/75 via-white/25 to-transparent lg:w-3/4" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column: Editorial Typography + Unified Command Search */}
+            <div className="space-y-6 lg:col-span-6">
+              {/* Editorial Eyebrow Badge */}
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E5EFEA] bg-white pl-2 pr-4 py-1.5 shadow-[0_6px_20px_-4px_rgba(11,53,39,0.1)]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0F6B4A] text-white text-xs font-bold">
+                  âœ“
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-[#0B3527]">à¦¸à¦¬ à¦¸à§‡à¦¬à¦¾ à¦à¦• à¦ªà§à¦²à¦¾à¦Ÿà¦«à¦°à§à¦®à§‡</span>
+              </div>
+
+              {/* Display Headline */}
+              <h1 className="text-4xl font-bold leading-[1.2] tracking-normal text-[#0B3527] sm:text-5xl lg:text-[3.4rem]">
+                à¦¦à§‡à¦¶à§‡à¦° à¦¸à§‡à¦°à¦¾ <span className="text-[#0F6B4A]">à¦¸à§à¦®à¦¾à¦°à§à¦Ÿ à¦ªà§à¦²à§à¦¯à¦¾à¦Ÿà¦«à¦°à§à¦®</span>
+              </h1>
+
+              {/* Lead Description */}
+              <p className="max-w-xl text-base leading-relaxed text-[#4B635B] sm:text-lg mb-0">
+                à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°, à¦¬à§à¦²à¦¾à¦¡ à¦¡à§‹à¦¨à¦¾à¦°, à¦…à§à¦¯à¦¾à¦®à§à¦¬à§à¦²à§‡à¦¨à§à¦¸, à¦¹à§‹à¦® à¦ªà§à¦¯à¦¾à¦¥à¦²à¦œà¦¿, à¦Ÿà¦¿à¦‰à¦Ÿà¦° à¦¸à¦¹ à¦…à¦œà¦¸à§à¦° à¦¸à§‡à¦¬à¦¾ à¦à¦•à¦¦à¦® à¦¹à¦¾à¦¤à§‡à¦° à¦®à§à¦ à§‹à¦¯à¦¼à¥¤
+              </p>
+
+              {/* Unified Command Search Dock */}
+              <div className="pt-1">
+                <div className="rounded-[1.5rem] bg-[#E3EFEA]/75 p-1.5 ring-1 ring-[#0F6B4A]/10">
+                  <div className="space-y-3 rounded-[calc(1.5rem-0.375rem)] bg-white p-3.5 shadow-[0_18px_44px_-12px_rgba(11,53,39,0.1)] sm:p-4">
+                    {/* 5-Service Search Mode Pills */}
+                    <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="à¦…à¦¨à§à¦¸à¦¨à§à¦§à¦¾à¦¨à§‡à¦° à¦§à¦°à¦¨">
+                      {[
+                        { id: 'all', label: 'à¦¸à¦¬à¦—à§à¦²à§‹', icon: 'grid-fill' },
+                        { id: 'doctor', label: 'à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°', icon: 'person-badge-fill' },
+                        { id: 'donor', label: 'à¦¬à§à¦²à¦¾à¦¡ à¦¡à§‹à¦¨à¦¾à¦°', icon: 'droplet-fill' },
+                        { id: 'home-collection', label: 'à¦¹à§‹à¦® à¦ªà§à¦¯à¦¾à¦¥à¦²à¦œà¦¿', icon: 'clipboard2-pulse-fill' },
+                        { id: 'tutor', label: 'à¦Ÿà¦¿à¦‰à¦Ÿà¦°', icon: 'mortarboard-fill' },
+                      ].map((tab) => {
+                        const isActive = searchTab === tab.id;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            onClick={() => setSearchTab(tab.id as any)}
+                            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all sm:text-sm cursor-pointer ${
+                              isActive
+                                ? 'border-[#0F6B4A] bg-[#0F6B4A] text-white shadow-[0_2px_8px_-1px_rgba(8,126,131,0.3)]'
+                                : 'border-[#DCEBE4] bg-transparent text-[#4B635B] hover:border-[#0F6B4A]/40 hover:text-[#0B3527]'
+                            }`}
+                          >
+                            <i className={`bi bi-${tab.icon} text-xs`} />
+                            <span>{tab.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Unified Search Input + CTA */}
+                    <form
+                      onSubmit={handleSearchSubmit}
+                      className="flex flex-col items-stretch gap-2 rounded-2xl border border-[#DCEBE4] bg-[#F2F9F6]/60 p-1.5 transition-colors focus-within:border-[#0F6B4A]/50 focus-within:bg-white sm:flex-row sm:items-center"
+                    >
+                      <div className="relative flex min-w-0 flex-1 items-center">
+                        <i className="bi bi-search pointer-events-none ml-3 shrink-0 text-[#4B635B]/70" />
+                        <input
+                          type="text"
+                          className="w-full bg-transparent px-3 py-2.5 text-sm text-[#0B3527] placeholder:text-[#4B635B]/70 focus:outline-none border-0"
+                          placeholder={
+                            searchTab === 'doctor'
+                              ? 'à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°à§‡à¦° à¦¨à¦¾à¦®, à¦¸à§à¦ªà§‡à¦¶à¦¾à¦²à¦¿à¦Ÿà¦¿ à¦¬à¦¾ à¦šà§‡à¦®à§à¦¬à¦¾à¦°...'
+                              : searchTab === 'donor'
+                                ? 'à¦°à¦•à§à¦¤à§‡à¦° à¦—à§à¦°à§à¦ª (à¦¯à§‡à¦®à¦¨: O+, A+, B+) à¦¬à¦¾ à¦à¦²à¦¾à¦•à¦¾...'
+                                : searchTab === 'home-collection'
+                                  ? 'à¦ªà§à¦¯à¦¾à¦¥à¦²à¦œà¦¿ à¦Ÿà§‡à¦¸à§à¦Ÿà§‡à¦° à¦¨à¦¾à¦® à¦¯à§‡à¦®à¦¨ RBS, CBC, Lipid Profile...'
+                                  : searchTab === 'tutor'
+                                    ? 'à¦¶à§à¦°à§‡à¦£à§€, à¦¬à¦¿à¦·à¦¯à¦¼ à¦¬à¦¾ à¦à¦²à¦¾à¦•à¦¾ à¦¦à¦¿à¦¯à¦¼à§‡ à¦Ÿà¦¿à¦‰à¦Ÿà¦° à¦–à§à¦à¦œà§à¦¨...'
+                                    : 'à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°, à¦¬à§à¦²à¦¾à¦¡ à¦¡à§‹à¦¨à¦¾à¦°, à¦¹à§‹à¦® à¦ªà§à¦¯à¦¾à¦¥à¦²à¦œà¦¿ à¦¬à¦¾ à¦Ÿà¦¿à¦‰à¦Ÿà¦° à¦–à§à¦à¦œà§à¦¨...'
+                          }
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                        {searchQuery && (
+                          <button
+                            type="button"
+                            className="pr-2 text-slate-400 hover:text-slate-600"
+                            onClick={() => setSearchQuery('')}
+                            aria-label="Clear search"
+                          >
+                            <i className="bi bi-x-circle-fill" />
+                          </button>
+                        )}
+                      </div>
+
+                      <button
+                        type="submit"
+                        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#F26D0D] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#D95C04] cursor-pointer"
+                      >
+                        <i className="bi bi-search" />
+                        <span>à¦–à§à¦à¦œà§à¦¨</span>
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action CTAs */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#categories"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#0F6B4A] pl-5 pr-2 py-2 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(15,107,74,0.32)] transition-all duration-300 hover:bg-[#0B4F37] sm:text-base"
+                >
+                  <span>à¦¸à§‡à¦¬à¦¾ à¦–à§à¦à¦œà§à¦¨</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <i className="bi bi-arrow-up-right" />
+                  </span>
+                </a>
+
+                <a
+                  href="#about-us"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#DCEBE4] bg-white px-5 py-2.5 text-sm font-semibold text-[#0B3527] transition-all duration-300 hover:border-[#0F6B4A]/40 hover:bg-[#F2F9F6] sm:text-base"
+                >
+                  <span>à¦†à¦®à¦¾à¦¦à§‡à¦° à¦¸à¦®à§à¦ªà¦°à§à¦•à§‡ à¦œà¦¾à¦¨à§à¦¨</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Right Column: Double-Bezel Hero Spotlight Swiper Slider */}
+            <div className="lg:col-span-6">
+              <div className="relative mx-auto max-w-[540px] lg:ml-auto">
+                {/* Double-Bezel Outer Frame */}
+                <div className="rounded-[2rem] bg-white/75 p-2 shadow-[0_24px_60px_-14px_rgba(11,53,39,0.16)] ring-1 ring-[#0F6B4A]/10">
+                  <div className="relative overflow-hidden rounded-[calc(2rem-0.5rem)] border border-[#EDF4F1] bg-white">
+                    {isMounted ? (
+                      <Swiper
+                        modules={[Autoplay]}
+                        spaceBetween={0}
+                        slidesPerView={1}
+                        loop={effectiveHeroItems.length > 1}
+                        autoplay={{
+                          delay: 4500,
+                          disableOnInteraction: false,
+                          pauseOnMouseEnter: true,
+                        }}
+                        onSwiper={(swiper) => setHeroSwiper(swiper)}
+                        onSlideChange={(swiper) => setActiveHeroDoctorIndex(swiper.realIndex)}
+                        className="w-full"
+                      >
+                        {(effectiveHeroItems.length > 0 ? effectiveHeroItems : [null]).map((item: any, idx: number) => (
+                          <SwiperSlide key={item?.id || idx}>{renderHeroCard(item)}</SwiperSlide>
+                        ))}
+                      </Swiper>
+                    ) : (
+                      renderHeroCard(currentHeroItem)
+                    )}
+
+                    {/* Pagination Dots */}
+                    {effectiveHeroItems.length > 1 && (
+                      <div className="flex items-center justify-center gap-2 border-t border-[#EDF4F1] py-3.5">
+                        {effectiveHeroItems.map((_, dotIdx) => {
+                          const isActive = (activeHeroDoctorIndex % effectiveHeroItems.length) === dotIdx;
+                          return (
+                            <button
+                              key={dotIdx}
+                              type="button"
+                              onClick={() => heroSwiper && heroSwiper.slideToLoop(dotIdx)}
+                              className="h-2 rounded-full border-0 p-0 transition-all cursor-pointer"
+                              style={{
+                                width: isActive ? '1.65rem' : '0.5rem',
+                                backgroundColor: isActive ? '#0F6B4A' : '#CFE0D8',
+                              }}
+                              aria-label={`Slide ${dotIdx + 1}`}
+                            />
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Floating Prev / Next Circular Buttons */}
+                {effectiveHeroItems.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handlePrevHeroDoctor}
+                      className="absolute top-1/2 -left-2 sm:-left-4 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#DCEBE4] bg-white text-[#0B3527] shadow-md transition-all hover:border-[#0F6B4A] hover:text-[#0F6B4A] cursor-pointer"
+                      aria-label="à¦ªà§‚à¦°à§à¦¬à¦¬à¦°à§à¦¤à§€"
+                    >
+                      <i className="bi bi-chevron-left" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextHeroDoctor}
+                      className="absolute top-1/2 -right-2 sm:-right-4 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#DCEBE4] bg-white text-[#0B3527] shadow-md transition-all hover:border-[#0F6B4A] hover:text-[#0F6B4A] cursor-pointer"
+                      aria-label="à¦ªà¦°à¦¬à¦°à§à¦¤à§€"
+                    >
+                      <i className="bi bi-chevron-right" />
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. HEALTHCARE & DIGITAL SERVICES CATEGORY BAR */}
+      <section id="categories" className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <h2 className="text-2xl font-bold text-[#0B3527] sm:text-3xl mb-0">à¦†à¦ªà¦¨à¦¾à¦° à¦ªà§à¦°à¦¯à¦¼à§‹à¦œà¦¨à§€à¦¯à¦¼ à¦¸à§à¦¬à¦¾à¦¸à§à¦¥à§à¦¯à¦¸à§‡à¦¬à¦¾</h2>
+            <div className="flex items-center gap-2 xl:hidden">
+              <button
+                type="button"
+                onClick={scrollCategoryLeft}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCEBE4] bg-white text-[#0B3527] hover:border-[#0F6B4A] hover:text-[#0F6B4A]"
+                aria-label="à¦ªà§‚à¦°à§à¦¬à¦¬à¦°à§à¦¤à§€ à¦¸à§‡à¦¬à¦¾"
+              >
+                <i className="bi bi-chevron-left" />
+              </button>
+              <button
+                type="button"
+                onClick={scrollCategoryRight}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCEBE4] bg-white text-[#0B3527] hover:border-[#0F6B4A] hover:text-[#0F6B4A]"
+                aria-label="à¦ªà¦°à¦¬à¦°à§à¦¤à§€ à¦¸à§‡à¦¬à¦¾"
+              >
+                <i className="bi bi-chevron-right" />
+              </button>
+            </div>
+          </div>
+
+          {isMounted ? (
+            <Swiper
+              onSwiper={setCategorySwiper}
+              spaceBetween={16}
+              slidesPerView={1}
+              breakpoints={{
+                520: { slidesPerView: 2 },
+                768: { slidesPerView: 3 },
+                1024: { slidesPerView: 6 },
+              }}
+              className="!py-1"
+            >
+              {MAIN_CATEGORIES.map((cat) => (
+                <SwiperSlide key={cat.id} className="!h-auto">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategoryModal(cat)}
+                    className="group flex h-full w-full flex-col justify-between gap-4 rounded-2xl border border-[#F7D7BF] bg-[#F2F9F6]/70 p-5 text-left transition-colors duration-75 hover:border-[#F26D0D]/70 hover:bg-white cursor-pointer"
+                  >
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#DCEBE4] bg-white text-[#0F6B4A] transition-colors duration-75 group-hover:border-[#0F6B4A] group-hover:bg-[#0F6B4A] group-hover:text-white">
+                      <span className="material-symbols-rounded" style={{ fontSize: '24px' }}>
+                        {cat.mainIcon}
+                      </span>
+                    </span>
+
+                    <div>
+                      <h3 className="text-lg font-bold text-[#0B3527] group-hover:text-[#0F6B4A] mb-0">
+                        {cat.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-[#4B635B] mb-0">{cat.bnSubtitle}</p>
+                    </div>
+
+                    <div className="flex w-full items-center justify-between border-t border-[#E3EFEA] pt-3 text-xs font-semibold text-[#0F6B4A]">
+                      <span>à¦¸à§‡à¦¬à¦¾ à¦¦à§‡à¦–à§à¦¨</span>
+                      <i className="bi bi-arrow-up-right" />
+                    </div>
+                  </button>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              {MAIN_CATEGORIES.map((cat) => (
+                <div
+                  key={cat.id}
+                  className="flex flex-col justify-between gap-4 rounded-2xl border border-[#F7D7BF] bg-[#F2F9F6]/70 p-5"
+                >
+                  <div className="h-12 w-12 rounded-2xl border border-[#DCEBE4] bg-white" />
+                  <div className="h-10" />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 4. TRENDING SPECIALISTS SECTION (à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° à¦¸à¦¿à¦°à¦¿à¦¯à¦¼à¦¾à¦² à¦“ à¦šà§‡à¦®à§à¦¬à¦¾à¦°) */}
+      <section className="bg-slate-50 py-10 sm:py-12">
+        <div className="page-container">
+          <div className="relative mb-6 sm:mb-8">
+            {/* Centered Title & Badge */}
+            <div className="flex flex-col items-center justify-center text-center">
+              <div className="mb-1 flex items-center justify-center gap-2">
+                <span className="badge border border-emerald-200 bg-emerald-50 !px-2.5 !py-1 text-[0.72rem] font-semibold text-emerald-700">
+                  <i className="bi bi-calendar2-check mr-1" />
+                  à¦²à¦¾à¦‡à¦­ à¦šà§‡à¦®à§à¦¬à¦¾à¦° à¦¶à¦¿à¦¡à¦¿à¦‰à¦²
+                </span>
+              </div>
+              <h2 className="mb-0 text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem]">
+                à¦¶à§€à¦°à§à¦· à¦¬à¦¿à¦¶à§‡à¦·à¦œà§à¦ž à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°à¦¬à§ƒà¦¨à§à¦¦
+              </h2>
+            </div>
+
+            {/* Right-aligned Navigation & View All */}
+            <div className="mt-3 flex items-center justify-center gap-3 sm:absolute sm:right-0 sm:top-1/2 sm:mt-0 sm:-translate-y-1/2">
+              {/* Carousel navigation buttons in header */}
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={scrollDoctorsLeft}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition-all duration-150 hover:border-brand hover:bg-brand hover:text-white"
+                  aria-label="Previous specialist"
+                >
+                  <i className="bi bi-chevron-left" style={{ fontSize: '0.85rem' }} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={scrollDoctorsRight}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition-all duration-150 hover:border-brand hover:bg-brand hover:text-white"
+                  aria-label="Next specialist"
+                >
+                  <i className="bi bi-chevron-right" style={{ fontSize: '0.85rem' }} />
+                </button>
+              </div>
+
+              <Link
+                href="/doctor"
+                className="btn-sm inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-white px-3 py-2 font-bold text-emerald-700 shadow-sm transition hover:border-emerald-500 hover:bg-emerald-50"
+              >
+                <span>à¦¸à¦•à¦² à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° ({featuredDoctors.length})</span>
+                <i className="bi bi-arrow-right" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative">
+            {loading ? (
+              <div className="flex gap-4 overflow-hidden px-1 pb-4 pt-1">
+                {Array.from({ length: 4 }).map((_, idx) => (
+                  <div key={idx} className="w-[300px] min-w-[280px] shrink-0">
+                    <DoctorCardSkeleton />
+                  </div>
+                ))}
+              </div>
+            ) : isMounted ? (
+              <Swiper
+                modules={[Autoplay]}
+                spaceBetween={18}
+                slidesPerView={1.15}
+                loop={featuredDoctors.length > 4}
+                autoplay={{
+                  delay: 3500,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+                }}
+                breakpoints={{
+                  576: { slidesPerView: 2.15, spaceBetween: 16 },
+                  768: { slidesPerView: 3.1, spaceBetween: 18 },
+                  1200: { slidesPerView: 4, spaceBetween: 20 },
+                }}
+                onSwiper={(swiper) => setTrendingSwiper(swiper)}
+                className="px-1 pb-4 pt-1"
+              >
+                {featuredDoctors.map((doctor) => (
+                  <SwiperSlide key={doctor.id} className="!h-auto">
+                    <DoctorCard doctor={doctor} />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            ) : (
+              <div
+                ref={doctorSliderRef}
+                className={`snap-x-row px-1 pb-4 pt-1`}
+                style={{ scrollBehavior: 'smooth' }}
+              >
+                {featuredDoctors.map((doctor) => (
+                  <div
+                    key={doctor.id}
+                    style={{
+                      minWidth: '280px',
+                      maxWidth: '310px',
+                      width: '300px',
+                      flex: '0 0 auto',
+                      scrollSnapAlign: 'start',
+                    }}
+                  >
+                    <DoctorCard doctor={doctor} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. à¦°à¦•à§à¦¤ à¦¦à¦¿à¦¨, à¦œà§€à¦¬à¦¨ à¦¬à¦¾à¦à¦šà¦¾à¦¨ (BLOOD DONATION FINDER SHOWCASE) */}
+      <section id="blood-donation" className="section-padding bg-white relative overflow-hidden">
+        {/* Background Waves, Botanical Leaves, Medical Crosses & IV Bag Graphic */}
+        <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+          <svg className="w-full h-full" viewBox="0 0 1440 760" fill="none" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bloodWave1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#EBF7F1" />
+                <stop offset="100%" stopColor="#DCF1E7" />
+              </linearGradient>
+              <linearGradient id="bloodWave2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#E2F4EB" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#CBE9DA" stopOpacity="0.9" />
+              </linearGradient>
+            </defs>
+
+            {/* Flowing Mint Waves */}
+            <path d="M0 190 C220 265, 380 340, 720 275 C1060 210, 1260 155, 1440 210 L1440 760 L0 760 Z" fill="url(#bloodWave1)" />
+            <path d="M0 595 C320 535, 620 650, 980 615 C1200 592, 1340 555, 1440 580 L1440 760 L0 760 Z" fill="url(#bloodWave2)" />
+
+            {/* Soft Translucent Heart Silhouette (Top Right) */}
+            <path d="M1115 80 C1115 52 1076 44 1062 72 C1048 44 1009 52 1009 80 C1009 116 1062 146 1062 146 C1062 146 1115 116 1115 80 Z" fill="#D5EDE2" opacity="0.65" />
+
+            {/* Botanical Leaves (Left Edge) */}
+            <g fill="#D5ECE1" opacity="0.85">
+              <path d="M22 210 Q48 165 62 125 Q40 155 22 210 Z" />
+              <path d="M36 185 Q12 152 4 134 Q28 148 36 185 Z" />
+              <path d="M44 168 Q72 148 88 136 Q66 158 44 168 Z" />
+              <path d="M28 202 Q62 192 78 182 Q54 202 28 202 Z" />
+            </g>
+
+            {/* Botanical Leaves (Bottom Right Edge) */}
+            <g fill="#C6E6D7" opacity="0.85">
+              <path d="M1412 710 Q1385 660 1372 615 Q1396 648 1412 710 Z" />
+              <path d="M1398 680 Q1425 650 1434 630 Q1408 646 1398 680 Z" />
+              <path d="M1386 658 Q1358 638 1344 624 Q1368 648 1386 658 Z" />
+            </g>
+
+            {/* Subtle Medical Crosses */}
+            <path d="M24 445 H48 M36 433 V457" stroke="#D5ECE1" strokeWidth="8" strokeLinecap="round" />
+            <path d="M1392 435 H1416 M1404 423 V447" stroke="#D5ECE1" strokeWidth="8" strokeLinecap="round" />
+          </svg>
+
+          {/* Top-Right IV Blood Bag & Heart-Loop Tube Illustration */}
+          <svg className="hidden md:block absolute top-3 right-3 lg:right-10 w-[230px] lg:w-[270px] h-auto" viewBox="0 0 280 210" fill="none">
+            <path d="M255 8 V165" stroke="#9AAFA6" strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M255 12 H196 V30" stroke="#9AAFA6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="164" y="30" width="64" height="88" rx="14" fill="#FFFFFF" stroke="#DCEBE4" strokeWidth="2.5" />
+            <path d="M170 62 C182 56, 210 66, 222 60 V104 C222 109, 218 113, 213 113 H179 C174 113, 170 109, 170 104 Z" fill="#DC2626" />
+            <path d="M196 76 V96 M186 86 H206" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+            <rect x="188" y="24" width="16" height="8" rx="3" fill="#CBD5E1" />
+            <rect x="191" y="116" width="10" height="10" rx="2" fill="#CBD5E1" />
+            <path d="M196 126 C196 165, 145 190, 96 170 C62 156, 62 122, 82 120 C96 118, 102 132, 98 144 C94 132, 102 118, 116 122 C132 126, 126 156, 94 168 C64 178, 28 168, 8 152" stroke="#DC2626" strokeWidth="2.4" strokeLinecap="round" fill="none" />
           </svg>
         </div>
 
         <div className="page-container relative z-10">
-          {/* Section Header */}
-          <div className="mb-8 text-center">
-            <div className="mb-3 flex items-center justify-center gap-3">
-              <span className="h-px w-10 sm:w-16 bg-emerald-200/80" />
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-red-100 bg-red-50/90 px-3.5 py-1 text-xs font-bold text-red-600 shadow-2xs">
-                <i className="bi bi-droplet-fill text-danger text-xs" />
-                <span>Blood Donor</span>
-              </div>
-              <span className="h-px w-10 sm:w-16 bg-emerald-200/80" />
+          {/* Centered Header with Blood Drop Visual */}
+          <div className="mb-8 text-center max-w-3xl mx-auto">
+            <div className="flex items-center justify-center gap-3 sm:gap-4">
+              <span className="hidden sm:inline-flex shrink-0" aria-hidden="true">
+                <svg width="48" height="56" viewBox="0 0 48 56" fill="none">
+                  <path d="M24 4 C24 4 7 23.5 7 35 C7 44.4 14.6 52 24 52 C33.4 52 41 44.4 41 35 C41 23.5 24 4 24 4 Z" fill="#DC2626" />
+                  <path d="M24 22 V38 M16 30 H32" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+                  <path d="M11 40 C15 47, 24 50, 34 45" stroke="#FCA5A5" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
+                </svg>
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-navy">
+                à¦°à¦•à§à¦¤ à¦¦à¦¿à¦¨, <span className="text-[#C81E32]">à¦œà§€à¦¬à¦¨ à¦¬à¦¾à¦à¦šà¦¾à¦¨</span>
+              </h2>
             </div>
 
-            <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-              Donate Blood, <span className="text-[#f95738]">Save Lives</span>
-            </h2>
-            <p className="mx-auto mb-6 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-slate-600 font-normal">
-              Find blood donors near you and be the reason someone gets a second chance at life.
+            <p className="text-base sm:text-lg text-bodytext mt-3">
+              à¦†à¦ªà¦¨à¦¾à¦° à¦à¦• à¦¬à§à¦¯à¦¾à¦— à¦°à¦•à§à¦¤ à¦¹à¦¤à§‡ à¦ªà¦¾à¦°à§‡ à¦•à¦¾à¦°à¦“ à¦¨à¦¤à§à¦¨ à¦œà§€à¦¬à¦¨à§‡à¦° à¦†à¦¶à¦¾à¥¤ à¦•à¦¾à¦›à¦¾à¦•à¦¾à¦›à¦¿ à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦¸à¦¹à¦œà§‡à¦‡ à¦–à§à¦à¦œà§‡ à¦¨à¦¿à¦¨à¥¤
             </p>
-
-            {/* Blood Group Selection Chips (Centered at top) */}
-            <div className="mx-auto flex flex-wrap items-center justify-center gap-2 max-w-xl">
-              {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
-                <button
-                  key={bg}
-                  type="button"
-                  className={`min-w-[56px] rounded-xl px-4 py-2 text-sm font-bold transition-all duration-150 ${
-                    selectedBloodGroup === bg
-                      ? 'bg-red-600 text-white shadow-md scale-105 ring-2 ring-red-400 ring-offset-1'
-                      : 'border border-red-200 bg-white text-danger shadow-xs hover:border-red-400 hover:bg-red-50'
-                  }`}
-                  onClick={() => setSelectedBloodGroup(bg)}
-                >
-                  {bg}
-                </button>
-              ))}
-            </div>
           </div>
 
-          {/* Donor Cards Grid (Pixel-perfect matching reference image) */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Blood Group Filter Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-9" role="tablist" aria-label="à¦°à¦•à§à¦¤à§‡à¦° à¦—à§à¦°à§à¦ª à¦…à¦¨à§à¦¯à¦¾à¦¯à¦¼à§€ à¦–à§à¦à¦œà§à¦¨">
+            <button
+              type="button"
+              onClick={() => setSelectedBloodGroup('all')}
+              className={`px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-all ${
+                selectedBloodGroup === 'all'
+                  ? 'border-[#0F6B4A] bg-[#0F6B4A] text-white shadow-sm'
+                  : 'border-[#DCEBE4] bg-white text-navy hover:border-[#0F6B4A]/50'
+              }`}
+            >
+              <i className="bi bi-people-fill text-xs" />
+              <span>à¦¸à¦¬à¦—à§à¦²à§‹</span>
+            </button>
+            {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
+              <button
+                key={bg}
+                type="button"
+                onClick={() => setSelectedBloodGroup(bg)}
+                className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-all ${
+                  selectedBloodGroup === bg
+                    ? 'border-[#C81E32] bg-[#C81E32] text-white shadow-sm'
+                    : 'border-[#DCEBE4] bg-white hover:border-[#C81E32]/50 text-navy'
+                }`}
+              >
+                <i className={`bi bi-droplet-fill text-xs ${selectedBloodGroup === bg ? 'text-white' : 'text-[#C81E32]'}`} />
+                <span>{bg}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* 4-Column Blood Donor Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
             {(() => {
-              // Reference showcase donors matching reference image
-              const fallbackDonors = [
-                {
-                  id: 'ref-1',
-                  full_name: 'Jannatul Ferdous',
-                  blood_group: 'B+',
-                  is_available: true,
-                  district_name: 'Dhaka',
-                  phone: '01318881234',
-                  total_donations: 5,
-                  photo: '/assets/images/donors/donor_1.jpg',
-                },
-                {
-                  id: 'ref-2',
-                  full_name: 'Farhana Akter Ritu',
-                  blood_group: 'AB+',
-                  is_available: true,
-                  district_name: 'Dhaka',
-                  phone: '01617554321',
-                  total_donations: 3,
-                  photo: '/assets/images/donors/donor_2.jpg',
-                },
-                {
-                  id: 'ref-3',
-                  full_name: 'Tanvir Hossain Khan',
-                  blood_group: 'B+',
-                  is_available: true,
-                  district_name: 'Dhaka',
-                  phone: '01912445678',
-                  total_donations: 7,
-                  photo: '/assets/images/donors/donor_3.jpg',
-                },
-                {
-                  id: 'ref-4',
-                  full_name: 'Engr. Mahfuzur Rahman',
-                  blood_group: 'O+',
-                  is_available: true,
-                  district_name: 'Dhaka',
-                  phone: '01712739876',
-                  total_donations: 4,
-                  photo: '/assets/images/donors/donor_4.jpg',
-                },
-              ];
-
-              const filteredApi = bloodDonors.filter((d) => d.blood_group === selectedBloodGroup);
-              const fallbackFiltered = fallbackDonors.filter((d) => d.blood_group === selectedBloodGroup);
-
-              let displayList: any[] = [];
-              if (filteredApi.length > 0) {
-                displayList = filteredApi.slice(0, 4);
-              } else if (bloodDonors.length > 0) {
-                displayList = bloodDonors.slice(0, 4);
-              } else if (fallbackFiltered.length > 0) {
-                displayList = fallbackFiltered;
-              } else {
-                displayList = fallbackDonors;
+              if (loading) {
+                return Array.from({ length: 4 }).map((_, idx) => (
+                  <div key={idx} className="h-64 rounded-2xl border border-[#DCEBE4] bg-white p-4 animate-pulse" />
+                ));
               }
 
-              // Ensure at least 4 cards are shown for a balanced grid
-              if (displayList.length < 4) {
-                const existingIds = new Set(displayList.map((d) => String(d.id)));
-                for (const fb of fallbackDonors) {
-                  if (!existingIds.has(String(fb.id))) {
-                    displayList.push(fb);
-                    existingIds.add(String(fb.id));
-                    if (displayList.length >= 4) break;
-                  }
-                }
-              }
+              const filteredList =
+                selectedBloodGroup === 'all'
+                  ? bloodDonors
+                  : bloodDonors.filter((d) => d.blood_group === selectedBloodGroup);
 
-              return displayList.slice(0, 4).map((donor, idx) => {
-                const donorPhoto = donor.photo || donor.avatar || `/assets/images/donors/donor_${(idx % 4) + 1}.jpg`;
-                const locationName = donor.district?.name || donor.district_name || 'Dhaka';
-                const donationCount = donor.total_donations || (idx === 0 ? 5 : idx === 1 ? 3 : idx === 2 ? 7 : 4);
-                const isRevealed = Boolean(revealedBloodPhones[donor.id]);
+              const displayList = filteredList.slice(0, 4);
 
+              if (displayList.length === 0) {
                 return (
-                  <div
-                    key={donor.id}
-                    className="group relative flex flex-col justify-between rounded-3xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-[0_4px_20px_-4px_rgba(16,185,129,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_12px_28px_-6px_rgba(16,185,129,0.16)]"
-                  >
-                    <div>
-                      {/* Top Portrait Image Frame */}
-                      <div className="relative mb-3.5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-emerald-200/60 bg-emerald-50/40">
-                        <img
-                          src={donorPhoto}
-                          alt={donor.full_name}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = `/assets/images/donors/donor_${(idx % 4) + 1}.jpg`;
-                          }}
-                        />
-
-                        {/* Floating Red Blood Group Badge in Top-Right */}
-                        <div className="absolute top-2.5 right-2.5 z-10 flex items-center justify-center rounded-xl bg-red-600 px-3 py-1 text-xs sm:text-sm font-black text-white shadow-md">
-                          {donor.blood_group}
-                        </div>
-                      </div>
-
-                      {/* Available Badge Centered Under Photo */}
-                      <div className="mb-2.5 flex justify-center">
-                        {donor.is_available !== false ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/90 px-3 py-0.5 text-xs font-bold text-emerald-700 shadow-2xs">
-                            <i className="bi bi-check-circle-fill text-[11px] text-emerald-600" />
-                            Available
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-3 py-0.5 text-xs font-semibold text-slate-500">
-                            <i className="bi bi-clock-history text-[11px]" />
-                            On Break
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Donor Name */}
-                      <h3 className="mb-1 truncate text-center text-base sm:text-[17px] font-bold text-slate-900" title={donor.full_name}>
-                        {donor.full_name}
-                      </h3>
-
-                      {/* Location */}
-                      <p className="mb-1 flex items-center justify-center gap-1 text-xs sm:text-sm font-medium text-slate-500">
-                        <i className="bi bi-geo-alt-fill text-slate-400 text-xs" />
-                        <span>{locationName}</span>
-                      </p>
-
-                      {/* Phone Number */}
-                      <p className="mb-2 flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700">
-                        <i className="bi bi-telephone-fill text-slate-600 text-[11px]" />
-                        <span>{isRevealed ? donor.phone : formatMaskedPhone(donor.phone)}</span>
-                      </p>
-
-                      {/* Donation Count Badge */}
-                      <div className="mb-4 flex justify-center">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-red-100 bg-red-50/90 px-3.5 py-1 text-xs font-bold text-red-600 shadow-2xs">
-                          <i className="bi bi-droplet-fill text-red-500 text-[11px]" />
-                          <span>Donated {donationCount} Times</span>
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Action Button: Contact */}
-                    <div className="pt-1">
-                      {isRevealed ? (
-                        <a
-                          href={`tel:${donor.phone}`}
-                          className="flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#0e744e] py-2.5 px-4 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#0b5c3e] active:scale-[0.98]"
-                        >
-                          <i className="bi bi-telephone-fill" />
-                          <span>Contact ({donor.phone})</span>
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setRevealedBloodPhones((prev) => ({ ...prev, [donor.id]: true }))}
-                          className="flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#0e744e] py-2.5 px-4 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#0b5c3e] active:scale-[0.98]"
-                        >
-                          <i className="bi bi-telephone-fill" />
-                          <span>Contact</span>
-                        </button>
-                      )}
-                    </div>
+                  <div className="col-span-full text-center py-8 px-4 rounded-2xl bg-[#F2F9F6] border border-[#DCEBE4]">
+                    <p className="text-sm font-semibold text-navy">
+                      {selectedBloodGroup === 'all'
+                        ? 'à¦à¦‡ à¦®à§à¦¹à§‚à¦°à§à¦¤à§‡ à¦•à§‹à¦¨à§‹ à¦¨à¦¿à¦¬à¦¨à§à¦§à¦¿à¦¤ à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦ªà¦¾à¦“à§Ÿà¦¾ à¦¯à¦¾à§Ÿà¦¨à¦¿à¥¤'
+                        : `à¦à¦‡ à¦®à§à¦¹à§‚à¦°à§à¦¤à§‡ à¦¨à¦¿à¦°à§à¦¬à¦¾à¦šà¦¿à¦¤ à¦°à¦•à§à¦¤à§‡à¦° à¦—à§à¦°à§à¦ªà§‡à¦° (${selectedBloodGroup}) à¦•à§‹à¦¨à§‹ à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦ªà¦¾à¦“à§Ÿà¦¾ à¦¯à¦¾à§Ÿà¦¨à¦¿à¥¤`}
+                    </p>
+                    <p className="text-xs text-bodytext mt-1">
+                      à¦…à¦¨à§à¦¯ à¦—à§à¦°à§à¦ª à¦¨à¦¿à¦°à§à¦¬à¦¾à¦šà¦¨ à¦•à¦°à§à¦¨ à¦…à¦¥à¦¬à¦¾ à¦œà¦°à§à¦°à¦¿ à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦¹à¦¿à¦¸à§‡à¦¬à§‡ à¦¨à¦¿à¦¬à¦¨à§à¦§à¦¨ à¦•à¦°à§à¦¨à¥¤
+                    </p>
                   </div>
                 );
-              });
+              }
+
+              return displayList.map((donor, idx) => (
+                <BloodDonorCard key={donor.id || idx} donor={donor} index={idx} />
+              ));
             })()}
           </div>
 
-          {/* Bottom CTA to View All Donors */}
-          <div className="mt-10 text-center">
+          {/* Bottom Dual CTAs */}
+          <div className="flex flex-wrap items-center justify-center gap-3.5 mt-10">
             <Link
-              href={`/eshastho/blood-donors?blood_group=${encodeURIComponent(selectedBloodGroup)}`}
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-600/40 bg-white px-8 py-3 text-sm font-bold text-emerald-800 shadow-xs hover:border-emerald-600 hover:bg-emerald-50/80 transition-all active:scale-[0.98]"
+              href="/eshastho/blood-donors/join"
+              className="btn bg-[#C81E32] hover:bg-[#A61829] text-white rounded-xl px-6 py-3 text-sm sm:text-base font-bold inline-flex items-center gap-2 shadow-sm transition-colors"
             >
-              <span>View All Donors</span>
-              <i className="bi bi-arrow-right text-emerald-700" />
+              <i className="bi bi-droplet-fill" />
+              <span>à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦¹à¦¿à¦¸à§‡à¦¬à§‡ à¦¨à¦¿à¦¬à¦¨à§à¦§à¦¨ à¦•à¦°à§à¦¨</span>
+            </Link>
+            <Link
+              href={selectedBloodGroup === 'all' ? '/eshastho/blood-donors' : `/eshastho/blood-donors?blood_group=${encodeURIComponent(selectedBloodGroup)}`}
+              className="btn border border-[#C81E32]/40 bg-white hover:bg-[#FDF2F3] text-[#C81E32] rounded-xl px-6 py-3 text-sm sm:text-base font-bold inline-flex items-center gap-2 transition-colors"
+            >
+              <i className="bi bi-search" />
+              <span>à¦¸à¦•à¦² à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦–à§à¦à¦œà§à¦¨</span>
             </Link>
           </div>
         </div>
@@ -1264,9 +2080,9 @@ export default function HomePage() {
         cards={tutors.slice(0, 10).map((t: any) => ({
           id: t.id,
           image: t.image_url || t.image || null,
-          title: t.name || 'শিক্ষক',
+          title: t.name || 'à¦¶à¦¿à¦•à§à¦·à¦•',
           subtitle: t.qualification || undefined,
-          meta: [t.class_levels ? String(t.class_levels) : null, t.medium ? `মাধ্যম: ${t.medium}` : null].filter(Boolean) as string[],
+          meta: [t.class_levels ? String(t.class_levels) : null, t.medium ? `à¦®à¦¾à¦§à§à¦¯à¦®: ${t.medium}` : null].filter(Boolean) as string[],
           badge: 'Available',
         }))}
       />
@@ -1276,7 +2092,7 @@ export default function HomePage() {
         id="security-guards"
         icon="shield_person"
         title="Security Guard Service"
-        subtitle="সর্বোচ্চ নিরাপত্তা নিশ্চিত করুন"
+        subtitle="à¦¸à¦°à§à¦¬à§‹à¦šà§à¦š à¦¨à¦¿à¦°à¦¾à¦ªà¦¤à§à¦¤à¦¾ à¦¨à¦¿à¦¶à§à¦šà¦¿à¦¤ à¦•à¦°à§à¦¨"
         seeAllUrl="/eshurokkha/guards"
         bg="white"
         fallbackIcon="shield_person"
@@ -1285,7 +2101,7 @@ export default function HomePage() {
           image: p.image || null,
           title: p.name,
           subtitle: p.description || undefined,
-          price: p.starts_from_price ? `৳ ${Number(p.starts_from_price).toLocaleString('en-US')} থেকে শুরু` : undefined,
+          price: p.starts_from_price ? `à§³ ${Number(p.starts_from_price).toLocaleString('en-US')} à¦¥à§‡à¦•à§‡ à¦¶à§à¦°à§` : undefined,
         }))}
       />
 
@@ -1304,7 +2120,7 @@ export default function HomePage() {
           image: g.image_url || null,
           title: g.name,
           subtitle: g.designation || undefined,
-          meta: [g.district ? `জেলা: ${g.district?.name || g.district}` : null, g.experience_years ? `অভিজ্ঞতা: ${g.experience_years} বছর` : null].filter(Boolean) as string[],
+          meta: [g.district ? `à¦œà§‡à¦²à¦¾: ${g.district?.name || g.district}` : null, g.experience_years ? `à¦…à¦­à¦¿à¦œà§à¦žà¦¤à¦¾: ${g.experience_years} à¦¬à¦›à¦°` : null].filter(Boolean) as string[],
           badge: 'Available',
         }))}
       />
@@ -1313,8 +2129,8 @@ export default function HomePage() {
       <ServiceStripSection
         id="event-boys"
         icon="celebration"
-        title="ইভেন্ট বয় সার্ভিস"
-        subtitle="বিয়েতাদর, ক্যাটারিং ও ইভেন্টের জন্য দক্ষ সহায়ক"
+        title="à¦‡à¦­à§‡à¦¨à§à¦Ÿ à¦¬à¦¯à¦¼ à¦¸à¦¾à¦°à§à¦­à¦¿à¦¸"
+        subtitle="à¦¬à¦¿à¦¯à¦¼à§‡à¦¤à¦¾à¦¦à¦°, à¦•à§à¦¯à¦¾à¦Ÿà¦¾à¦°à¦¿à¦‚ à¦“ à¦‡à¦­à§‡à¦¨à§à¦Ÿà§‡à¦° à¦œà¦¨à§à¦¯ à¦¦à¦•à§à¦· à¦¸à¦¹à¦¾à¦¯à¦¼à¦•"
         seeAllUrl="/esheba/event-boy"
         bg="white"
         fallbackIcon="celebration"
@@ -1323,7 +2139,7 @@ export default function HomePage() {
           image: p.image || null,
           title: p.name,
           subtitle: p.description || undefined,
-          price: p.starts_from_price ? `৳ ${Number(p.starts_from_price).toLocaleString('en-US')} থেকে শুরু` : undefined,
+          price: p.starts_from_price ? `à§³ ${Number(p.starts_from_price).toLocaleString('en-US')} à¦¥à§‡à¦•à§‡ à¦¶à§à¦°à§` : undefined,
         }))}
       />
 
@@ -1347,7 +2163,7 @@ export default function HomePage() {
                     Find the Best <span className="text-[#059669]">Hospitals</span> Near You
                   </h3>
                   <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                    Quality healthcare, always within your reach — with Sohojogi
+                    Quality healthcare, always within your reach â€” with Sohojogi
                   </p>
                 </div>
 
@@ -1359,13 +2175,13 @@ export default function HomePage() {
                     const reviewsCount = hosp.reviews_count || (250 + idx * 70);
 
                     const defaultTags = [
-                      { icon: '🩺', label: 'General' },
-                      { icon: '🧪', label: 'Pathology' },
-                      { icon: '🛏️', label: '24/7' },
+                      { icon: 'ðŸ©º', label: 'General' },
+                      { icon: 'ðŸ§ª', label: 'Pathology' },
+                      { icon: 'ðŸ›ï¸', label: '24/7' },
                     ];
                     const tags = hosp.facilities && hosp.facilities.length > 0
                       ? hosp.facilities.slice(0, 3).map((f: string, i: number) => ({
-                          icon: i === 0 ? '🩺' : i === 1 ? '🧪' : '🛏️',
+                          icon: i === 0 ? 'ðŸ©º' : i === 1 ? 'ðŸ§ª' : 'ðŸ›ï¸',
                           label: f
                         }))
                       : defaultTags;
@@ -1387,7 +2203,7 @@ export default function HomePage() {
                             <div className="absolute right-2.5 top-2.5">
                               <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-red-600 shadow-xs backdrop-blur-xs">
                                 <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                                ২৪/৭ জরুরী
+                                à§¨à§ª/à§­ à¦œà¦°à§à¦°à§€
                               </span>
                             </div>
                           </div>
@@ -1405,7 +2221,7 @@ export default function HomePage() {
                               {/* Location */}
                               <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
                                 <i className="bi bi-geo-alt-fill shrink-0 text-red-500"></i>
-                                <span className="truncate">{hosp.address || 'ঢাকা'}</span>
+                                <span className="truncate">{hosp.address || 'à¦¢à¦¾à¦•à¦¾'}</span>
                               </div>
 
                               {/* Rating & Reviews */}
@@ -1437,7 +2253,7 @@ export default function HomePage() {
                               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532D] py-2.5 px-4 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#15803d]"
                             >
                               <i className="bi bi-calendar2-check"></i>
-                              <span>Book Appointment →</span>
+                              <span>Book Appointment â†’</span>
                             </Link>
                           </div>
                         </div>
@@ -1491,13 +2307,13 @@ export default function HomePage() {
                     const reviewsCount = diag.reviews_count || (220 + idx * 60);
 
                     const defaultTags = [
-                      { icon: '🔬', label: 'Digital Lab' },
-                      { icon: '🧪', label: 'Blood Test' },
-                      { icon: '🩻', label: 'X-Ray & USG' },
+                      { icon: 'ðŸ”¬', label: 'Digital Lab' },
+                      { icon: 'ðŸ§ª', label: 'Blood Test' },
+                      { icon: 'ðŸ©»', label: 'X-Ray & USG' },
                     ];
                     const tags = diag.services && diag.services.length > 0
                       ? diag.services.slice(0, 3).map((s: string, i: number) => ({
-                          icon: i === 0 ? '🔬' : i === 1 ? '🧪' : '🩻',
+                          icon: i === 0 ? 'ðŸ”¬' : i === 1 ? 'ðŸ§ª' : 'ðŸ©»',
                           label: s
                         }))
                       : defaultTags;
@@ -1519,7 +2335,7 @@ export default function HomePage() {
                             <div className="absolute right-2.5 top-2.5">
                               <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-emerald-700 shadow-xs backdrop-blur-xs">
                                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                খোলা আছে
+                                à¦–à§‹à¦²à¦¾ à¦†à¦›à§‡
                               </span>
                             </div>
                           </div>
@@ -1537,7 +2353,7 @@ export default function HomePage() {
                               {/* Location */}
                               <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
                                 <i className="bi bi-geo-alt-fill shrink-0 text-red-500"></i>
-                                <span className="truncate">{diag.address || 'ধানমন্ডি, ঢাকা'}</span>
+                                <span className="truncate">{diag.address || 'à¦§à¦¾à¦¨à¦®à¦¨à§à¦¡à¦¿, à¦¢à¦¾à¦•à¦¾'}</span>
                               </div>
 
                               {/* Rating & Reviews */}
@@ -1569,7 +2385,7 @@ export default function HomePage() {
                               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532D] py-2.5 px-4 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#15803d]"
                             >
                               <i className="bi bi-card-checklist"></i>
-                              <span>View Tests & Book →</span>
+                              <span>View Tests & Book â†’</span>
                             </Link>
                           </div>
                         </div>
@@ -1613,7 +2429,7 @@ export default function HomePage() {
                 href="/eshastho/health-card"
                 className="btn-sm inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-1.5 font-bold text-emerald-700 transition hover:bg-emerald-100"
               >
-                <span>হেলথ কার্ড আবেদন ও বিস্তারিত</span>
+                <span>à¦¹à§‡à¦²à¦¥ à¦•à¦¾à¦°à§à¦¡ à¦†à¦¬à§‡à¦¦à¦¨ à¦“ à¦¬à¦¿à¦¸à§à¦¤à¦¾à¦°à¦¿à¦¤</span>
                 <i className="bi bi-arrow-right text-xs" />
               </Link>
             </div>
@@ -1623,10 +2439,10 @@ export default function HomePage() {
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-8">
                 <h3 className="mb-2 text-xl font-bold text-emerald-950 sm:text-2xl">
-                  সহযোগী হেলথ কার্ড মেম্বারশিপ
+                  à¦¸à¦¹à¦¯à§‹à¦—à§€ à¦¹à§‡à¦²à¦¥ à¦•à¦¾à¦°à§à¦¡ à¦®à§‡à¦®à§à¦¬à¦¾à¦°à¦¶à¦¿à¦ª
                 </h3>
                 <p className="mb-4 text-sm text-slate-700 sm:text-base">
-                  দেশজুড়ে পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টারে আকর্ষনীয় ছাড় এবং অগ্রাধিকার সিরিয়াল সুবিধা গ্রহণ করুন।
+                  à¦¦à§‡à¦¶à¦œà§à¦¡à¦¼à§‡ à¦ªà¦¾à¦°à§à¦Ÿà¦¨à¦¾à¦° à¦¹à¦¾à¦¸à¦ªà¦¾à¦¤à¦¾à¦² à¦“ à¦¡à¦¾à¦¯à¦¼à¦¾à¦—à¦¨à¦¸à§à¦Ÿà¦¿à¦• à¦¸à§‡à¦¨à§à¦Ÿà¦¾à¦°à§‡ à¦†à¦•à¦°à§à¦·à¦¨à§€à¦¯à¦¼ à¦›à¦¾à¦¡à¦¼ à¦à¦¬à¦‚ à¦…à¦—à§à¦°à¦¾à¦§à¦¿à¦•à¦¾à¦° à¦¸à¦¿à¦°à¦¿à¦¯à¦¼à¦¾à¦² à¦¸à§à¦¬à¦¿à¦§à¦¾ à¦—à§à¦°à¦¹à¦£ à¦•à¦°à§à¦¨à¥¤
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
@@ -1634,13 +2450,13 @@ export default function HomePage() {
                     className="btn rounded-xl bg-emerald-700 px-5 py-2.5 font-bold text-white shadow-sm hover:bg-emerald-800"
                   >
                     <i className="bi bi-card-checklist mr-2" />
-                    কার্ডের জন্য আবেদন করুন
+                    à¦•à¦¾à¦°à§à¦¡à§‡à¦° à¦œà¦¨à§à¦¯ à¦†à¦¬à§‡à¦¦à¦¨ à¦•à¦°à§à¦¨
                   </Link>
                   <Link
                     href="/eshastho/health-card"
                     className="btn rounded-xl border border-emerald-300 bg-white px-5 py-2.5 font-bold text-emerald-700 shadow-sm hover:bg-emerald-50"
                   >
-                    সুবিধাসমূহ জানুন
+                    à¦¸à§à¦¬à¦¿à¦§à¦¾à¦¸à¦®à§‚à¦¹ à¦œà¦¾à¦¨à§à¦¨
                   </Link>
                 </div>
               </div>
@@ -1670,18 +2486,18 @@ export default function HomePage() {
             <span className="text-xs font-bold tracking-wider text-emerald-600 uppercase">Smart Healthcare</span>
           </div>
           <h2 className="mb-2 font-extrabold tracking-tight text-slate-900" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>
-            সহযোগী কেন আপনার আস্থার ঠিকানা
+            à¦¸à¦¹à¦¯à§‹à¦—à§€ à¦•à§‡à¦¨ à¦†à¦ªà¦¨à¦¾à¦° à¦†à¦¸à§à¦¥à¦¾à¦° à¦ à¦¿à¦•à¦¾à¦¨à¦¾
           </h2>
           <p className="mx-auto mb-8 text-slate-500 sm:mb-12" style={{ maxWidth: '600px', fontSize: '0.95rem' }}>
-            সাধারণ রোগ নির্ণয় থেকে শুরু করে জটিল চিকিৎসার পরামর্শ — প্রতিটি সেবায় আমরা নিশ্চিত করি স্বচ্ছতা, গতি ও মান।
+            à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦°à§‹à¦— à¦¨à¦¿à¦°à§à¦£à¦¯à¦¼ à¦¥à§‡à¦•à§‡ à¦¶à§à¦°à§ à¦•à¦°à§‡ à¦œà¦Ÿà¦¿à¦² à¦šà¦¿à¦•à¦¿à§Žà¦¸à¦¾à¦° à¦ªà¦°à¦¾à¦®à¦°à§à¦¶ â€” à¦ªà§à¦°à¦¤à¦¿à¦Ÿà¦¿ à¦¸à§‡à¦¬à¦¾à¦¯à¦¼ à¦†à¦®à¦°à¦¾ à¦¨à¦¿à¦¶à§à¦šà¦¿à¦¤ à¦•à¦°à¦¿ à¦¸à§à¦¬à¦šà§à¦›à¦¤à¦¾, à¦—à¦¤à¦¿ à¦“ à¦®à¦¾à¦¨à¥¤
           </p>
 
           <div className="grid grid-cols-1 gap-6 text-left sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: 'patch-check-fill', tone: 'bg-emerald-50 text-emerald-600', title: '১০০% ভেরিফাইড ডাক্তার', text: 'প্রতিটি ডাক্তারের বিএমডিসি সনদ যাচাই করে প্রোফাইল অনুমোদন করা হয়। কোনো প্রকার ভুয়া তথ্যের সুযোগ নেই।' },
-              { icon: 'ticket-perforated-fill', tone: 'bg-sky-50 text-primary', title: 'স্মার্ট স্লট বুকিং', text: 'প্রতিটি চেম্বারের খালি স্লট সরাসরি দেখে তাৎক্ষণিক পছন্দের সিরিয়াল নিশ্চিত করতে পারবেন।' },
-              { icon: 'credit-card-2-front-fill', tone: 'bg-amber-50 text-amber-500', title: 'হেলথ কার্ডে ৩৫% ছাড়', text: 'শীর্ষ ডায়াগনস্টিক সেন্টারে যেকোনো ল্যাব টেস্ট ও প্যাথলজিক্যাল পরীক্ষায় সর্বোচ্চ ডিসকাউন্ট উপভোগ করুন।' },
-              { icon: 'heart-pulse-fill', tone: 'bg-red-50 text-danger', title: 'জরুরী স্বাস্থ্য সহায়তা', text: 'ব্লাড ব্যাংক ডিরেক্টরি, ভেরিফাইড রক্তদাতা ও ২৪/৭ টেলিমেডিসিন হেল্পলাইন সর্বদা আপনার সেবায় প্রস্তুত।' },
+              { icon: 'patch-check-fill', tone: 'bg-emerald-50 text-emerald-600', title: 'à§§à§¦à§¦% à¦­à§‡à¦°à¦¿à¦«à¦¾à¦‡à¦¡ à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°', text: 'à¦ªà§à¦°à¦¤à¦¿à¦Ÿà¦¿ à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°à§‡à¦° à¦¬à¦¿à¦à¦®à¦¡à¦¿à¦¸à¦¿ à¦¸à¦¨à¦¦ à¦¯à¦¾à¦šà¦¾à¦‡ à¦•à¦°à§‡ à¦ªà§à¦°à§‹à¦«à¦¾à¦‡à¦² à¦…à¦¨à§à¦®à§‹à¦¦à¦¨ à¦•à¦°à¦¾ à¦¹à¦¯à¦¼à¥¤ à¦•à§‹à¦¨à§‹ à¦ªà§à¦°à¦•à¦¾à¦° à¦­à§à¦¯à¦¼à¦¾ à¦¤à¦¥à§à¦¯à§‡à¦° à¦¸à§à¦¯à§‹à¦— à¦¨à§‡à¦‡à¥¤' },
+              { icon: 'ticket-perforated-fill', tone: 'bg-sky-50 text-primary', title: 'à¦¸à§à¦®à¦¾à¦°à§à¦Ÿ à¦¸à§à¦²à¦Ÿ à¦¬à§à¦•à¦¿à¦‚', text: 'à¦ªà§à¦°à¦¤à¦¿à¦Ÿà¦¿ à¦šà§‡à¦®à§à¦¬à¦¾à¦°à§‡à¦° à¦–à¦¾à¦²à¦¿ à¦¸à§à¦²à¦Ÿ à¦¸à¦°à¦¾à¦¸à¦°à¦¿ à¦¦à§‡à¦–à§‡ à¦¤à¦¾à§Žà¦•à§à¦·à¦£à¦¿à¦• à¦ªà¦›à¦¨à§à¦¦à§‡à¦° à¦¸à¦¿à¦°à¦¿à¦¯à¦¼à¦¾à¦² à¦¨à¦¿à¦¶à§à¦šà¦¿à¦¤ à¦•à¦°à¦¤à§‡ à¦ªà¦¾à¦°à¦¬à§‡à¦¨à¥¤' },
+              { icon: 'credit-card-2-front-fill', tone: 'bg-amber-50 text-amber-500', title: 'à¦¹à§‡à¦²à¦¥ à¦•à¦¾à¦°à§à¦¡à§‡ à§©à§«% à¦›à¦¾à¦¡à¦¼', text: 'à¦¶à§€à¦°à§à¦· à¦¡à¦¾à¦¯à¦¼à¦¾à¦—à¦¨à¦¸à§à¦Ÿà¦¿à¦• à¦¸à§‡à¦¨à§à¦Ÿà¦¾à¦°à§‡ à¦¯à§‡à¦•à§‹à¦¨à§‹ à¦²à§à¦¯à¦¾à¦¬ à¦Ÿà§‡à¦¸à§à¦Ÿ à¦“ à¦ªà§à¦¯à¦¾à¦¥à¦²à¦œà¦¿à¦•à§à¦¯à¦¾à¦² à¦ªà¦°à§€à¦•à§à¦·à¦¾à¦¯à¦¼ à¦¸à¦°à§à¦¬à§‹à¦šà§à¦š à¦¡à¦¿à¦¸à¦•à¦¾à¦‰à¦¨à§à¦Ÿ à¦‰à¦ªà¦­à§‹à¦— à¦•à¦°à§à¦¨à¥¤' },
+              { icon: 'heart-pulse-fill', tone: 'bg-red-50 text-danger', title: 'à¦œà¦°à§à¦°à§€ à¦¸à§à¦¬à¦¾à¦¸à§à¦¥à§à¦¯ à¦¸à¦¹à¦¾à¦¯à¦¼à¦¤à¦¾', text: 'à¦¬à§à¦²à¦¾à¦¡ à¦¬à§à¦¯à¦¾à¦‚à¦• à¦¡à¦¿à¦°à§‡à¦•à§à¦Ÿà¦°à¦¿, à¦­à§‡à¦°à¦¿à¦«à¦¾à¦‡à¦¡ à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦“ à§¨à§ª/à§­ à¦Ÿà§‡à¦²à¦¿à¦®à§‡à¦¡à¦¿à¦¸à¦¿à¦¨ à¦¹à§‡à¦²à§à¦ªà¦²à¦¾à¦‡à¦¨ à¦¸à¦°à§à¦¬à¦¦à¦¾ à¦†à¦ªà¦¨à¦¾à¦° à¦¸à§‡à¦¬à¦¾à¦¯à¦¼ à¦ªà§à¦°à¦¸à§à¦¤à§à¦¤à¥¤' },
             ].map((pillar, idx) => (
               <div key={idx} className="h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-sm hover-elevate">
                 <div className={`mb-4 inline-flex rounded-xl p-3 text-3xl ${pillar.tone}`}>
@@ -1695,7 +2511,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. DOCTOR ONBOARDING BANNER (ডাক্তারদের জন্য ডিজিটাল চেম্বার আহ্বান) */}
+      {/* 8. DOCTOR ONBOARDING BANNER (à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°à¦¦à§‡à¦° à¦œà¦¨à§à¦¯ à¦¡à¦¿à¦œà¦¿à¦Ÿà¦¾à¦² à¦šà§‡à¦®à§à¦¬à¦¾à¦° à¦†à¦¹à§à¦¬à¦¾à¦¨) */}
       <section className="bg-slate-50 py-5 sm:py-6">
         <div className="page-container">
           <div
@@ -1708,13 +2524,13 @@ export default function HomePage() {
               <div className="lg:col-span-8">
                 <span className="mb-4 inline-flex items-center rounded-full bg-white px-3 py-1.5 text-[0.78rem] font-bold text-emerald-700">
                   <i className="bi bi-star-fill mr-1 text-warning" />
-                  ডাক্তার ও স্বাস্থ্য পেশাজীবীদের জন্য
+                  à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° à¦“ à¦¸à§à¦¬à¦¾à¦¸à§à¦¥à§à¦¯ à¦ªà§‡à¦¶à¦¾à¦œà§€à¦¬à§€à¦¦à§‡à¦° à¦œà¦¨à§à¦¯
                 </span>
                 <h2 className="mb-2 font-extrabold tracking-tight text-white" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.4rem)' }}>
-                  আপনার চেম্বারকে যুক্ত করুন সহযোগী স্মার্ট প্ল্যাটফর্মে
+                  à¦†à¦ªà¦¨à¦¾à¦° à¦šà§‡à¦®à§à¦¬à¦¾à¦°à¦•à§‡ à¦¯à§à¦•à§à¦¤ à¦•à¦°à§à¦¨ à¦¸à¦¹à¦¯à§‹à¦—à§€ à¦¸à§à¦®à¦¾à¦°à§à¦Ÿ à¦ªà§à¦²à§à¦¯à¦¾à¦Ÿà¦«à¦°à§à¦®à§‡
                 </h2>
                 <p className="mb-0 leading-relaxed text-emerald-50/80" style={{ fontSize: '1.02rem', maxWidth: '620px' }}>
-                  ডিজিটাল প্রেসক্রিপশন, অনলাইন সিরিয়াল ম্যানেজমেন্ট, রোগী তালিকা ও চেম্বার স্লট নিয়ন্ত্রণ করুন একটিমাত্র সুরক্ষিত ড্যাশবোর্ড থেকে।
+                  à¦¡à¦¿à¦œà¦¿à¦Ÿà¦¾à¦² à¦ªà§à¦°à§‡à¦¸à¦•à§à¦°à¦¿à¦ªà¦¶à¦¨, à¦…à¦¨à¦²à¦¾à¦‡à¦¨ à¦¸à¦¿à¦°à¦¿à¦¯à¦¼à¦¾à¦² à¦®à§à¦¯à¦¾à¦¨à§‡à¦œà¦®à§‡à¦¨à§à¦Ÿ, à¦°à§‹à¦—à§€ à¦¤à¦¾à¦²à¦¿à¦•à¦¾ à¦“ à¦šà§‡à¦®à§à¦¬à¦¾à¦° à¦¸à§à¦²à¦Ÿ à¦¨à¦¿à¦¯à¦¼à¦¨à§à¦¤à§à¦°à¦£ à¦•à¦°à§à¦¨ à¦à¦•à¦Ÿà¦¿à¦®à¦¾à¦¤à§à¦° à¦¸à§à¦°à¦•à§à¦·à¦¿à¦¤ à¦¡à§à¦¯à¦¾à¦¶à¦¬à§‹à¦°à§à¦¡ à¦¥à§‡à¦•à§‡à¥¤
                 </p>
               </div>
               <div className="lg:col-span-4">
@@ -1723,13 +2539,13 @@ export default function HomePage() {
                     href="/doctor-register"
                     className="btn w-full rounded-xl bg-warning px-4 py-2.5 text-[0.95rem] font-bold text-slate-900 shadow-sm hover:brightness-105 sm:w-auto"
                   >
-                    <i className="bi bi-person-plus-fill mr-1" /> ডাক্তার হিসেবে যোগ দিন
+                    <i className="bi bi-person-plus-fill mr-1" /> à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° à¦¹à¦¿à¦¸à§‡à¦¬à§‡ à¦¯à§‹à¦— à¦¦à¦¿à¦¨
                   </Link>
                   <Link
                     href="/doctor-login"
                     className="btn w-full rounded-xl border-white/70 bg-transparent px-4 py-2.5 text-[0.95rem] font-semibold text-white hover:bg-white/10 sm:w-auto"
                   >
-                    <i className="bi bi-box-arrow-in-right mr-1" /> ডাক্তার পোর্টাল লগইন
+                    <i className="bi bi-box-arrow-in-right mr-1" /> à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° à¦ªà§‹à¦°à§à¦Ÿà¦¾à¦² à¦²à¦—à¦‡à¦¨
                   </Link>
                 </div>
               </div>
