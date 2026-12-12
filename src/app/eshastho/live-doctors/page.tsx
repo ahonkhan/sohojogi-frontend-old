@@ -9,13 +9,23 @@ import DoctorCard from '@/components/DoctorCard';
 type LiveDoctor = any;
 
 function isDoctorLiveActive(doc: LiveDoctor): boolean {
-  return Boolean(
+  if (
     doc.is_live ||
-      doc.is_online ||
-      doc.is_live_active ||
-      doc.live_status === 'active' ||
-      doc.live_status === 'online'
-  );
+    doc.is_online ||
+    doc.is_live_active ||
+    doc.live_status === 'active' ||
+    doc.live_status === 'online'
+  ) {
+    return true;
+  }
+
+  if (doc.last_live_time) {
+    const diffMs = Date.now() - new Date(doc.last_live_time).getTime();
+    return diffMs >= 0 && diffMs <= 4 * 60 * 1000;
+  }
+
+  // If backend already filtered by is_live=1 and didn't attach explicit flags
+  return doc.is_live === undefined && doc.is_online === undefined;
 }
 
 export default function LiveDoctorsPage() {
