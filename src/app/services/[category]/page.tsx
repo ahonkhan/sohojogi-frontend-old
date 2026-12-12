@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import servicesData from '@/data/services.json';
@@ -8,7 +8,7 @@ import { mapUrl, type ServiceCategory } from '@/lib/serviceRoutes';
 
 const categories = servicesData as ServiceCategory[];
 
-export default function CategoryServicesPage() {
+function CategoryServicesContent() {
   const params = useParams();
   const rawCategory = decodeURIComponent((params?.category as string) || '').toLowerCase();
 
@@ -67,5 +67,13 @@ export default function CategoryServicesPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function CategoryServicesPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-50 py-12 text-center text-sm text-slate-500">লোড হচ্ছে...</div>}>
+      <CategoryServicesContent />
+    </Suspense>
   );
 }
