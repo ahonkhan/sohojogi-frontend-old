@@ -72,13 +72,13 @@ export default function Header() {
           scrolled ? 'border-slate-200 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.12)]' : 'border-slate-100'
         }`}
       >
-        <div className="page-container flex h-15 flex-nowrap items-center justify-between gap-3 sm:h-17">
+        <div className="page-container flex h-16 flex-nowrap items-center justify-between gap-3 sm:h-20">
           {/* Brand */}
           <Link href="/" className="flex shrink-0 items-center py-0.5">
             <img
               src="/assets/images/logo.jpg"
               alt="Sohojogi"
-              className="h-10 w-auto rounded-md object-contain transition-all sm:h-12 lg:h-[50px]"
+              className="h-12 w-auto rounded-md object-contain transition-all sm:h-14 lg:h-[62px]"
             />
           </Link>
 

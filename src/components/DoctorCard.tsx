@@ -169,7 +169,7 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
           </Link>
 
           <Link
-            href={`/doctor/${doctor.slug}#chambers`}
+            href={`/doctor/${doctor.slug}/book`}
             className="btn-sm flex flex-1 items-center justify-center gap-1 rounded-lg bg-brand py-2 text-[0.82rem] font-semibold text-white shadow-sm transition hover:bg-brand-deep"
           >
             <i className="bi bi-calendar-check" />

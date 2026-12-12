@@ -9,6 +9,7 @@ import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import DoctorCard from '@/components/DoctorCard';
 import { DoctorCardSkeleton } from '@/components/common/Skeleton';
+import BloodDonorCard from '@/components/cards/BloodDonorCard';
 import Modal from '@/components/common/Modal';
 import PathologyHomeCollectionSection from '@/components/home/PathologyHomeCollectionSection';
 import ServiceStripSection from '@/components/home/ServiceStripSection';
@@ -52,6 +53,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
     mainIcon: 'ecg_heart',
     services: [
       { name: 'Doctor Appointment', icon: 'user-doctor', iconType: 'fa', url: '/doctor' },
+      { name: 'Live Doctor', icon: 'video', iconType: 'fa', url: '/eshastho/live-doctors' },
       { name: 'Blood Donor', icon: 'droplet', iconType: 'fa', url: '/eshastho/blood-donors' },
       { name: 'Blood Bank', icon: 'house-medical', iconType: 'fa', url: '/eshastho/blood-banks' },
       { name: 'Home Pathology', icon: 'vial', iconType: 'fa', url: '/eshastho/home-collection-tests' },
@@ -263,7 +265,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
 
   // Quick blood group search state
-  const [selectedBloodGroup, setSelectedBloodGroup] = useState<string>('O+');
+  const [selectedBloodGroup, setSelectedBloodGroup] = useState<string>('all');
   const [revealedBloodPhones, setRevealedBloodPhones] = useState<Record<string | number, boolean>>({});
 
   const formatMaskedPhone = (phone?: string) => {
@@ -658,7 +660,7 @@ export default function HomePage() {
               {/* Colorful Radius Search Input Bar */}
               <form
                 onSubmit={handleSearchSubmit}
-                className="group relative rounded-2xl p-[2.5px] transition-all duration-300 hover:shadow-xl sm:rounded-full"
+                className="group relative max-w-lg rounded-2xl p-[2.5px] transition-all duration-300 hover:shadow-xl sm:rounded-full"
                 style={{
                   background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%)',
                   boxShadow: '0 8px 25px -4px rgba(16, 185, 129, 0.25), 0 4px 10px -2px rgba(6, 182, 212, 0.18)',
@@ -669,7 +671,7 @@ export default function HomePage() {
                     <i className="bi bi-search shrink-0 text-emerald-600 text-[1.1rem]" />
                     <input
                       type="text"
-                      className="w-full border-0 bg-transparent px-3 py-2 text-[0.95rem] text-slate-900 outline-none placeholder:text-slate-400"
+                      className="w-full border-0 bg-transparent px-2.5 py-1.5 text-sm text-slate-900 outline-none placeholder:text-slate-400"
                       placeholder={
                         searchTab === 'doctor'
                           ? 'ডাক্তারের নাম, স্পেশালিটি বা চেম্বার...'
@@ -699,7 +701,7 @@ export default function HomePage() {
                   </div>
                   <button
                     type="submit"
-                    className="btn w-full rounded-xl bg-brand px-7 py-2.5 text-[0.95rem] font-bold text-white shadow-sm transition-all hover:bg-brand-deep active:scale-[0.98] sm:w-auto sm:rounded-full"
+                    className="btn w-full rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white shadow-sm transition-all hover:bg-brand-deep active:scale-[0.98] sm:w-auto sm:rounded-full"
                   >
                     Search
                   </button>
@@ -817,7 +819,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. CATEGORY PART (EXACT REPLICA OF USER DESIGN - IMAGE 1 & 2) */}
-      <section className="bg-white py-10 sm:py-12">
+      <section className="bg-white py-4 sm:py-6">
         <div className="page-container relative">
           <div className="relative flex items-center justify-center">
             {/* Left Nav Button */}
@@ -841,7 +843,7 @@ export default function HomePage() {
                 <div
                   key={cat.id}
                   onClick={() => setSelectedCategoryModal(cat)}
-                  className="w-[165px] shrink-0 snap-start cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg sm:w-[175px]"
+                  className="w-[165px] shrink-0 snap-start cursor-pointer rounded-2xl border border-orange-300 bg-white p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-orange-500 hover:shadow-lg sm:w-[175px]"
                 >
                   <div
                     className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-[18px] text-white shadow-sm"
@@ -897,7 +899,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. TRENDING SPECIALISTS SECTION (ডাক্তার সিরিয়াল ও চেম্বার) */}
-      <section className="bg-slate-50 py-10 sm:py-12">
+      <section className="bg-slate-50 py-5 sm:py-6">
         <div className="page-container">
           <div className="relative mb-6 sm:mb-8">
             {/* Centered Title & Badge */}
@@ -1007,7 +1009,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. EMERGENCY BLOOD DONOR QUICK SEARCH */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#f2faf5]/80 via-[#f9fdfa] to-white py-12 sm:py-16" id="blood-donors">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#f2faf5]/80 via-[#f9fdfa] to-white py-6 sm:py-8" id="blood-donors">
         {/* Decorative subtle medical heart background accents matching reference */}
         <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 text-emerald-100/50">
           <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full">
@@ -1326,7 +1328,7 @@ export default function HomePage() {
       />
 
       {/* 6. HOSPITALS & DIAGNOSTIC DIRECTORY PREVIEW (STACKED VERTICALLY) */}
-      <section className="bg-slate-50 py-10 sm:py-12">
+      <section className="bg-slate-50 py-5 sm:py-6">
         <div className="page-container">
           {/* Top Block: Hospitals */}
           {(() => {
@@ -1593,7 +1595,7 @@ export default function HomePage() {
       </section>
 
       {/* 6.5 HEALTH CARD SECTION */}
-      <section className="bg-white py-10 sm:py-12" id="health-card">
+      <section className="bg-white py-5 sm:py-6" id="health-card">
         <div className="page-container">
           <div className="mb-8 text-center">
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-sm">
@@ -1662,7 +1664,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. WHY SOHOJOGI (THE 4 PILLARS OF TRUST) */}
-      <section className="bg-white py-10 sm:py-12">
+      <section className="bg-white py-5 sm:py-6">
         <div className="page-container py-2 text-center">
           <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 shadow-sm">
             <span className="text-xs font-bold tracking-wider text-emerald-600 uppercase">Smart Healthcare</span>
@@ -1694,7 +1696,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. DOCTOR ONBOARDING BANNER (ডাক্তারদের জন্য ডিজিটাল চেম্বার আহ্বান) */}
-      <section className="bg-slate-50 py-10 sm:py-12">
+      <section className="bg-slate-50 py-5 sm:py-6">
         <div className="page-container">
           <div
             className="relative overflow-hidden rounded-2xl p-6 text-white shadow-sm sm:p-10"
@@ -1752,9 +1754,13 @@ export default function HomePage() {
                     borderRadius: '4px',
                   }}
                 />
-                <h5 className="m-0 text-xl font-bold text-slate-900">
+                <Link
+                  href={`/services/${encodeURIComponent(selectedCategoryModal.id)}`}
+                  onClick={() => setSelectedCategoryModal(null)}
+                  className="m-0 text-xl font-bold text-slate-900 transition-colors hover:text-emerald-700"
+                >
                   {selectedCategoryModal.title}
-                </h5>
+                </Link>
               </div>
               <button
                 type="button"
@@ -1773,7 +1779,7 @@ export default function HomePage() {
                   key={sub.name}
                   href={sub.url}
                   onClick={() => setSelectedCategoryModal(null)}
-                  className="flex flex-col items-center gap-2 rounded-xl border border-slate-100 bg-white p-2.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-emerald-50/40 hover:shadow-sm"
+                  className="flex flex-col items-center gap-2 rounded-xl border border-orange-300 bg-white p-2.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-500 hover:bg-orange-50/30 hover:shadow-sm"
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-lg text-emerald-600">
                     {sub.iconType === 'fa' ? (

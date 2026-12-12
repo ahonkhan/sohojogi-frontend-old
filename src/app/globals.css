@@ -45,7 +45,7 @@ body {
   overflow-x: clip;
   background: #ffffff;
   color: #0f172a;
-  font-family: var(--font-sans);
+  font-family: var(--font-inter), var(--font-galada), var(--font-hind), sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 

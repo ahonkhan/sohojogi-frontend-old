@@ -46,7 +46,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative overflow-hidden pb-8 pt-12 text-white sm:pt-16"
+      className="relative overflow-hidden pb-5 pt-7 text-white sm:pt-9"
       style={{ backgroundColor: '#064e3b', borderTop: '1px solid rgba(16,185,129,0.25)' }}
     >
       {/* Ambient glows */}
@@ -70,7 +70,7 @@ export default function Footer() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 border-b pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+        <div className="grid grid-cols-1 gap-6 border-b pb-6 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
           {/* Brand & Contact */}
           <div className="lg:col-span-4">
             <div className="mb-4">
@@ -86,7 +86,7 @@ export default function Footer() {
               </Link>
             </div>
 
-            <p className="mb-4 max-w-[360px] text-xs leading-relaxed text-emerald-100/85 sm:text-sm">
+            <p className="mb-3 max-w-[360px] text-xs leading-relaxed text-emerald-100/85">
               সহযোগী বাংলাদেশের একটি নির্ভরযোগ্য সমন্বিত ডিজিটাল সেবা প্ল্যাটফর্ম — বিশেষজ্ঞ স্বাস্থ্য সেবা,
               প্যাথলজি হোম স্যাম্পল কালেকশন, হোম সার্ভিস ও নাগরিক সুবিধা পৌঁছে দিতে আমরা সদা নিবেদিত।
             </p>
@@ -107,7 +107,7 @@ export default function Footer() {
               </div>
               <div className="min-w-0">
                 <div className="text-[10px] font-bold tracking-wide text-emerald-200 uppercase">জরুরী হটলাইন</div>
-                <a href="tel:09666767655" className="block text-xl leading-tight font-extrabold tracking-wide text-yellow-300 no-underline">
+                <a href="tel:09666767655" className="block text-lg leading-tight font-extrabold tracking-wide text-yellow-300 no-underline">
                   09666 76 76 55
                 </a>
                 <div className="mt-0.5 text-[11px] text-emerald-100/70">

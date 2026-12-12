@@ -46,7 +46,7 @@ export default function ServiceStripSection({
     iconType === 'fa' ? `fa-solid fa-${icon}` : iconType === 'bi' ? `bi bi-${icon}` : 'material-symbols-rounded';
 
   return (
-    <section className={`${bg === 'white' ? 'bg-white' : 'bg-slate-50'} py-10 sm:py-12`} id={id}>
+    <section className={`${bg === 'white' ? 'bg-white' : 'bg-slate-50'} py-5 sm:py-6`} id={id}>
       <div className="page-container">
         {centerHeader ? (
           <div className="mb-6 text-center">

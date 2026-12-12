@@ -448,7 +448,7 @@ export default function PathologyHomeCollectionSection() {
   };
 
   return (
-    <section className="bg-slate-50 py-12" id="pathology-home-collection">
+    <section className="bg-slate-50 py-6" id="pathology-home-collection">
       <div className="page-container">
         
         {/* ======================================================== */}

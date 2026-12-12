@@ -9,6 +9,11 @@
         "url": "/eshastho/doctors"
       },
       {
+        "name": "Live Doctor",
+        "icon": "fa-solid fa-video",
+        "url": "/eshastho/live-doctors"
+      },
+      {
         "name": "Blood Donor",
         "icon": "fa-solid fa-droplet",
         "url": "/eshastho/blood-donors"

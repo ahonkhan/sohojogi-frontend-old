@@ -158,6 +158,17 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
     checkAvailability();
   }, [selectedChamber, selectedDate]);
 
+  useEffect(() => {
+    if (!selectedChamber) return;
+    if (selectedChamber.slot_mode === 'typed') {
+      setPatientSlotCategory('new');
+      setPatientType('new');
+    } else {
+      setPatientSlotCategory('general');
+    }
+    setSelectedSlot(null);
+  }, [selectedChamber]);
+
   const handleBooking = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedChamber || !selectedDate) return;
@@ -749,17 +760,26 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                             <label className="mb-1.5 block text-xs font-bold text-slate-800">
                               রোগীর ক্যাটাগরি বেছে নিন:
                             </label>
+                            {(() => {
+                              const isTypedMode = selectedChamber?.slot_mode === 'typed';
+                              const isGeneralEnabled = !isTypedMode;
+                              const isNewOldEnabled = isTypedMode;
+                              return (
                             <div className="grid grid-cols-3 gap-2">
                               <button
                                 type="button"
+                                disabled={!isGeneralEnabled}
                                 onClick={() => {
+                                  if (!isGeneralEnabled) return;
                                   setPatientSlotCategory('general');
                                   setSelectedSlot(null);
                                 }}
                                 className={`flex flex-col items-center justify-center p-2 rounded-xl border text-center transition-all ${
-                                  patientSlotCategory === 'general'
-                                    ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500 shadow-2xs font-bold'
-                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                                  !isGeneralEnabled
+                                    ? 'border-slate-200 bg-slate-100 text-slate-400 opacity-50 cursor-not-allowed'
+                                    : patientSlotCategory === 'general'
+                                      ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500 shadow-2xs font-bold'
+                                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                                 }`}
                               >
                                 <span className="text-xs font-bold flex items-center gap-1">
@@ -771,15 +791,19 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
 
                               <button
                                 type="button"
+                                disabled={!isNewOldEnabled}
                                 onClick={() => {
+                                  if (!isNewOldEnabled) return;
                                   setPatientSlotCategory('new');
                                   setPatientType('new');
                                   setSelectedSlot(null);
                                 }}
                                 className={`flex flex-col items-center justify-center p-2 rounded-xl border text-center transition-all ${
-                                  patientSlotCategory === 'new'
-                                    ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500 shadow-2xs font-bold'
-                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                                  !isNewOldEnabled
+                                    ? 'border-slate-200 bg-slate-100 text-slate-400 opacity-50 cursor-not-allowed'
+                                    : patientSlotCategory === 'new'
+                                      ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500 shadow-2xs font-bold'
+                                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                                 }`}
                               >
                                 <span className="text-xs font-bold flex items-center gap-1">
@@ -791,15 +815,19 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
 
                               <button
                                 type="button"
+                                disabled={!isNewOldEnabled}
                                 onClick={() => {
+                                  if (!isNewOldEnabled) return;
                                   setPatientSlotCategory('old');
                                   setPatientType('old');
                                   setSelectedSlot(null);
                                 }}
                                 className={`flex flex-col items-center justify-center p-2 rounded-xl border text-center transition-all ${
-                                  patientSlotCategory === 'old'
-                                    ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500 shadow-2xs font-bold'
-                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                                  !isNewOldEnabled
+                                    ? 'border-slate-200 bg-slate-100 text-slate-400 opacity-50 cursor-not-allowed'
+                                    : patientSlotCategory === 'old'
+                                      ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500 shadow-2xs font-bold'
+                                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                                 }`}
                               >
                                 <span className="text-xs font-bold flex items-center gap-1">
@@ -809,6 +837,8 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                 <span className="text-[10px] text-slate-500 mt-0.5">পুরাতন রোগী</span>
                               </button>
                             </div>
+                              );
+                            })()}
                           </div>
 
                           {/* COMPACT SERIAL SLOTS BOX (Much smaller height) */}

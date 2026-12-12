@@ -18,13 +18,35 @@ export default function GlobalUI() {
 
   useEffect(() => {
     fetchUser();
+    let finished = false;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+
     const done = () => {
+      if (finished) return;
+      finished = true;
       setLoaded(true);
-      setTimeout(() => setGone(true), 400);
+      hideTimer = setTimeout(() => setGone(true), 300);
     };
-    if (document.readyState === 'complete') done();
-    else window.addEventListener('load', done, { once: true });
-    return () => window.removeEventListener('load', done);
+
+    if (document.readyState !== 'loading') {
+      // Dismiss immediately once DOM is interactive/complete so slow assets never block UI
+      const raf = requestAnimationFrame(done);
+      return () => {
+        cancelAnimationFrame(raf);
+        if (hideTimer) clearTimeout(hideTimer);
+      };
+    }
+
+    window.addEventListener('DOMContentLoaded', done, { once: true });
+    window.addEventListener('load', done, { once: true });
+    const fallbackTimer = setTimeout(done, 800);
+
+    return () => {
+      window.removeEventListener('DOMContentLoaded', done);
+      window.removeEventListener('load', done);
+      clearTimeout(fallbackTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+    };
   }, [fetchUser]);
 
   return (

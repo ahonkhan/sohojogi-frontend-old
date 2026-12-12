@@ -239,7 +239,7 @@ export default function SoftwareShowcaseSection() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-slate-50 py-12 sm:py-16" id="ready-software">
+    <section className="relative overflow-hidden bg-slate-50 py-6 sm:py-8" id="ready-software">
       <div className="page-container relative z-10">
         {/* Section Header */}
         <div className="mb-8 text-center">

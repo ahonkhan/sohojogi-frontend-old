@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, Hind_Siliguri } from "next/font/google";
+import { Inter, Hind_Siliguri, Galada } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -17,6 +17,13 @@ const hind = Hind_Siliguri({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-hind",
+  display: "swap",
+});
+
+const galada = Galada({
+  subsets: ["bengali", "latin"],
+  weight: "400",
+  variable: "--font-galada",
   display: "swap",
 });
 
@@ -45,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bn" className={`${inter.variable} ${hind.variable}`}>
+    <html lang="bn" className={`${inter.variable} ${hind.variable} ${galada.variable}`}>
       <head>
         <link rel="icon" href="/assets/images/logo.jpg" />
         <link rel="manifest" href="/manifest.json" />
