@@ -1111,7 +1111,6 @@ export default function HomePage() {
                     : 'border-[#DCEBE4] bg-white hover:border-[#C81E32]/50 text-navy'
                 }`}
               >
-                <i className={`bi bi-droplet-fill text-xs ${selectedBloodGroup === bg ? 'text-white' : 'text-[#C81E32]'}`} />
                 <span>{bg}</span>
               </button>
             ))}
