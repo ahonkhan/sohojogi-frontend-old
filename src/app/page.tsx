@@ -1010,7 +1010,7 @@ export default function HomePage() {
 
       {/* 5. EMERGENCY BLOOD DONOR QUICK SEARCH */}
       {/* 5. রক্ত দিন, জীবন বাঁচান (BLOOD DONATION FINDER SHOWCASE) */}
-      <section id="blood-donation" className="section-padding bg-white relative overflow-hidden">
+      <section id="blood-donation" className="section-padding bg-white relative overflow-hidden pb-10 sm:pb-12">
         {/* Background Waves, Botanical Leaves, Medical Crosses & IV Bag Graphic */}
         <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
           <svg className="w-full h-full" viewBox="0 0 1440 760" fill="none" preserveAspectRatio="xMidYMid slice">
