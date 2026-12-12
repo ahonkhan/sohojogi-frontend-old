@@ -1009,7 +1009,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. EMERGENCY BLOOD DONOR QUICK SEARCH */}
-      {/* 5. à¦°à¦•à§à¦¤ à¦¦à¦¿à¦¨, à¦œà§€à¦¬à¦¨ à¦¬à¦¾à¦à¦šà¦¾à¦¨ (BLOOD DONATION FINDER SHOWCASE) */}
+      {/* 5. রক্ত দিন, জীবন বাঁচান (BLOOD DONATION FINDER SHOWCASE) */}
       <section id="blood-donation" className="section-padding bg-white relative overflow-hidden">
         {/* Background Waves, Botanical Leaves, Medical Crosses & IV Bag Graphic */}
         <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
@@ -1077,17 +1077,17 @@ export default function HomePage() {
                 </svg>
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-navy">
-                à¦°à¦•à§à¦¤ à¦¦à¦¿à¦¨, <span className="text-[#C81E32]">à¦œà§€à¦¬à¦¨ à¦¬à¦¾à¦à¦šà¦¾à¦¨</span>
+                রক্ত দিন, <span className="text-[#C81E32]">জীবন বাঁচান</span>
               </h2>
             </div>
 
             <p className="text-base sm:text-lg text-bodytext mt-3">
-              à¦†à¦ªà¦¨à¦¾à¦° à¦à¦• à¦¬à§à¦¯à¦¾à¦— à¦°à¦•à§à¦¤ à¦¹à¦¤à§‡ à¦ªà¦¾à¦°à§‡ à¦•à¦¾à¦°à¦“ à¦¨à¦¤à§à¦¨ à¦œà§€à¦¬à¦¨à§‡à¦° à¦†à¦¶à¦¾à¥¤ à¦•à¦¾à¦›à¦¾à¦•à¦¾à¦›à¦¿ à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦¸à¦¹à¦œà§‡à¦‡ à¦–à§à¦à¦œà§‡ à¦¨à¦¿à¦¨à¥¤
+              আপনার এক ব্যাগ রক্ত হতে পারে কারও নতুন জীবনের আশা। কাছাকাছি রক্তদাতা সহজেই খুঁজে নিন।
             </p>
           </div>
 
           {/* Blood Group Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-9" role="tablist" aria-label="à¦°à¦•à§à¦¤à§‡à¦° à¦—à§à¦°à§à¦ª à¦…à¦¨à§à¦¯à¦¾à¦¯à¦¼à§€ à¦–à§à¦à¦œà§à¦¨">
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-9" role="tablist" aria-label="রক্তের গ্রুপ অনুযায়ী খুঁজুন">
             <button
               type="button"
               onClick={() => setSelectedBloodGroup('all')}
@@ -1098,7 +1098,7 @@ export default function HomePage() {
               }`}
             >
               <i className="bi bi-people-fill text-xs" />
-              <span>à¦¸à¦¬à¦—à§à¦²à§‹</span>
+              <span>সবগুলো</span>
             </button>
             {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
               <button
@@ -1138,11 +1138,11 @@ export default function HomePage() {
                   <div className="col-span-full text-center py-8 px-4 rounded-2xl bg-[#F2F9F6] border border-[#DCEBE4]">
                     <p className="text-sm font-semibold text-navy">
                       {selectedBloodGroup === 'all'
-                        ? 'à¦à¦‡ à¦®à§à¦¹à§‚à¦°à§à¦¤à§‡ à¦•à§‹à¦¨à§‹ à¦¨à¦¿à¦¬à¦¨à§à¦§à¦¿à¦¤ à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦ªà¦¾à¦“à§Ÿà¦¾ à¦¯à¦¾à§Ÿà¦¨à¦¿à¥¤'
-                        : `à¦à¦‡ à¦®à§à¦¹à§‚à¦°à§à¦¤à§‡ à¦¨à¦¿à¦°à§à¦¬à¦¾à¦šà¦¿à¦¤ à¦°à¦•à§à¦¤à§‡à¦° à¦—à§à¦°à§à¦ªà§‡à¦° (${selectedBloodGroup}) à¦•à§‹à¦¨à§‹ à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦ªà¦¾à¦“à§Ÿà¦¾ à¦¯à¦¾à§Ÿà¦¨à¦¿à¥¤`}
+                        ? 'এই মুহূর্তে কোনো নিবন্ধিত রক্তদাতা পাওয়া যায়নি।'
+                        : `এই মুহূর্তে নির্বাচিত রক্তের গ্রুপের (${selectedBloodGroup}) কোনো রক্তদাতা পাওয়া যায়নি।`}
                     </p>
                     <p className="text-xs text-bodytext mt-1">
-                      à¦…à¦¨à§à¦¯ à¦—à§à¦°à§à¦ª à¦¨à¦¿à¦°à§à¦¬à¦¾à¦šà¦¨ à¦•à¦°à§à¦¨ à¦…à¦¥à¦¬à¦¾ à¦œà¦°à§à¦°à¦¿ à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦¹à¦¿à¦¸à§‡à¦¬à§‡ à¦¨à¦¿à¦¬à¦¨à§à¦§à¦¨ à¦•à¦°à§à¦¨à¥¤
+                      অন্য গ্রুপ নির্বাচন করুন অথবা জরুরি রক্তদাতা হিসেবে নিবন্ধন করুন।
                     </p>
                   </div>
                 );
@@ -1161,14 +1161,14 @@ export default function HomePage() {
               className="btn bg-[#C81E32] hover:bg-[#A61829] text-white rounded-xl px-6 py-3 text-sm sm:text-base font-bold inline-flex items-center gap-2 shadow-sm transition-colors"
             >
               <i className="bi bi-droplet-fill" />
-              <span>à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦¹à¦¿à¦¸à§‡à¦¬à§‡ à¦¨à¦¿à¦¬à¦¨à§à¦§à¦¨ à¦•à¦°à§à¦¨</span>
+              <span>রক্তদাতা হিসেবে নিবন্ধন করুন</span>
             </Link>
             <Link
               href={selectedBloodGroup === 'all' ? '/eshastho/blood-donors' : `/eshastho/blood-donors?blood_group=${encodeURIComponent(selectedBloodGroup)}`}
               className="btn border border-[#C81E32]/40 bg-white hover:bg-[#FDF2F3] text-[#C81E32] rounded-xl px-6 py-3 text-sm sm:text-base font-bold inline-flex items-center gap-2 transition-colors"
             >
               <i className="bi bi-search" />
-              <span>à¦¸à¦•à¦² à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦–à§à¦à¦œà§à¦¨</span>
+              <span>সকল রক্তদাতা খুঁজুন</span>
             </Link>
           </div>
         </div>
