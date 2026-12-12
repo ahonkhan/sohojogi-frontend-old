@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
@@ -49,7 +49,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eShastho',
     title: 'eShastho',
-    bnSubtitle: 'à¦¸à§à¦¬à¦¾à¦¸à§à¦¥à§à¦¯ à¦¸à§‡à¦¬à¦¾',
+    bnSubtitle: 'স্বাস্থ্য সেবা',
     mainIcon: 'ecg_heart',
     services: [
       { name: 'Doctor Appointment', icon: 'user-doctor', iconType: 'fa', url: '/doctor' },
@@ -68,7 +68,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eSheba',
     title: 'eSheba',
-    bnSubtitle: 'à¦¹à§‹à¦® à¦¸à¦¾à¦°à§à¦­à¦¿à¦¸',
+    bnSubtitle: 'হোম সার্ভিস',
     mainIcon: 'home',
     services: [
       { name: 'Family Associate', icon: 'users', iconType: 'fa', url: '/esheba/family-associate' },
@@ -83,7 +83,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eProjukti',
     title: 'eProjukti',
-    bnSubtitle: 'à¦Ÿà§‡à¦• à¦¸à§‡à¦¬à¦¾',
+    bnSubtitle: 'টেক সেবা',
     mainIcon: 'desktop_windows',
     services: [
       { name: 'Website Development', icon: 'code', iconType: 'fa', url: '/esheba/software-services?category=website-development' },
@@ -97,7 +97,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eSurokkha',
     title: 'eSurokkha',
-    bnSubtitle: 'à¦¨à¦¿à¦°à¦¾à¦ªà¦¤à§à¦¤à¦¾ à¦¸à§‡à¦¬à¦¾',
+    bnSubtitle: 'নিরাপত্তা সেবা',
     mainIcon: 'shield',
     services: [
       { name: 'CCTV Installation', icon: 'video', iconType: 'fa', url: '/eshurokkha/cctv' },
@@ -107,7 +107,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'Career',
     title: 'Career',
-    bnSubtitle: 'à¦šà¦¾à¦•à¦°à¦¿ à¦“ à¦Ÿà§à¦°à§‡à¦¨à¦¿à¦‚',
+    bnSubtitle: 'চাকরি ও ট্রেনিং',
     mainIcon: 'business_center',
     services: [
       { name: 'Job Search', icon: 'briefcase', iconType: 'fa', url: '/career/jobs' },
@@ -118,7 +118,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'Biyeshadi',
     title: 'Biyeshadi',
-    bnSubtitle: 'à¦¬à¦¿à¦¬à¦¾à¦¹ à¦¸à§‡à¦¬à¦¾',
+    bnSubtitle: 'বিবাহ সেবা',
     mainIcon: 'favorite',
     services: [
       { name: 'Matrimonial Service', icon: 'heart', iconType: 'fa', url: '/biyeshadi/matchmaking' },
@@ -413,8 +413,8 @@ export default function HomePage() {
     const docName = doc?.name || 'Dr. Specialist';
     const chamber = doc?.chambers?.[0];
     const specText = doc?.specializations?.length > 0
-      ? doc.specializations.map((s: any) => s.bn_name ? `${s.name} â€” ${s.bn_name}` : s.name).join(', ')
-      : (doc?.department ? `${doc.department} â€” à¦¬à¦¿à¦¶à§‡à¦·à¦œà§à¦ž` : 'Gynecology & Obstetrics â€” à¦¸à§à¦¤à§à¦°à§€à¦°à§‹à¦— à¦“ à¦ªà§à¦°à¦¸à§‚à¦¤à¦¿ à¦¬à¦¿à¦¶à§‡à¦·à¦œà§à¦ž');
+      ? doc.specializations.map((s: any) => s.bn_name ? `${s.name} — ${s.bn_name}` : s.name).join(', ')
+      : (doc?.department ? `${doc.department} — বিশেষজ্ঞ` : 'Gynecology & Obstetrics — স্ত্রীরোগ ও প্রসূতি বিশেষজ্ঞ');
 
     return {
       id: doc.id || idx,
@@ -520,7 +520,7 @@ export default function HomePage() {
           <div className="min-w-0 flex-1 text-center sm:text-left">
             {/* Primary Tagline in Green */}
             <div className="mb-1 truncate text-[0.95rem] font-bold" style={{ color: '#14532D' }}>
-              {item.designation || 'à¦¬à¦¿à¦¶à§‡à¦·à¦¾à¦¯à¦¼à¦¿à¦¤ à¦¸à§‡à¦¬à¦¾'}
+              {item.designation || 'বিশেষায়িত সেবা'}
             </div>
 
             {/* Category / Subtitle */}
@@ -528,7 +528,7 @@ export default function HomePage() {
               className="mb-3 truncate text-[0.82rem] leading-snug text-slate-500"
               title={item.category}
             >
-              {item.category || 'à¦¸à§‹à¦¸à¦¾à¦‡à¦Ÿà¦¿ à¦“ à¦œà¦¨à¦•à¦²à§à¦¯à¦¾à¦£à¦®à§‚à¦²à¦• à¦¸à§‡à¦¬à¦¾'}
+              {item.category || 'সোসাইটি ও জনকল্যাণমূলক সেবা'}
             </div>
 
             {/* Meta Rows with Icons */}
@@ -609,10 +609,10 @@ export default function HomePage() {
               {/* Trust Badge */}
               <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full border border-slate-200/80 bg-white px-3 py-1 shadow-sm">
                 <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-success text-[0.68rem] text-white">
-                  âœ“
+                  ✓
                 </span>
                 <span className="font-bold" style={{ color: '#14532D', fontSize: '0.82rem' }}>
-                  à¦¸à¦¬ à¦¸à§‡à¦¬à¦¾ à¦à¦• à¦ªà§à¦²à¦¾à¦Ÿà¦«à¦°à§à¦®à§‡
+                  সব সেবা এক প্লাটফর্মে
                 </span>
               </div>
 
@@ -621,13 +621,13 @@ export default function HomePage() {
                 className="mb-2.5 font-extrabold tracking-tight text-slate-900"
                 style={{ fontSize: 'clamp(1.45rem, 2.45vw, 2.15rem)', lineHeight: 1.22 }}
               >
-                à¦¦à§‡à¦¶à§‡à¦° à¦¸à§‡à¦°à¦¾ à¦¸à§à¦®à¦¾à¦°à§à¦Ÿ <span style={{ color: '#16a34a' }}>à¦ªà§à¦²à§à¦¯à¦¾à¦Ÿà¦«à¦°à§à¦®</span>
+                দেশের সেরা স্মার্ট <span style={{ color: '#16a34a' }}>প্ল্যাটফর্ম</span>
               </h1>
 
               <p
                 className="mb-4 text-slate-600 text-sm sm:text-[0.95rem] leading-relaxed max-w-[580px]"
               >
-                à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°, à¦¬à§à¦²à¦¾à¦¡ à¦¡à§‹à¦¨à¦¾à¦°, à¦…à§à¦¯à¦¾à¦®à§à¦¬à§à¦²à§‡à¦¨à§à¦¸, à¦¹à§‹à¦® à¦ªà§à¦¯à¦¾à¦¥à¦²à¦œà¦¿, à¦Ÿà¦¿à¦‰à¦Ÿà¦° à¦¸à¦¹ à¦…à¦œà¦¸à§à¦° à¦¸à§‡à¦¬à¦¾ à¦à¦•à¦¦à¦® à¦¹à¦¾à¦¤à§‡à¦° à¦®à§à¦ à§‹à¦¯à¦¼à¥¤
+                ডাক্তার, ব্লাড ডোনার, অ্যাম্বুলেন্স, হোম প্যাথলজি, টিউটর সহ অজস্র সেবা একদম হাতের মুঠোয়।
               </p>
 
               {/* Service Type Chips */}
@@ -674,16 +674,16 @@ export default function HomePage() {
                       className="w-full border-0 bg-transparent px-2.5 py-1.5 text-sm text-slate-900 outline-none placeholder:text-slate-400"
                       placeholder={
                         searchTab === 'doctor'
-                          ? 'à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°à§‡à¦° à¦¨à¦¾à¦®, à¦¸à§à¦ªà§‡à¦¶à¦¾à¦²à¦¿à¦Ÿà¦¿ à¦¬à¦¾ à¦šà§‡à¦®à§à¦¬à¦¾à¦°...'
+                          ? 'ডাক্তারের নাম, স্পেশালিটি বা চেম্বার...'
                           : searchTab === 'donor'
-                            ? 'à¦°à¦•à§à¦¤à§‡à¦° à¦—à§à¦°à§à¦ª (à¦¯à§‡à¦®à¦¨: O+, A+, B+) à¦¬à¦¾ à¦à¦²à¦¾à¦•à¦¾...'
+                            ? 'রক্তের গ্রুপ (যেমন: O+, A+, B+) বা এলাকা...'
                             : searchTab === 'home-collection'
-                              ? 'à¦ªà§à¦¯à¦¾à¦¥à¦²à¦œà¦¿ à¦Ÿà§‡à¦¸à§à¦Ÿà§‡à¦° à¦¨à¦¾à¦® à¦¯à§‡à¦®à¦¨ RBS, CBC, Lipid Profile...'
+                              ? 'প্যাথলজি টেস্টের নাম যেমন RBS, CBC, Lipid Profile...'
                               : searchTab === 'caregiver'
-                                ? 'à¦•à§‡à¦¯à¦¼à¦¾à¦°à¦—à¦¿à¦­à¦¾à¦° à¦¬à¦¾ à¦¨à¦¾à¦°à§à¦¸à¦¿à¦‚ à¦¸à§‡à¦¬à¦¾ à¦–à§à¦à¦œà§à¦¨...'
+                                ? 'কেয়ারগিভার বা নার্সিং সেবা খুঁজুন...'
                                 : searchTab === 'tutor'
-                                  ? 'à¦¶à§à¦°à§‡à¦£à§€, à¦¬à¦¿à¦·à¦¯à¦¼ à¦¬à¦¾ à¦à¦²à¦¾à¦•à¦¾ à¦¦à¦¿à¦¯à¦¼à§‡ à¦Ÿà¦¿à¦‰à¦Ÿà¦° à¦–à§à¦à¦œà§à¦¨...'
-                                  : 'à¦¸à¦¾à¦°à§à¦š à¦•à¦°à§à¦¨ à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°, à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾, à¦•à§‡à¦¯à¦¼à¦¾à¦°à¦—à¦¿à¦­à¦¾à¦°...'
+                                  ? 'শ্রেণী, বিষয় বা এলাকা দিয়ে টিউটর খুঁজুন...'
+                                  : 'সার্চ করুন ডাক্তার, রক্তদাতা, কেয়ারগিভার...'
                       }
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
@@ -898,7 +898,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. TRENDING SPECIALISTS SECTION (à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° à¦¸à¦¿à¦°à¦¿à¦¯à¦¼à¦¾à¦² à¦“ à¦šà§‡à¦®à§à¦¬à¦¾à¦°) */}
+      {/* 4. TRENDING SPECIALISTS SECTION (ডাক্তার সিরিয়াল ও চেম্বার) */}
       <section className="bg-slate-50 py-5 sm:py-6">
         <div className="page-container">
           <div className="relative mb-6 sm:mb-8">
@@ -907,11 +907,11 @@ export default function HomePage() {
               <div className="mb-1 flex items-center justify-center gap-2">
                 <span className="badge border border-emerald-200 bg-emerald-50 !px-2.5 !py-1 text-[0.72rem] font-semibold text-emerald-700">
                   <i className="bi bi-calendar2-check mr-1" />
-                  à¦²à¦¾à¦‡à¦­ à¦šà§‡à¦®à§à¦¬à¦¾à¦° à¦¶à¦¿à¦¡à¦¿à¦‰à¦²
+                  লাইভ চেম্বার শিডিউল
                 </span>
               </div>
               <h2 className="mb-0 text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem]">
-                à¦¶à§€à¦°à§à¦· à¦¬à¦¿à¦¶à§‡à¦·à¦œà§à¦ž à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°à¦¬à§ƒà¦¨à§à¦¦
+                শীর্ষ বিশেষজ্ঞ ডাক্তারবৃন্দ
               </h2>
             </div>
 
@@ -942,7 +942,7 @@ export default function HomePage() {
                 href="/doctor"
                 className="btn-sm inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-white px-3 py-2 font-bold text-emerald-700 shadow-sm transition hover:border-emerald-500 hover:bg-emerald-50"
               >
-                <span>à¦¸à¦•à¦² à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° ({featuredDoctors.length})</span>
+                <span>সকল ডাক্তার ({featuredDoctors.length})</span>
                 <i className="bi bi-arrow-right" />
               </Link>
             </div>
@@ -1192,9 +1192,9 @@ export default function HomePage() {
         cards={tutors.slice(0, 10).map((t: any) => ({
           id: t.id,
           image: t.image_url || t.image || null,
-          title: t.name || 'à¦¶à¦¿à¦•à§à¦·à¦•',
+          title: t.name || 'শিক্ষক',
           subtitle: t.qualification || undefined,
-          meta: [t.class_levels ? String(t.class_levels) : null, t.medium ? `à¦®à¦¾à¦§à§à¦¯à¦®: ${t.medium}` : null].filter(Boolean) as string[],
+          meta: [t.class_levels ? String(t.class_levels) : null, t.medium ? `মাধ্যম: ${t.medium}` : null].filter(Boolean) as string[],
           badge: 'Available',
         }))}
       />
@@ -1204,7 +1204,7 @@ export default function HomePage() {
         id="security-guards"
         icon="shield_person"
         title="Security Guard Service"
-        subtitle="à¦¸à¦°à§à¦¬à§‹à¦šà§à¦š à¦¨à¦¿à¦°à¦¾à¦ªà¦¤à§à¦¤à¦¾ à¦¨à¦¿à¦¶à§à¦šà¦¿à¦¤ à¦•à¦°à§à¦¨"
+        subtitle="সর্বোচ্চ নিরাপত্তা নিশ্চিত করুন"
         seeAllUrl="/eshurokkha/guards"
         bg="white"
         fallbackIcon="shield_person"
@@ -1213,7 +1213,7 @@ export default function HomePage() {
           image: p.image || null,
           title: p.name,
           subtitle: p.description || undefined,
-          price: p.starts_from_price ? `à§³ ${Number(p.starts_from_price).toLocaleString('en-US')} à¦¥à§‡à¦•à§‡ à¦¶à§à¦°à§` : undefined,
+          price: p.starts_from_price ? `৳ ${Number(p.starts_from_price).toLocaleString('en-US')} থেকে শুরু` : undefined,
         }))}
       />
 
@@ -1232,7 +1232,7 @@ export default function HomePage() {
           image: g.image_url || null,
           title: g.name,
           subtitle: g.designation || undefined,
-          meta: [g.district ? `à¦œà§‡à¦²à¦¾: ${g.district?.name || g.district}` : null, g.experience_years ? `à¦…à¦­à¦¿à¦œà§à¦žà¦¤à¦¾: ${g.experience_years} à¦¬à¦›à¦°` : null].filter(Boolean) as string[],
+          meta: [g.district ? `জেলা: ${g.district?.name || g.district}` : null, g.experience_years ? `অভিজ্ঞতা: ${g.experience_years} বছর` : null].filter(Boolean) as string[],
           badge: 'Available',
         }))}
       />
@@ -1241,8 +1241,8 @@ export default function HomePage() {
       <ServiceStripSection
         id="event-boys"
         icon="celebration"
-        title="à¦‡à¦­à§‡à¦¨à§à¦Ÿ à¦¬à¦¯à¦¼ à¦¸à¦¾à¦°à§à¦­à¦¿à¦¸"
-        subtitle="à¦¬à¦¿à¦¯à¦¼à§‡à¦¤à¦¾à¦¦à¦°, à¦•à§à¦¯à¦¾à¦Ÿà¦¾à¦°à¦¿à¦‚ à¦“ à¦‡à¦­à§‡à¦¨à§à¦Ÿà§‡à¦° à¦œà¦¨à§à¦¯ à¦¦à¦•à§à¦· à¦¸à¦¹à¦¾à¦¯à¦¼à¦•"
+        title="ইভেন্ট বয় সার্ভিস"
+        subtitle="বিয়েতাদর, ক্যাটারিং ও ইভেন্টের জন্য দক্ষ সহায়ক"
         seeAllUrl="/esheba/event-boy"
         bg="white"
         fallbackIcon="celebration"
@@ -1251,7 +1251,7 @@ export default function HomePage() {
           image: p.image || null,
           title: p.name,
           subtitle: p.description || undefined,
-          price: p.starts_from_price ? `à§³ ${Number(p.starts_from_price).toLocaleString('en-US')} à¦¥à§‡à¦•à§‡ à¦¶à§à¦°à§` : undefined,
+          price: p.starts_from_price ? `৳ ${Number(p.starts_from_price).toLocaleString('en-US')} থেকে শুরু` : undefined,
         }))}
       />
 
@@ -1275,7 +1275,7 @@ export default function HomePage() {
                     Find the Best <span className="text-[#059669]">Hospitals</span> Near You
                   </h3>
                   <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                    Quality healthcare, always within your reach â€” with Sohojogi
+                    Quality healthcare, always within your reach — with Sohojogi
                   </p>
                 </div>
 
@@ -1287,13 +1287,13 @@ export default function HomePage() {
                     const reviewsCount = hosp.reviews_count || (250 + idx * 70);
 
                     const defaultTags = [
-                      { icon: 'ðŸ©º', label: 'General' },
-                      { icon: 'ðŸ§ª', label: 'Pathology' },
-                      { icon: 'ðŸ›ï¸', label: '24/7' },
+                      { icon: '🩺', label: 'General' },
+                      { icon: '🧪', label: 'Pathology' },
+                      { icon: '🛏️', label: '24/7' },
                     ];
                     const tags = hosp.facilities && hosp.facilities.length > 0
                       ? hosp.facilities.slice(0, 3).map((f: string, i: number) => ({
-                          icon: i === 0 ? 'ðŸ©º' : i === 1 ? 'ðŸ§ª' : 'ðŸ›ï¸',
+                          icon: i === 0 ? '🩺' : i === 1 ? '🧪' : '🛏️',
                           label: f
                         }))
                       : defaultTags;
@@ -1315,7 +1315,7 @@ export default function HomePage() {
                             <div className="absolute right-2.5 top-2.5">
                               <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-red-600 shadow-xs backdrop-blur-xs">
                                 <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                                à§¨à§ª/à§­ à¦œà¦°à§à¦°à§€
+                                ২৪/৭ জরুরী
                               </span>
                             </div>
                           </div>
@@ -1333,7 +1333,7 @@ export default function HomePage() {
                               {/* Location */}
                               <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
                                 <i className="bi bi-geo-alt-fill shrink-0 text-red-500"></i>
-                                <span className="truncate">{hosp.address || 'à¦¢à¦¾à¦•à¦¾'}</span>
+                                <span className="truncate">{hosp.address || 'ঢাকা'}</span>
                               </div>
 
                               {/* Rating & Reviews */}
@@ -1365,7 +1365,7 @@ export default function HomePage() {
                               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532D] py-2.5 px-4 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#15803d]"
                             >
                               <i className="bi bi-calendar2-check"></i>
-                              <span>Book Appointment â†’</span>
+                              <span>Book Appointment →</span>
                             </Link>
                           </div>
                         </div>
@@ -1419,13 +1419,13 @@ export default function HomePage() {
                     const reviewsCount = diag.reviews_count || (220 + idx * 60);
 
                     const defaultTags = [
-                      { icon: 'ðŸ”¬', label: 'Digital Lab' },
-                      { icon: 'ðŸ§ª', label: 'Blood Test' },
-                      { icon: 'ðŸ©»', label: 'X-Ray & USG' },
+                      { icon: '🔬', label: 'Digital Lab' },
+                      { icon: '🧪', label: 'Blood Test' },
+                      { icon: '🩻', label: 'X-Ray & USG' },
                     ];
                     const tags = diag.services && diag.services.length > 0
                       ? diag.services.slice(0, 3).map((s: string, i: number) => ({
-                          icon: i === 0 ? 'ðŸ”¬' : i === 1 ? 'ðŸ§ª' : 'ðŸ©»',
+                          icon: i === 0 ? '🔬' : i === 1 ? '🧪' : '🩻',
                           label: s
                         }))
                       : defaultTags;
@@ -1447,7 +1447,7 @@ export default function HomePage() {
                             <div className="absolute right-2.5 top-2.5">
                               <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-emerald-700 shadow-xs backdrop-blur-xs">
                                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                à¦–à§‹à¦²à¦¾ à¦†à¦›à§‡
+                                খোলা আছে
                               </span>
                             </div>
                           </div>
@@ -1465,7 +1465,7 @@ export default function HomePage() {
                               {/* Location */}
                               <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
                                 <i className="bi bi-geo-alt-fill shrink-0 text-red-500"></i>
-                                <span className="truncate">{diag.address || 'à¦§à¦¾à¦¨à¦®à¦¨à§à¦¡à¦¿, à¦¢à¦¾à¦•à¦¾'}</span>
+                                <span className="truncate">{diag.address || 'ধানমন্ডি, ঢাকা'}</span>
                               </div>
 
                               {/* Rating & Reviews */}
@@ -1497,7 +1497,7 @@ export default function HomePage() {
                               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532D] py-2.5 px-4 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#15803d]"
                             >
                               <i className="bi bi-card-checklist"></i>
-                              <span>View Tests & Book â†’</span>
+                              <span>View Tests & Book →</span>
                             </Link>
                           </div>
                         </div>
@@ -1541,7 +1541,7 @@ export default function HomePage() {
                 href="/eshastho/health-card"
                 className="btn-sm inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-1.5 font-bold text-emerald-700 transition hover:bg-emerald-100"
               >
-                <span>à¦¹à§‡à¦²à¦¥ à¦•à¦¾à¦°à§à¦¡ à¦†à¦¬à§‡à¦¦à¦¨ à¦“ à¦¬à¦¿à¦¸à§à¦¤à¦¾à¦°à¦¿à¦¤</span>
+                <span>হেলথ কার্ড আবেদন ও বিস্তারিত</span>
                 <i className="bi bi-arrow-right text-xs" />
               </Link>
             </div>
@@ -1551,10 +1551,10 @@ export default function HomePage() {
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-8">
                 <h3 className="mb-2 text-xl font-bold text-emerald-950 sm:text-2xl">
-                  à¦¸à¦¹à¦¯à§‹à¦—à§€ à¦¹à§‡à¦²à¦¥ à¦•à¦¾à¦°à§à¦¡ à¦®à§‡à¦®à§à¦¬à¦¾à¦°à¦¶à¦¿à¦ª
+                  সহযোগী হেলথ কার্ড মেম্বারশিপ
                 </h3>
                 <p className="mb-4 text-sm text-slate-700 sm:text-base">
-                  à¦¦à§‡à¦¶à¦œà§à¦¡à¦¼à§‡ à¦ªà¦¾à¦°à§à¦Ÿà¦¨à¦¾à¦° à¦¹à¦¾à¦¸à¦ªà¦¾à¦¤à¦¾à¦² à¦“ à¦¡à¦¾à¦¯à¦¼à¦¾à¦—à¦¨à¦¸à§à¦Ÿà¦¿à¦• à¦¸à§‡à¦¨à§à¦Ÿà¦¾à¦°à§‡ à¦†à¦•à¦°à§à¦·à¦¨à§€à¦¯à¦¼ à¦›à¦¾à¦¡à¦¼ à¦à¦¬à¦‚ à¦…à¦—à§à¦°à¦¾à¦§à¦¿à¦•à¦¾à¦° à¦¸à¦¿à¦°à¦¿à¦¯à¦¼à¦¾à¦² à¦¸à§à¦¬à¦¿à¦§à¦¾ à¦—à§à¦°à¦¹à¦£ à¦•à¦°à§à¦¨à¥¤
+                  দেশজুড়ে পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টারে আকর্ষনীয় ছাড় এবং অগ্রাধিকার সিরিয়াল সুবিধা গ্রহণ করুন।
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
@@ -1562,13 +1562,13 @@ export default function HomePage() {
                     className="btn rounded-xl bg-emerald-700 px-5 py-2.5 font-bold text-white shadow-sm hover:bg-emerald-800"
                   >
                     <i className="bi bi-card-checklist mr-2" />
-                    à¦•à¦¾à¦°à§à¦¡à§‡à¦° à¦œà¦¨à§à¦¯ à¦†à¦¬à§‡à¦¦à¦¨ à¦•à¦°à§à¦¨
+                    কার্ডের জন্য আবেদন করুন
                   </Link>
                   <Link
                     href="/eshastho/health-card"
                     className="btn rounded-xl border border-emerald-300 bg-white px-5 py-2.5 font-bold text-emerald-700 shadow-sm hover:bg-emerald-50"
                   >
-                    à¦¸à§à¦¬à¦¿à¦§à¦¾à¦¸à¦®à§‚à¦¹ à¦œà¦¾à¦¨à§à¦¨
+                    সুবিধাসমূহ জানুন
                   </Link>
                 </div>
               </div>
@@ -1598,18 +1598,18 @@ export default function HomePage() {
             <span className="text-xs font-bold tracking-wider text-emerald-600 uppercase">Smart Healthcare</span>
           </div>
           <h2 className="mb-2 font-extrabold tracking-tight text-slate-900" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>
-            à¦¸à¦¹à¦¯à§‹à¦—à§€ à¦•à§‡à¦¨ à¦†à¦ªà¦¨à¦¾à¦° à¦†à¦¸à§à¦¥à¦¾à¦° à¦ à¦¿à¦•à¦¾à¦¨à¦¾
+            সহযোগী কেন আপনার আস্থার ঠিকানা
           </h2>
           <p className="mx-auto mb-8 text-slate-500 sm:mb-12" style={{ maxWidth: '600px', fontSize: '0.95rem' }}>
-            à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦°à§‹à¦— à¦¨à¦¿à¦°à§à¦£à¦¯à¦¼ à¦¥à§‡à¦•à§‡ à¦¶à§à¦°à§ à¦•à¦°à§‡ à¦œà¦Ÿà¦¿à¦² à¦šà¦¿à¦•à¦¿à§Žà¦¸à¦¾à¦° à¦ªà¦°à¦¾à¦®à¦°à§à¦¶ â€” à¦ªà§à¦°à¦¤à¦¿à¦Ÿà¦¿ à¦¸à§‡à¦¬à¦¾à¦¯à¦¼ à¦†à¦®à¦°à¦¾ à¦¨à¦¿à¦¶à§à¦šà¦¿à¦¤ à¦•à¦°à¦¿ à¦¸à§à¦¬à¦šà§à¦›à¦¤à¦¾, à¦—à¦¤à¦¿ à¦“ à¦®à¦¾à¦¨à¥¤
+            সাধারণ রোগ নির্ণয় থেকে শুরু করে জটিল চিকিৎসার পরামর্শ — প্রতিটি সেবায় আমরা নিশ্চিত করি স্বচ্ছতা, গতি ও মান।
           </p>
 
           <div className="grid grid-cols-1 gap-6 text-left sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: 'patch-check-fill', tone: 'bg-emerald-50 text-emerald-600', title: 'à§§à§¦à§¦% à¦­à§‡à¦°à¦¿à¦«à¦¾à¦‡à¦¡ à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°', text: 'à¦ªà§à¦°à¦¤à¦¿à¦Ÿà¦¿ à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°à§‡à¦° à¦¬à¦¿à¦à¦®à¦¡à¦¿à¦¸à¦¿ à¦¸à¦¨à¦¦ à¦¯à¦¾à¦šà¦¾à¦‡ à¦•à¦°à§‡ à¦ªà§à¦°à§‹à¦«à¦¾à¦‡à¦² à¦…à¦¨à§à¦®à§‹à¦¦à¦¨ à¦•à¦°à¦¾ à¦¹à¦¯à¦¼à¥¤ à¦•à§‹à¦¨à§‹ à¦ªà§à¦°à¦•à¦¾à¦° à¦­à§à¦¯à¦¼à¦¾ à¦¤à¦¥à§à¦¯à§‡à¦° à¦¸à§à¦¯à§‹à¦— à¦¨à§‡à¦‡à¥¤' },
-              { icon: 'ticket-perforated-fill', tone: 'bg-sky-50 text-primary', title: 'à¦¸à§à¦®à¦¾à¦°à§à¦Ÿ à¦¸à§à¦²à¦Ÿ à¦¬à§à¦•à¦¿à¦‚', text: 'à¦ªà§à¦°à¦¤à¦¿à¦Ÿà¦¿ à¦šà§‡à¦®à§à¦¬à¦¾à¦°à§‡à¦° à¦–à¦¾à¦²à¦¿ à¦¸à§à¦²à¦Ÿ à¦¸à¦°à¦¾à¦¸à¦°à¦¿ à¦¦à§‡à¦–à§‡ à¦¤à¦¾à§Žà¦•à§à¦·à¦£à¦¿à¦• à¦ªà¦›à¦¨à§à¦¦à§‡à¦° à¦¸à¦¿à¦°à¦¿à¦¯à¦¼à¦¾à¦² à¦¨à¦¿à¦¶à§à¦šà¦¿à¦¤ à¦•à¦°à¦¤à§‡ à¦ªà¦¾à¦°à¦¬à§‡à¦¨à¥¤' },
-              { icon: 'credit-card-2-front-fill', tone: 'bg-amber-50 text-amber-500', title: 'à¦¹à§‡à¦²à¦¥ à¦•à¦¾à¦°à§à¦¡à§‡ à§©à§«% à¦›à¦¾à¦¡à¦¼', text: 'à¦¶à§€à¦°à§à¦· à¦¡à¦¾à¦¯à¦¼à¦¾à¦—à¦¨à¦¸à§à¦Ÿà¦¿à¦• à¦¸à§‡à¦¨à§à¦Ÿà¦¾à¦°à§‡ à¦¯à§‡à¦•à§‹à¦¨à§‹ à¦²à§à¦¯à¦¾à¦¬ à¦Ÿà§‡à¦¸à§à¦Ÿ à¦“ à¦ªà§à¦¯à¦¾à¦¥à¦²à¦œà¦¿à¦•à§à¦¯à¦¾à¦² à¦ªà¦°à§€à¦•à§à¦·à¦¾à¦¯à¦¼ à¦¸à¦°à§à¦¬à§‹à¦šà§à¦š à¦¡à¦¿à¦¸à¦•à¦¾à¦‰à¦¨à§à¦Ÿ à¦‰à¦ªà¦­à§‹à¦— à¦•à¦°à§à¦¨à¥¤' },
-              { icon: 'heart-pulse-fill', tone: 'bg-red-50 text-danger', title: 'à¦œà¦°à§à¦°à§€ à¦¸à§à¦¬à¦¾à¦¸à§à¦¥à§à¦¯ à¦¸à¦¹à¦¾à¦¯à¦¼à¦¤à¦¾', text: 'à¦¬à§à¦²à¦¾à¦¡ à¦¬à§à¦¯à¦¾à¦‚à¦• à¦¡à¦¿à¦°à§‡à¦•à§à¦Ÿà¦°à¦¿, à¦­à§‡à¦°à¦¿à¦«à¦¾à¦‡à¦¡ à¦°à¦•à§à¦¤à¦¦à¦¾à¦¤à¦¾ à¦“ à§¨à§ª/à§­ à¦Ÿà§‡à¦²à¦¿à¦®à§‡à¦¡à¦¿à¦¸à¦¿à¦¨ à¦¹à§‡à¦²à§à¦ªà¦²à¦¾à¦‡à¦¨ à¦¸à¦°à§à¦¬à¦¦à¦¾ à¦†à¦ªà¦¨à¦¾à¦° à¦¸à§‡à¦¬à¦¾à¦¯à¦¼ à¦ªà§à¦°à¦¸à§à¦¤à§à¦¤à¥¤' },
+              { icon: 'patch-check-fill', tone: 'bg-emerald-50 text-emerald-600', title: '১০০% ভেরিফাইড ডাক্তার', text: 'প্রতিটি ডাক্তারের বিএমডিসি সনদ যাচাই করে প্রোফাইল অনুমোদন করা হয়। কোনো প্রকার ভুয়া তথ্যের সুযোগ নেই।' },
+              { icon: 'ticket-perforated-fill', tone: 'bg-sky-50 text-primary', title: 'স্মার্ট স্লট বুকিং', text: 'প্রতিটি চেম্বারের খালি স্লট সরাসরি দেখে তাৎক্ষণিক পছন্দের সিরিয়াল নিশ্চিত করতে পারবেন।' },
+              { icon: 'credit-card-2-front-fill', tone: 'bg-amber-50 text-amber-500', title: 'হেলথ কার্ডে ৩৫% ছাড়', text: 'শীর্ষ ডায়াগনস্টিক সেন্টারে যেকোনো ল্যাব টেস্ট ও প্যাথলজিক্যাল পরীক্ষায় সর্বোচ্চ ডিসকাউন্ট উপভোগ করুন।' },
+              { icon: 'heart-pulse-fill', tone: 'bg-red-50 text-danger', title: 'জরুরী স্বাস্থ্য সহায়তা', text: 'ব্লাড ব্যাংক ডিরেক্টরি, ভেরিফাইড রক্তদাতা ও ২৪/৭ টেলিমেডিসিন হেল্পলাইন সর্বদা আপনার সেবায় প্রস্তুত।' },
             ].map((pillar, idx) => (
               <div key={idx} className="h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-sm hover-elevate">
                 <div className={`mb-4 inline-flex rounded-xl p-3 text-3xl ${pillar.tone}`}>
@@ -1623,7 +1623,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. DOCTOR ONBOARDING BANNER (à¦¡à¦¾à¦•à§à¦¤à¦¾à¦°à¦¦à§‡à¦° à¦œà¦¨à§à¦¯ à¦¡à¦¿à¦œà¦¿à¦Ÿà¦¾à¦² à¦šà§‡à¦®à§à¦¬à¦¾à¦° à¦†à¦¹à§à¦¬à¦¾à¦¨) */}
+      {/* 8. DOCTOR ONBOARDING BANNER (ডাক্তারদের জন্য ডিজিটাল চেম্বার আহ্বান) */}
       <section className="bg-slate-50 py-5 sm:py-6">
         <div className="page-container">
           <div
@@ -1636,13 +1636,13 @@ export default function HomePage() {
               <div className="lg:col-span-8">
                 <span className="mb-4 inline-flex items-center rounded-full bg-white px-3 py-1.5 text-[0.78rem] font-bold text-emerald-700">
                   <i className="bi bi-star-fill mr-1 text-warning" />
-                  à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° à¦“ à¦¸à§à¦¬à¦¾à¦¸à§à¦¥à§à¦¯ à¦ªà§‡à¦¶à¦¾à¦œà§€à¦¬à§€à¦¦à§‡à¦° à¦œà¦¨à§à¦¯
+                  ডাক্তার ও স্বাস্থ্য পেশাজীবীদের জন্য
                 </span>
                 <h2 className="mb-2 font-extrabold tracking-tight text-white" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.4rem)' }}>
-                  à¦†à¦ªà¦¨à¦¾à¦° à¦šà§‡à¦®à§à¦¬à¦¾à¦°à¦•à§‡ à¦¯à§à¦•à§à¦¤ à¦•à¦°à§à¦¨ à¦¸à¦¹à¦¯à§‹à¦—à§€ à¦¸à§à¦®à¦¾à¦°à§à¦Ÿ à¦ªà§à¦²à§à¦¯à¦¾à¦Ÿà¦«à¦°à§à¦®à§‡
+                  আপনার চেম্বারকে যুক্ত করুন সহযোগী স্মার্ট প্ল্যাটফর্মে
                 </h2>
                 <p className="mb-0 leading-relaxed text-emerald-50/80" style={{ fontSize: '1.02rem', maxWidth: '620px' }}>
-                  à¦¡à¦¿à¦œà¦¿à¦Ÿà¦¾à¦² à¦ªà§à¦°à§‡à¦¸à¦•à§à¦°à¦¿à¦ªà¦¶à¦¨, à¦…à¦¨à¦²à¦¾à¦‡à¦¨ à¦¸à¦¿à¦°à¦¿à¦¯à¦¼à¦¾à¦² à¦®à§à¦¯à¦¾à¦¨à§‡à¦œà¦®à§‡à¦¨à§à¦Ÿ, à¦°à§‹à¦—à§€ à¦¤à¦¾à¦²à¦¿à¦•à¦¾ à¦“ à¦šà§‡à¦®à§à¦¬à¦¾à¦° à¦¸à§à¦²à¦Ÿ à¦¨à¦¿à¦¯à¦¼à¦¨à§à¦¤à§à¦°à¦£ à¦•à¦°à§à¦¨ à¦à¦•à¦Ÿà¦¿à¦®à¦¾à¦¤à§à¦° à¦¸à§à¦°à¦•à§à¦·à¦¿à¦¤ à¦¡à§à¦¯à¦¾à¦¶à¦¬à§‹à¦°à§à¦¡ à¦¥à§‡à¦•à§‡à¥¤
+                  ডিজিটাল প্রেসক্রিপশন, অনলাইন সিরিয়াল ম্যানেজমেন্ট, রোগী তালিকা ও চেম্বার স্লট নিয়ন্ত্রণ করুন একটিমাত্র সুরক্ষিত ড্যাশবোর্ড থেকে।
                 </p>
               </div>
               <div className="lg:col-span-4">
@@ -1651,13 +1651,13 @@ export default function HomePage() {
                     href="/doctor-register"
                     className="btn w-full rounded-xl bg-warning px-4 py-2.5 text-[0.95rem] font-bold text-slate-900 shadow-sm hover:brightness-105 sm:w-auto"
                   >
-                    <i className="bi bi-person-plus-fill mr-1" /> à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° à¦¹à¦¿à¦¸à§‡à¦¬à§‡ à¦¯à§‹à¦— à¦¦à¦¿à¦¨
+                    <i className="bi bi-person-plus-fill mr-1" /> ডাক্তার হিসেবে যোগ দিন
                   </Link>
                   <Link
                     href="/doctor-login"
                     className="btn w-full rounded-xl border-white/70 bg-transparent px-4 py-2.5 text-[0.95rem] font-semibold text-white hover:bg-white/10 sm:w-auto"
                   >
-                    <i className="bi bi-box-arrow-in-right mr-1" /> à¦¡à¦¾à¦•à§à¦¤à¦¾à¦° à¦ªà§‹à¦°à§à¦Ÿà¦¾à¦² à¦²à¦—à¦‡à¦¨
+                    <i className="bi bi-box-arrow-in-right mr-1" /> ডাক্তার পোর্টাল লগইন
                   </Link>
                 </div>
               </div>
