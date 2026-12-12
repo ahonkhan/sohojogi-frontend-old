@@ -13,7 +13,7 @@ export default function CategoryServicesPage() {
   const rawCategory = decodeURIComponent((params?.category as string) || '').toLowerCase();
 
   const category = categories.find(
-    (c) => c.id?.toLowerCase() === rawCategory || c.title?.toLowerCase() === rawCategory
+    (c) => c.category?.toLowerCase() === rawCategory
   );
 
   if (!category) {
@@ -39,7 +39,7 @@ export default function CategoryServicesPage() {
           <div className="flex items-center gap-3">
             <span className="h-7 w-1.5 rounded-full bg-emerald-600" />
             <div>
-              <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">{category.title}</h1>
+              <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">{category.category}</h1>
               <p className="text-sm text-slate-600">এই ক্যাটাগরির সকল সার্ভিস সমূহ</p>
             </div>
           </div>

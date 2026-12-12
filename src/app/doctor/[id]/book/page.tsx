@@ -3,14 +3,14 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { doctorApi, type Doctor } from '@/lib/api';
+import { doctorApi, publicAppointmentApi } from '@/lib/api';
 
 export default function DoctorBookAppointmentPage() {
   const params = useParams();
   const router = useRouter();
   const slug = params?.id as string;
 
-  const [doctor, setDoctor] = useState<Doctor | null>(null);
+  const [doctor, setDoctor] = useState<any>(null);
   const [selectedChamber, setSelectedChamber] = useState<any>(null);
   const [selectedDate, setSelectedDate] = useState<string>(() => {
     const today = new Date();
@@ -86,16 +86,14 @@ export default function DoctorBookAppointmentPage() {
     setBookingLoading(true);
     setBookingError('');
     try {
-      const res = await doctorApi.bookAppointment({
-        doctor_id: doctor.id,
+      const res = await publicAppointmentApi.book({
         chamber_id: selectedChamber.id,
         appointment_date: selectedDate,
         serial_number: selectedSlot ? parseInt(selectedSlot, 10) : undefined,
         patient_name: patientName.trim(),
         patient_phone: patientPhone.trim(),
-        patient_age: patientAge ? parseInt(patientAge, 10) : undefined,
         patient_gender: patientGender,
-        patient_type: patientType,
+        patient_type: patientType as 'new' | 'old',
         notes: notes.trim() || undefined,
       });
       setBookingSuccess(res);

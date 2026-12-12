@@ -3,15 +3,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import Pusher from 'pusher-js';
-import { doctorApi, type Doctor } from '@/lib/api';
+import { doctorApi } from '@/lib/api';
 import DoctorCard from '@/components/DoctorCard';
 
-type LiveDoctor = Doctor & {
-  is_live?: boolean;
-  is_online?: boolean;
-  is_live_active?: boolean;
-  live_status?: string;
-};
+type LiveDoctor = any;
 
 function isDoctorLiveActive(doc: LiveDoctor): boolean {
   return Boolean(
@@ -30,7 +25,7 @@ export default function LiveDoctorsPage() {
 
   const fetchLiveDoctors = useCallback(async () => {
     try {
-      const res = await doctorApi.list({ is_live: 1, limit: 50 });
+      const res: any = await doctorApi.getAll({ is_live: 1, per_page: 50 } as any);
       const list = Array.isArray(res?.data) ? res.data : Array.isArray(res) ? res : [];
       setDoctors(list.filter(isDoctorLiveActive));
     } catch {
