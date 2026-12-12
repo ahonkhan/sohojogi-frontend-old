@@ -26,7 +26,13 @@ export default function LiveDoctorsPage() {
   const fetchLiveDoctors = useCallback(async () => {
     try {
       const res: any = await doctorApi.getAll({ is_live: 1, per_page: 50 } as any);
-      const list = Array.isArray(res?.data) ? res.data : Array.isArray(res) ? res : [];
+      const list = Array.isArray(res?.data?.data)
+        ? res.data.data
+        : Array.isArray(res?.data)
+          ? res.data
+          : Array.isArray(res)
+            ? res
+            : [];
       setDoctors(list.filter(isDoctorLiveActive));
     } catch {
       setDoctors([]);
