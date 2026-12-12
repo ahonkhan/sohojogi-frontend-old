@@ -288,26 +288,46 @@ export default function DoctorBookAppointmentPage() {
               {availLoading ? (
                 <div className="text-xs text-slate-500">স্লট লোড হচ্ছে...</div>
               ) : availability?.slots?.length > 0 ? (
-                <div>
-                  <label className="mb-1.5 block text-xs font-bold text-slate-800">সিরিয়াল স্লট বেছে নিন:</label>
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-3.5">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-200 pb-1.5 text-xs">
+                    <div className="flex items-center gap-1 font-bold text-slate-800">
+                      <i className="bi bi-ticket-perforated-fill text-emerald-600" />
+                      <span>সিরিয়াল স্লট বেছে নিন</span>
+                    </div>
+                    <div className="flex items-center gap-2.5 text-[11px] text-slate-500">
+                      <span className="flex items-center gap-1">
+                        <span className="inline-block h-2 w-2 rounded-full border border-slate-300 bg-white" /> ফাঁকা
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <span className="inline-block h-2 w-2 rounded-full bg-emerald-700" /> নির্বাচিত
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <span className="inline-block h-2 w-2 rounded-full bg-red-400" /> বুকড
+                      </span>
+                    </div>
+                  </div>
                   <div className="flex flex-wrap gap-2">
-                    {availability.slots.map((slot: any) => (
-                      <button
-                        key={slot.serial_number}
-                        type="button"
-                        disabled={slot.is_booked}
-                        onClick={() => setSelectedSlot(String(slot.serial_number))}
-                        className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
-                          slot.is_booked
-                            ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 line-through'
-                            : selectedSlot === String(slot.serial_number)
-                              ? 'border-emerald-600 bg-emerald-600 text-white'
-                              : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400'
-                        }`}
-                      >
-                        #{slot.serial_number}
-                      </button>
-                    ))}
+                    {availability.slots.map((slot: any, idx: number) => {
+                      const num = slot.serial ?? slot.serial_number ?? idx + 1;
+                      const isBooked = slot.is_booked || (slot.status && slot.status !== 'available');
+                      return (
+                        <button
+                          key={num}
+                          type="button"
+                          disabled={isBooked}
+                          onClick={() => setSelectedSlot(String(num))}
+                          className={`min-w-[44px] rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
+                            isBooked
+                              ? 'cursor-not-allowed border-red-200 bg-red-50 text-red-400 line-through'
+                              : selectedSlot === String(num)
+                                ? 'border-emerald-700 bg-emerald-700 text-white shadow-xs'
+                                : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400'
+                          }`}
+                        >
+                          #{num}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               ) : null}
