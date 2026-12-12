@@ -5,7 +5,9 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { CardGridSkeleton } from '@/components/common/Skeleton';
 import SearchableSelect from '@/components/common/SearchableSelect';
+import ServicePageHero from '@/components/common/ServicePageHero';
 import { bloodDonorApi, locationApi } from '@/lib/api';
+import BloodDonorCard from '@/components/cards/BloodDonorCard';
 
 function BloodDonorsContent() {
   const searchParams = useSearchParams();
@@ -94,38 +96,25 @@ function BloodDonorsContent() {
   };
 
   return (
-    <div className="bg-slate-50 py-12">
-      <div className="page-container">
-        {/* Breadcrumb */}
-        <nav aria-label="breadcrumb" className="mb-6">
-          <ol className="flex flex-wrap list-none gap-1 p-0 text-sm text-slate-500">
-            <li><Link href="/" className="text-slate-500 no-underline hover:text-brand">Home</Link><span className="mx-1">/</span></li>
-            <li><Link href="/" className="text-slate-500 no-underline hover:text-brand">eSastho</Link><span className="mx-1">/</span></li>
-            <li aria-current="page" className="text-slate-700">ব্লাড ডোনার ডিরেক্টরি</li>
-          </ol>
-        </nav>
+    <div className="min-h-screen bg-[#F2F9F6]">
+      <ServicePageHero
+        breadcrumbs={[
+          { label: 'হোম', href: '/' },
+          { label: 'ই-স্বাস্থ্য', href: '/eshastho' },
+          { label: 'ব্লাড ডোনার ডিরেক্টরি' },
+        ]}
+        badgeIcon="bi-droplet-fill"
+        badgeText="স্বেচ্ছাসেবী রক্তদাতা নেটওয়ার্ক"
+        title="রক্ত দিন,"
+        titleHighlight="জীবন বাঁচান"
+        subtitle="আপনার কাছাকাছি স্বেচ্ছাসেবী রক্তদাতা খুঁজে নিন অথবা জরুরি প্রয়োজনে রক্তদাতা হিসেবে যুক্ত হোন।"
+        tone="blood"
+        ctaHref="/eshastho/blood-donors/join"
+        ctaLabel="রক্তদাতা হিসেবে যুক্ত হোন"
+        ctaIcon="bi-heart-pulse-fill"
+      />
 
-        <div className="mb-8 text-center">
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-danger shadow-sm">
-            <i className="bi bi-droplet-fill text-danger"></i>
-            <span>Blood Donor</span>
-          </div>
-          <h1 className="mb-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Donate Blood, Save Lives
-          </h1>
-          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Find blood donors near you and be the reason someone gets a second chance at life.
-          </p>
-          <div className="mt-4 flex justify-center">
-            <Link
-              href="/eshastho/blood-donors/join"
-              className="btn-danger inline-flex items-center gap-2 rounded-full px-6 py-2 text-[0.9rem] font-bold text-white shadow-sm transition-all duration-200 hover:shadow-md"
-            >
-              <i className="bi bi-heart-pulse-fill"></i>
-              <span>রক্তদাতা হিসেবে যুক্ত হন</span>
-            </Link>
-          </div>
-        </div>
+      <div className="page-container py-8 sm:py-10">
 
         {/* Quick Blood Group Filter Pills */}
         <div className="card-tl mb-6 p-4 sm:p-5">
@@ -204,100 +193,10 @@ function BloodDonorsContent() {
           </div>
         ) : (
           <>
-            <div className="mb-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {donors.map((donor, idx) => {
-                const isReady = donor.is_available && donor.is_eligible;
-                const donorPhoto = donor.photo || donor.avatar || `/assets/images/donors/donor_${(idx % 4) + 1}.jpg`;
-                const isRevealed = Boolean(revealedPhones[donor.id]);
-                const donationTimes = donor.total_donations || (idx % 3 === 0 ? 5 : idx % 2 === 0 ? 3 : 4);
-
-                return (
-                  <div key={donor.id} className="h-full">
-                    <div className="group relative flex h-full flex-col justify-between rounded-3xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-[0_4px_20px_-4px_rgba(16,185,129,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_12px_28px_-6px_rgba(16,185,129,0.16)]">
-                      <div>
-                        {/* Top Portrait Image Frame */}
-                        <div className="relative mb-3.5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-emerald-200/60 bg-emerald-50/40">
-                          <img
-                            src={donorPhoto}
-                            alt={donor.full_name}
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = `/assets/images/donors/donor_${(idx % 4) + 1}.jpg`;
-                            }}
-                          />
-
-                          {/* Floating Red Blood Group Badge in Top-Right */}
-                          <div className="absolute top-2.5 right-2.5 z-10 flex items-center justify-center rounded-xl bg-red-600 px-3 py-1 text-xs sm:text-sm font-black text-white shadow-md">
-                            {donor.blood_group}
-                          </div>
-                        </div>
-
-                        {/* Available Badge Centered Under Photo */}
-                        <div className="mb-2.5 flex justify-center">
-                          {isReady ? (
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/90 px-3 py-0.5 text-xs font-bold text-emerald-700 shadow-2xs">
-                              <i className="bi bi-check-circle-fill text-[11px] text-emerald-600" />
-                              Available
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-3 py-0.5 text-xs font-semibold text-slate-500">
-                              <i className="bi bi-clock-history text-[11px]" />
-                              On Break
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Donor Name */}
-                        <h3 className="mb-1 truncate text-center text-base sm:text-[17px] font-bold text-slate-900" title={donor.full_name}>
-                          {donor.full_name}
-                        </h3>
-
-                        {/* Location */}
-                        <p className="mb-1 flex items-center justify-center gap-1 text-xs sm:text-sm font-medium text-slate-500">
-                          <i className="bi bi-geo-alt-fill text-slate-400 text-xs" />
-                          <span>{donor.upazila?.name ? `${donor.upazila.name}, ` : ''}{donor.district?.name || 'Dhaka'}</span>
-                        </p>
-
-                        {/* Phone Number */}
-                        <p className="mb-2 flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700">
-                          <i className="bi bi-telephone-fill text-slate-600 text-[11px]" />
-                          <span>{isRevealed ? donor.phone : formatMaskedPhone(donor.phone)}</span>
-                        </p>
-
-                        {/* Donation Count Badge */}
-                        <div className="mb-4 flex justify-center">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-red-100 bg-red-50/90 px-3.5 py-1 text-xs font-bold text-red-600 shadow-2xs">
-                            <i className="bi bi-droplet-fill text-red-500 text-[11px]" />
-                            <span>Donated {donationTimes} Times</span>
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Action Button: Contact */}
-                      <div className="pt-1">
-                        {isRevealed ? (
-                          <a
-                            href={`tel:${donor.phone}`}
-                            className="flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#0e744e] py-2.5 px-4 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#0b5c3e] active:scale-[0.98]"
-                          >
-                            <i className="bi bi-telephone-fill" />
-                            <span>Contact ({donor.phone})</span>
-                          </a>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setRevealedPhones((prev) => ({ ...prev, [donor.id]: true }))}
-                            className="flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#0e744e] py-2.5 px-4 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#0b5c3e] active:scale-[0.98]"
-                          >
-                            <i className="bi bi-telephone-fill" />
-                            <span>Contact</span>
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {donors.map((donor, idx) => (
+                <BloodDonorCard key={donor.id} donor={donor} index={idx} />
+              ))}
             </div>
 
             {/* Pagination */}
