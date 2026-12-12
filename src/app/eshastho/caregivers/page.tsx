@@ -1,901 +1,764 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import SearchableSelect from '@/components/common/SearchableSelect';
-import { caregiverApi, locationApi, servicePackageApi } from '@/lib/api';
-import { CardGridSkeleton } from '@/components/common/Skeleton';
+import React, { useMemo, useState } from 'react';
+import { caregiverApi } from '@/lib/api';
+
+interface PackageOption {
+  id: string;
+  category: 'weekly' | 'monthly';
+  title: string;
+  price: number;
+  image: string;
+}
+
+interface CartItem {
+  pkg: PackageOption;
+  quantity: number;
+  scheduleDate: string;
+  scheduleTime: string;
+  selected: boolean;
+}
+
+const PACKAGES: PackageOption[] = [
+  {
+    id: 'weekly-12h',
+    category: 'weekly',
+    title: '7 Days - 12 Hours',
+    price: 8778,
+    image: '/assets/images/doctor-1.jpg',
+  },
+  {
+    id: 'weekly-24h',
+    category: 'weekly',
+    title: '7 Days - 24 Hours',
+    price: 10972.5,
+    image: '/assets/images/doctor-2.jpg',
+  },
+  {
+    id: 'monthly-12h',
+    category: 'monthly',
+    title: 'Monthly - 12 Hours',
+    price: 31350,
+    image: '/assets/images/doctor-3.jpg',
+  },
+  {
+    id: 'monthly-24h',
+    category: 'monthly',
+    title: 'Monthly - 24 Hours',
+    price: 37620,
+    image: '/assets/images/blood-donation.jpg',
+  },
+];
+
+const TIME_SLOTS = [
+  '9 - 10 am',
+  '10 - 11 am',
+  '11 - 12 pm',
+  '12 - 1 pm',
+  '1 - 2 pm',
+  '2 - 3 pm',
+  '3 - 4 pm',
+  '4 - 5 pm',
+  '5 - 6 pm',
+  '6 - 7 pm',
+  '7 - 8 pm',
+];
+
+const FAQS = [
+  {
+    q: 'What does in-home care giving?',
+    a: 'We provide compassionate, trained caregivers for elderly, post-operative, and bedridden patients at home—covering hygiene, feeding, medication reminders, mobility support, and vital monitoring.',
+  },
+  {
+    q: 'What qualifies a Caregiver to join our platform?',
+    a: 'All caregivers undergo NID verification, police clearance, background checks, and practical nursing/caregiving training.',
+  },
+  {
+    q: 'Are our caregivers trained and experienced?',
+    a: 'Yes, every caregiver has verified clinical or home-care experience.',
+  },
+  {
+    q: 'Are caregivers allowed to administer injections and IV therapy?',
+    a: 'Basic caregiving covers vitals, oral medication reminders, and hygiene. Specialized nursing procedures can be requested separately.',
+  },
+];
+
+function getUpcomingDates(days = 10) {
+  const list: { iso: string; dayNum: string; dayName: string; fullLabel: string }[] = [];
+  const today = new Date();
+  for (let i = 0; i < days; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    const iso = d.toISOString().split('T')[0];
+    const dayNum = String(d.getDate());
+    const dayName = i === 0 ? 'TODAY' : d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
+    const fullLabel = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    list.push({ iso, dayNum, dayName, fullLabel });
+  }
+  return list;
+}
 
 export default function CaregiversPage() {
-  const [activeTab, setActiveTab] = useState<'packages' | 'directory'>('packages');
-
-  // Caregivers state
-  const [caregivers, setCaregivers] = useState<any[]>([]);
-  const [districts, setDistricts] = useState<any[]>([]);
-  const [upazilas, setUpazilas] = useState<any[]>([]);
-  const [loadingCaregivers, setLoadingCaregivers] = useState(true);
-
-  // Filters state
-  const [districtId, setDistrictId] = useState('');
-  const [upazilaId, setUpazilaId] = useState('');
-  const [totalFound, setTotalFound] = useState(0);
-
-  // Packages state (Matching Reference Screenshot 1 & 2)
-  const [packages, setPackages] = useState<any[]>([]);
-  const [loadingPackages, setLoadingPackages] = useState(true);
-  const [selectedPackage, setSelectedPackage] = useState<any>(null);
-  const [selectedOption, setSelectedOption] = useState<any>(null);
-  const [quantity, setQuantity] = useState(1);
-  const [showSchedule, setShowSchedule] = useState(true);
-
-  // Booking details state
-  const [minDate, setMinDate] = useState('');
-  const [startDate, setStartDate] = useState('');
-  const [shiftPreference, setShiftPreference] = useState('12_hours_day');
-  const [assignmentMode, setAssignmentMode] = useState<'sohojogi_assigned' | 'direct'>('sohojogi_assigned');
-  const [selectedCaregiverId, setSelectedCaregiverId] = useState<number | null>(null);
-
-  // Client info form
-  const [clientName, setClientName] = useState('');
-  const [clientPhone, setClientPhone] = useState('');
-  const [clientAddress, setClientAddress] = useState('');
-  const [patientDetails, setPatientDetails] = useState('');
-  const [submittingBooking, setSubmittingBooking] = useState(false);
-  const [bookingSuccess, setBookingSuccess] = useState<any>(null);
-  const [bookingError, setBookingError] = useState<string | null>(null);
-
-  // Fallback default packages if database empty
-  const defaultCaregiverPackages = [
-    {
-      id: 1,
-      name: 'Weekly Caregiver Package',
-      starts_from_price: 8778,
-      description: 'Dedicated weekly nursing care and patient assistance.',
-      image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80',
-      options: [
-        { name: 'Weekly - 12 Hours', price: 8778, shift_hours: 12, shift_type: 'Day / Night' },
-        { name: 'Weekly - 24 Hours', price: 12500, shift_hours: 24, shift_type: 'Full Day' },
-      ],
-    },
-    {
-      id: 2,
-      name: 'Monthly Caregiver Package',
-      starts_from_price: 31350,
-      description: 'Comprehensive 30 days round-the-clock elderly care, medication management, and nursing assistance.',
-      image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80',
-      options: [
-        { name: 'Monthly - 12 Hours', price: 31350, shift_hours: 12, shift_type: 'Day (8 AM - 8 PM)' },
-        { name: 'Monthly - 24 Hours', price: 37620, shift_hours: 24, shift_type: 'Live-in / Full Day' },
-      ],
-    },
-  ];
-
-  // Initial load
-  useEffect(() => {
-    setMinDate(new Date().toISOString().split('T')[0]);
-    async function init() {
-      try {
-        setLoadingCaregivers(true);
-        setLoadingPackages(true);
-
-        const [caregiverRes, districtData, pkgRes] = await Promise.all([
-          caregiverApi.getAll().catch(() => ({ data: [] })),
-          locationApi.getDistricts().catch(() => []),
-          servicePackageApi.getAll('caregiver').catch(() => ({ data: [] })),
-        ]);
-
-        const list = caregiverRes?.data?.caregivers?.data || caregiverRes?.caregivers?.data || caregiverRes?.data?.caregivers || caregiverRes?.caregivers || caregiverRes?.data || [];
-        setCaregivers(list);
-        setTotalFound(caregiverRes?.data?.caregivers?.total ?? list.length);
-
-        const distList = districtData || caregiverRes?.districts || caregiverRes?.data?.districts || [];
-        setDistricts(distList);
-
-        const loadedPkgs = pkgRes?.data?.length > 0 ? pkgRes.data : defaultCaregiverPackages;
-        setPackages(loadedPkgs);
-        if (loadedPkgs.length > 0) {
-          const defaultMonthly = loadedPkgs.find((p: any) => p.name.includes('Monthly')) || loadedPkgs[0];
-          setSelectedPackage(defaultMonthly);
-          if (defaultMonthly.options && defaultMonthly.options.length > 0) {
-            setSelectedOption(defaultMonthly.options[0]);
-          }
-        }
-      } catch (err) {
-        console.error('Error loading caregivers:', err);
-      } finally {
-        setLoadingCaregivers(false);
-        setLoadingPackages(false);
-      }
-    }
-    init();
-  }, []);
-
-  // Filter caregivers that match the selected shift / time schedule
-  const matchedCaregivers = caregivers.filter((cg) => {
-    if (!cg.available_shifts || !Array.isArray(cg.available_shifts)) return true;
-    if (shiftPreference === '24_hours') {
-      return cg.available_shifts.includes('24_hours');
-    }
-    return cg.available_shifts.includes(shiftPreference) || cg.available_shifts.includes('24_hours');
+  const [selectedCategory, setSelectedCategory] = useState<'weekly' | 'monthly'>('weekly');
+  const [quantities, setQuantities] = useState<Record<string, number>>({
+    'weekly-12h': 1,
+    'weekly-24h': 1,
+    'monthly-12h': 1,
+    'monthly-24h': 1,
   });
 
-  const handleDistrictChange = async (dId: string) => {
-    setDistrictId(dId);
-    setUpazilaId('');
+  const [activeTab, setActiveTab] = useState<'overview' | 'faq' | 'how' | 'reviews' | 'details'>('overview');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-    if (dId) {
-      try {
-        const upzData = await locationApi.getUpazilas(Number(dId));
-        setUpazilas(upzData || []);
-      } catch (err) {
-        console.error('Error fetching upazilas:', err);
-        setUpazilas([]);
+  // Schedule Modal state
+  const upcomingDates = useMemo(() => getUpcomingDates(10), []);
+  const [pendingPkg, setPendingPkg] = useState<PackageOption | null>(null);
+  const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
+  const [confirmScheduleOpen, setConfirmScheduleOpen] = useState(false);
+  const [selectedDateIso, setSelectedDateIso] = useState(upcomingDates[0]?.iso || '');
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState('10 - 11 am');
+
+  // Cart & Checkout state
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
+  const [checkoutMode, setCheckoutMode] = useState(false);
+
+  // Customer info
+  const [customerName, setCustomerName] = useState('');
+  const [customerPhone, setCustomerPhone] = useState('');
+  const [customerAddress, setCustomerAddress] = useState('');
+  const [notes, setNotes] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [orderSuccess, setOrderSuccess] = useState(false);
+  const [orderError, setOrderError] = useState('');
+
+  const visiblePackages = PACKAGES.filter((p) => p.category === selectedCategory);
+  const selectedDateObj = upcomingDates.find((d) => d.iso === selectedDateIso) || upcomingDates[0];
+
+  const handleOpenSchedule = (pkg: PackageOption) => {
+    setPendingPkg(pkg);
+    setScheduleModalOpen(true);
+  };
+
+  const handleConfirmScheduleStep1 = () => {
+    setScheduleModalOpen(false);
+    setConfirmScheduleOpen(true);
+  };
+
+  const handleFinalAddToCart = () => {
+    if (!pendingPkg) return;
+    const qty = quantities[pendingPkg.id] || 1;
+    setCart((prev) => {
+      const existingIdx = prev.findIndex(
+        (c) =>
+          c.pkg.id === pendingPkg.id &&
+          c.scheduleDate === selectedDateIso &&
+          c.scheduleTime === selectedTimeSlot
+      );
+      if (existingIdx >= 0) {
+        const copy = [...prev];
+        copy[existingIdx] = { ...copy[existingIdx], quantity: copy[existingIdx].quantity + qty };
+        return copy;
       }
-    } else {
-      setUpazilas([]);
-    }
+      return [
+        ...prev,
+        {
+          pkg: pendingPkg,
+          quantity: qty,
+          scheduleDate: selectedDateIso,
+          scheduleTime: selectedTimeSlot,
+          selected: true,
+        },
+      ];
+    });
+    setConfirmScheduleOpen(false);
+    setToastMsg(`${qty} item${qty > 1 ? 's' : ''} added successfully`);
+    setTimeout(() => setToastMsg(null), 5000);
   };
 
-  const handleApplyFilters = async (e: React.FormEvent) => {
+  const totalSelectedAmount = cart
+    .filter((i) => i.selected)
+    .reduce((sum, i) => sum + i.pkg.price * i.quantity, 0);
+
+  const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      setLoadingCaregivers(true);
-      const res = await caregiverApi.getAll({
-        district_id: districtId || undefined,
-        upazila_id: upazilaId || undefined,
-      });
-      const list = res?.data?.caregivers?.data || res?.caregivers?.data || res?.data?.caregivers || res?.caregivers || res?.data || [];
-      setCaregivers(list);
-      setTotalFound(res?.data?.caregivers?.total ?? list.length);
-    } catch (err) {
-      console.error('Filter error:', err);
-    } finally {
-      setLoadingCaregivers(false);
-    }
-  };
-
-  const handleClearFilters = async () => {
-    setDistrictId('');
-    setUpazilaId('');
-    setUpazilas([]);
-    try {
-      setLoadingCaregivers(true);
-      const res = await caregiverApi.getAll();
-      const list = res?.data?.caregivers?.data || res?.caregivers?.data || res?.data?.caregivers || res?.caregivers || res?.data || [];
-      setCaregivers(list);
-      setTotalFound(res?.data?.caregivers?.total ?? list.length);
-    } catch (err) {
-      console.error('Clear filter error:', err);
-    } finally {
-      setLoadingCaregivers(false);
-    }
-  };
-
-  // Handle Package Booking Submission
-  const handlePackageBookingSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setBookingError(null);
-
-    if (!startDate) {
-      setBookingError('অনুগ্রহ করে সেবা শুরুর তারিখ নির্বাচন করুন।');
+    if (!customerName.trim() || !customerPhone.trim()) {
+      setOrderError('অনুগ্রহ করে নাম এবং মোবাইল নম্বর লিখুন।');
       return;
     }
-
-    if (assignmentMode === 'direct' && !selectedCaregiverId) {
-      setBookingError('অনুগ্রহ করে তালিকা থেকে আপনার পছন্দের একজন কেয়ারগিভার নির্বাচন করুন অথবা "সহযোগীর প্রতিনিধি পাঠান" অপশনটি বেছে নিন।');
+    const selectedItems = cart.filter((i) => i.selected);
+    if (selectedItems.length === 0) {
+      setOrderError('অনুগ্রহ করে অন্তত একটি সার্ভিস সিলেক্ট করুন।');
       return;
     }
-
+    setSubmitting(true);
+    setOrderError('');
     try {
-      setSubmittingBooking(true);
-      const payload = {
-        package_id: selectedPackage?.id,
-        package_option_name: selectedOption?.name || selectedPackage?.name,
-        package_price: (selectedOption?.price || selectedPackage?.starts_from_price) * quantity,
-        assignment_mode: assignmentMode,
-        caregiver_id: assignmentMode === 'direct' ? selectedCaregiverId : null,
-        shift_preference: shiftPreference === '12_hours_day' ? '12 Hours (Day Shift: 8 AM - 8 PM)' : shiftPreference === '12_hours_night' ? '12 Hours (Night Shift: 8 PM - 8 AM)' : '24 Hours (Full Day/Live-in)',
-        client_name: clientName,
-        client_phone: clientPhone,
-        client_address: clientAddress,
-        start_date: startDate,
-        duration: selectedPackage?.name?.includes('Weekly') ? '7 Days' : '30 Days',
-        patient_details: patientDetails,
-      };
-
-      const res = await caregiverApi.bookPackage(payload);
-      setBookingSuccess(res?.data || res);
-    } catch (err: any) {
-      console.error('Package booking error:', err);
-      setBookingError(err.response?.data?.message || 'বুকিং সম্পন্ন করা যায়নি। অনুগ্রহ করে পুনরায় চেষ্টা করুন।');
+      const first = selectedItems[0];
+      await (caregiverApi as any).book({
+        patient_name: customerName.trim(),
+        phone: customerPhone.trim(),
+        address: customerAddress.trim() || 'Dhaka',
+        service_type: selectedItems.map((i) => `${i.pkg.title} x${i.quantity}`).join(', '),
+        start_date: first.scheduleDate,
+        notes: `${first.scheduleTime}${notes ? ` | ${notes}` : ''}`,
+      } as any);
+      setOrderSuccess(true);
+      setCart([]);
+    } catch {
+      setOrderError('অর্ডার সাবমিট করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।');
     } finally {
-      setSubmittingBooking(false);
+      setSubmitting(false);
     }
   };
 
-  return (
-    <div className="min-h-screen bg-slate-100 py-12">
-      <div className="page-container">
-        {/* Top Header & Join Action */}
-        <div className="mb-8 text-center">
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-sm">
-            <i className="bi bi-heart-fill text-emerald-600"></i>
-            <span>Caregiver</span>
-          </div>
-          <h1 className="mb-2 text-2xl font-extrabold text-slate-900 sm:text-4xl" style={{ letterSpacing: '-0.5px' }}>
-            Care That You Can Trust
-          </h1>
-          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Find reliable and compassionate caregivers to support your loved ones with comfort, dignity and care.
-          </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <Link
-              href="/eshastho/caregiver/join"
-              className="btn-outline-success inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold shadow-sm"
-            >
-              <i className="bi bi-person-plus"></i>
-              <span>কেয়ারগিভার হিসেবে যুক্ত হোন</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* Navigation Tabs (Packages vs All Caregivers Directory) */}
-        <div className="mb-6 flex max-w-[440px] gap-2 rounded-full border bg-white p-1.5">
+  if (checkoutMode) {
+    return (
+      <main className="min-h-screen bg-slate-50 py-6 sm:py-8">
+        <div className="page-container max-w-5xl">
           <button
             type="button"
-            onClick={() => setActiveTab('packages')}
-            className={`btn btn-sm flex-1 rounded-full py-2 font-bold transition-all ${
-              activeTab === 'packages' ? 'bg-brand text-white shadow-md' : 'border-transparent bg-transparent text-slate-500'
-            }`}
+            onClick={() => {
+              setCheckoutMode(false);
+              setOrderSuccess(false);
+            }}
+            className="mb-4 inline-flex items-center gap-2 text-sm font-bold text-slate-700 hover:text-emerald-700"
           >
-            <i className="bi bi-box2-heart-fill mr-1.5"></i>
-            সার্ভিস প্যাকেজ বুকিং
+            <i className="bi bi-arrow-left" /> Back to service
           </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('directory')}
-            className={`btn btn-sm flex-1 rounded-full py-2 font-bold transition-all ${
-              activeTab === 'directory' ? 'bg-brand text-white shadow-md' : 'border-transparent bg-transparent text-slate-500'
-            }`}
-          >
-            <i className="bi bi-people-fill mr-1.5"></i>
-            সকল কেয়ারগিভার ({totalFound})
-          </button>
-        </div>
 
-        {/* TAB 1: SERVICE PACKAGES BOOKING (Matching Reference Screenshot 1 & 2) */}
-        {activeTab === 'packages' && (
-          <div>
-            {bookingSuccess ? (
-              <div className="mx-auto mb-6 max-w-[720px] rounded-2xl border-0 bg-white p-12 text-center shadow-md">
-                <div className="mx-auto mb-4 inline-flex h-[70px] w-[70px] items-center justify-center rounded-full bg-green-100 text-green-600">
-                  <i className="bi bi-check-circle-fill text-[2.5rem]"></i>
-                </div>
-                <h3 className="mb-2 text-2xl font-bold text-slate-900">কেয়ারগিভার প্যাকেজ বুকিং সম্পন্ন হয়েছে!</h3>
-                <p className="mx-auto mb-6 max-w-[540px] text-slate-500">
-                  আপনার অনুরোধটি সফলভাবে গ্রহণ করা হয়েছে। আমাদের কাস্টমার কেয়ার প্রতিনিধি এবং নির্ধারিত কেয়ারগিভার অতি দ্রুত আপনার ঠিকানায় যোগাযোগ করবেন।
-                </p>
-                <div className="mx-auto mb-6 max-w-[460px] rounded-xl border bg-slate-100 p-3.5 text-left">
-                  <div className="mb-2 flex justify-between">
-                    <span className="text-sm text-slate-500">বুকিং প্যাকেজ:</span>
-                    <strong className="text-sm text-slate-900">{bookingSuccess.package_option_name}</strong>
-                  </div>
-                  <div className="mb-2 flex justify-between">
-                    <span className="text-sm text-slate-500">নির্ধারিত ফি:</span>
-                    <strong className="text-sm font-bold text-emerald-600">৳ {Number(bookingSuccess.package_price).toLocaleString()}</strong>
-                  </div>
-                  <div className="mb-2 flex justify-between">
-                    <span className="text-sm text-slate-500">পদ্ধতি:</span>
-                    <strong className="text-sm capitalize text-slate-900">
-                      {bookingSuccess.assignment_mode === 'sohojogi_assigned' ? 'সহযোগীর সেরা প্রতিনিধি' : 'সরাসরি নির্বাচিত'}
-                    </strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-sm text-slate-500">শুরুর তারিখ:</span>
-                    <strong className="text-sm text-slate-900">{bookingSuccess.start_date}</strong>
-                  </div>
-                </div>
-                <div className="flex flex-col justify-center gap-2 sm:flex-row">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setBookingSuccess(null);
-                      setClientName('');
-                      setClientPhone('');
-                      setClientAddress('');
-                      setPatientDetails('');
-                    }}
-                    className="btn btn-outline w-full rounded-full px-4 py-2 font-semibold sm:w-auto"
-                  >
-                    নতুন প্যাকেজ বুকিং করুন
-                  </button>
-                  <Link href="/" className="btn-primary w-full rounded-full px-4 py-2 font-semibold sm:w-auto">
-                    হোমপেজে ফিরে যান
-                  </Link>
-                </div>
+          {orderSuccess ? (
+            <div className="rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-xs">
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white">
+                <i className="bi bi-check-lg text-2xl" />
               </div>
-            ) : (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
-                {/* Left Column: Select a Service (Screenshot 1) */}
-                <div className="lg:col-span-5">
-                  <div className="mb-6 rounded-2xl border bg-white p-6 shadow-sm">
-                    <h3 className="mb-4 text-[1.4rem] font-bold text-slate-900">
-                      Select a service
-                    </h3>
-
-                    {/* Service Package Cards */}
-                    <div className="flex flex-col gap-4">
-                      {packages.map((pkg) => {
-                        const isSelected = selectedPackage?.id === pkg.id;
-                        return (
-                          <div
-                            key={pkg.id}
-                            onClick={() => {
-                              setSelectedPackage(pkg);
-                              if (pkg.options && pkg.options.length > 0) {
-                                setSelectedOption(pkg.options[0]);
-                              }
-                            }}
-                            className={`cursor-pointer rounded-2xl p-4 transition-all ${
-                              isSelected
-                                ? 'border-2 border-[#1e3a8a] bg-white shadow-md'
-                                : 'border border-slate-200 bg-white hover:shadow-md'
-                            }`}
-                          >
-                            <div className="mb-3 flex items-center justify-between">
-                              <div className="flex items-center gap-4">
-                                <img
-                                  src={pkg.image_url || pkg.image || 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=150&q=80'}
-                                  alt={pkg.name}
-                                  className="h-[56px] w-[56px] rounded-xl border object-cover"
-                                />
-                                <div>
-                                  <h6 className="mb-1 text-base font-bold text-slate-900">
-                                    {pkg.name}
-                                  </h6>
-                                  <div className="text-sm font-bold text-slate-500">
-                                    Starts from <span className="font-bold text-emerald-600">৳{Math.round(pkg.starts_from_price)}</span>
-                                  </div>
-                                </div>
-                              </div>
-                              <div className="ml-2">
-                                <input
-                                  type="radio"
-                                  className="h-5 w-5 cursor-pointer accent-[#1e3a8a]"
-                                  checked={isSelected}
-                                  onChange={() => {}}
-                                />
-                              </div>
-                            </div>
-
-                            {/* Tap to Schedule accordion bar */}
-                            <div className="border-t pt-2 text-[0.825rem] text-slate-500">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-1.5">
-                                  <i className="bi bi-calendar3"></i>
-                                  <span>Tap to Schedule</span>
-                                </div>
-                                <i className="bi bi-chevron-down text-xs"></i>
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
+              <h2 className="text-xl font-extrabold text-slate-900">আপনার কেয়ারগিভার অর্ডার কনফার্ম হয়েছে!</h2>
+              <p className="mt-1 text-sm text-slate-600">আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে যোগাযোগ করবেন।</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setCheckoutMode(false);
+                  setOrderSuccess(false);
+                }}
+                className="mt-5 rounded-xl bg-emerald-700 px-6 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
+              >
+                হোমে ফিরে যান
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-7">
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+                  <h3 className="mb-3 text-sm font-extrabold text-slate-900">Customer Information</h3>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <input
+                      type="text"
+                      required
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="Full Name *"
+                      className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-emerald-500"
+                    />
+                    <input
+                      type="tel"
+                      required
+                      value={customerPhone}
+                      onChange={(e) => setCustomerPhone(e.target.value)}
+                      placeholder="Phone (+8801XXXXXXXXX) *"
+                      className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-emerald-500"
+                    />
                   </div>
-
-                  {/* Schedule & Timing Selector */}
-                  <div className="mb-6 rounded-2xl border bg-white p-6 shadow-sm">
-                    <h5 className="mb-4 text-xs font-bold uppercase tracking-[0.5px] text-slate-900">
-                      <i className="bi bi-calendar-check mr-1.5 text-blue-600"></i>
-                      সময়সূচী ও শিফট নির্বাচন (Schedule)
-                    </h5>
-
-                    <div className="mb-4">
-                      <label className="mb-1.5 block text-xs font-semibold text-slate-500">সেবা শুরুর তারিখ *</label>
-                      <input
-                        type="date"
-                        min={minDate || undefined}
-                        value={startDate}
-                        onChange={(e) => setStartDate(e.target.value)}
-                        className="input-tl py-2"
-                        required
-                      />
-                    </div>
-
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-slate-500">পছন্দের কাজের শিফট (Shift Preference) *</label>
-                      <div className="flex flex-col gap-2">
-                        {[
-                          { id: '12_hours_day', label: '১২ ঘণ্টা (দিন: সকাল ৮টা - রাত ৮টা)', icon: 'bi-sun' },
-                          { id: '12_hours_night', label: '১২ ঘণ্টা (রাত: রাত ৮টা - সকাল ৮টা)', icon: 'bi-moon-stars' },
-                          { id: '24_hours', label: '২৪ ঘণ্টা (ফুল ডে / লাইভ-ইন)', icon: 'bi-clock-history' },
-                        ].map((shift) => (
-                          <label
-                            key={shift.id}
-                            className={`flex cursor-pointer items-center justify-between rounded-xl border p-2.5 transition-all ${
-                              shiftPreference === shift.id
-                                ? 'border-[#1e3a8a] bg-blue-50 font-bold text-slate-900'
-                                : 'bg-slate-100 text-slate-500'
-                            }`}
-                          >
-                            <div className="flex items-center gap-2">
-                              <i className={`bi ${shift.icon}`}></i>
-                              <span style={{ fontSize: '0.85rem' }}>{shift.label}</span>
-                            </div>
-                            <input
-                              type="radio"
-                              name="shiftPref"
-                              checked={shiftPreference === shift.id}
-                              onChange={() => setShiftPreference(shift.id)}
-                              className="ml-2 h-4 w-4 accent-[#1e3a8a]"
-                            />
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  <input
+                    type="text"
+                    value={customerAddress}
+                    onChange={(e) => setCustomerAddress(e.target.value)}
+                    placeholder="Full Address (House, Road, Area)"
+                    className="mt-3 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-emerald-500"
+                  />
                 </div>
 
-                {/* Right Column: Package Options (Screenshot 2) & Caregiver Choice */}
-                <div className="lg:col-span-7">
-                  {/* Options Available Grid */}
-                  <div className="mb-6 rounded-2xl border bg-white p-6 shadow-sm">
-                    <div className="mb-4 flex items-baseline gap-2">
-                      <h4 className="mb-0 text-xl font-bold text-slate-900">
-                        {selectedPackage?.name || 'Caregiver Package'}
-                      </h4>
-                      <span className="text-sm font-semibold text-slate-500">
-                        ( {selectedPackage?.options?.length || 2} Options available)
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      {selectedPackage?.options?.map((opt: any, idx: number) => {
-                        const isOptionSelected = selectedOption?.name === opt.name;
-                        return (
-                          <div key={idx}>
-                            <div
-                              className={`relative h-full overflow-hidden rounded-2xl border transition-all ${
-                                isOptionSelected ? 'border-[#1e3a8a] shadow-md ring-1 ring-[#1e3a8a]' : 'border-slate-200'
-                              }`}
-                            >
-                              {/* Option Image with Add/Quantity Overlay */}
-                              <div className="relative h-[170px]">
-                                <img
-                                  src={selectedPackage?.image_url || selectedPackage?.image || 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80'}
-                                  alt={opt.name}
-                                  className="h-full w-full object-cover"
-                                />
-                                {/* Overlay Controls (Matching Screenshot 2 exact styling) */}
-                                <div className="absolute bottom-0 left-0 flex w-full items-center gap-2 p-2.5">
-                                  {isOptionSelected ? (
-                                    <>
-                                      <div
-                                        className="flex items-center gap-2 rounded-full border bg-white px-2.5 py-1 shadow-md"
-                                        style={{ fontSize: '0.85rem' }}
-                                      >
-                                        <button
-                                          type="button"
-                                          onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                                          className="p-0 text-slate-900 hover:underline"
-                                          aria-label="Remove one"
-                                        >
-                                          <i className="bi bi-trash3 text-xs"></i>
-                                        </button>
-                                        <span className="px-1 font-bold text-slate-900">{quantity}</span>
-                                        <button
-                                          type="button"
-                                          onClick={() => setQuantity(quantity + 1)}
-                                          className="p-0 text-slate-900 hover:underline"
-                                          aria-label="Add one"
-                                        >
-                                          <i className="bi bi-plus-lg text-xs"></i>
-                                        </button>
-                                      </div>
-                                      <button
-                                        type="button"
-                                        className="btn btn-sm rounded-full bg-[#db2777] px-3 py-1.5 font-bold text-white shadow-md text-[0.85rem]"
-                                      >
-                                        Added ✓
-                                      </button>
-                                    </>
-                                  ) : (
-                                    <button
-                                      type="button"
-                                      onClick={() => setSelectedOption(opt)}
-                                      className="btn btn-sm ml-auto rounded-full bg-[#db2777] px-3 py-1.5 font-bold text-white shadow-md text-[0.85rem]"
-                                    >
-                                      Add
-                                    </button>
-                                  )}
-                                </div>
-                              </div>
-
-                              {/* Option Details */}
-                              <div className="bg-white p-4">
-                                <h6 className="mb-1 text-[0.98rem] font-bold text-slate-900">
-                                  {opt.name}
-                                </h6>
-                                <div className="text-[1.15rem] font-bold text-emerald-600">
-                                  ৳ {Number(opt.price).toLocaleString()}
-                                </div>
-                              </div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+                  <h3 className="mb-3 text-sm font-extrabold text-slate-900">My Cart ({cart.length})</h3>
+                  <div className="space-y-3">
+                    {cart.map((item, idx) => (
+                      <div key={idx} className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 p-3">
+                        <div className="flex items-center gap-3">
+                          <img src={item.pkg.image} alt={item.pkg.title} className="h-14 w-14 rounded-lg object-cover" />
+                          <div>
+                            <div className="text-sm font-bold text-slate-900">{item.pkg.title}</div>
+                            <div className="text-xs font-bold text-emerald-700">৳{item.pkg.price.toLocaleString()}</div>
+                            <div className="mt-0.5 text-[11px] text-slate-500">
+                              <i className="bi bi-calendar3 mr-1" />
+                              {item.scheduleDate}, {item.scheduleTime}
                             </div>
                           </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Caregiver Assignment Selection (Direct vs Sohojogi Assigned) */}
-                  <div className="mb-6 rounded-2xl border bg-white p-6 shadow-sm">
-                    <h5 className="mb-4 text-xs font-bold uppercase tracking-[0.5px] text-slate-900">
-                      <i className="bi bi-person-check-fill mr-1.5 text-blue-600"></i>
-                      কেয়ারগিভার নির্ধারণের উপায় নির্বাচন করুন
-                    </h5>
-
-                    <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      {/* Option 1: Sohojogi Assigns */}
-                      <div>
-                        <div
-                          onClick={() => {
-                            setAssignmentMode('sohojogi_assigned');
-                            setSelectedCaregiverId(null);
-                          }}
-                          className={`h-full cursor-pointer rounded-xl border p-4 transition-all ${
-                            assignmentMode === 'sohojogi_assigned'
-                              ? 'border-[#1e3a8a] bg-blue-50 shadow-md ring-1 ring-[#1e3a8a]'
-                              : 'bg-slate-100'
-                          }`}
-                        >
-                          <div className="mb-2 flex items-center justify-between">
-                            <span className="inline-flex items-center rounded-full bg-blue-600 px-2 py-0.5 text-[0.72rem] font-semibold text-white">
-                              প্রস্তাবিত (Recommended)
-                            </span>
-                            <input
-                              type="radio"
-                              name="assignMode"
-                              checked={assignmentMode === 'sohojogi_assigned'}
-                              onChange={() => {}}
-                              className="h-4 w-4 accent-[#1e3a8a]"
-                            />
-                          </div>
-                          <h6 className="mb-1 text-[0.95rem] font-bold text-slate-900">
-                            সহযোগীর যাচাইকৃত প্রতিনিধি
-                          </h6>
-                          <p className="mb-0 text-[0.78rem] text-slate-500">
-                            আপনার রোগীর শারীরিক অবস্থা ও সময়সূচী অনুযায়ী সহযোগী টিম সবচেয়ে উপযুক্ত ও প্রশিক্ষিত কেয়ারগিভার পাঠাবে।
-                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-2 py-1 text-xs font-bold">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCart((prev) =>
+                                prev.map((c, i) => (i === idx ? { ...c, quantity: Math.max(1, c.quantity - 1) } : c))
+                              )
+                            }
+                          >
+                            -
+                          </button>
+                          <span>{item.quantity}</span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCart((prev) =>
+                                prev.map((c, i) => (i === idx ? { ...c, quantity: c.quantity + 1 } : c))
+                              )
+                            }
+                          >
+                            +
+                          </button>
                         </div>
                       </div>
-
-                      {/* Option 2: Direct Choice */}
-                      <div>
-                        <div
-                          onClick={() => setAssignmentMode('direct')}
-                          className={`h-full cursor-pointer rounded-xl border p-4 transition-all ${
-                            assignmentMode === 'direct'
-                              ? 'border-[#1e3a8a] bg-blue-50 shadow-md ring-1 ring-[#1e3a8a]'
-                              : 'bg-slate-100'
-                          }`}
-                        >
-                          <div className="mb-2 flex items-center justify-between">
-                            <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[0.72rem] font-semibold text-emerald-600">
-                              কাস্টম চয়েস
-                            </span>
-                            <input
-                              type="radio"
-                              name="assignMode"
-                              checked={assignmentMode === 'direct'}
-                              onChange={() => {}}
-                              className="h-4 w-4 accent-[#1e3a8a]"
-                            />
-                          </div>
-                          <h6 className="mb-1 text-[0.95rem] font-bold text-slate-900">
-                            সরাসরি পছন্দের কেয়ারগিভার নির্বাচন
-                          </h6>
-                          <p className="mb-0 text-[0.78rem] text-slate-500">
-                            নিচের তালিকা থেকে আপনার পছন্দ অনুযায়ী সরাসরি যে কোনো নার্স বা কেয়ারগিভার নির্বাচন করুন।
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Matched Caregivers list (shown if Direct Choice is active) */}
-                    {assignmentMode === 'direct' && (
-                      <div className="border-t pt-4">
-                        <div className="mb-2.5 flex items-center justify-between">
-                          <span className="text-sm font-bold text-slate-900">
-                            নির্বাচিত শিফটে ({shiftPreference}) উপলব্ধ কেয়ারগিভারবৃন্দ:
-                          </span>
-                          <span className="badge badge-green rounded-full">
-                            {matchedCaregivers.length} জন ম্যাচ করেছে
-                          </span>
-                        </div>
-
-                        <div className="flex max-h-[260px] flex-col gap-2 overflow-y-auto">
-                          {matchedCaregivers.map((cg) => {
-                            const isChosen = selectedCaregiverId === cg.id;
-                            return (
-                              <div
-                                key={cg.id}
-                                onClick={() => setSelectedCaregiverId(cg.id)}
-                                className={`flex cursor-pointer items-center justify-between rounded-xl border p-2.5 transition-all ${
-                                  isChosen ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white'
-                                }`}
-                              >
-                                <div className="flex items-center gap-2.5">
-                                  <img
-                                    src={cg.image_url || '/assets/images/doctor-default.png'}
-                                    alt={cg.name}
-                                    className="h-[42px] w-[42px] rounded-full border object-cover"
-                                  />
-                                  <div>
-                                    <h6 className="mb-0 text-sm font-bold text-slate-900">{cg.name}</h6>
-                                    <div className="text-xs text-slate-500">
-                                      {cg.designation || 'Registered Nurse'} • {cg.district?.name ?? 'Rangpur'}
-                                    </div>
-                                    <div className="text-[0.72rem] font-semibold text-emerald-600">
-                                      <i className="bi bi-clock-check mr-1"></i>
-                                      সময়: {cg.work_start_time || '08:00'} - {cg.work_end_time || '20:00'}
-                                    </div>
-                                  </div>
-                                </div>
-                                <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${isChosen ? 'bg-emerald-600 text-white' : 'border bg-slate-100 text-slate-500'}`}>
-                                  {isChosen ? 'Selected ✓' : 'Select'}
-                                </span>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Customer Information & Service Request Form */}
-                  <div className="rounded-2xl border bg-white p-6 shadow-sm">
-                    <h5 className="mb-4 text-xs font-bold uppercase tracking-[0.5px] text-slate-900">
-                      <i className="bi bi-file-earmark-person-fill mr-1.5 text-blue-600"></i>
-                      রোগী ও বুকিং সংক্রান্ত তথ্য
-                    </h5>
-
-                    {bookingError && (
-                      <div className="alert-danger mb-4 rounded-xl px-3 py-2 text-sm">
-                        <i className="bi bi-exclamation-triangle mr-1"></i> {bookingError}
-                      </div>
-                    )}
-
-                    <form onSubmit={handlePackageBookingSubmit}>
-                      <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div>
-                          <label className="mb-1 block text-xs font-semibold text-slate-500">আপনার নাম *</label>
-                          <input
-                            type="text"
-                            className="input-tl py-2"
-                            placeholder="John Doe"
-                            value={clientName}
-                            onChange={(e) => setClientName(e.target.value)}
-                            required
-                          />
-                        </div>
-                        <div>
-                          <label className="mb-1 block text-xs font-semibold text-slate-500">মোবাইল নম্বর *</label>
-                          <input
-                            type="tel"
-                            className="input-tl py-2"
-                            placeholder="01XXXXXXXXX"
-                            value={clientPhone}
-                            onChange={(e) => setClientPhone(e.target.value)}
-                            required
-                          />
-                        </div>
-                        <div className="sm:col-span-2">
-                          <label className="mb-1 block text-xs font-semibold text-slate-500">সার্ভিস গ্রহণের ঠিকানা / বাসা নম্বর *</label>
-                          <input
-                            type="text"
-                            className="input-tl py-2"
-                            placeholder="House, Road, Area, City"
-                            value={clientAddress}
-                            onChange={(e) => setClientAddress(e.target.value)}
-                            required
-                          />
-                        </div>
-                        <div className="sm:col-span-2">
-                          <label className="mb-1 block text-xs font-semibold text-slate-500">রোগীর শারীরিক অবস্থা ও প্রয়োজনীয় নির্দেশনা</label>
-                          <textarea
-                            rows={3}
-                            className="input-tl py-2"
-                            placeholder="রোগীর বয়স, রোগ বা অপারেশনের বিবরণ এবং বিশেষ কোনো সেবার প্রয়োজনীয়তা থাকলে লিখুন..."
-                            value={patientDetails}
-                            onChange={(e) => setPatientDetails(e.target.value)}
-                          ></textarea>
-                        </div>
-                      </div>
-
-                      {/* Package Total Summary */}
-                      <div className="mb-6 flex items-center justify-between rounded-xl border bg-slate-100 p-4">
-                        <div>
-                          <div className="text-sm text-slate-500">নির্বাচিত প্যাকেজ:</div>
-                          <strong className="text-slate-900">{selectedOption?.name || selectedPackage?.name}</strong>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-sm text-slate-500">মোট ফি:</div>
-                          <div className="text-xl font-bold text-emerald-600">
-                            ৳ {Number((selectedOption?.price || selectedPackage?.starts_from_price || 0) * quantity).toLocaleString()}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Solid Orange Submit Button (Matching Reference Screenshots) */}
-                      <button
-                        type="submit"
-                        disabled={submittingBooking}
-                        className="btn-accent w-full rounded-xl py-3 text-[1.05rem] font-bold"
-                      >
-                        {submittingBooking ? (
-                          <span className="inline-flex items-center gap-2">
-                            <span className="spinner h-4 w-4" role="status"></span>
-                            বুকিং নিশ্চিত করা হচ্ছে...
-                          </span>
-                        ) : (
-                          'Submit Service Request'
-                        )}
-                      </button>
-                    </form>
+                    ))}
                   </div>
                 </div>
               </div>
-            )}
-          </div>
-        )}
 
-        {/* TAB 2: ALL CAREGIVERS DIRECTORY */}
-        {activeTab === 'directory' && (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-            {/* Left: Filters Sidebar */}
-            <div className="md:col-span-4 lg:col-span-3">
-              <div className="sticky top-[90px] rounded-2xl border bg-white p-6 shadow-sm">
-                <div className="mb-4 flex items-center justify-between">
-                  <h5 className="mb-0 text-[1.1rem] font-bold text-slate-900">
-                    Filters
-                  </h5>
-                  <button
-                    type="button"
-                    onClick={handleClearFilters}
-                    className="p-0 text-sm font-semibold text-blue-600 hover:underline"
-                  >
-                    Clear All
-                  </button>
+              <div className="space-y-4 lg:col-span-5">
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+                  <h3 className="mb-3 text-sm font-extrabold text-slate-900">Payment summary</h3>
+                  <div className="space-y-2 border-b border-slate-100 pb-3 text-xs">
+                    {cart
+                      .filter((i) => i.selected)
+                      .map((item, idx) => (
+                        <div key={idx} className="flex justify-between text-slate-700">
+                          <span>
+                            {item.pkg.title} x {item.quantity}
+                          </span>
+                          <span className="font-bold">৳{(item.pkg.price * item.quantity).toLocaleString()}</span>
+                        </div>
+                      ))}
+                  </div>
+                  <div className="mt-3 space-y-1.5 text-xs">
+                    <div className="flex justify-between text-slate-600">
+                      <span>Subtotal</span>
+                      <span>৳{totalSelectedAmount.toLocaleString()}</span>
+                    </div>
+                    <div className="flex justify-between text-slate-600">
+                      <span>Delivery Charge</span>
+                      <span>৳0</span>
+                    </div>
+                    <div className="flex justify-between border-t border-slate-100 pt-2 text-sm font-extrabold text-slate-900">
+                      <span>Amount to be paid</span>
+                      <span>৳{totalSelectedAmount.toLocaleString()}</span>
+                    </div>
+                  </div>
                 </div>
 
-                <form onSubmit={handleApplyFilters}>
-                  {/* District Filter */}
-                  <div className="mb-4">
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-500">District</label>
-                    <SearchableSelect
-                      options={districts.map((d: any) => ({
-                        value: d.id,
-                        label: d.bn_name ? `${d.bn_name} (${d.name})` : d.name,
-                      }))}
-                      value={districtId}
-                      onChange={handleDistrictChange}
-                      placeholder="All Districts"
-                      searchPlaceholder="Search district..."
-                    />
-                  </div>
-
-                  {/* Upazila Filter */}
-                  <div className="mb-6">
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-500">Upazila</label>
-                    <SearchableSelect
-                      options={upazilas.map((u: any) => ({
-                        value: u.id,
-                        label: u.bn_name ? `${u.bn_name} (${u.name})` : u.name,
-                      }))}
-                      value={upazilaId}
-                      onChange={(val) => setUpazilaId(val)}
-                      disabled={!districtId}
-                      placeholder="All Upazilas"
-                      searchPlaceholder="Search upazila..."
-                    />
-                  </div>
-
-                  {/* Apply Filters Button */}
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+                  <label className="mb-1.5 block text-xs font-extrabold text-slate-900">Add notes</label>
+                  <textarea
+                    rows={3}
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="Write comment here..."
+                    className="w-full rounded-xl border border-slate-200 p-2.5 text-xs outline-none focus:border-emerald-500"
+                  />
+                  {orderError && <p className="mt-2 text-xs font-semibold text-red-600">{orderError}</p>}
                   <button
                     type="submit"
-                    className="btn-accent w-full rounded-xl py-2.5 font-bold"
+                    disabled={submitting}
+                    className="mt-3 w-full rounded-xl bg-[#D81B60] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#B81450] disabled:opacity-60"
                   >
-                    Apply Filters
+                    {submitting ? 'Processing...' : 'Proceed to pay'}
                   </button>
-                </form>
+                </div>
+              </div>
+            </form>
+          )}
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-50 py-6 sm:py-8">
+      <div className="page-container">
+        {/* Top Header */}
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Caregiver</h1>
+            <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+              <i className="bi bi-star-fill text-amber-400" />
+              <span className="font-bold text-slate-900">4.52</span>
+              <span>out of 5 (2273 reviews)</span>
+            </div>
+          </div>
+          {cart.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setCartDrawerOpen(true)}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#D81B60] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#B81450]"
+            >
+              <i className="bi bi-cart3" />
+              My Cart ({cart.reduce((s, i) => s + i.quantity, 0)})
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Left Sidebar: Select a service & Packages */}
+          <div className="space-y-4 lg:col-span-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+              <h2 className="mb-3 text-base font-extrabold text-slate-900">Select a service</h2>
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('weekly')}
+                  className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+                    selectedCategory === 'weekly'
+                      ? 'border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-500'
+                      : 'border-slate-200 bg-white hover:bg-slate-50'
+                  }`}
+                >
+                  <img src="/assets/images/doctor-1.jpg" alt="Weekly" className="h-12 w-12 rounded-lg object-cover" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-bold text-slate-900">Weekly Caregiver Package</div>
+                    <div className="text-xs text-slate-500">Starts from <span className="font-bold text-emerald-700">৳8,778</span></div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('monthly')}
+                  className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+                    selectedCategory === 'monthly'
+                      ? 'border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-500'
+                      : 'border-slate-200 bg-white hover:bg-slate-50'
+                  }`}
+                >
+                  <img src="/assets/images/doctor-3.jpg" alt="Monthly" className="h-12 w-12 rounded-lg object-cover" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-bold text-slate-900">Monthly Caregiver Package</div>
+                    <div className="text-xs text-slate-500">Starts from <span className="font-bold text-emerald-700">৳31,350</span></div>
+                  </div>
+                </button>
               </div>
             </div>
 
-            {/* Right: Caregivers Grid */}
-            <div className="md:col-span-8 lg:col-span-9">
-              {loadingCaregivers ? (
-                <div className="[&>div]:grid [&>div]:grid-cols-1 [&>div]:gap-6 [&>div]:md:grid-cols-2 [&>div]:lg:grid-cols-3">
-                  <CardGridSkeleton count={6} columns="" />
-                </div>
-              ) : caregivers.length > 0 ? (
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {caregivers.map((nurse: any) => (
-                    <div key={nurse.id}>
-                      <div className="card-tl hover-elevate flex h-full flex-col rounded-2xl p-6 text-center">
-                        {/* Avatar with soft halo */}
-                        <div className="mb-4 flex justify-center">
-                          <div
-                            className="h-[92px] w-[92px] rounded-full p-[3px]"
-                            style={{ background: 'linear-gradient(135deg, #fed7aa 0%, #fee2e2 100%)' }}
-                          >
-                            <img
-                              src={nurse.image_url || '/assets/images/doctor-default.png'}
-                              alt={nurse.name}
-                              className="h-full w-full rounded-full bg-white object-cover"
-                            />
+            {/* Package Cards */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="text-sm font-extrabold text-slate-900">
+                  {selectedCategory === 'weekly' ? 'Weekly Caregiver Package' : 'Monthly Caregiver Package'}
+                </h3>
+                <span className="text-xs text-slate-500">({visiblePackages.length} Options)</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {visiblePackages.map((pkg) => {
+                  const qty = quantities[pkg.id] || 1;
+                  return (
+                    <div key={pkg.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white p-2">
+                      <div className="relative mb-2 h-28 overflow-hidden rounded-lg">
+                        <img src={pkg.image} alt={pkg.title} className="h-full w-full object-cover" />
+                        <div className="absolute right-1.5 bottom-1.5 left-1.5 flex items-center justify-between gap-1">
+                          <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-bold text-slate-800 shadow-xs">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setQuantities((prev) => ({ ...prev, [pkg.id]: Math.max(1, (prev[pkg.id] || 1) - 1) }))
+                              }
+                            >
+                              -
+                            </button>
+                            <span>{qty}</span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setQuantities((prev) => ({ ...prev, [pkg.id]: (prev[pkg.id] || 1) + 1 }))
+                              }
+                            >
+                              +
+                            </button>
                           </div>
-                        </div>
-
-                        {/* Name & Role */}
-                        <h5 className="mb-1 truncate text-lg font-bold text-slate-900" title={nurse.name}>
-                          {nurse.name}
-                        </h5>
-                        <div className="mb-2 truncate text-sm font-semibold text-blue-600">
-                          {nurse.designation || nurse.qualification || 'Registered Nurse'}
-                        </div>
-
-                        {/* Location */}
-                        <div className="mb-4 flex items-center justify-center gap-1 text-sm text-slate-500">
-                          <i className="bi bi-geo-alt-fill text-red-600 text-[0.85rem]"></i>
-                          <span className="truncate">
-                            {nurse.upazila?.name ? `${nurse.upazila.name}, ` : ''}
-                            {nurse.district?.name || 'Rangpur'}
-                          </span>
-                        </div>
-
-                        {/* Shifts / Hours info badge */}
-                        {nurse.work_start_time && (
-                          <div className="mb-4 rounded-lg bg-slate-100 px-2 py-1 text-sm text-slate-500">
-                            <i className="bi bi-clock mr-1 text-emerald-600"></i>
-                            {nurse.work_start_time} - {nurse.work_end_time || '20:00'}
-                          </div>
-                        )}
-
-                        {/* Divider */}
-                        <div className="mt-auto flex items-center justify-between border-t pt-4">
-                          <Link
-                            href={`/eshastho/caregivers/${nurse.id}`}
-                            className="btn btn-outline btn-sm rounded-full px-3 py-1 font-medium text-[0.825rem]"
+                          <button
+                            type="button"
+                            onClick={() => handleOpenSchedule(pkg)}
+                            className="rounded-full bg-[#D81B60] px-3 py-1 text-[11px] font-bold text-white shadow-xs hover:bg-[#B81450]"
                           >
-                            View Profile
-                          </Link>
-                          <span className="text-[0.825rem] font-semibold text-slate-500">
-                            {nurse.rate_type || 'Negotiable'}
-                          </span>
+                            Add
+                          </button>
                         </div>
                       </div>
+                      <div className="text-xs font-bold text-slate-900">{pkg.title}</div>
+                      <div className="text-xs font-extrabold text-emerald-700">৳ {pkg.price.toLocaleString()}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Content: Banner + Tabs + Details */}
+          <div className="space-y-4 lg:col-span-8">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+              <img
+                src="/assets/images/doctor-2.jpg"
+                alt="Caregiver Service"
+                className="h-48 w-full object-cover sm:h-56"
+              />
+              <div className="flex flex-wrap gap-2 border-t border-slate-100 p-3">
+                {[
+                  { id: 'overview', label: 'Overview' },
+                  { id: 'faq', label: 'FAQ' },
+                  { id: 'how', label: 'How to Order' },
+                  { id: 'reviews', label: 'Reviews' },
+                  { id: 'details', label: 'Details' },
+                ].map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setActiveTab(t.id as any)}
+                    className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                      activeTab === t.id
+                        ? 'bg-emerald-700 text-white'
+                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {activeTab === 'overview' && (
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <h3 className="mb-2 text-lg font-extrabold text-slate-900">
+                  Our dedicated caregivers deliver compassionate and professional support to help you or your loved ones maintain independence and comfort at home.
+                </h3>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  <li>Monitoring and recording patient&apos;s vital signs.</li>
+                  <li>Basic patient hygiene including diaper care &amp; cleaning.</li>
+                  <li>Ensuring timely medicine intake &amp; feeding support.</li>
+                  <li>Patient mobilization and position changing to prevent bedsores.</li>
+                  <li>Emergency situation identification and management.</li>
+                </ul>
+              </div>
+            )}
+
+            {activeTab === 'faq' && (
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <h3 className="mb-3 text-lg font-extrabold text-slate-900">FAQ</h3>
+                <div className="space-y-2">
+                  {FAQS.map((item, idx) => (
+                    <div key={idx} className="rounded-xl border border-slate-100 p-3">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                        className="flex w-full items-center justify-between text-left text-xs font-bold text-slate-900 sm:text-sm"
+                      >
+                        <span>{item.q}</span>
+                        <i className={`bi ${openFaq === idx ? 'bi-chevron-up' : 'bi-chevron-down'}`} />
+                      </button>
+                      {openFaq === idx && <p className="mt-2 text-xs text-slate-600">{item.a}</p>}
                     </div>
                   ))}
                 </div>
-              ) : (
-                <div className="rounded-2xl border bg-white p-12 text-center shadow-sm">
-                  <i className="bi bi-person-x mb-4 block text-[2.5rem] text-slate-500"></i>
-                  <h5 className="mb-1 text-lg font-bold text-slate-900">কোনো কেয়ারগিভার বা নার্স পাওয়া যায়নি</h5>
-                  <p className="mb-4 text-sm text-slate-500">আপনার নির্বাচিত জেলা বা উপজেলায় এই মুহূর্তে কোনো পেশাদার নথিভুক্ত নেই।</p>
-                  <button
-                    type="button"
-                    onClick={handleClearFilters}
-                    className="btn-primary btn-sm rounded-full px-3 py-1.5 font-semibold"
-                  >
-                    সব ফিল্টার রিসেট করুন
-                  </button>
-                </div>
-              )}
+              </div>
+            )}
+
+            {activeTab === 'how' && (
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <h3 className="mb-3 text-lg font-extrabold text-slate-900">How to order</h3>
+                <ol className="list-decimal space-y-2 pl-5 text-xs text-slate-700 sm:text-sm">
+                  <li><strong>Select service:</strong> Choose Weekly or Monthly Caregiver package and click Add.</li>
+                  <li><strong>Book your schedule:</strong> Pick your preferred date and time slot.</li>
+                  <li><strong>Place order:</strong> Confirm from My Cart and proceed to checkout.</li>
+                </ol>
+              </div>
+            )}
+
+            {activeTab === 'reviews' && (
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <h3 className="mb-2 text-lg font-extrabold text-slate-900">Reviews (4.52 / 5)</h3>
+                <p className="text-xs text-slate-600">Very good service. Caregiver was punctual and polite.</p>
+              </div>
+            )}
+
+            {activeTab === 'details' && (
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <h3 className="mb-2 text-lg font-extrabold text-slate-900">Package Details</h3>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  12 Hours &amp; 24 Hours Weekly/Monthly caregiver packages include verified professionals with NID &amp; police clearance.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Toast */}
+      {toastMsg && (
+        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <i className="bi bi-check2" />
+          </span>
+          <span className="text-xs font-bold text-slate-800">{toastMsg}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setToastMsg(null);
+              setCartDrawerOpen(true);
+            }}
+            className="text-xs font-extrabold text-[#D81B60] hover:underline"
+          >
+            Go to cart &gt;
+          </button>
+        </div>
+      )}
+
+      {/* Select Schedule Modal */}
+      {scheduleModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl">
+            <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-base font-extrabold text-slate-900">Select Schedule</h3>
+              <button type="button" onClick={() => setScheduleModalOpen(false)} className="text-slate-400 hover:text-slate-700">
+                <i className="bi bi-x-lg" />
+              </button>
+            </div>
+            <p className="mb-3 text-center text-sm font-bold text-slate-800">When would you like Sohojogi to serve you?</p>
+            <div className="mb-4 flex gap-2 overflow-x-auto pb-2">
+              {upcomingDates.map((d) => (
+                <button
+                  key={d.iso}
+                  type="button"
+                  onClick={() => setSelectedDateIso(d.iso)}
+                  className={`flex min-w-[58px] flex-col items-center rounded-xl border px-3 py-2 text-center transition ${
+                    selectedDateIso === d.iso
+                      ? 'border-[#D81B60] bg-pink-50 text-[#D81B60]'
+                      : 'border-slate-200 bg-white text-slate-700'
+                  }`}
+                >
+                  <span className="text-base font-extrabold">{d.dayNum}</span>
+                  <span className="text-[10px] font-bold">{d.dayName}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mb-2 text-center text-xs text-slate-500">Select your preferred time</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {TIME_SLOTS.map((slot) => (
+                <button
+                  key={slot}
+                  type="button"
+                  onClick={() => setSelectedTimeSlot(slot)}
+                  className={`rounded-lg border py-2 text-xs font-bold transition ${
+                    selectedTimeSlot === slot
+                      ? 'border-[#D81B60] bg-pink-50 text-[#D81B60]'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-pink-300'
+                  }`}
+                >
+                  {slot}
+                </button>
+              ))}
+            </div>
+            <div className="mt-5 text-center">
+              <button
+                type="button"
+                onClick={handleConfirmScheduleStep1}
+                className="rounded-xl bg-[#D81B60] px-8 py-2.5 text-sm font-bold text-white hover:bg-[#B81450]"
+              >
+                Confirm Schedule
+              </button>
             </div>
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+      )}
+
+      {/* Confirm Schedule Modal */}
+      {confirmScheduleOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-50 text-[#D81B60]">
+                <i className="bi bi-calendar-check text-lg" />
+              </span>
+              <button type="button" onClick={() => setConfirmScheduleOpen(false)} className="text-slate-400 hover:text-slate-700">
+                <i className="bi bi-x-lg" />
+              </button>
+            </div>
+            <h3 className="text-base font-extrabold text-slate-900">
+              {selectedDateObj?.fullLabel}, {selectedTimeSlot}
+            </h3>
+            <p className="mt-1 text-xs text-slate-600">Are you sure about this schedule order for receiving service?</p>
+            <div className="mt-5 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmScheduleOpen(false);
+                  setScheduleModalOpen(true);
+                }}
+                className="px-4 py-2 text-xs font-bold text-[#D81B60]"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                onClick={handleFinalAddToCart}
+                className="rounded-xl bg-[#D81B60] px-5 py-2 text-xs font-bold text-white hover:bg-[#B81450]"
+              >
+                Yes, Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Cart Slide-over Drawer */}
+      {cartDrawerOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/50">
+          <div className="flex h-full w-full max-w-md flex-col bg-white p-5 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-base font-extrabold text-slate-900">My Cart ({cart.length})</h3>
+              <button type="button" onClick={() => setCartDrawerOpen(false)} className="text-slate-500 hover:text-slate-800">
+                <i className="bi bi-x-lg" />
+              </button>
+            </div>
+            <div className="flex-1 space-y-3 overflow-y-auto">
+              {cart.map((item, idx) => (
+                <div key={idx} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3">
+                  <div className="flex items-center gap-3">
+                    <img src={item.pkg.image} alt={item.pkg.title} className="h-12 w-12 rounded-lg object-cover" />
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">{item.pkg.title}</div>
+                      <div className="text-xs font-bold text-emerald-700">৳{item.pkg.price.toLocaleString()}</div>
+                      <div className="text-[11px] text-slate-500">
+                        {item.scheduleDate}, {item.scheduleTime}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold">x{item.quantity}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 border-t border-slate-100 pt-3">
+              <div className="mb-3 flex justify-between text-sm font-extrabold text-slate-900">
+                <span>Total</span>
+                <span>৳{totalSelectedAmount.toLocaleString()}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setCartDrawerOpen(false);
+                  setCheckoutMode(true);
+                }}
+                className="w-full rounded-xl bg-[#D81B60] py-3 text-sm font-bold text-white hover:bg-[#B81450]"
+              >
+                Checkout
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
   );
 }
