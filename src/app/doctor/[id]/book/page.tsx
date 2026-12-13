@@ -24,7 +24,7 @@ export default function DoctorBookAppointmentPage() {
   const [patientName, setPatientName] = useState('');
   const [patientPhone, setPatientPhone] = useState('');
   const [patientAge, setPatientAge] = useState('');
-  const [patientGender, setPatientGender] = useState('Male');
+  const [patientGender, setPatientGender] = useState('male');
   const [patientType, setPatientType] = useState('new');
   const [notes, setNotes] = useState('');
   const [bookingLoading, setBookingLoading] = useState(false);
@@ -373,9 +373,9 @@ export default function DoctorBookAppointmentPage() {
                     onChange={(e) => setPatientGender(e.target.value)}
                     className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-500"
                   >
-                    <option value="Male">পুরুষ (Male)</option>
-                    <option value="Female">মহিলা (Female)</option>
-                    <option value="Other">অন্যান্য</option>
+                    <option value="male">পুরুষ (Male)</option>
+                    <option value="female">মহিলা (Female)</option>
+                    <option value="other">অন্যান্য</option>
                   </select>
                 </div>
               </div>
