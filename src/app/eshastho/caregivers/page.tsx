@@ -410,38 +410,80 @@ export default function CaregiversPage() {
           <div className="space-y-4 lg:col-span-4">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
               <h2 className="mb-3 text-base font-extrabold text-slate-900">Select a service</h2>
-              <div className="space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => setSelectedCategory('weekly')}
-                  className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+              <div className="space-y-3">
+                <div
+                  className={`overflow-hidden rounded-2xl border transition-all ${
                     selectedCategory === 'weekly'
-                      ? 'border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-500'
-                      : 'border-slate-200 bg-white hover:bg-slate-50'
+                      ? 'border-emerald-600 bg-emerald-50/40 ring-1 ring-emerald-500 shadow-xs'
+                      : 'border-slate-200 bg-white hover:border-slate-300'
                   }`}
                 >
-                  <img src="/assets/images/doctor-1.jpg" alt="Weekly" className="h-12 w-12 rounded-lg object-cover" />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-bold text-slate-900">Weekly Caregiver Package</div>
-                    <div className="text-xs text-slate-500">Starts from <span className="font-bold text-emerald-700">৳8,778</span></div>
-                  </div>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory('weekly')}
+                    className="flex w-full items-center gap-3 p-3.5 text-left"
+                  >
+                    <img src="/assets/images/doctor-1.jpg" alt="Weekly" className="h-12 w-12 rounded-xl object-cover shadow-2xs" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-extrabold text-slate-900">Weekly Caregiver Package</div>
+                      <div className="text-xs text-slate-500">Starts from <span className="font-bold text-emerald-700">৳8,778</span></div>
+                    </div>
+                    <span className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${selectedCategory === 'weekly' ? 'border-emerald-600' : 'border-slate-300'}`}>
+                      {selectedCategory === 'weekly' && <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory('weekly');
+                      handleOpenSchedule(PACKAGES[0]);
+                    }}
+                    className="flex w-full items-center justify-between border-t border-slate-200/80 bg-white/80 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-800"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <i className="bi bi-calendar3 text-emerald-600" />
+                      Tap to Schedule
+                    </span>
+                    <i className="bi bi-chevron-down text-[11px]" />
+                  </button>
+                </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSelectedCategory('monthly')}
-                  className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+                <div
+                  className={`overflow-hidden rounded-2xl border transition-all ${
                     selectedCategory === 'monthly'
-                      ? 'border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-500'
-                      : 'border-slate-200 bg-white hover:bg-slate-50'
+                      ? 'border-emerald-600 bg-emerald-50/40 ring-1 ring-emerald-500 shadow-xs'
+                      : 'border-slate-200 bg-white hover:border-slate-300'
                   }`}
                 >
-                  <img src="/assets/images/doctor-3.jpg" alt="Monthly" className="h-12 w-12 rounded-lg object-cover" />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-bold text-slate-900">Monthly Caregiver Package</div>
-                    <div className="text-xs text-slate-500">Starts from <span className="font-bold text-emerald-700">৳31,350</span></div>
-                  </div>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory('monthly')}
+                    className="flex w-full items-center gap-3 p-3.5 text-left"
+                  >
+                    <img src="/assets/images/doctor-3.jpg" alt="Monthly" className="h-12 w-12 rounded-xl object-cover shadow-2xs" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-extrabold text-slate-900">Monthly Caregiver Package</div>
+                      <div className="text-xs text-slate-500">Starts from <span className="font-bold text-emerald-700">৳31,350</span></div>
+                    </div>
+                    <span className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${selectedCategory === 'monthly' ? 'border-emerald-600' : 'border-slate-300'}`}>
+                      {selectedCategory === 'monthly' && <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory('monthly');
+                      handleOpenSchedule(PACKAGES[2]);
+                    }}
+                    className="flex w-full items-center justify-between border-t border-slate-200/80 bg-white/80 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-800"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <i className="bi bi-calendar3 text-emerald-600" />
+                      Tap to Schedule
+                    </span>
+                    <i className="bi bi-chevron-down text-[11px]" />
+                  </button>
+                </div>
               </div>
             </div>
 
