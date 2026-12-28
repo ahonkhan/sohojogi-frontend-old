@@ -201,6 +201,7 @@ const CUSTOM_SOFTWARES: SoftwareItem[] = [
 
 export default function SoftwareShowcaseSection() {
   const [activeTab, setActiveTab] = useState<'ready' | 'custom'>('ready');
+  const [softwarePage, setSoftwarePage] = useState(0);
   const [selectedSoftware, setSelectedSoftware] = useState<SoftwareItem | null>(null);
   const [orderModalOpen, setOrderModalOpen] = useState(false);
   const [demoModalOpen, setDemoModalOpen] = useState(false);
@@ -213,6 +214,9 @@ export default function SoftwareShowcaseSection() {
   const [submitted, setSubmitted] = useState(false);
 
   const currentList = activeTab === 'ready' ? READY_SOFTWARES : CUSTOM_SOFTWARES;
+  const pageSize = 4;
+  const totalPages = Math.ceil(currentList.length / pageSize);
+  const pagedList = currentList.slice(softwarePage * pageSize, softwarePage * pageSize + pageSize);
 
   const handleOpenOrder = (software: SoftwareItem) => {
     setSelectedSoftware(software);
@@ -321,7 +325,7 @@ export default function SoftwareShowcaseSection() {
 
         {/* 4 Cards Grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {currentList.map((item) => (
+          {pagedList.map((item) => (
             <div
               key={item.id}
               className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl"
