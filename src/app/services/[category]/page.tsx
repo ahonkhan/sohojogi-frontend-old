@@ -20,12 +20,12 @@ function CategoryServicesContent() {
     return (
       <main className="min-h-screen bg-slate-50 py-12">
         <div className="page-container max-w-2xl text-center">
-          <h1 className="text-2xl font-bold text-slate-900">ক্যাটাগরি পাওয়া যায়নি</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Category not found</h1>
           <Link
             href="/"
             className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
           >
-            হোমে ফিরে যান
+            Back to Home
           </Link>
         </div>
       </main>
@@ -40,14 +40,14 @@ function CategoryServicesContent() {
             <span className="h-7 w-1.5 rounded-full bg-emerald-600" />
             <div>
               <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">{category.category}</h1>
-              <p className="text-sm text-slate-600">এই ক্যাটাগরির সকল সার্ভিস সমূহ</p>
+              <p className="text-sm text-slate-600">All services in this category</p>
             </div>
           </div>
           <Link
             href="/"
             className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
           >
-            হোমে ফিরুন
+            Back to Home
           </Link>
         </div>
 

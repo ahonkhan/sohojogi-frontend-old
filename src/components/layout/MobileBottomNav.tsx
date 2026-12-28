@@ -53,47 +53,47 @@ export default function MobileBottomNav() {
   return (
     <>
       <nav
-        aria-label="মোবাইল নেভিগেশন"
+        aria-label="Mobile Navigation"
         className="fixed bottom-0 left-0 right-0 z-[500] border-t border-slate-200 bg-white/95 shadow-[0_-6px_20px_-10px_rgba(15,23,42,0.15)] backdrop-blur-lg lg:hidden"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         <div className="mx-auto flex h-16 max-w-md items-stretch">
           <Link href="/" className={tabCls(isHome)} onClick={() => window.scrollTo({ top: 0 })}>
             <span className="material-symbols-rounded" style={{ fontSize: 23, fontVariationSettings: '"FILL" 1' }}>home</span>
-            <span className="text-[10px] font-bold">হোম</span>
+            <span className="text-[10px] font-bold">Home</span>
           </Link>
 
           <Link href="/doctor" className={tabCls(isSearch)}>
             <span className="material-symbols-rounded" style={{ fontSize: 23 }}>search</span>
-            <span className="text-[10px] font-bold">সার্চ</span>
+            <span className="text-[10px] font-bold">Search</span>
           </Link>
 
           <button type="button" onClick={() => setSheetOpen(true)} className={tabCls(sheetOpen)}>
             <span className="material-symbols-rounded" style={{ fontSize: 23 }}>grid_view</span>
-            <span className="text-[10px] font-bold">সার্ভিস</span>
+            <span className="text-[10px] font-bold">Services</span>
           </button>
 
           {user ? (
             <Link href="/user-bookings" className={tabCls(isBookings)}>
               <span className="material-symbols-rounded" style={{ fontSize: 23 }}>confirmation_number</span>
-              <span className="text-[10px] font-bold">বুকিং</span>
+              <span className="text-[10px] font-bold">Bookings</span>
             </Link>
           ) : (
             <button type="button" onClick={handleBookings} className={tabCls(false)}>
               <span className="material-symbols-rounded" style={{ fontSize: 23 }}>confirmation_number</span>
-              <span className="text-[10px] font-bold">বুকিং</span>
+              <span className="text-[10px] font-bold">Bookings</span>
             </button>
           )}
 
           {user ? (
             <Link href={dashboardHref} className={tabCls(isProfile)}>
               <span className="material-symbols-rounded" style={{ fontSize: 23 }}>person</span>
-              <span className="text-[10px] font-bold">প্রোফাইল</span>
+              <span className="text-[10px] font-bold">Profile</span>
             </Link>
           ) : (
             <button type="button" onClick={handleProfile} className={tabCls(false)}>
               <span className="material-symbols-rounded" style={{ fontSize: 23 }}>person</span>
-              <span className="text-[10px] font-bold">প্রোফাইল</span>
+              <span className="text-[10px] font-bold">Profile</span>
             </button>
           )}
         </div>
@@ -104,9 +104,9 @@ export default function MobileBottomNav() {
         <div className="border-b border-slate-100 px-4 pb-3 pt-4">
           <h4 className="m-0 pr-10 text-base font-bold text-slate-800">
             <span className="material-symbols-rounded mr-1.5 align-[-3px] text-brand" style={{ fontSize: 20 }}>grid_view</span>
-            সব সার্ভিস
+            All Services
           </h4>
-          <p className="mb-0 mt-0.5 text-xs text-slate-500">সেবা বেছে নিন — সব কিছু এক প্ল্যাটফর্মে</p>
+          <p className="mb-0 mt-0.5 text-xs text-slate-500">Choose a service — all in one platform</p>
         </div>
         <ModalCloseButton onClose={() => { setSheetOpen(false); setOpenCat(null); }} />
 

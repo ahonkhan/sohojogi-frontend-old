@@ -57,11 +57,11 @@ export default function BloodDonorCard({ donor, index = 0 }: BloodDonorCardProps
           </h3>
           <p className="text-[11px] text-bodytext flex items-center gap-1 truncate">
             <i className="bi bi-check2 text-[#C81E32] shrink-0" />
-            <span className="truncate">স্বেচ্ছাসেবী রক্তদাতা</span>
+            <span className="truncate">Voluntary Blood Donor</span>
           </p>
           <p className={`text-[11px] font-semibold flex items-center gap-1 truncate ${isReady ? 'text-[#0F6B4A]' : 'text-bodytext'}`}>
             <i className={`bi ${isReady ? 'bi-patch-check-fill text-[#0F6B4A]' : 'bi-clock-history text-bodytext'} shrink-0`} />
-            <span className="truncate">{isReady ? 'রক্তদানে প্রস্তুত' : 'বিরতিতে আছেন'}</span>
+            <span className="truncate">{isReady ? 'Ready to Donate' : 'On Break'}</span>
           </p>
           <p className="text-[11px] text-bodytext flex items-center gap-1 truncate">
             <i className="bi bi-geo-alt-fill text-[#C81E32] shrink-0" />

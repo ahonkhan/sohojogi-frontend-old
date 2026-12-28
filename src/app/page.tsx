@@ -49,7 +49,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eShastho',
     title: 'eShastho',
-    bnSubtitle: 'স্বাস্থ্য সেবা',
+    bnSubtitle: 'Healthcare',
     mainIcon: 'ecg_heart',
     services: [
       { name: 'Doctor Appointment', icon: 'user-doctor', iconType: 'fa', url: '/doctor' },
@@ -68,7 +68,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eSheba',
     title: 'eSheba',
-    bnSubtitle: 'হোম সার্ভিস',
+    bnSubtitle: 'Home Services',
     mainIcon: 'home',
     services: [
       { name: 'Family Associate', icon: 'users', iconType: 'fa', url: '/esheba/family-associate' },
@@ -83,7 +83,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eProjukti',
     title: 'eProjukti',
-    bnSubtitle: 'টেক সেবা',
+    bnSubtitle: 'Tech Services',
     mainIcon: 'desktop_windows',
     services: [
       { name: 'Website Development', icon: 'code', iconType: 'fa', url: '/esheba/software-services?category=website-development' },
@@ -97,7 +97,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'eSurokkha',
     title: 'eSurokkha',
-    bnSubtitle: 'নিরাপত্তা সেবা',
+    bnSubtitle: 'Security Services',
     mainIcon: 'shield',
     services: [
       { name: 'CCTV Installation', icon: 'video', iconType: 'fa', url: '/eshurokkha/cctv' },
@@ -107,7 +107,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'Career',
     title: 'Career',
-    bnSubtitle: 'চাকরি ও ট্রেনিং',
+    bnSubtitle: 'Jobs & Training',
     mainIcon: 'business_center',
     services: [
       { name: 'Job Search', icon: 'briefcase', iconType: 'fa', url: '/career/jobs' },
@@ -118,7 +118,7 @@ const MAIN_CATEGORIES: MainCategory[] = [
   {
     id: 'Biyeshadi',
     title: 'Biyeshadi',
-    bnSubtitle: 'বিবাহ সেবা',
+    bnSubtitle: 'Matrimonial',
     mainIcon: 'favorite',
     services: [
       { name: 'Matrimonial Service', icon: 'heart', iconType: 'fa', url: '/biyeshadi/matchmaking' },
@@ -612,7 +612,7 @@ export default function HomePage() {
                   ✓
                 </span>
                 <span className="font-bold" style={{ color: '#14532D', fontSize: '0.82rem' }}>
-                  সব সেবা এক প্লাটফর্মে
+                  All Services on One Platform
                 </span>
               </div>
 
@@ -621,13 +621,13 @@ export default function HomePage() {
                 className="mb-2.5 font-extrabold tracking-tight text-slate-900"
                 style={{ fontSize: 'clamp(1.45rem, 2.45vw, 2.15rem)', lineHeight: 1.22 }}
               >
-                দেশের সেরা স্মার্ট <span style={{ color: '#16a34a' }}>প্ল্যাটফর্ম</span>
+                Bangladesh&apos;s Best Smart <span style={{ color: '#16a34a' }}>Platform</span>
               </h1>
 
               <p
                 className="mb-4 text-slate-600 text-sm sm:text-[0.95rem] leading-relaxed max-w-[580px]"
               >
-                ডাক্তার, ব্লাড ডোনার, অ্যাম্বুলেন্স, হোম প্যাথলজি, টিউটর সহ অজস্র সেবা একদম হাতের মুঠোয়।
+                Doctors, blood donors, ambulances, home pathology, tutors, and countless services right at your fingertips.
               </p>
 
               {/* Service Type Chips */}
@@ -674,16 +674,16 @@ export default function HomePage() {
                       className="w-full border-0 bg-transparent px-2.5 py-1.5 text-sm text-slate-900 outline-none placeholder:text-slate-400"
                       placeholder={
                         searchTab === 'doctor'
-                          ? 'ডাক্তারের নাম, স্পেশালিটি বা চেম্বার...'
+                          ? 'Doctor name, specialty or chamber...'
                           : searchTab === 'donor'
-                            ? 'রক্তের গ্রুপ (যেমন: O+, A+, B+) বা এলাকা...'
+                            ? 'Blood group (e.g. O+, A+, B+) or area...'
                             : searchTab === 'home-collection'
-                              ? 'প্যাথলজি টেস্টের নাম যেমন RBS, CBC, Lipid Profile...'
+                              ? 'Pathology test name like RBS, CBC, Lipid Profile...'
                               : searchTab === 'caregiver'
-                                ? 'কেয়ারগিভার বা নার্সিং সেবা খুঁজুন...'
+                                ? 'Search caregiver or nursing services...'
                                 : searchTab === 'tutor'
-                                  ? 'শ্রেণী, বিষয় বা এলাকা দিয়ে টিউটর খুঁজুন...'
-                                  : 'সার্চ করুন ডাক্তার, রক্তদাতা, কেয়ারগিভার...'
+                                  ? 'Search tutor by class, subject or area...'
+                                  : 'Search doctor, blood donor, caregiver...'
                       }
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
@@ -907,11 +907,11 @@ export default function HomePage() {
               <div className="mb-1 flex items-center justify-center gap-2">
                 <span className="badge border border-emerald-200 bg-emerald-50 !px-2.5 !py-1 text-[0.72rem] font-semibold text-emerald-700">
                   <i className="bi bi-calendar2-check mr-1" />
-                  লাইভ চেম্বার শিডিউল
+                  Live Chamber Schedule
                 </span>
               </div>
               <h2 className="mb-0 text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem]">
-                শীর্ষ বিশেষজ্ঞ ডাক্তারবৃন্দ
+                Top Specialist Doctors
               </h2>
             </div>
 
@@ -942,7 +942,7 @@ export default function HomePage() {
                 href="/doctor"
                 className="btn-sm inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-white px-3 py-2 font-bold text-emerald-700 shadow-sm transition hover:border-emerald-500 hover:bg-emerald-50"
               >
-                <span>সকল ডাক্তার ({featuredDoctors.length})</span>
+                <span>All Doctors ({featuredDoctors.length})</span>
                 <i className="bi bi-arrow-right" />
               </Link>
             </div>
@@ -1077,12 +1077,12 @@ export default function HomePage() {
                 </svg>
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-navy">
-                রক্ত দিন, <span className="text-[#C81E32]">জীবন বাঁচান</span>
+                Donate Blood, <span className="text-[#C81E32]">Save Lives</span>
               </h2>
             </div>
 
             <p className="text-base sm:text-lg text-bodytext mt-3">
-              আপনার এক ব্যাগ রক্ত হতে পারে কারও নতুন জীবনের আশা। কাছাকাছি রক্তদাতা সহজেই খুঁজে নিন।
+              Your one bag of blood can be someone&apos;s hope for a new life. Easily find nearby blood donors.
             </p>
           </div>
 
@@ -1098,7 +1098,7 @@ export default function HomePage() {
               }`}
             >
               <i className="bi bi-people-fill text-xs" />
-              <span>সবগুলো</span>
+              <span>All</span>
             </button>
             {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
               <button
@@ -1137,11 +1137,11 @@ export default function HomePage() {
                   <div className="col-span-full text-center py-8 px-4 rounded-2xl bg-[#F2F9F6] border border-[#DCEBE4]">
                     <p className="text-sm font-semibold text-navy">
                       {selectedBloodGroup === 'all'
-                        ? 'এই মুহূর্তে কোনো নিবন্ধিত রক্তদাতা পাওয়া যায়নি।'
-                        : `এই মুহূর্তে নির্বাচিত রক্তের গ্রুপের (${selectedBloodGroup}) কোনো রক্তদাতা পাওয়া যায়নি।`}
+                        ? 'No registered blood donors found at the moment.'
+                        : `No blood donors found for the selected blood group (${selectedBloodGroup}) at the moment.`}
                     </p>
                     <p className="text-xs text-bodytext mt-1">
-                      অন্য গ্রুপ নির্বাচন করুন অথবা জরুরি রক্তদাতা হিসেবে নিবন্ধন করুন।
+                      Please select another group or register as an emergency blood donor.
                     </p>
                   </div>
                 );
@@ -1160,14 +1160,14 @@ export default function HomePage() {
               className="btn bg-[#C81E32] hover:bg-[#A61829] text-white rounded-xl px-6 py-3 text-sm sm:text-base font-bold inline-flex items-center gap-2 shadow-sm transition-colors"
             >
               <i className="bi bi-droplet-fill" />
-              <span>রক্তদাতা হিসেবে নিবন্ধন করুন</span>
+              <span>Register as Blood Donor</span>
             </Link>
             <Link
               href={selectedBloodGroup === 'all' ? '/eshastho/blood-donors' : `/eshastho/blood-donors?blood_group=${encodeURIComponent(selectedBloodGroup)}`}
               className="btn border border-[#C81E32]/40 bg-white hover:bg-[#FDF2F3] text-[#C81E32] rounded-xl px-6 py-3 text-sm sm:text-base font-bold inline-flex items-center gap-2 transition-colors"
             >
               <i className="bi bi-search" />
-              <span>সকল রক্তদাতা খুঁজুন</span>
+              <span>Find All Donors</span>
             </Link>
           </div>
         </div>
@@ -1204,7 +1204,7 @@ export default function HomePage() {
         id="security-guards"
         icon="shield_person"
         title="Security Guard Service"
-        subtitle="সর্বোচ্চ নিরাপত্তা নিশ্চিত করুন"
+        subtitle="Ensure maximum security"
         seeAllUrl="/eshurokkha/guards"
         bg="white"
         fallbackIcon="shield_person"
@@ -1241,8 +1241,8 @@ export default function HomePage() {
       <ServiceStripSection
         id="event-boys"
         icon="celebration"
-        title="ইভেন্ট বয় সার্ভিস"
-        subtitle="বিয়েতাদর, ক্যাটারিং ও ইভেন্টের জন্য দক্ষ সহায়ক"
+        title="Event Boy Service"
+        subtitle="Skilled helpers for weddings, catering & events"
         seeAllUrl="/esheba/event-boy"
         bg="white"
         fallbackIcon="celebration"

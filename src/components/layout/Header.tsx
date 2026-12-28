@@ -63,7 +63,7 @@ export default function Header() {
 
   const isActive = (url: string) => pathname === mapUrl(url).split('?')[0];
 
-  const locationLabel = location ? `${location.upazila_name}, ${location.district_name}` : 'লাকেশন';
+  const locationLabel = location ? `${location.upazila_name}, ${location.district_name}` : 'Location';
 
   return (
     <>
@@ -104,7 +104,7 @@ export default function Header() {
                 }`}
               >
                 <span className="material-symbols-rounded" style={{ fontSize: 17 }}>grid_view</span>
-                সব সার্ভিস
+                All Services
               </button>
 
               {megaOpen && (
@@ -142,7 +142,7 @@ export default function Header() {
               <div className="flex items-center gap-2">
                 <Link href={dashboardHref} className="btn-primary !py-1.5 !text-xs whitespace-nowrap">
                   <span className="material-symbols-rounded" style={{ fontSize: 17 }}>dashboard</span>
-                  ড্যাশবোর্ড
+                  Dashboard
                 </Link>
                 <button
                   type="button"
@@ -150,7 +150,7 @@ export default function Header() {
                     await useAuthStore.getState().logout();
                     window.location.href = '/';
                   }}
-                  title="লগআউট"
+                  title="Logout"
                   className="btn-outline-danger !h-8 !w-8 !p-0 rounded-lg"
                 >
                   <span className="material-symbols-rounded" style={{ fontSize: 18 }}>logout</span>
@@ -160,11 +160,11 @@ export default function Header() {
               <div className="flex items-center gap-2">
                 <button type="button" onClick={() => openModal('login')} className="btn-outline !py-1.5 !text-xs whitespace-nowrap">
                   <span className="material-symbols-rounded" style={{ fontSize: 17 }}>person</span>
-                  লগইন
+                  Login
                 </button>
                 <button type="button" onClick={() => openModal('join')} className="btn-accent !py-1.5 !text-xs whitespace-nowrap">
                   <span className="material-symbols-rounded" style={{ fontSize: 17 }}>person_add</span>
-                  যুক্ত হোন
+                  Join Us
                 </button>
               </div>
             )}
@@ -180,7 +180,7 @@ export default function Header() {
               <span className="material-symbols-rounded shrink-0 text-slate-500" style={{ fontSize: 16 }}>location_on</span>
               <span className="truncate font-semibold">{locationLabel}</span>
             </button>
-            <button type="button" aria-label="মেনু" onClick={() => setDrawerOpen(true)} className="icon-btn">
+            <button type="button" aria-label="Menu" onClick={() => setDrawerOpen(true)} className="icon-btn">
               <span className="material-symbols-rounded" style={{ fontSize: 22 }}>menu</span>
             </button>
           </div>
@@ -194,7 +194,7 @@ export default function Header() {
           <aside className="animate-drawer absolute top-0 right-0 flex h-full w-[min(340px,88vw)] flex-col bg-white shadow-2xl" style={{ animationName: 'drawer-in-rtl' }}>
             <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
               <img src="/assets/images/logo.jpg" alt="Sohojogi" className="h-11 w-auto object-contain" />
-              <button type="button" aria-label="বন্ধ করুন" onClick={() => setDrawerOpen(false)} className="icon-btn">
+              <button type="button" aria-label="Close" onClick={() => setDrawerOpen(false)} className="icon-btn">
                 <span className="material-symbols-rounded" style={{ fontSize: 20 }}>close</span>
               </button>
             </div>
@@ -205,7 +205,7 @@ export default function Header() {
                 <div className="mb-4 flex gap-2">
                   <Link href={dashboardHref} className="btn-primary flex-1">
                     <span className="material-symbols-rounded" style={{ fontSize: 18 }}>dashboard</span>
-                    ড্যাশবোর্ড
+                    Dashboard
                   </Link>
                   <button
                     type="button"
@@ -226,7 +226,7 @@ export default function Header() {
                     className="btn-outline flex-1"
                   >
                     <span className="material-symbols-rounded" style={{ fontSize: 18 }}>person</span>
-                    লগইন
+                    Login
                   </button>
                   <button
                     type="button"
@@ -234,13 +234,13 @@ export default function Header() {
                     className="btn-accent flex-1"
                   >
                     <span className="material-symbols-rounded" style={{ fontSize: 18 }}>person_add</span>
-                    যুক্ত হোন
+                    Join Us
                   </button>
                 </div>
               )}
 
               {/* Services accordion */}
-              <p className="mb-2 text-xs font-bold tracking-wide text-slate-400 uppercase">সব সার্ভিস</p>
+              <p className="mb-2 text-xs font-bold tracking-wide text-slate-400 uppercase">All Services</p>
               <div className="space-y-2">
                 {categories.map((cat) => {
                   const isOpen = openCat === cat.category;

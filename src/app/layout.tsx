@@ -28,8 +28,7 @@ const galada = Galada({
 });
 
 export const metadata: Metadata = {
-  title:
-    "সহযোগী - দেশের সবচেয়ে বড় স্মার্ট সেবা প্লাটফর্ম | Sohojogi",
+  title: "Sohojogi - Bangladesh's Largest Smart Service Platform",
   description:
     "দেশের সবচেয়ে বড় স্মার্ট সেবা প্লাটফর্ম - ডাক্তার অ্যাপয়েন্টমেন্ট, লাইভ সিরিয়াল, ব্লাড ডোনার, কেয়ারগিভার, হোম প্যাথলজি ও নাগরিক সেবা।",
   icons: {
@@ -52,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bn" className={`${inter.variable} ${hind.variable} ${galada.variable}`}>
+    <html lang="en" className={`${inter.variable} ${hind.variable} ${galada.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -63,7 +62,7 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="সহযোগী" />
+        <meta name="apple-mobile-web-app-title" content="Sohojogi" />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"

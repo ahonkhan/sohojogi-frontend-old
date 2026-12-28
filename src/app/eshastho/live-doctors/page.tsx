@@ -97,10 +97,10 @@ export default function LiveDoctorsPage() {
               LIVE ACTIVE DOCTORS
             </div>
             <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              লাইভ ডাক্তার কনসালটেশন
+              Live Doctor Consultation
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              বর্তমানে যে সকল ডাক্তার অনলাইনে লাইভ অ্যাক্টিভ আছেন, শুধু তারাই এখানে প্রদর্শিত হচ্ছেন।
+              Only doctors who are currently live and active online are shown here.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export default function LiveDoctorsPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="ডাক্তার বা স্পেশালিটি খুঁজুন..."
+              placeholder="Search doctor or specialty..."
               className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-emerald-500 sm:w-64"
             />
             <Link
@@ -133,16 +133,16 @@ export default function LiveDoctorsPage() {
               <i className="fa-solid fa-video-slash" />
             </div>
             <h2 className="text-lg font-bold text-slate-900">
-              এই মুহূর্তে কোনো ডাক্তার লাইভ অ্যাক্টিভ নেই
+              No doctors are live active at the moment
             </h2>
             <p className="mt-1 text-sm text-slate-500">
-              কোনো ডাক্তার লাইভ হলেই স্বয়ংক্রিয়ভাবে এখানে দেখা যাবে।
+              When a doctor goes live, they will appear here automatically.
             </p>
             <Link
               href="/doctor"
               className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
             >
-              সকল ডাক্তার দেখুন
+              View All Doctors
             </Link>
           </div>
         ) : (

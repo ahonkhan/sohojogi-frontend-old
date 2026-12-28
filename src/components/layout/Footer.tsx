@@ -87,8 +87,8 @@ export default function Footer() {
             </div>
 
             <p className="mb-3 max-w-[360px] text-xs leading-relaxed text-emerald-100/85">
-              সহযোগী বাংলাদেশের একটি নির্ভরযোগ্য সমন্বিত ডিজিটাল সেবা প্ল্যাটফর্ম — বিশেষজ্ঞ স্বাস্থ্য সেবা,
-              প্যাথলজি হোম স্যাম্পল কালেকশন, হোম সার্ভিস ও নাগরিক সুবিধা পৌঁছে দিতে আমরা সদা নিবেদিত।
+              Sohojogi is a trusted integrated digital service platform in Bangladesh — dedicated to delivering
+              specialist healthcare, pathology home sample collection, home services, and civic amenities.
             </p>
 
             {/* Hotline */}
@@ -106,13 +106,13 @@ export default function Footer() {
                 <FiPhone className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-[10px] font-bold tracking-wide text-emerald-200 uppercase">জরুরী হটলাইন</div>
+                <div className="text-[10px] font-bold tracking-wide text-emerald-200 uppercase">Emergency Hotline</div>
                 <a href="tel:09666767655" className="block text-lg leading-tight font-extrabold tracking-wide text-yellow-300 no-underline">
                   09666 76 76 55
                 </a>
                 <div className="mt-0.5 text-[11px] text-emerald-100/70">
                   <FiClock className="mr-1 inline" />
-                  রবি – বৃহস্পতি &nbsp;•&nbsp; সকাল ৯টা – সন্ধ্যা ৬টা
+                  Sun – Thu &nbsp;•&nbsp; 9:00 AM – 6:00 PM
                 </div>
               </div>
             </div>
@@ -160,67 +160,67 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <h5 className="mb-3 flex items-center gap-2 text-[15px] font-bold text-white">
               <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
-              স্বাস্থ্য সেবা (eShastho)
+              Healthcare (eShastho)
             </h5>
             <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[13px]">
               <li>
                 <Link href="/doctor" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>ডাক্তার অ্যাপয়েন্টমেন্ট ও লাইভ সিরিয়াল</span>
+                  <span>Doctor Appointment &amp; Live Serial</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshastho/home-collection-tests" className={linkCls} style={{ color: '#fde047', fontWeight: 600 }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-yellow-300" />
-                  <span>হোম স্যাম্পল কালেকশন (প্যাথলজি)</span>
+                  <span>Home Sample Collection (Pathology)</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshastho/blood-donors" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>জরুরী রক্তদাতা (Blood Donors)</span>
+                  <span>Emergency Blood Donors</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshastho/blood-banks" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>ব্লাড ব্যাংক নেটওয়ার্ক</span>
+                  <span>Blood Bank Network</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshastho/caregivers" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>কেয়ারগিভার ও নার্সিং সেবা</span>
+                  <span>Caregiver &amp; Nursing Service</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshastho/home-care" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>হোম কেয়ার (ক্যানুলা, স্যালাইন, ড্রেসিং)</span>
+                  <span>Home Care (Cannula, Saline, Dressing)</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshastho/physiotherapy" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>ফিজিওথেরাপিস্ট সেবা</span>
+                  <span>Physiotherapist Service</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshastho/diagnostic-centers" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>ডায়াগনস্টিক সেন্টার সমূহ</span>
+                  <span>Diagnostic Centers</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshastho/hospitals" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>হাসপাতাল ও ক্লিনিক ডিরেক্টরি</span>
+                  <span>Hospital &amp; Clinic Directory</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshastho/health-card" className={linkCls} style={{ color: '#fde047', fontWeight: 700 }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-yellow-300" />
-                  <span>সহযোগী ভিআইপি হেলথ কার্ড (৩৫% ছাড়)</span>
+                  <span>Sohojogi VIP Health Card (35% Off)</span>
                 </Link>
               </li>
             </ul>
@@ -230,49 +230,49 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <h5 className="mb-3 flex items-center gap-2 text-[15px] font-bold text-white">
               <span className="inline-block h-2 w-2 rounded-full bg-sky-400" />
-              ই-সেবা ও সুরক্ষা
+              eSheba &amp; Security
             </h5>
             <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[13px]">
               <li>
                 <Link href="/esheba/tuitions" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>শিক্ষক ও টিউটর</span>
+                  <span>Teachers &amp; Tutors</span>
                 </Link>
               </li>
               <li>
                 <Link href="/esheba/car-rental" className={linkCls} style={{ color: '#fde047', fontWeight: 600 }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-yellow-300" />
-                  <span>কার রেন্টাল সার্ভিস</span>
+                  <span>Car Rental Service</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshurokkha/cctv" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>সিসিটিভি সিস্টেম বিল্ডার</span>
+                  <span>CCTV System Builder</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshurokkha/guards" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>সিকিউরিটি গার্ড সার্ভিস</span>
+                  <span>Security Guard Service</span>
                 </Link>
               </li>
               <li>
                 <Link href="/esheba/photographer" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>ফটোগ্রাফার ও ভিডিও</span>
+                  <span>Photographer &amp; Video</span>
                 </Link>
               </li>
               <li>
                 <Link href="/esheba/event-boy" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>ইভেন্ট বয় ও হেল্পার</span>
+                  <span>Event Boy &amp; Helper</span>
                 </Link>
               </li>
               <li>
                 <Link href="/esheba/to-let" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>টু-লেট (বাসা ও মেস)</span>
+                  <span>To-Let (House &amp; Mess)</span>
                 </Link>
               </li>
               <li>
