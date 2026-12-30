@@ -481,13 +481,13 @@ export default function PathologyHomeCollectionSection() {
                   <span className="material-symbols-rounded text-lg text-emerald-600">category</span>
                   Categories
                 </span>
-                <div className="flex w-full max-w-[260px] items-center rounded-lg border border-slate-200 bg-white">
-                  <span className="pl-2.5 pr-1 text-slate-400">
-                    <i className="bi bi-search text-xs"></i>
+                <div className="flex w-full max-w-[260px] items-center rounded-xl border-2 border-emerald-300 bg-white shadow-sm transition focus-within:border-brand focus-within:ring-2 focus-within:ring-emerald-100">
+                  <span className="pl-3 pr-1.5 text-emerald-600">
+                    <i className="bi bi-search text-sm"></i>
                   </span>
                   <input
                     type="text"
-                    className="w-full border-0 bg-transparent py-1.5 pr-2.5 text-[0.85rem] text-slate-900 outline-none placeholder:text-slate-400"
+                    className="w-full border-0 bg-transparent py-2 pr-3 text-[0.86rem] font-medium text-slate-900 outline-none placeholder:text-slate-500"
                     placeholder="Search categories..."
                     value={categorySearch}
                     onChange={(e) => setCategorySearch(e.target.value)}
@@ -560,14 +560,14 @@ export default function PathologyHomeCollectionSection() {
                 </div>
 
                 <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
-                  <div className="w-full flex-1 sm:w-[220px] sm:flex-none">
-                    <div className="flex items-center rounded-lg border border-slate-200 bg-white">
-                      <span className="pl-2.5 pr-1 text-slate-400">
-                        <i className="bi bi-search text-xs"></i>
+                  <div className="w-full flex-1 sm:w-[250px] sm:flex-none">
+                    <div className="flex items-center rounded-xl border-2 border-emerald-400 bg-emerald-50/40 shadow-sm transition focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-100">
+                      <span className="pl-3 pr-1.5 text-emerald-600">
+                        <i className="bi bi-search text-sm"></i>
                       </span>
                       <input
                         type="text"
-                        className="w-full border-0 bg-transparent py-1.5 pr-2.5 text-[0.85rem] text-slate-900 outline-none placeholder:text-slate-400"
+                        className="w-full border-0 bg-transparent py-2 pr-3 text-[0.86rem] font-medium text-slate-900 outline-none placeholder:text-slate-500"
                         placeholder="Search tests..."
                         value={testSearch}
                         onChange={(e) => {

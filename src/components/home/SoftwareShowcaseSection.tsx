@@ -139,32 +139,45 @@ interface SoftwareTheme {
   version: string;
 }
 
-const SOFTWARE_THEMES: Record<string, SoftwareTheme> = {
-  tallybook: { accentBg: '#facc15', accentText: '#111827', badgeBg: '#111827', badgeText: '#facc15', tagline: 'Smart accounting & POS billing', ratingCount: 24, salesCount: 340, version: 'V 3.2' },
-  diasoft: { accentBg: '#38bdf8', accentText: '#082f49', badgeBg: '#082f49', badgeText: '#7dd3fc', tagline: 'Complete lab & report automation', ratingCount: 18, salesCount: 215, version: 'V 2.8' },
-  pharmasoft: { accentBg: '#34d399', accentText: '#064e3b', badgeBg: '#064e3b', badgeText: '#6ee7b7', tagline: 'Pharmacy stock, batch & expiry', ratingCount: 31, salesCount: 410, version: 'V 4.0' },
-  carex: { accentBg: '#60a5fa', accentText: '#1e3a8a', badgeBg: '#1e3a8a', badgeText: '#bfdbfe', tagline: 'Full hospital ERP & ward control', ratingCount: 15, salesCount: 128, version: 'V 3.5' },
-  fillport: { accentBg: '#fb923c', accentText: '#431407', badgeBg: '#431407', badgeText: '#fed7aa', tagline: 'Nozzle meter & shift cash desk', ratingCount: 11, salesCount: 96, version: 'V 2.1' },
-  edubook: { accentBg: '#a78bfa', accentText: '#2e1065', badgeBg: '#2e1065', badgeText: '#ddd6fe', tagline: 'School admission, fees & results', ratingCount: 22, salesCount: 280, version: 'V 3.0' },
-  medx: { accentBg: '#2dd4bf', accentText: '#134e4a', badgeBg: '#134e4a', badgeText: '#99f6e4', tagline: 'Digital Rx & chamber queue', ratingCount: 19, salesCount: 195, version: 'V 2.6' },
-  denx: { accentBg: '#f472b6', accentText: '#500724', badgeBg: '#500724', badgeText: '#fbcfe8', tagline: 'Dental chart & treatment plans', ratingCount: 9, salesCount: 84, version: 'V 1.9' },
-  somitybook: { accentBg: '#fde047', accentText: '#1f2937', badgeBg: '#1f2937', badgeText: '#fef08a', tagline: 'Savings, DPS & EMI collection', ratingCount: 16, salesCount: 172, version: 'V 2.4' },
-  amardolil: { accentBg: '#93c5fd', accentText: '#172554', badgeBg: '#172554', badgeText: '#dbeafe', tagline: 'Deed index & dag/khatian search', ratingCount: 13, salesCount: 112, version: 'V 2.0' },
-  shopport: { accentBg: '#4ade80', accentText: '#14532d', badgeBg: '#14532d', badgeText: '#bbf7d0', tagline: 'Online store, courier & COD', ratingCount: 27, salesCount: 310, version: 'V 3.4' },
-  tutorbook: { accentBg: '#fbbf24', accentText: '#451a03', badgeBg: '#451a03', badgeText: '#fde68a', tagline: 'Batch routine & tutor payouts', ratingCount: 14, salesCount: 145, version: 'V 2.2' },
-  prodport: { accentBg: '#c4b5fd', accentText: '#2e1065', badgeBg: '#2e1065', badgeText: '#ede9fe', tagline: 'Factory BOM, batch & costing', ratingCount: 8, salesCount: 74, version: 'V 2.5' },
-  bhojon: { accentBg: '#fca5a5', accentText: '#450a0a', badgeBg: '#450a0a', badgeText: '#fecaca', tagline: 'Restaurant KOT & table POS', ratingCount: 20, salesCount: 248, version: 'V 3.1' },
-  'custom-erp': { accentBg: '#818cf8', accentText: '#1e1b4b', badgeBg: '#1e1b4b', badgeText: '#e0e7ff', tagline: 'Tailored enterprise automation', ratingCount: 12, salesCount: 68, version: 'CUSTOM' },
-  'custom-mobile-app': { accentBg: '#f472b6', accentText: '#500724', badgeBg: '#500724', badgeText: '#fce7f3', tagline: 'Flutter & React Native apps', ratingCount: 17, salesCount: 92, version: 'MOBILE' },
-  'custom-marketplace': { accentBg: '#fb923c', accentText: '#431407', badgeBg: '#431407', badgeText: '#ffedd5', tagline: 'Multi-vendor scalable platform', ratingCount: 10, salesCount: 54, version: 'SCALE' },
-  'custom-edutech': { accentBg: '#2dd4bf', accentText: '#134e4a', badgeBg: '#134e4a', badgeText: '#ccfbf1', tagline: 'Full campus & LMS solution', ratingCount: 14, salesCount: 79, version: 'EDUTECH' },
+const GREEN_PALETTE = {
+  accentBg: 'linear-gradient(145deg, #14532d 0%, #059669 100%)',
+  accentText: '#ffffff',
+  badgeBg: '#ffffff',
+  badgeText: '#14532d',
+  checkColor: '#34d399',
 };
 
-const DEFAULT_THEME: SoftwareTheme = {
-  accentBg: '#facc15',
-  accentText: '#111827',
-  badgeBg: '#111827',
-  badgeText: '#facc15',
+const ORANGE_PALETTE = {
+  accentBg: 'linear-gradient(145deg, #ea580c 0%, #f97316 100%)',
+  accentText: '#ffffff',
+  badgeBg: '#ffffff',
+  badgeText: '#c2410c',
+  checkColor: '#fb923c',
+};
+
+const SOFTWARE_THEMES: Record<string, SoftwareTheme & { checkColor: string }> = {
+  tallybook: { ...GREEN_PALETTE, tagline: 'Smart accounting & POS billing', ratingCount: 24, salesCount: 340, version: 'V 3.2' },
+  diasoft: { ...ORANGE_PALETTE, tagline: 'Complete lab & report automation', ratingCount: 18, salesCount: 215, version: 'V 2.8' },
+  pharmasoft: { ...GREEN_PALETTE, tagline: 'Pharmacy stock, batch & expiry', ratingCount: 31, salesCount: 410, version: 'V 4.0' },
+  carex: { ...ORANGE_PALETTE, tagline: 'Full hospital ERP & ward control', ratingCount: 15, salesCount: 128, version: 'V 3.5' },
+  fillport: { ...GREEN_PALETTE, tagline: 'Nozzle meter & shift cash desk', ratingCount: 11, salesCount: 96, version: 'V 2.1' },
+  edubook: { ...ORANGE_PALETTE, tagline: 'School admission, fees & results', ratingCount: 22, salesCount: 280, version: 'V 3.0' },
+  medx: { ...GREEN_PALETTE, tagline: 'Digital Rx & chamber queue', ratingCount: 19, salesCount: 195, version: 'V 2.6' },
+  denx: { ...ORANGE_PALETTE, tagline: 'Dental chart & treatment plans', ratingCount: 9, salesCount: 84, version: 'V 1.9' },
+  somitybook: { ...GREEN_PALETTE, tagline: 'Savings, DPS & EMI collection', ratingCount: 16, salesCount: 172, version: 'V 2.4' },
+  amardolil: { ...ORANGE_PALETTE, tagline: 'Deed index & dag/khatian search', ratingCount: 13, salesCount: 112, version: 'V 2.0' },
+  shopport: { ...GREEN_PALETTE, tagline: 'Online store, courier & COD', ratingCount: 27, salesCount: 310, version: 'V 3.4' },
+  tutorbook: { ...ORANGE_PALETTE, tagline: 'Batch routine & tutor payouts', ratingCount: 14, salesCount: 145, version: 'V 2.2' },
+  prodport: { ...GREEN_PALETTE, tagline: 'Factory BOM, batch & costing', ratingCount: 8, salesCount: 74, version: 'V 2.5' },
+  bhojon: { ...ORANGE_PALETTE, tagline: 'Restaurant KOT & table POS', ratingCount: 20, salesCount: 248, version: 'V 3.1' },
+  'custom-erp': { ...GREEN_PALETTE, tagline: 'Tailored enterprise automation', ratingCount: 12, salesCount: 68, version: 'CUSTOM' },
+  'custom-mobile-app': { ...ORANGE_PALETTE, tagline: 'Flutter & React Native apps', ratingCount: 17, salesCount: 92, version: 'MOBILE' },
+  'custom-marketplace': { ...GREEN_PALETTE, tagline: 'Multi-vendor scalable platform', ratingCount: 10, salesCount: 54, version: 'SCALE' },
+  'custom-edutech': { ...ORANGE_PALETTE, tagline: 'Full campus & LMS solution', ratingCount: 14, salesCount: 79, version: 'EDUTECH' },
+};
+
+const DEFAULT_THEME: SoftwareTheme & { checkColor: string } = {
+  ...GREEN_PALETTE,
   tagline: 'Modern smart business software',
   ratingCount: 12,
   salesCount: 120,
@@ -186,43 +199,40 @@ function SoftwareCard({
     <div className="group flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
       {/* Split Marketplace Preview Banner */}
       <div className="grid h-[158px] w-full grid-cols-[44%_56%] overflow-hidden">
-        {/* Left Accent Panel */}
+        {/* Left Brand Accent Panel */}
         <div
           className="relative flex flex-col justify-between p-3"
-          style={{ backgroundColor: theme.accentBg, color: theme.accentText }}
+          style={{ background: theme.accentBg, color: theme.accentText }}
         >
-          <div className="flex items-center justify-between gap-1">
-            <div className="flex min-w-0 items-center gap-1.5">
+          <div>
+            <div className="mb-1.5 flex items-center justify-between gap-1">
               <span
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-xs"
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-xs shadow-sm"
                 style={{ backgroundColor: theme.badgeBg, color: theme.badgeText }}
               >
                 <i className={`bi ${item.icon}`} />
               </span>
-              <span className="truncate text-[0.72rem] font-extrabold tracking-tight">
-                {item.title}
+              <span
+                className="shrink-0 rounded-full px-1.5 py-0.5 text-[0.52rem] font-extrabold uppercase tracking-wider shadow-sm"
+                style={{ backgroundColor: theme.badgeBg, color: theme.badgeText }}
+              >
+                {theme.version}
               </span>
             </div>
-            <span
-              className="shrink-0 rounded-full px-1.5 py-0.5 text-[0.52rem] font-bold uppercase tracking-wider"
-              style={{ backgroundColor: theme.badgeBg, color: theme.badgeText }}
-            >
-              {theme.version}
-            </span>
+            <div className="text-[1.05rem] font-black leading-tight tracking-tight text-white drop-shadow-sm">
+              {item.title}
+            </div>
           </div>
 
           <div className="my-auto py-1">
-            <div className="text-[0.88rem] font-black leading-[1.15] tracking-tight line-clamp-3">
+            <div className="text-[0.7rem] font-medium leading-[1.25] text-white/90 line-clamp-2">
               {theme.tagline}
             </div>
           </div>
 
           <div className="space-y-1">
-            <div
-              className="h-[2px] w-full rounded-full opacity-25"
-              style={{ backgroundColor: theme.badgeBg }}
-            />
-            <div className="flex items-center justify-between text-[0.55rem] font-bold uppercase tracking-wider opacity-85">
+            <div className="h-[1px] w-full rounded-full bg-white/30" />
+            <div className="flex items-center justify-between text-[0.55rem] font-bold uppercase tracking-wider text-white/90">
               <span>{item.deliveryTime}</span>
               <span>24/7</span>
             </div>
@@ -236,7 +246,7 @@ function SoftwareCard({
               <div key={idx} className="flex items-start gap-1.5 text-[0.61rem] leading-tight text-slate-200">
                 <i
                   className="bi bi-check-circle-fill mt-0.5 shrink-0 text-[0.62rem]"
-                  style={{ color: theme.accentBg }}
+                  style={{ color: theme.checkColor }}
                 />
                 <span className="line-clamp-1">{feature}</span>
               </div>
@@ -265,10 +275,12 @@ function SoftwareCard({
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
           <h3
-            className="mb-1 line-clamp-1 text-[0.98rem] font-bold tracking-tight text-slate-800"
+            className="mb-1 line-clamp-1 text-[1.02rem] font-extrabold tracking-tight text-slate-800"
             title={`${item.title} | ${item.category}`}
           >
-            {item.title} | {item.category}
+            <span style={{ color: theme.badgeText }}>{item.title}</span>{' '}
+            <span className="font-normal text-slate-300">|</span>{' '}
+            <span className="text-[0.9rem] font-semibold text-slate-600">{item.category}</span>
           </h3>
           <p className="mb-0 text-[0.76rem] text-slate-500">
             <em className="italic text-slate-400">by</em>{' '}
@@ -309,7 +321,7 @@ function SoftwareCard({
           <button
             type="button"
             onClick={() => onOrder(item)}
-            className="h-9 rounded border border-slate-300 bg-white px-2 text-[0.76rem] font-bold text-slate-700 transition hover:border-slate-500 hover:bg-slate-50 active:scale-[0.98]"
+            className="h-9 rounded border border-orange-300 bg-white px-2 text-[0.76rem] font-bold text-orange-600 transition hover:border-orange-500 hover:bg-orange-500 hover:text-white active:scale-[0.98]"
           >
             Details
           </button>
@@ -317,7 +329,7 @@ function SoftwareCard({
           <button
             type="button"
             onClick={() => (item.type === 'ready' ? onDemo(item) : onOrder(item))}
-            className="h-9 rounded border border-[#087ea4] bg-white px-2 text-[0.76rem] font-bold text-[#087ea4] transition hover:bg-[#087ea4] hover:text-white active:scale-[0.98]"
+            className="h-9 rounded border border-brand bg-white px-2 text-[0.76rem] font-bold text-brand transition hover:bg-brand hover:text-white active:scale-[0.98]"
           >
             {item.type === 'ready' ? 'Live Demo' : 'Get Quote'}
           </button>
