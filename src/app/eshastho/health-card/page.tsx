@@ -7,15 +7,35 @@ import { useSearchParams } from 'next/navigation';
 import { Skeleton, CardGridSkeleton } from '@/components/common/Skeleton';
 import { healthCardApi, locationApi } from '@/lib/api';
 
+function formatValidityLabel(months?: number): string {
+  const m = Number(months || 12);
+  if (m % 12 === 0) {
+    const years = m / 12;
+    return `${years} ${years === 1 ? 'Year' : 'Years'}`;
+  }
+  return `${m} Months`;
+}
+
+function parseFacilities(summary?: string | null): string[] {
+  if (!summary) return [];
+  return summary
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
 function HealthCardContent() {
   const searchParams = useSearchParams();
   const initialTab = (searchParams.get('tab') as 'benefits' | 'apply' | 'track') || 'benefits';
 
   const [activeTab, setActiveTab] = useState<'benefits' | 'apply' | 'track'>(initialTab);
-  const [plan, setPlan] = useState<any>(null);
+  const [plans, setPlans] = useState<any[]>([]);
+  const [selectedPlanId, setSelectedPlanId] = useState<number | null>(null);
   const [districts, setDistricts] = useState<any[]>([]);
   const [upazilas, setUpazilas] = useState<any[]>([]);
   const [loadingPlan, setLoadingPlan] = useState(true);
+
+  const plan = plans.find((p) => p.id === selectedPlanId) || plans[0] || null;
 
   // Application form fields
   const [applicantName, setApplicantName] = useState('');
@@ -42,12 +62,30 @@ function HealthCardContent() {
     async function init() {
       try {
         setLoadingPlan(true);
-        const [planData, dists] = await Promise.all([
-          healthCardApi.getPlan(),
+        const [plansRes, dists] = await Promise.allSettled([
+          healthCardApi.getPlans(),
           locationApi.getDistricts(),
         ]);
-        setPlan(planData);
-        setDistricts(dists || []);
+
+        if (plansRes.status === 'fulfilled' && Array.isArray(plansRes.value) && plansRes.value.length > 0) {
+          setPlans(plansRes.value);
+          setSelectedPlanId(plansRes.value[0].id);
+        } else {
+          // Graceful fallback if single-plan endpoint is still active
+          try {
+            const single = await healthCardApi.getPlan();
+            if (single) {
+              setPlans([single]);
+              setSelectedPlanId(single.id);
+            }
+          } catch {
+            // Keep empty
+          }
+        }
+
+        if (dists.status === 'fulfilled') {
+          setDistricts(dists.value || []);
+        }
       } catch (err) {
         console.error("Health card init error:", err);
       } finally {
@@ -86,6 +124,7 @@ function HealthCardContent() {
     try {
       setSubmitting(true);
       const formData = new FormData();
+      if (plan?.id) formData.append('plan_id', String(plan.id));
       formData.append('applicant_name', applicantName);
       formData.append('phone', phone);
       if (email) formData.append('email', email);
@@ -195,8 +234,8 @@ function HealthCardContent() {
               </p>
 
               <div className="mt-4 flex flex-wrap gap-6 pt-2 text-sm text-slate-500">
-                <div><i className="bi bi-clock-history mr-1 text-emerald-600"></i> Validity: <strong>{plan?.validity_months || 12} Months (1 Year)</strong></div>
-                <div><i className="bi bi-tag-fill mr-1 text-emerald-600"></i> Annual Fee: <strong className="text-base text-slate-900">৳ {plan?.annual_fee || '500.00'}</strong></div>
+                <div><i className="bi bi-clock-history mr-1 text-emerald-600"></i> Validity: <strong>{plan?.validity_months || 12} Months ({formatValidityLabel(plan?.validity_months)})</strong></div>
+                <div><i className="bi bi-tag-fill mr-1 text-emerald-600"></i> Package Fee: <strong className="text-base text-slate-900">৳ {plan?.annual_fee || '500.00'}</strong></div>
                 <div><i className="bi bi-arrow-repeat mr-1 text-emerald-600"></i> Renewal Fee: <strong className="text-slate-900">৳ {plan?.renewal_fee || '400.00'}</strong></div>
               </div>
             </div>
@@ -218,13 +257,103 @@ function HealthCardContent() {
                   <span className="font-mono text-xl">SHJ-••••-••••</span>
                 </div>
                 <div className="flex justify-between text-left text-sm opacity-75">
-                  <span>VALIDITY: 1 YEAR</span>
+                  <span>VALIDITY: {formatValidityLabel(plan?.validity_months).toUpperCase()}</span>
                   <span>ALL BANGLADESH</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        {/* PACKAGES GRID (1 Year, 2 Years, Custom from Admin) */}
+        {plans.length > 0 && (
+          <section className="mb-8">
+            <div className="mb-5 text-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 mb-2">
+                <i className="bi bi-layers-fill" /> Membership Packages
+              </span>
+              <h3 className="text-2xl font-extrabold text-slate-900">Choose Your Health Card Package</h3>
+              <p className="mt-1 text-sm text-slate-500">Select a validity duration and compare all included facilities.</p>
+            </div>
+
+            <div className={`grid grid-cols-1 gap-6 ${plans.length === 2 ? 'md:grid-cols-2 max-w-4xl mx-auto' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
+              {plans.map((pkg) => {
+                const isSelected = plan?.id === pkg.id;
+                const facilities = parseFacilities(pkg.benefits_summary);
+                const validityText = formatValidityLabel(pkg.validity_months);
+                const isMultiYear = Number(pkg.validity_months) >= 24;
+
+                return (
+                  <div
+                    key={pkg.id}
+                    className={`relative flex h-full flex-col justify-between rounded-2xl border-2 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+                      isSelected ? 'border-emerald-600 ring-2 ring-emerald-100' : 'border-slate-200'
+                    }`}
+                  >
+                    <div>
+                      <div className="mb-3 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 border border-emerald-200">
+                          <i className="bi bi-clock-history" /> {validityText}
+                        </span>
+                        {isMultiYear && (
+                          <span className="rounded-full bg-orange-500 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                            Best Value
+                          </span>
+                        )}
+                      </div>
+
+                      <h4 className="text-xl font-extrabold text-slate-900 mb-2">{pkg.name}</h4>
+
+                      <div className="mb-4 flex items-baseline gap-2 border-b border-slate-100 pb-4">
+                        <span className="text-3xl font-black text-brand">৳ {Number(pkg.annual_fee).toLocaleString('en-US')}</span>
+                        <span className="text-xs font-semibold text-slate-500">/ {validityText}</span>
+                      </div>
+
+                      <div className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Included Facilities:
+                      </div>
+                      <ul className="mb-5 space-y-2.5 text-sm text-slate-700">
+                        {(facilities.length > 0
+                          ? facilities
+                          : [
+                              'Up to 30% discount on diagnostic tests',
+                              'Priority doctor serial allocation',
+                              'Emergency medical assistance hotline',
+                            ]
+                        ).map((fac, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <i className="bi bi-check-circle-fill mt-0.5 shrink-0 text-emerald-600" />
+                            <span>{fac}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <div className="mb-3 text-xs text-slate-500">
+                        Renewal Fee: <strong className="text-slate-800">৳ {Number(pkg.renewal_fee ?? pkg.annual_fee).toLocaleString('en-US')}</strong>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedPlanId(pkg.id);
+                          setActiveTab('apply');
+                        }}
+                        className={`w-full rounded-xl py-2.5 text-sm font-bold transition ${
+                          isSelected
+                            ? 'bg-brand text-white hover:bg-brand-deep'
+                            : 'border-2 border-emerald-600 bg-white text-emerald-700 hover:bg-emerald-600 hover:text-white'
+                        }`}
+                      >
+                        {isSelected ? 'Selected — Apply Now' : `Choose ${validityText} Package`}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* Navigation Tabs */}
         <div className="mb-6 flex gap-2 border-b">
@@ -481,8 +610,12 @@ function HealthCardContent() {
 
                 <div className="md:col-span-2">
                   <div className="rounded-xl border bg-slate-100 p-4">
-                    <div className="mb-2 flex items-center justify-between">
-                      <span className="text-sm text-slate-500">1-Year Membership Fee:</span>
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span className="text-sm text-slate-600 font-semibold">
+                          Selected Package: <strong className="text-slate-900">{plan?.name || 'Health Card'}</strong> ({formatValidityLabel(plan?.validity_months)})
+                        </span>
+                      </div>
                       <strong className="text-xl text-emerald-600">৳ {plan?.annual_fee || '500.00'}</strong>
                     </div>
                     <p className="mb-0 text-sm text-slate-500">

@@ -161,6 +161,10 @@ export const healthCardApi = {
     const res = await apiClient.get('/health-card/plan');
     return res.data.data;
   },
+  getPlans: async () => {
+    const res = await apiClient.get('/health-card/plans');
+    return res.data.data;
+  },
   apply: async (formData: FormData) => {
     const res = await apiClient.post('/health-card/apply', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },

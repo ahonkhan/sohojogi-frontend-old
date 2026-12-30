@@ -103,8 +103,8 @@ export default function SearchableSelect({
           }
         }}
         className={`flex items-center justify-between gap-2 rounded-[10px] border px-3.5 py-2.5 text-left transition-all duration-150 outline-none ${
-          disabled ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 opacity-75' : 'cursor-pointer bg-white'
-        } ${isOpen ? 'border-brand shadow-[0_0_0_3px_rgba(20,83,45,0.15)]' : 'border-slate-300'}`}
+          disabled ? 'cursor-not-allowed border-[#ff4500]/40 bg-slate-100 text-slate-400 opacity-75' : 'cursor-pointer bg-white'
+        } ${isOpen ? 'border-[#ff4500] shadow-[0_0_0_3px_rgba(255,69,0,0.18)]' : 'border-[#ff4500]/65'}`}
       >
         <span className={`truncate text-sm ${selectedOption ? 'font-medium text-slate-900' : 'text-slate-500'}`}>
           {selectedOption ? selectedOption.label : placeholder}
@@ -141,7 +141,7 @@ export default function SearchableSelect({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full rounded-md border border-slate-200 bg-white py-1.5 pr-6 pl-8 text-xs outline-none focus:border-brand"
+                className="w-full rounded-md border border-[#ff4500]/60 bg-white py-1.5 pr-6 pl-8 text-xs outline-none focus:border-[#ff4500]"
                 onClick={(e) => e.stopPropagation()}
               />
               {searchTerm && (
