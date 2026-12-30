@@ -623,7 +623,7 @@ export default function HomePage() {
                 className="mb-2.5 font-extrabold tracking-tight text-slate-900"
                 style={{ fontSize: 'clamp(1.45rem, 2.45vw, 2.15rem)', lineHeight: 1.22 }}
               >
-                Bangladesh&apos;s Best Smart <span style={{ color: '#16a34a' }}>Platform</span>
+                দেশের সেরা স্মার্ট <span style={{ color: '#16a34a' }}>প্লাটফর্ম</span>
               </h1>
 
               <p
