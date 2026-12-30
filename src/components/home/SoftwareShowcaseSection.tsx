@@ -1,7 +1,11 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Navigation } from 'swiper/modules';
+import type { Swiper as SwiperType } from 'swiper';
+import 'swiper/css';
 import Modal from '@/components/common/Modal';
 
 interface SoftwareItem {
@@ -126,10 +130,16 @@ const CUSTOM_SOFTWARES: SoftwareItem[] = [
 
 export default function SoftwareShowcaseSection() {
   const [activeTab, setActiveTab] = useState<'ready' | 'custom'>('ready');
-  const [softwarePage, setSoftwarePage] = useState(0);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [mounted, setMounted] = useState(false);
+  const swiperRef = useRef<SwiperType | null>(null);
   const [selectedSoftware, setSelectedSoftware] = useState<SoftwareItem | null>(null);
   const [orderModalOpen, setOrderModalOpen] = useState(false);
   const [demoModalOpen, setDemoModalOpen] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Quick form state
   const [clientName, setClientName] = useState('');
@@ -141,7 +151,14 @@ export default function SoftwareShowcaseSection() {
   const currentList = activeTab === 'ready' ? READY_SOFTWARES : CUSTOM_SOFTWARES;
   const pageSize = 4;
   const totalPages = Math.ceil(currentList.length / pageSize);
-  const pagedList = currentList.slice(softwarePage * pageSize, softwarePage * pageSize + pageSize);
+
+  const handleTabChange = (tab: 'ready' | 'custom') => {
+    setActiveTab(tab);
+    setActiveSlideIndex(0);
+    if (swiperRef.current) {
+      swiperRef.current.slideTo(0);
+    }
+  };
 
   const handleOpenOrder = (software: SoftwareItem) => {
     setSelectedSoftware(software);
@@ -189,7 +206,7 @@ export default function SoftwareShowcaseSection() {
           <div className="mt-6 inline-flex rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
             <button
               type="button"
-              onClick={() => setActiveTab('ready')}
+              onClick={() => handleTabChange('ready')}
               className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all duration-200 ${
                 activeTab === 'ready'
                   ? 'bg-brand text-white shadow-md'
@@ -202,7 +219,7 @@ export default function SoftwareShowcaseSection() {
 
             <button
               type="button"
-              onClick={() => setActiveTab('custom')}
+              onClick={() => handleTabChange('custom')}
               className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all duration-200 ${
                 activeTab === 'custom'
                   ? 'bg-brand text-white shadow-md'
@@ -248,117 +265,219 @@ export default function SoftwareShowcaseSection() {
           </div>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pagedList.map((item) => (
-            <div
-              key={item.id}
-              className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl"
-            >
-              <div>
-                {/* Card Header */}
-                <div className="border-b border-slate-100 bg-gradient-to-br from-slate-50 via-white to-emerald-50/20 p-5">
-                  <div className="mb-3 flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-2xl text-emerald-700 shadow-inner">
-                      <i className={`bi ${item.icon}`} />
+        {/* 4-Column Software Slider */}
+        <div className="relative">
+          {currentList.length > pageSize && (
+            <>
+              <button
+                type="button"
+                onClick={() => swiperRef.current?.slidePrev()}
+                aria-label="Previous software"
+                className="absolute -left-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 sm:flex lg:-left-5"
+              >
+                <i className="bi bi-chevron-left text-base" />
+              </button>
+              <button
+                type="button"
+                onClick={() => swiperRef.current?.slideNext()}
+                aria-label="Next software"
+                className="absolute -right-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 sm:flex lg:-right-5"
+              >
+                <i className="bi bi-chevron-right text-base" />
+              </button>
+            </>
+          )}
+
+          {mounted ? (
+          <Swiper
+            key={activeTab}
+            modules={[Autoplay, Navigation]}
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
+            onSlideChange={(swiper) => setActiveSlideIndex(swiper.activeIndex)}
+            spaceBetween={24}
+            slidesPerView={1}
+            slidesPerGroup={1}
+            autoplay={
+              currentList.length > pageSize
+                ? { delay: 4000, disableOnInteraction: true, pauseOnMouseEnter: true }
+                : false
+            }
+            breakpoints={{
+              640: { slidesPerView: 2, slidesPerGroup: 2 },
+              1024: { slidesPerView: 4, slidesPerGroup: 4 },
+            }}
+            className="!pb-2"
+          >
+            {currentList.map((item) => (
+              <SwiperSlide key={item.id} className="!h-auto">
+                <div
+                  className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl"
+                >
+                  <div>
+                    {/* Card Header */}
+                    <div className="border-b border-slate-100 bg-gradient-to-br from-slate-50 via-white to-emerald-50/20 p-5">
+                      <div className="mb-3 flex items-center justify-between">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-2xl text-emerald-700 shadow-inner">
+                          <i className={`bi ${item.icon}`} />
+                        </div>
+                        <span
+                          className="rounded-full border bg-white px-3 py-1 text-[0.72rem] font-bold shadow-sm"
+                          style={{
+                            color: item.badgeColor || '#10b981',
+                            borderColor: `${item.badgeColor || '#10b981'}40`,
+                          }}
+                        >
+                          {item.badge}
+                        </span>
+                      </div>
+
+                      <h3 className="mb-1 text-[1.1rem] font-extrabold tracking-tight text-slate-900 leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="mb-0 text-xs font-semibold text-emerald-700">
+                        <i className="bi bi-tag-fill mr-1 text-[11px]" />
+                        {item.category}
+                      </p>
                     </div>
-                    <span
-                      className="rounded-full border bg-white px-3 py-1 text-[0.72rem] font-bold shadow-sm"
-                      style={{
-                        color: item.badgeColor || '#10b981',
-                        borderColor: `${item.badgeColor || '#10b981'}40`,
-                      }}
-                    >
-                      {item.badge}
-                    </span>
+
+                    {/* Features List */}
+                    <div className="p-5">
+                      <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Key Features:
+                      </div>
+                      <ul className="mb-5 space-y-2 text-[0.82rem] text-slate-600">
+                        {item.features.map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <i className="bi bi-check-circle-fill shrink-0 text-emerald-600 text-[13px] mt-0.5" />
+                            <span className="leading-tight">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Pricing & Service Charge Breakdown Box */}
+                      <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3.5 text-xs">
+                        <div className="mb-2 flex items-baseline justify-between">
+                          <span className="font-semibold text-slate-600">Price / Setup:</span>
+                          <div className="text-right">
+                            <span className="text-lg font-black text-brand">{item.price}</span>
+                            <div className="text-[10px] text-slate-500">{item.priceNote}</div>
+                          </div>
+                        </div>
+
+                        <div className="mb-1.5 border-t border-emerald-200/60 pt-2">
+                          <div className="font-bold text-slate-800">
+                            <i className="bi bi-gear-fill text-emerald-600 mr-1" />
+                            Service Charge & Support:
+                          </div>
+                          <div className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
+                            {item.serviceCharge}
+                          </div>
+                        </div>
+
+                        <div className="border-t border-emerald-200/60 pt-2">
+                          <div className="font-bold text-slate-800">
+                            <i className="bi bi-credit-card-2-front-fill text-emerald-600 mr-1" />
+                            Payment Policy:
+                          </div>
+                          <div className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
+                            {item.paymentPolicy}
+                          </div>
+                        </div>
+
+                        <div className="mt-2 flex items-center justify-between border-t border-emerald-200/60 pt-1.5 text-[11px] font-semibold text-slate-600">
+                          <span>Delivery Time:</span>
+                          <span className="text-emerald-700 font-bold">{item.deliveryTime}</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
-                  <h3 className="mb-1 text-[1.1rem] font-extrabold tracking-tight text-slate-900 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="mb-0 text-xs font-semibold text-emerald-700">
-                    <i className="bi bi-tag-fill mr-1 text-[11px]" />
-                    {item.category}
-                  </p>
-                </div>
-
-                {/* Features List */}
-                <div className="p-5">
-                  <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    Key Features:
-                  </div>
-                  <ul className="mb-5 space-y-2 text-[0.82rem] text-slate-600">
-                    {item.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <i className="bi bi-check-circle-fill shrink-0 text-emerald-600 text-[13px] mt-0.5" />
-                        <span className="leading-tight">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Pricing & Service Charge Breakdown Box */}
-                  <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3.5 text-xs">
-                    <div className="mb-2 flex items-baseline justify-between">
-                      <span className="font-semibold text-slate-600">Price / Setup:</span>
-                      <div className="text-right">
-                        <span className="text-lg font-black text-brand">{item.price}</span>
-                        <div className="text-[10px] text-slate-500">{item.priceNote}</div>
-                      </div>
-                    </div>
-
-                    <div className="mb-1.5 border-t border-emerald-200/60 pt-2">
-                      <div className="font-bold text-slate-800">
-                        <i className="bi bi-gear-fill text-emerald-600 mr-1" />
-                        Service Charge & Support:
-                      </div>
-                      <div className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
-                        {item.serviceCharge}
-                      </div>
-                    </div>
-
-                    <div className="border-t border-emerald-200/60 pt-2">
-                      <div className="font-bold text-slate-800">
-                        <i className="bi bi-credit-card-2-front-fill text-emerald-600 mr-1" />
-                        Payment Policy:
-                      </div>
-                      <div className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
-                        {item.paymentPolicy}
-                      </div>
-                    </div>
-
-                    <div className="mt-2 flex items-center justify-between border-t border-emerald-200/60 pt-1.5 text-[11px] font-semibold text-slate-600">
-                      <span>Delivery Time:</span>
-                      <span className="text-emerald-700 font-bold">{item.deliveryTime}</span>
+                  {/* Action Buttons */}
+                  <div className="border-t border-slate-100 bg-slate-50/60 p-4">
+                    <div className="flex gap-2">
+                      {item.type === 'ready' && (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenDemo(item)}
+                          className="btn-sm flex-1 rounded-xl border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50/50 hover:text-emerald-800"
+                        >
+                          <i className="bi bi-play-circle-fill mr-1 text-emerald-600" />
+                          Live Demo
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleOpenOrder(item)}
+                        className="btn-sm flex-1 rounded-xl bg-brand py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#166534] active:scale-[0.98]"
+                      >
+                        <i className="bi bi-cart-plus-fill mr-1" />
+                        {item.type === 'ready' ? 'Order Now' : 'Get Proposal'}
+                      </button>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="border-t border-slate-100 bg-slate-50/60 p-4">
-                <div className="flex gap-2">
-                  {item.type === 'ready' && (
-                    <button
-                      type="button"
-                      onClick={() => handleOpenDemo(item)}
-                      className="btn-sm flex-1 rounded-xl border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50/50 hover:text-emerald-800"
-                    >
-                      <i className="bi bi-play-circle-fill mr-1 text-emerald-600" />
-                      Live Demo
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => handleOpenOrder(item)}
-                    className="btn-sm flex-1 rounded-xl bg-brand py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#166534] active:scale-[0.98]"
-                  >
-                    <i className="bi bi-cart-plus-fill mr-1" />
-                    {item.type === 'ready' ? 'Order Now' : 'Get Proposal'}
-                  </button>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 pb-2 sm:grid-cols-2 lg:grid-cols-4">
+              {currentList.slice(0, pageSize).map((item) => (
+                <div
+                  key={item.id}
+                  className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
+                >
+                  <div>
+                    <div className="border-b border-slate-100 bg-gradient-to-br from-slate-50 via-white to-emerald-50/20 p-5">
+                      <div className="mb-3 flex items-center justify-between">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-2xl text-emerald-700 shadow-inner">
+                          <i className={`bi ${item.icon}`} />
+                        </div>
+                        <span
+                          className="rounded-full border bg-white px-3 py-1 text-[0.72rem] font-bold shadow-sm"
+                          style={{
+                            color: item.badgeColor || '#10b981',
+                            borderColor: `${item.badgeColor || '#10b981'}40`,
+                          }}
+                        >
+                          {item.badge}
+                        </span>
+                      </div>
+                      <h3 className="mb-1 text-[1.1rem] font-extrabold tracking-tight text-slate-900 leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="mb-0 text-xs font-semibold text-emerald-700">
+                        <i className="bi bi-tag-fill mr-1 text-[11px]" />
+                        {item.category}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
-          ))}
+          )}
+
+          {totalPages > 1 && (
+            <div className="mt-5 flex items-center justify-center gap-2">
+              {Array.from({ length: totalPages }).map((_, idx) => {
+                const isActive = Math.floor(activeSlideIndex / pageSize) === idx;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-label={`Go to software slide ${idx + 1}`}
+                    onClick={() => swiperRef.current?.slideTo(idx * pageSize)}
+                    className={`h-2.5 rounded-full transition-all duration-200 ${
+                      isActive
+                        ? 'w-7 bg-brand'
+                        : 'w-2.5 bg-slate-300 hover:bg-emerald-400'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Bottom Contact / Customization Strip */}

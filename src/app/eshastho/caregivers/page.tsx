@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { caregiverApi } from '@/lib/api';
 
 interface PackageOption {
@@ -111,12 +111,20 @@ export default function CaregiversPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Schedule Modal state
-  const upcomingDates = useMemo(() => getUpcomingDates(10), []);
+  const [upcomingDates, setUpcomingDates] = useState<{ iso: string; dayNum: string; dayName: string; fullLabel: string }[]>([]);
   const [pendingPkg, setPendingPkg] = useState<PackageOption | null>(null);
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
   const [confirmScheduleOpen, setConfirmScheduleOpen] = useState(false);
-  const [selectedDateIso, setSelectedDateIso] = useState(upcomingDates[0]?.iso || '');
+  const [selectedDateIso, setSelectedDateIso] = useState('');
   const [selectedTimeSlot, setSelectedTimeSlot] = useState('10 - 11 am');
+
+  useEffect(() => {
+    const dates = getUpcomingDates(10);
+    setUpcomingDates(dates);
+    if (dates[0]) {
+      setSelectedDateIso((prev) => prev || dates[0].iso);
+    }
+  }, []);
 
   // Cart & Checkout state
   const [cart, setCart] = useState<CartItem[]>([]);
