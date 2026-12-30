@@ -559,22 +559,31 @@ export default function PathologyHomeCollectionSection() {
                   </span>
                 </div>
 
-                <div className="w-full sm:max-w-[260px]">
-                  <div className="flex items-center rounded-lg border border-slate-200 bg-white">
-                    <span className="pl-2.5 pr-1 text-slate-400">
-                      <i className="bi bi-search text-xs"></i>
-                    </span>
-                    <input
-                      type="text"
-                      className="w-full border-0 bg-transparent py-1.5 pr-2.5 text-[0.85rem] text-slate-900 outline-none placeholder:text-slate-400"
-                      placeholder="Search tests..."
-                      value={testSearch}
-                      onChange={(e) => {
-                        setTestSearch(e.target.value);
-                        setCurrentPage(1);
-                      }}
-                    />
+                <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
+                  <div className="w-full flex-1 sm:w-[220px] sm:flex-none">
+                    <div className="flex items-center rounded-lg border border-slate-200 bg-white">
+                      <span className="pl-2.5 pr-1 text-slate-400">
+                        <i className="bi bi-search text-xs"></i>
+                      </span>
+                      <input
+                        type="text"
+                        className="w-full border-0 bg-transparent py-1.5 pr-2.5 text-[0.85rem] text-slate-900 outline-none placeholder:text-slate-400"
+                        placeholder="Search tests..."
+                        value={testSearch}
+                        onChange={(e) => {
+                          setTestSearch(e.target.value);
+                          setCurrentPage(1);
+                        }}
+                      />
+                    </div>
                   </div>
+                  <Link
+                    href="/eshastho/diagnostic-centers"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3.5 py-1.5 text-[0.8rem] font-bold text-white shadow-sm transition hover:bg-brand-deep"
+                  >
+                    <i className="bi bi-building-check text-xs" />
+                    <span>Our B2B Diagnostic</span>
+                  </Link>
                 </div>
               </div>
 

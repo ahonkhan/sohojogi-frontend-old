@@ -32,10 +32,10 @@ export default function BloodDonorCard({ donor, index = 0 }: BloodDonorCardProps
 
   return (
     <article className="rounded-2xl border border-[#DCEBE4] bg-white p-4 flex flex-col justify-between shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md h-full">
-      {/* Top Row: Circular Avatar + Floating Group Pill | Name & Meta */}
-      <div className="flex items-start gap-3 pb-3.5 border-b border-[#EDF4F1]">
-        <div className="relative shrink-0 pb-2">
-          <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-[#DCEBE4] bg-[#F2F9F6]">
+      {/* Top: Centered Image, then Name, then Details */}
+      <div className="flex flex-col items-center text-center pb-3.5 border-b border-[#EDF4F1]">
+        <div className="relative shrink-0 pb-2.5 mb-1.5">
+          <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-[#DCEBE4] bg-[#F2F9F6] shadow-sm">
             <img
               src={donorPhoto}
               alt={donor.full_name}
@@ -45,41 +45,41 @@ export default function BloodDonorCard({ donor, index = 0 }: BloodDonorCardProps
               }}
             />
           </div>
-          <span className="absolute bottom-0 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-[#C81E32] text-white text-[10px] font-bold shadow-sm border border-white leading-none">
+          <span className="absolute bottom-0 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#C81E32] text-white text-[11px] font-bold shadow-sm border-2 border-white leading-none">
             {donor.blood_group}
           </span>
         </div>
 
-        <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="text-sm font-bold text-navy flex items-center gap-1 truncate" title={donor.full_name}>
-            <i className="bi bi-person-fill text-[#C81E32] shrink-0 text-xs" />
-            <span className="truncate">{donor.full_name}</span>
-          </h3>
-          <p className="text-[11px] text-bodytext flex items-center gap-1 truncate">
+        <h3 className="text-[0.98rem] font-bold text-navy w-full truncate mb-1" title={donor.full_name}>
+          {donor.full_name}
+        </h3>
+
+        <div className="flex flex-col items-center gap-0.5 text-[11px] text-bodytext">
+          <p className="flex items-center gap-1">
             <i className="bi bi-check2 text-[#C81E32] shrink-0" />
-            <span className="truncate">Voluntary Blood Donor</span>
+            <span>Voluntary Blood Donor</span>
           </p>
-          <p className={`text-[11px] font-semibold flex items-center gap-1 truncate ${isReady ? 'text-[#0F6B4A]' : 'text-bodytext'}`}>
+          <p className={`font-semibold flex items-center gap-1 ${isReady ? 'text-[#0F6B4A]' : 'text-bodytext'}`}>
             <i className={`bi ${isReady ? 'bi-patch-check-fill text-[#0F6B4A]' : 'bi-clock-history text-bodytext'} shrink-0`} />
-            <span className="truncate">{isReady ? 'Ready to Donate' : 'On Break'}</span>
+            <span>{isReady ? 'Ready to Donate' : 'On Break'}</span>
           </p>
-          <p className="text-[11px] text-bodytext flex items-center gap-1 truncate">
+          <p className="flex items-center gap-1">
             <i className="bi bi-geo-alt-fill text-[#C81E32] shrink-0" />
-            <span className="truncate">{locationName}</span>
+            <span>{locationName}</span>
           </p>
         </div>
       </div>
 
       {/* Middle Status Section */}
-      <div className="py-3 space-y-2">
-        <p className="text-xs font-bold text-navy flex items-center gap-1.5">
+      <div className="py-3 space-y-2 flex flex-col items-center text-center">
+        <p className="text-xs font-bold text-navy flex items-center justify-center gap-1.5">
           <i className="bi bi-droplet-fill text-[#C81E32] shrink-0" />
           <span>Blood Group Status</span>
         </p>
         <span className="inline-block px-3 py-1 rounded-full bg-[#FDF2F3] text-[#C81E32] text-xs font-bold">
           {donor.blood_group} Group
         </span>
-        <p className="text-[11px] text-bodytext flex items-center gap-1.5 pt-0.5">
+        <p className="text-[11px] text-bodytext flex items-center justify-center gap-1.5 pt-0.5">
           <i className="bi bi-calendar-event text-[#C81E32] shrink-0" />
           <span>
             Last Donation: <strong className="text-navy">{lastDonationLabel}</strong>

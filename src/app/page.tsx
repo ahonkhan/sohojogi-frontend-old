@@ -919,29 +919,8 @@ export default function HomePage() {
               </h2>
             </div>
 
-            {/* Right-aligned Navigation & View All */}
-            <div className="mt-3 flex items-center justify-center gap-3 sm:absolute sm:right-0 sm:top-1/2 sm:mt-0 sm:-translate-y-1/2">
-              {/* Carousel navigation buttons in header */}
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={scrollDoctorsLeft}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition-all duration-150 hover:border-brand hover:bg-brand hover:text-white"
-                  aria-label="Previous specialist"
-                >
-                  <i className="bi bi-chevron-left" style={{ fontSize: '0.85rem' }} />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={scrollDoctorsRight}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition-all duration-150 hover:border-brand hover:bg-brand hover:text-white"
-                  aria-label="Next specialist"
-                >
-                  <i className="bi bi-chevron-right" style={{ fontSize: '0.85rem' }} />
-                </button>
-              </div>
-
+            {/* Right-aligned View All */}
+            <div className="mt-3 flex items-center justify-center sm:absolute sm:right-0 sm:top-1/2 sm:mt-0 sm:-translate-y-1/2">
               <Link
                 href="/doctor"
                 className="btn-sm inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-white px-3 py-2 font-bold text-emerald-700 shadow-sm transition hover:border-emerald-500 hover:bg-emerald-50"
@@ -953,6 +932,24 @@ export default function HomePage() {
           </div>
 
           <div className="relative">
+            {/* Middle Left / Right Navigation Arrows */}
+            <button
+              type="button"
+              onClick={scrollDoctorsLeft}
+              className="absolute -left-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-md transition-all duration-150 hover:border-brand hover:bg-brand hover:text-white sm:flex lg:-left-5"
+              aria-label="Previous specialist"
+            >
+              <i className="bi bi-chevron-left" style={{ fontSize: '0.9rem' }} />
+            </button>
+
+            <button
+              type="button"
+              onClick={scrollDoctorsRight}
+              className="absolute -right-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-md transition-all duration-150 hover:border-brand hover:bg-brand hover:text-white sm:flex lg:-right-5"
+              aria-label="Next specialist"
+            >
+              <i className="bi bi-chevron-right" style={{ fontSize: '0.9rem' }} />
+            </button>
             {loading ? (
               <div className="flex gap-4 overflow-hidden px-1 pb-4 pt-1">
                 {Array.from({ length: 4 }).map((_, idx) => (

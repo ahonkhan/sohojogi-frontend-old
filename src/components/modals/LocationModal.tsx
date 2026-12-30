@@ -40,11 +40,18 @@ export default function LocationModal() {
     loadDistricts();
   };
 
+  // Load districts whenever the modal opens (for both initial lock and changing location)
+  useEffect(() => {
+    if (open) {
+      reset();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   // Auto-open when no location is chosen yet
   useEffect(() => {
     if (hydrated && locked) {
       openModal('location');
-      reset();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated, locked]);
@@ -161,7 +168,7 @@ export default function LocationModal() {
                   {district ? 'pin_drop' : 'map'}
                 </span>
                 <span className="truncate text-[15px] font-semibold text-slate-700 transition group-hover:text-white">
-                  {p.name} {p.bn_name && p.bn_name !== p.name ? `(${p.bn_name})` : ''}
+                  {p.name}
                 </span>
               </button>
             ))}

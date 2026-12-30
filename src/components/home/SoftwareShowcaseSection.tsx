@@ -278,53 +278,49 @@ function SoftwareCard({
           </p>
         </div>
 
-        {/* Bottom Price + Rating + Actions Row */}
-        <div className="mt-4 flex items-end justify-between gap-2 pt-1">
-          <div className="min-w-0">
-            <div className="flex items-baseline gap-1">
-              <span className="text-[1.18rem] font-extrabold leading-none text-slate-700">
-                {item.price.replace(/\s+/g, '')}
-              </span>
-              {item.type === 'ready' && (
-                <span className="text-[0.65rem] font-semibold text-slate-400">/mo</span>
-              )}
-            </div>
+        {/* Bottom Price + Rating Row */}
+        <div className="mt-4 flex items-center justify-between gap-2 pt-1">
+          <div className="flex items-baseline gap-1">
+            <span className="text-[1.18rem] font-extrabold leading-none text-slate-700">
+              {item.price.replace(/\s+/g, '')}
+            </span>
+            {item.type === 'ready' && (
+              <span className="text-[0.65rem] font-semibold text-slate-400">/mo</span>
+            )}
+          </div>
 
-            <div className="mt-1.5 flex items-center gap-1">
-              <div className="flex items-center gap-0.5 text-[0.68rem] text-amber-400">
+          <div className="text-right">
+            <div className="flex items-center justify-end gap-1">
+              <div className="flex items-center gap-0.5 text-[0.65rem] text-amber-400">
                 <i className="bi bi-star-fill" />
                 <i className="bi bi-star-fill" />
                 <i className="bi bi-star-fill" />
                 <i className="bi bi-star-fill" />
                 <i className="bi bi-star-fill" />
               </div>
-              <span className="text-[0.7rem] text-slate-400">({theme.ratingCount})</span>
+              <span className="text-[0.68rem] text-slate-400">({theme.ratingCount})</span>
             </div>
-
-            <div className="mt-0.5 text-[0.7rem] text-slate-500">
-              {theme.salesCount} Sales
-            </div>
+            <div className="text-[0.68rem] text-slate-500">{theme.salesCount} Sales</div>
           </div>
+        </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => onOrder(item)}
-              aria-label={`Order ${item.title}`}
-              title={item.type === 'ready' ? 'Order Now' : 'Get Proposal'}
-              className="flex h-9 w-9 items-center justify-center rounded border border-slate-300 bg-white text-slate-500 transition hover:border-[#087ea4] hover:bg-sky-50 hover:text-[#087ea4]"
-            >
-              <i className="bi bi-cart-fill text-[0.88rem]" />
-            </button>
+        {/* 2 Action Buttons: Details & Live Demo */}
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => onOrder(item)}
+            className="h-9 rounded border border-slate-300 bg-white px-2 text-[0.76rem] font-bold text-slate-700 transition hover:border-slate-500 hover:bg-slate-50 active:scale-[0.98]"
+          >
+            Details
+          </button>
 
-            <button
-              type="button"
-              onClick={() => (item.type === 'ready' ? onDemo(item) : onOrder(item))}
-              className="h-9 rounded border border-[#087ea4] bg-white px-2.5 text-[0.76rem] font-bold text-[#087ea4] transition hover:bg-[#087ea4] hover:text-white active:scale-[0.98]"
-            >
-              {item.type === 'ready' ? 'Live Preview' : 'Get Quote'}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => (item.type === 'ready' ? onDemo(item) : onOrder(item))}
+            className="h-9 rounded border border-[#087ea4] bg-white px-2 text-[0.76rem] font-bold text-[#087ea4] transition hover:bg-[#087ea4] hover:text-white active:scale-[0.98]"
+          >
+            {item.type === 'ready' ? 'Live Demo' : 'Get Quote'}
+          </button>
         </div>
       </div>
     </div>
