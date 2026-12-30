@@ -69,10 +69,10 @@ export default function Footer() {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 border-b pb-6 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+      <div className="page-container relative z-10">
+        <div className="grid grid-cols-1 gap-8 border-b pb-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Brand & Contact */}
-          <div className="lg:col-span-4">
+          <div>
             <div className="mb-4">
               <Link
                 href="/"
@@ -157,7 +157,7 @@ export default function Footer() {
           </div>
 
           {/* eShastho links */}
-          <div className="lg:col-span-3">
+          <div>
             <h5 className="mb-3 flex items-center gap-2 text-[15px] font-bold text-white">
               <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
               Healthcare (eShastho)
@@ -227,7 +227,7 @@ export default function Footer() {
           </div>
 
           {/* eSheba & eSurokkha */}
-          <div className="lg:col-span-2">
+          <div>
             <h5 className="mb-3 flex items-center gap-2 text-[15px] font-bold text-white">
               <span className="inline-block h-2 w-2 rounded-full bg-sky-400" />
               eSheba &amp; Security
@@ -291,7 +291,7 @@ export default function Footer() {
           </div>
 
           {/* Newsletter */}
-          <div className="lg:col-span-3">
+          <div>
             <h5 className="mb-3 flex items-center gap-2 text-[15px] font-bold text-white">
               <span className="inline-block h-2 w-2 rounded-full bg-amber-400" />
               Stay Connected with Sohojogi

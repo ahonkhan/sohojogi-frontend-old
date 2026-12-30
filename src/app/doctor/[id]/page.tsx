@@ -368,15 +368,15 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
         <div className="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
           {/* LEFT COLUMN: Doctor Profile */}
           <div className="lg:col-span-6 space-y-6">
-            {/* Deep Green Gradient Profile Card matching user design */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c4a34] via-[#093c2a] to-[#05281c] p-6 sm:p-7 text-white shadow-lg">
+            {/* Light Mint/Emerald Profile Card */}
+            <div className="relative overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-white to-teal-50/60 p-6 sm:p-7 text-slate-900 shadow-sm">
               {/* Soft decorative glow */}
-              <div className="pointer-events-none absolute -right-12 -bottom-12 h-48 w-48 rounded-full bg-emerald-500/10 blur-2xl" />
+              <div className="pointer-events-none absolute -right-12 -bottom-12 h-48 w-48 rounded-full bg-emerald-200/30 blur-2xl" />
 
               <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start sm:gap-6">
                 {/* Doctor Avatar with circular double-ring border */}
                 <div className="shrink-0 text-center">
-                  <div className="mx-auto flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full border-4 border-white/20 bg-white/10 p-1 shadow-md overflow-hidden">
+                  <div className="mx-auto flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full border-4 border-emerald-200/80 bg-white p-1 shadow-sm overflow-hidden">
                     <img
                       src={doctor.profile_photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(doctor.name)}&background=047857&color=ffffff&size=200&bold=true`}
                       alt={doctor.name}
@@ -389,23 +389,23 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 <div className="min-w-0 flex-1 text-center sm:text-left">
                   {/* Name & Verified Badge */}
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                       {doctor.name}
                     </h1>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/40 bg-sky-500/20 px-2.5 py-0.5 text-xs font-semibold text-sky-200">
-                      <i className="bi bi-patch-check-fill text-sky-300" />
+                    <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700">
+                      <i className="bi bi-patch-check-fill text-sky-500" />
                       Verified
                     </span>
                   </div>
 
                   {/* Designation */}
-                  <p className="mt-1 text-sm sm:text-base font-semibold text-emerald-100/90">
+                  <p className="mt-1 text-sm sm:text-base font-semibold text-emerald-800">
                     {doctor.designation || 'Specialist Consultant'}
                   </p>
 
                   {/* Degrees */}
-                  <p className="mt-1 text-xs sm:text-sm text-emerald-200/90 leading-relaxed">
-                    <strong className="text-white font-semibold">Degrees:</strong>{' '}
+                  <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <strong className="text-slate-800 font-semibold">Degrees:</strong>{' '}
                     {doctor.qualifications && doctor.qualifications.length > 0
                       ? doctor.qualifications.map((q: any) => `${q.degree}${q.institute ? ` (${q.institute})` : ''}`).join(', ')
                       : 'MBBS, FCPS, MD'}
@@ -414,47 +414,47 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                   {/* Badges row: Department, Exp, BMDC */}
                   <div className="mt-3 flex flex-wrap justify-center sm:justify-start gap-2">
                     {doctor.department && (
-                      <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-900/40 px-2.5 py-1 text-xs font-semibold text-emerald-100">
-                        <i className="bi bi-hospital text-emerald-300" />
+                      <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-xs font-semibold text-emerald-800 shadow-sm">
+                        <i className="bi bi-hospital text-emerald-600" />
                         {doctor.department}
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-900/40 px-2.5 py-1 text-xs font-semibold text-emerald-100">
-                      <i className="bi bi-briefcase text-emerald-300" />
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-xs font-semibold text-emerald-800 shadow-sm">
+                      <i className="bi bi-briefcase text-emerald-600" />
                       {doctor.experience_years ? `${doctor.experience_years} Years Exp.` : '10+ Years Exp.'}
                     </span>
                     {doctor.bmdc_number && (
-                      <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-900/40 px-2.5 py-1 text-xs font-semibold text-emerald-100">
-                        <i className="bi bi-shield-check text-emerald-300" />
+                      <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-xs font-semibold text-emerald-800 shadow-sm">
+                        <i className="bi bi-shield-check text-emerald-600" />
                         BMDC: {doctor.bmdc_number}
                       </span>
                     )}
                   </div>
 
                   {/* Specialties */}
-                  <p className="mt-3 text-xs sm:text-sm text-emerald-200/90 leading-relaxed">
-                    <strong className="text-white font-semibold">Specialties:</strong>{' '}
+                  <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <strong className="text-slate-800 font-semibold">Specialties:</strong>{' '}
                     {doctor.specializations && doctor.specializations.length > 0
-                      ? doctor.specializations.map((s: any) => s.bn_name || s.name).join(', ')
+                      ? doctor.specializations.map((s: any) => s.name || s.bn_name).join(', ')
                       : 'General Healthcare, Specialized Medicine'}
                   </p>
 
                   {/* Fee boxes at bottom */}
-                  <div className="mt-5 pt-4 border-t border-emerald-700/50 flex flex-wrap justify-center sm:justify-start gap-3">
-                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/40 px-4 py-2.5 min-w-[125px]">
-                      <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-300/80">
+                  <div className="mt-5 pt-4 border-t border-emerald-200/70 flex flex-wrap justify-center sm:justify-start gap-3">
+                    <div className="rounded-xl border border-emerald-200 bg-white px-4 py-2.5 min-w-[125px] shadow-sm">
+                      <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                         NEW PATIENT
                       </span>
-                      <strong className="text-lg sm:text-xl font-extrabold text-white">
+                      <strong className="text-lg sm:text-xl font-extrabold text-brand">
                         ৳ {selectedChamber?.new_patient_fee ?? doctor.new_patient_visit_fee ?? '0.00'}
                       </strong>
                     </div>
 
-                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/40 px-4 py-2.5 min-w-[125px]">
-                      <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-300/80">
+                    <div className="rounded-xl border border-emerald-200 bg-white px-4 py-2.5 min-w-[125px] shadow-sm">
+                      <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                         RETURN FEE
                       </span>
-                      <strong className="text-lg sm:text-xl font-extrabold text-white">
+                      <strong className="text-lg sm:text-xl font-extrabold text-brand">
                         ৳ {selectedChamber?.old_patient_fee ?? doctor.return_patient_visit_fee ?? '0.00'}
                       </strong>
                     </div>
