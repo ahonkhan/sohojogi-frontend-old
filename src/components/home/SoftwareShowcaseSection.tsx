@@ -128,6 +128,209 @@ const CUSTOM_SOFTWARES: SoftwareItem[] = [
   },
 ];
 
+interface SoftwareTheme {
+  accentBg: string;
+  accentText: string;
+  badgeBg: string;
+  badgeText: string;
+  tagline: string;
+  ratingCount: number;
+  salesCount: number;
+  version: string;
+}
+
+const SOFTWARE_THEMES: Record<string, SoftwareTheme> = {
+  tallybook: { accentBg: '#facc15', accentText: '#111827', badgeBg: '#111827', badgeText: '#facc15', tagline: 'Smart accounting & POS billing', ratingCount: 24, salesCount: 340, version: 'V 3.2' },
+  diasoft: { accentBg: '#38bdf8', accentText: '#082f49', badgeBg: '#082f49', badgeText: '#7dd3fc', tagline: 'Complete lab & report automation', ratingCount: 18, salesCount: 215, version: 'V 2.8' },
+  pharmasoft: { accentBg: '#34d399', accentText: '#064e3b', badgeBg: '#064e3b', badgeText: '#6ee7b7', tagline: 'Pharmacy stock, batch & expiry', ratingCount: 31, salesCount: 410, version: 'V 4.0' },
+  carex: { accentBg: '#60a5fa', accentText: '#1e3a8a', badgeBg: '#1e3a8a', badgeText: '#bfdbfe', tagline: 'Full hospital ERP & ward control', ratingCount: 15, salesCount: 128, version: 'V 3.5' },
+  fillport: { accentBg: '#fb923c', accentText: '#431407', badgeBg: '#431407', badgeText: '#fed7aa', tagline: 'Nozzle meter & shift cash desk', ratingCount: 11, salesCount: 96, version: 'V 2.1' },
+  edubook: { accentBg: '#a78bfa', accentText: '#2e1065', badgeBg: '#2e1065', badgeText: '#ddd6fe', tagline: 'School admission, fees & results', ratingCount: 22, salesCount: 280, version: 'V 3.0' },
+  medx: { accentBg: '#2dd4bf', accentText: '#134e4a', badgeBg: '#134e4a', badgeText: '#99f6e4', tagline: 'Digital Rx & chamber queue', ratingCount: 19, salesCount: 195, version: 'V 2.6' },
+  denx: { accentBg: '#f472b6', accentText: '#500724', badgeBg: '#500724', badgeText: '#fbcfe8', tagline: 'Dental chart & treatment plans', ratingCount: 9, salesCount: 84, version: 'V 1.9' },
+  somitybook: { accentBg: '#fde047', accentText: '#1f2937', badgeBg: '#1f2937', badgeText: '#fef08a', tagline: 'Savings, DPS & EMI collection', ratingCount: 16, salesCount: 172, version: 'V 2.4' },
+  amardolil: { accentBg: '#93c5fd', accentText: '#172554', badgeBg: '#172554', badgeText: '#dbeafe', tagline: 'Deed index & dag/khatian search', ratingCount: 13, salesCount: 112, version: 'V 2.0' },
+  shopport: { accentBg: '#4ade80', accentText: '#14532d', badgeBg: '#14532d', badgeText: '#bbf7d0', tagline: 'Online store, courier & COD', ratingCount: 27, salesCount: 310, version: 'V 3.4' },
+  tutorbook: { accentBg: '#fbbf24', accentText: '#451a03', badgeBg: '#451a03', badgeText: '#fde68a', tagline: 'Batch routine & tutor payouts', ratingCount: 14, salesCount: 145, version: 'V 2.2' },
+  prodport: { accentBg: '#c4b5fd', accentText: '#2e1065', badgeBg: '#2e1065', badgeText: '#ede9fe', tagline: 'Factory BOM, batch & costing', ratingCount: 8, salesCount: 74, version: 'V 2.5' },
+  bhojon: { accentBg: '#fca5a5', accentText: '#450a0a', badgeBg: '#450a0a', badgeText: '#fecaca', tagline: 'Restaurant KOT & table POS', ratingCount: 20, salesCount: 248, version: 'V 3.1' },
+  'custom-erp': { accentBg: '#818cf8', accentText: '#1e1b4b', badgeBg: '#1e1b4b', badgeText: '#e0e7ff', tagline: 'Tailored enterprise automation', ratingCount: 12, salesCount: 68, version: 'CUSTOM' },
+  'custom-mobile-app': { accentBg: '#f472b6', accentText: '#500724', badgeBg: '#500724', badgeText: '#fce7f3', tagline: 'Flutter & React Native apps', ratingCount: 17, salesCount: 92, version: 'MOBILE' },
+  'custom-marketplace': { accentBg: '#fb923c', accentText: '#431407', badgeBg: '#431407', badgeText: '#ffedd5', tagline: 'Multi-vendor scalable platform', ratingCount: 10, salesCount: 54, version: 'SCALE' },
+  'custom-edutech': { accentBg: '#2dd4bf', accentText: '#134e4a', badgeBg: '#134e4a', badgeText: '#ccfbf1', tagline: 'Full campus & LMS solution', ratingCount: 14, salesCount: 79, version: 'EDUTECH' },
+};
+
+const DEFAULT_THEME: SoftwareTheme = {
+  accentBg: '#facc15',
+  accentText: '#111827',
+  badgeBg: '#111827',
+  badgeText: '#facc15',
+  tagline: 'Modern smart business software',
+  ratingCount: 12,
+  salesCount: 120,
+  version: 'V 2.0',
+};
+
+function SoftwareCard({
+  item,
+  onDemo,
+  onOrder,
+}: {
+  item: SoftwareItem;
+  onDemo: (software: SoftwareItem) => void;
+  onOrder: (software: SoftwareItem) => void;
+}) {
+  const theme = SOFTWARE_THEMES[item.id] || DEFAULT_THEME;
+
+  return (
+    <div className="group flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
+      {/* Split Marketplace Preview Banner */}
+      <div className="grid h-[158px] w-full grid-cols-[44%_56%] overflow-hidden">
+        {/* Left Accent Panel */}
+        <div
+          className="relative flex flex-col justify-between p-3"
+          style={{ backgroundColor: theme.accentBg, color: theme.accentText }}
+        >
+          <div className="flex items-center justify-between gap-1">
+            <div className="flex min-w-0 items-center gap-1.5">
+              <span
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-xs"
+                style={{ backgroundColor: theme.badgeBg, color: theme.badgeText }}
+              >
+                <i className={`bi ${item.icon}`} />
+              </span>
+              <span className="truncate text-[0.72rem] font-extrabold tracking-tight">
+                {item.title}
+              </span>
+            </div>
+            <span
+              className="shrink-0 rounded-full px-1.5 py-0.5 text-[0.52rem] font-bold uppercase tracking-wider"
+              style={{ backgroundColor: theme.badgeBg, color: theme.badgeText }}
+            >
+              {theme.version}
+            </span>
+          </div>
+
+          <div className="my-auto py-1">
+            <div className="text-[0.88rem] font-black leading-[1.15] tracking-tight line-clamp-3">
+              {theme.tagline}
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <div
+              className="h-[2px] w-full rounded-full opacity-25"
+              style={{ backgroundColor: theme.badgeBg }}
+            />
+            <div className="flex items-center justify-between text-[0.55rem] font-bold uppercase tracking-wider opacity-85">
+              <span>{item.deliveryTime}</span>
+              <span>24/7</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Dark Feature Panel */}
+        <div className="flex flex-col justify-between bg-[#0c1015] p-3 text-white">
+          <div className="space-y-1.5">
+            {item.features.slice(0, 4).map((feature, idx) => (
+              <div key={idx} className="flex items-start gap-1.5 text-[0.61rem] leading-tight text-slate-200">
+                <i
+                  className="bi bi-check-circle-fill mt-0.5 shrink-0 text-[0.62rem]"
+                  style={{ color: theme.accentBg }}
+                />
+                <span className="line-clamp-1">{feature}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-2 border-t border-white/10 pt-2">
+            <div className="mb-1 text-[0.5rem] font-semibold uppercase tracking-widest text-slate-400">
+              Platform Ready
+            </div>
+            <div className="flex flex-wrap items-center gap-1">
+              {['WEB', 'CLOUD', 'SMS', 'POS'].map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded bg-white/10 px-1.5 py-0.5 text-[0.52rem] font-bold tracking-wide text-slate-200"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Marketplace Card Body */}
+      <div className="flex flex-1 flex-col justify-between p-4">
+        <div>
+          <h3
+            className="mb-1 line-clamp-1 text-[0.98rem] font-bold tracking-tight text-slate-800"
+            title={`${item.title} | ${item.category}`}
+          >
+            {item.title} | {item.category}
+          </h3>
+          <p className="mb-0 text-[0.76rem] text-slate-500">
+            <em className="italic text-slate-400">by</em>{' '}
+            <span className="font-semibold text-slate-600">Sohojogi</span>{' '}
+            <em className="italic text-slate-400">in</em>{' '}
+            <span className="font-medium text-slate-600">{item.badge}</span>
+          </p>
+        </div>
+
+        {/* Bottom Price + Rating + Actions Row */}
+        <div className="mt-4 flex items-end justify-between gap-2 pt-1">
+          <div className="min-w-0">
+            <div className="flex items-baseline gap-1">
+              <span className="text-[1.18rem] font-extrabold leading-none text-slate-700">
+                {item.price.replace(/\s+/g, '')}
+              </span>
+              {item.type === 'ready' && (
+                <span className="text-[0.65rem] font-semibold text-slate-400">/mo</span>
+              )}
+            </div>
+
+            <div className="mt-1.5 flex items-center gap-1">
+              <div className="flex items-center gap-0.5 text-[0.68rem] text-amber-400">
+                <i className="bi bi-star-fill" />
+                <i className="bi bi-star-fill" />
+                <i className="bi bi-star-fill" />
+                <i className="bi bi-star-fill" />
+                <i className="bi bi-star-fill" />
+              </div>
+              <span className="text-[0.7rem] text-slate-400">({theme.ratingCount})</span>
+            </div>
+
+            <div className="mt-0.5 text-[0.7rem] text-slate-500">
+              {theme.salesCount} Sales
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => onOrder(item)}
+              aria-label={`Order ${item.title}`}
+              title={item.type === 'ready' ? 'Order Now' : 'Get Proposal'}
+              className="flex h-9 w-9 items-center justify-center rounded border border-slate-300 bg-white text-slate-500 transition hover:border-[#087ea4] hover:bg-sky-50 hover:text-[#087ea4]"
+            >
+              <i className="bi bi-cart-fill text-[0.88rem]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => (item.type === 'ready' ? onDemo(item) : onOrder(item))}
+              className="h-9 rounded border border-[#087ea4] bg-white px-2.5 text-[0.76rem] font-bold text-[#087ea4] transition hover:bg-[#087ea4] hover:text-white active:scale-[0.98]"
+            >
+              {item.type === 'ready' ? 'Live Preview' : 'Get Quote'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function SoftwareShowcaseSection() {
   const [activeTab, setActiveTab] = useState<'ready' | 'custom'>('ready');
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
@@ -289,171 +492,46 @@ export default function SoftwareShowcaseSection() {
           )}
 
           {mounted ? (
-          <Swiper
-            key={activeTab}
-            modules={[Autoplay, Navigation]}
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            onSlideChange={(swiper) => setActiveSlideIndex(swiper.activeIndex)}
-            spaceBetween={24}
-            slidesPerView={1}
-            slidesPerGroup={1}
-            autoplay={
-              currentList.length > pageSize
-                ? { delay: 4000, disableOnInteraction: true, pauseOnMouseEnter: true }
-                : false
-            }
-            breakpoints={{
-              640: { slidesPerView: 2, slidesPerGroup: 2 },
-              1024: { slidesPerView: 4, slidesPerGroup: 4 },
-            }}
-            className="!pb-2"
-          >
-            {currentList.map((item) => (
-              <SwiperSlide key={item.id} className="!h-auto">
-                <div
-                  className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl"
-                >
-                  <div>
-                    {/* Card Header */}
-                    <div className="border-b border-slate-100 bg-gradient-to-br from-slate-50 via-white to-emerald-50/20 p-5">
-                      <div className="mb-3 flex items-center justify-between">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-2xl text-emerald-700 shadow-inner">
-                          <i className={`bi ${item.icon}`} />
-                        </div>
-                        <span
-                          className="rounded-full border bg-white px-3 py-1 text-[0.72rem] font-bold shadow-sm"
-                          style={{
-                            color: item.badgeColor || '#10b981',
-                            borderColor: `${item.badgeColor || '#10b981'}40`,
-                          }}
-                        >
-                          {item.badge}
-                        </span>
-                      </div>
-
-                      <h3 className="mb-1 text-[1.1rem] font-extrabold tracking-tight text-slate-900 leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="mb-0 text-xs font-semibold text-emerald-700">
-                        <i className="bi bi-tag-fill mr-1 text-[11px]" />
-                        {item.category}
-                      </p>
-                    </div>
-
-                    {/* Features List */}
-                    <div className="p-5">
-                      <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                        Key Features:
-                      </div>
-                      <ul className="mb-5 space-y-2 text-[0.82rem] text-slate-600">
-                        {item.features.map((feature, idx) => (
-                          <li key={idx} className="flex items-start gap-2">
-                            <i className="bi bi-check-circle-fill shrink-0 text-emerald-600 text-[13px] mt-0.5" />
-                            <span className="leading-tight">{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Pricing & Service Charge Breakdown Box */}
-                      <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3.5 text-xs">
-                        <div className="mb-2 flex items-baseline justify-between">
-                          <span className="font-semibold text-slate-600">Price / Setup:</span>
-                          <div className="text-right">
-                            <span className="text-lg font-black text-brand">{item.price}</span>
-                            <div className="text-[10px] text-slate-500">{item.priceNote}</div>
-                          </div>
-                        </div>
-
-                        <div className="mb-1.5 border-t border-emerald-200/60 pt-2">
-                          <div className="font-bold text-slate-800">
-                            <i className="bi bi-gear-fill text-emerald-600 mr-1" />
-                            Service Charge & Support:
-                          </div>
-                          <div className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
-                            {item.serviceCharge}
-                          </div>
-                        </div>
-
-                        <div className="border-t border-emerald-200/60 pt-2">
-                          <div className="font-bold text-slate-800">
-                            <i className="bi bi-credit-card-2-front-fill text-emerald-600 mr-1" />
-                            Payment Policy:
-                          </div>
-                          <div className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
-                            {item.paymentPolicy}
-                          </div>
-                        </div>
-
-                        <div className="mt-2 flex items-center justify-between border-t border-emerald-200/60 pt-1.5 text-[11px] font-semibold text-slate-600">
-                          <span>Delivery Time:</span>
-                          <span className="text-emerald-700 font-bold">{item.deliveryTime}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="border-t border-slate-100 bg-slate-50/60 p-4">
-                    <div className="flex gap-2">
-                      {item.type === 'ready' && (
-                        <button
-                          type="button"
-                          onClick={() => handleOpenDemo(item)}
-                          className="btn-sm flex-1 rounded-xl border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50/50 hover:text-emerald-800"
-                        >
-                          <i className="bi bi-play-circle-fill mr-1 text-emerald-600" />
-                          Live Demo
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleOpenOrder(item)}
-                        className="btn-sm flex-1 rounded-xl bg-brand py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#166534] active:scale-[0.98]"
-                      >
-                        <i className="bi bi-cart-plus-fill mr-1" />
-                        {item.type === 'ready' ? 'Order Now' : 'Get Proposal'}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+            <Swiper
+              key={activeTab}
+              modules={[Autoplay, Navigation]}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              onSlideChange={(swiper) => setActiveSlideIndex(swiper.activeIndex)}
+              spaceBetween={20}
+              slidesPerView={1}
+              slidesPerGroup={1}
+              autoplay={
+                currentList.length > pageSize
+                  ? { delay: 4000, disableOnInteraction: true, pauseOnMouseEnter: true }
+                  : false
+              }
+              breakpoints={{
+                640: { slidesPerView: 2, slidesPerGroup: 2 },
+                1024: { slidesPerView: 4, slidesPerGroup: 4 },
+              }}
+              className="!pb-2"
+            >
+              {currentList.map((item) => (
+                <SwiperSlide key={item.id} className="!h-auto">
+                  <SoftwareCard
+                    item={item}
+                    onDemo={handleOpenDemo}
+                    onOrder={handleOpenOrder}
+                  />
+                </SwiperSlide>
+              ))}
+            </Swiper>
           ) : (
-            <div className="grid grid-cols-1 gap-6 pb-2 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 pb-2 sm:grid-cols-2 lg:grid-cols-4">
               {currentList.slice(0, pageSize).map((item) => (
-                <div
+                <SoftwareCard
                   key={item.id}
-                  className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
-                >
-                  <div>
-                    <div className="border-b border-slate-100 bg-gradient-to-br from-slate-50 via-white to-emerald-50/20 p-5">
-                      <div className="mb-3 flex items-center justify-between">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-2xl text-emerald-700 shadow-inner">
-                          <i className={`bi ${item.icon}`} />
-                        </div>
-                        <span
-                          className="rounded-full border bg-white px-3 py-1 text-[0.72rem] font-bold shadow-sm"
-                          style={{
-                            color: item.badgeColor || '#10b981',
-                            borderColor: `${item.badgeColor || '#10b981'}40`,
-                          }}
-                        >
-                          {item.badge}
-                        </span>
-                      </div>
-                      <h3 className="mb-1 text-[1.1rem] font-extrabold tracking-tight text-slate-900 leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="mb-0 text-xs font-semibold text-emerald-700">
-                        <i className="bi bi-tag-fill mr-1 text-[11px]" />
-                        {item.category}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                  item={item}
+                  onDemo={handleOpenDemo}
+                  onOrder={handleOpenOrder}
+                />
               ))}
             </div>
           )}

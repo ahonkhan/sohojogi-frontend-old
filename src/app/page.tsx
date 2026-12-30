@@ -345,9 +345,11 @@ export default function HomePage() {
 
   const handleCategoryScroll = () => {
     if (categorySliderRef.current) {
-      const scrollLeft = categorySliderRef.current.scrollLeft;
-      const cardWidth = 191; // 175px width + 16px gap
-      const index = Math.round(scrollLeft / cardWidth);
+      const container = categorySliderRef.current;
+      const firstCard = container.firstElementChild as HTMLElement | null;
+      const gap = window.innerWidth >= 640 ? 16 : 12;
+      const stepWidth = firstCard ? firstCard.offsetWidth + gap : 191;
+      const index = Math.round(container.scrollLeft / stepWidth);
       setActiveCategoryIndex(Math.min(Math.max(index, 0), MAIN_CATEGORIES.length - 1));
     }
   };
@@ -657,17 +659,19 @@ export default function HomePage() {
                 })}
               </div>
 
-              {/* Colorful Radius Search Input Bar */}
+              {/* Colorful Radius Search Input Bar + External Search Button */}
               <form
                 onSubmit={handleSearchSubmit}
-                className="group relative max-w-lg rounded-2xl p-[2.5px] transition-all duration-300 hover:shadow-xl sm:rounded-full"
-                style={{
-                  background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%)',
-                  boxShadow: '0 8px 25px -4px rgba(16, 185, 129, 0.25), 0 4px 10px -2px rgba(6, 182, 212, 0.18)',
-                }}
+                className="flex max-w-lg flex-col gap-2.5 sm:flex-row sm:items-center"
               >
-                <div className="flex flex-col gap-2 rounded-[13px] bg-white p-1.5 sm:flex-row sm:items-center sm:rounded-full sm:p-1.5 sm:pl-4">
-                  <div className="flex flex-1 items-center pl-2 sm:pl-1">
+                <div
+                  className="group relative flex-1 rounded-full p-[2.5px] transition-all duration-300 hover:shadow-xl"
+                  style={{
+                    background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%)',
+                    boxShadow: '0 8px 25px -4px rgba(16, 185, 129, 0.25), 0 4px 10px -2px rgba(6, 182, 212, 0.18)',
+                  }}
+                >
+                  <div className="flex items-center rounded-full bg-white py-1.5 pl-4 pr-2">
                     <i className="bi bi-search shrink-0 text-emerald-600 text-[1.1rem]" />
                     <input
                       type="text"
@@ -699,13 +703,13 @@ export default function HomePage() {
                       </button>
                     )}
                   </div>
-                  <button
-                    type="submit"
-                    className="btn w-full rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white shadow-sm transition-all hover:bg-brand-deep active:scale-[0.98] sm:w-auto sm:rounded-full"
-                  >
-                    Search
-                  </button>
                 </div>
+                <button
+                  type="submit"
+                  className="btn w-full shrink-0 rounded-full bg-brand px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-brand-deep active:scale-[0.98] sm:w-auto"
+                >
+                  Search
+                </button>
               </form>
             </div>
 
@@ -836,14 +840,14 @@ export default function HomePage() {
             <div
               ref={categorySliderRef}
               onScroll={handleCategoryScroll}
-              className={`flex w-full snap-x items-center gap-4 overflow-x-auto px-1 py-2 md:px-14 ${hideScrollbarCls}`}
+              className={`flex w-full snap-x snap-mandatory items-center gap-3 overflow-x-auto py-2 sm:gap-4 md:px-14 ${hideScrollbarCls}`}
               style={{ scrollBehavior: 'smooth' }}
             >
               {MAIN_CATEGORIES.map((cat) => (
                 <div
                   key={cat.id}
                   onClick={() => setSelectedCategoryModal(cat)}
-                  className="w-[165px] shrink-0 snap-start cursor-pointer rounded-2xl border border-orange-300 bg-white p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-orange-500 hover:shadow-lg sm:w-[175px]"
+                  className="w-[calc(50%-6px)] shrink-0 snap-start cursor-pointer rounded-2xl border border-orange-300 bg-white p-3.5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-orange-500 hover:shadow-lg sm:w-[175px] sm:p-4"
                 >
                   <div
                     className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-[18px] text-white shadow-sm"
