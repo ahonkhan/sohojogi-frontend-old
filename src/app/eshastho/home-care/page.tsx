@@ -329,114 +329,146 @@ export default function HomeCarePage() {
 
       {/* 2. MAIN CONTENT CONTAINER */}
       <div className="page-container" id="serviceCatalog">
-        {/* Category Pills Filter */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-white p-4">
-          <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'all', label: 'All Home Services' },
-              { id: 'clinical', label: 'Cannula, Saline & Injection' },
-              { id: 'wound', label: 'Wound Dressing' },
-              { id: 'diagnostic', label: 'BP & Blood Sugar' },
-              { id: 'emergency', label: 'Breathing & Full-Day Care' },
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`btn btn-sm rounded-full px-4 py-1.5 font-semibold transition-colors ${
-                  selectedCategory === cat.id
-                    ? 'bg-brand text-white shadow-md'
-                    : 'border border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
+        {/* Category Pills Filter Bar (Matching Reference) */}
+        <div className="mb-8 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { id: 'all', label: 'All Home Services', icon: 'bi-house-heart-fill' },
+                { id: 'clinical', label: 'Cannula, Saline & Injection', icon: 'bi-capsule' },
+                { id: 'wound', label: 'Wound Dressing', icon: 'bi-bandaid-fill' },
+                { id: 'diagnostic', label: 'BP & Blood Sugar', icon: 'bi-droplet-half' },
+                { id: 'emergency', label: 'Breathing & Full-Day Care', icon: 'bi-lungs-fill' },
+              ].map((cat) => {
+                const active = selectedCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all sm:text-[13px] ${
+                      active
+                        ? 'bg-[#14532d] text-white shadow-sm'
+                        : 'border border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/50'
+                    }`}
+                  >
+                    <i className={`bi ${cat.icon} text-[13px] ${active ? 'text-emerald-200' : 'text-emerald-600'}`} />
+                    <span>{cat.label}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-          <div className="text-sm font-medium text-slate-500">
-            Total Services: <strong className="text-slate-900">{filteredServices.length}</strong>
+            <div className="flex items-center gap-2 border-t border-slate-100 pt-2 text-sm font-semibold text-slate-600 lg:border-l lg:border-t-0 lg:pl-4 lg:pt-0">
+              <i className="bi bi-grid-fill text-emerald-600" />
+              <span>Total Services:</span>
+              <strong className="text-lg font-extrabold text-slate-900">{filteredServices.length}</strong>
+            </div>
           </div>
+          <div className="h-[3px] w-full" style={{ background: 'linear-gradient(90deg, #14532d 0%, #10b981 45%, #f97316 100%)' }} />
         </div>
 
-        {/* Services Cards Grid */}
+        {/* Services Cards Grid (3-column Reference Design) */}
         <div className="mb-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredServices.map((service) => (
-            <div key={service.id}>
-              <div className="card-tl hover-elevate flex h-full flex-col overflow-hidden rounded-2xl">
-                {/* Top Accent Strip */}
-                <div style={{ height: '4px', background: 'linear-gradient(90deg, #14532D 0%, #10b981 100%)' }}></div>
+            <div
+              key={service.id}
+              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
+            >
+              {/* Decorative Top-Left Green Corner Wave */}
+              <svg
+                className="pointer-events-none absolute top-0 left-0 h-24 w-24 opacity-95"
+                viewBox="0 0 100 100"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M0 0H60C28 6 6 28 0 60V0Z" fill="#0f6b4a" />
+                <path d="M0 0H42C19 5 5 19 0 42V0Z" fill="#14532d" />
+              </svg>
 
-                <div className="flex flex-1 flex-col p-6">
-                  {/* Top Header Badge & Price */}
-                  <div className="mb-4 flex items-center justify-between">
-                    <span
-                      className="inline-flex items-center rounded-full px-2.5 py-1 font-semibold"
-                      style={{ background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', fontSize: '11px' }}
-                    >
-                      {service.badge}
-                    </span>
-                    <div className="text-right">
-                      <span className="text-xl font-extrabold text-emerald-600">৳{service.price}</span>
-                      <small className="block text-slate-500" style={{ fontSize: '10px' }}>Incl. visit charge</small>
+              <div className="relative z-10 flex flex-1 flex-col p-6 pb-8">
+                {/* Header: Circular Icon + Badge + Title | Price */}
+                <div className="mb-4 flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-100/70 text-[#0f6b4a] shadow-sm">
+                      <i className={`bi ${service.icon} text-2xl`} />
                     </div>
-                  </div>
-
-                  {/* Icon & Title */}
-                  <div className="mb-4 flex items-start gap-4">
-                    <div
-                      className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-xl text-white shadow-md"
-                      style={{
-                        background: 'linear-gradient(135deg, #14532D 0%, #15803d 100%)',
-                        fontSize: '1.4rem',
-                      }}
-                    >
-                      <i className={`bi ${service.icon}`}></i>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h5 className="mb-0.5 text-base font-bold text-slate-900">{service.name}</h5>
-                      <small className="block truncate text-slate-500" style={{ fontSize: '11px' }}>
+                    <div className="min-w-0 pt-0.5">
+                      <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-[#14532d] px-2.5 py-1 text-[10.5px] font-bold text-white shadow-sm">
+                        <i className="bi bi-patch-check-fill text-emerald-300 text-[10px]" />
+                        {service.badge}
+                      </span>
+                      <h5 className="mb-0.5 text-[1.08rem] font-extrabold leading-snug text-slate-900">
+                        {service.name}
+                      </h5>
+                      <small className="block text-[11px] font-medium text-slate-500">
                         {service.enName}
                       </small>
                     </div>
                   </div>
 
-                  <p className="mb-4 text-slate-500" style={{ fontSize: '12.5px', lineHeight: 1.5 }}>
-                    {service.description}
-                  </p>
-
-                  {/* Included Items Checklist */}
-                  <div className="mb-4 rounded-xl border bg-slate-100 p-2.5">
-                    <small className="mb-1.5 block font-bold text-slate-900" style={{ fontSize: '11px' }}>
-                      Included in Service:
-                    </small>
-                    <div className="flex flex-col gap-1">
-                      {service.included.map((inc, i) => (
-                        <div key={i} className="flex items-center gap-1.5" style={{ fontSize: '11px' }}>
-                          <i className="bi bi-check-circle-fill text-emerald-600" style={{ fontSize: '11px' }}></i>
-                          <span className="text-slate-600">{inc}</span>
-                        </div>
-                      ))}
+                  <div className="shrink-0 text-right">
+                    <div className="text-[1.45rem] font-black leading-none text-[#0f6b4a]">
+                      ৳{service.price}
                     </div>
-                  </div>
-
-                  {/* Duration & Booking Action */}
-                  <div className="mt-auto flex items-center justify-between border-t pt-4">
-                    <span className="text-slate-500" style={{ fontSize: '12px' }}>
-                      <i className="bi bi-clock mr-1 text-blue-600"></i> Time: {service.duration}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleOpenBooking(service)}
-                      className="btn btn-sm inline-flex items-center gap-1.5 rounded-xl px-4 py-2 font-bold text-white"
-                      style={{ background: 'linear-gradient(135deg, #14532D 0%, #15803d 100%)', fontSize: '12.5px' }}
-                    >
-                      <span>Book Now</span>
-                      <i className="bi bi-arrow-right"></i>
-                    </button>
+                    <small className="mt-1 block text-[10px] font-medium text-slate-500">
+                      Incl. visit charge
+                    </small>
                   </div>
                 </div>
+
+                {/* Short Description */}
+                <p className="mb-6 text-[13px] leading-relaxed text-slate-600">
+                  {service.description}
+                </p>
+
+                {/* Included in Service Box with Floating Dark Green Header Pill */}
+                <div className="relative mb-6 rounded-2xl border border-emerald-100 bg-emerald-50/60 px-4 pb-4 pt-5">
+                  <span className="absolute -top-3 left-3.5 inline-flex items-center rounded-full bg-[#14532d] px-3.5 py-1 text-[11px] font-bold text-white shadow-sm">
+                    Included in Service:
+                  </span>
+                  <div className="space-y-2">
+                    {service.included.map((inc, i) => (
+                      <div key={i} className="flex items-start gap-2 text-[12.5px] text-slate-700">
+                        <i className="bi bi-check-circle-fill mt-0.5 shrink-0 text-[#0f6b4a] text-[13px]" />
+                        <span className="leading-snug">{inc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Footer Row: Time | Orange Pill Book Now */}
+                <div className="mt-auto flex items-center justify-between gap-3 pt-1">
+                  <div className="flex items-center gap-1.5 text-[13px] font-medium text-slate-700">
+                    <i className="bi bi-clock text-base text-[#0f6b4a]" />
+                    <span>Time: <strong>{service.duration}</strong></span>
+                  </div>
+
+                  <div className="h-7 w-[1px] bg-slate-200" />
+
+                  <button
+                    type="button"
+                    onClick={() => handleOpenBooking(service)}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-2.5 text-[13px] font-bold text-white shadow-md shadow-orange-500/25 transition hover:brightness-105 active:scale-[0.98]"
+                  >
+                    <span>Book Now</span>
+                    <i className="bi bi-arrow-right" />
+                  </button>
+                </div>
               </div>
+
+              {/* Decorative Bottom Green Wave */}
+              <svg
+                className="pointer-events-none absolute bottom-0 left-0 h-8 w-full"
+                viewBox="0 0 400 32"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M0 10C75 30 165 28 260 12C325 2 365 4 400 14V32H0V10Z" fill="#059669" fillOpacity="0.22" />
+                <path d="M0 18C90 34 210 24 310 10C350 4 380 8 400 18V32H0V18Z" fill="#14532d" />
+              </svg>
             </div>
           ))}
         </div>

@@ -1180,26 +1180,6 @@ export default function HomePage() {
       {/* 5.6 PATHOLOGY HOME SAMPLE COLLECTION (INTERACTIVE BOOKING) */}
       <PathologyHomeCollectionSection />
 
-      {/* 5.7 TUTORS STRIP */}
-      <ServiceStripSection
-        id="tutors"
-        icon="school"
-        title="Find the Right Tutor for Your Future"
-        subtitle="Connect with qualified tutors to make learning easier, smarter and more effective."
-        seeAllUrl="/esheba/tuitions"
-        bg="slate"
-        fallbackIcon="school"
-        centerHeader={true}
-        cards={tutors.slice(0, 10).map((t: any) => ({
-          id: t.id,
-          image: t.image_url || t.image || null,
-          title: t.name || 'Tutor',
-          subtitle: t.qualification || undefined,
-          meta: [t.class_levels ? String(t.class_levels) : null, t.medium ? `Medium: ${t.medium}` : null].filter(Boolean) as string[],
-          badge: 'Available',
-        }))}
-      />
-
       {/* 5.8 SECURITY GUARD PACKAGES STRIP */}
       <ServiceStripSection
         id="security-guards"
@@ -1256,272 +1236,25 @@ export default function HomePage() {
         }))}
       />
 
-      {/* 6. HOSPITALS & DIAGNOSTIC DIRECTORY PREVIEW (STACKED VERTICALLY) */}
-      <section className="bg-slate-50 py-5 sm:py-6">
-        <div className="page-container">
-          {/* Top Block: Hospitals */}
-          {(() => {
-            const displayedHospitals = hospitals && hospitals.length > 0
-              ? (hospitals.length < 4 ? [...hospitals, ...FALLBACK_HOSPITALS.slice(hospitals.length, 4)] : hospitals.slice(0, 4))
-              : FALLBACK_HOSPITALS;
-
-            return (
-              <div className="mb-14 sm:mb-16">
-                <div className="mb-8 text-center">
-                  <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-800 shadow-2xs">
-                    <i className="bi bi-hospital text-emerald-600"></i>
-                    <span>Hospitals</span>
-                  </div>
-                  <h3 className="mb-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-                    Find the Best <span className="text-[#059669]">Hospitals</span> Near You
-                  </h3>
-                  <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                    Quality healthcare, always within your reach — with Sohojogi
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  {displayedHospitals.map((hosp: any, idx: number) => {
-                    const defaultImg = DEFAULT_HOSPITAL_IMAGES[idx % DEFAULT_HOSPITAL_IMAGES.length];
-                    const imgSrc = hosp.image || hosp.logo || defaultImg;
-                    const rating = hosp.rating || (4.6 + (idx % 3) * 0.1).toFixed(1);
-                    const reviewsCount = hosp.reviews_count || (250 + idx * 70);
-
-                    const defaultTags = [
-                      { icon: '🩺', label: 'General' },
-                      { icon: '🧪', label: 'Pathology' },
-                      { icon: '🛏️', label: '24/7' },
-                    ];
-                    const tags = hosp.facilities && hosp.facilities.length > 0
-                      ? hosp.facilities.slice(0, 3).map((f: string, i: number) => ({
-                          icon: i === 0 ? '🩺' : i === 1 ? '🧪' : '🛏️',
-                          label: f
-                        }))
-                      : defaultTags;
-
-                    return (
-                      <div key={hosp.id || idx} className="h-full">
-                        <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
-                          {/* Top Building Image */}
-                          <div className="relative h-44 w-full overflow-hidden bg-slate-100 sm:h-48">
-                            <img
-                              src={imgSrc}
-                              alt={hosp.name}
-                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).src = defaultImg;
-                              }}
-                            />
-                            {/* NO VERIFIED BADGE as requested */}
-                            <div className="absolute right-2.5 top-2.5">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-red-600 shadow-xs backdrop-blur-xs">
-                                <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                                24/7 Emergency
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Card Body */}
-                          <div className="flex grow flex-col justify-between p-4 sm:p-5">
-                            <div>
-                              {/* Hospital Name */}
-                              <h4 className="mb-1.5 truncate text-base font-extrabold text-slate-900 transition-colors group-hover:text-emerald-700" title={hosp.name}>
-                                <Link href={`/eshastho/hospitals/${hosp.slug}`} className="text-slate-900 no-underline hover:text-emerald-700">
-                                  {hosp.name}
-                                </Link>
-                              </h4>
-
-                              {/* Location */}
-                              <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
-                                <i className="bi bi-geo-alt-fill shrink-0 text-red-500"></i>
-                                <span className="truncate">{hosp.address || 'Dhaka'}</span>
-                              </div>
-
-                              {/* Rating & Reviews */}
-                              <div className="mb-3 flex items-center gap-1.5 text-xs">
-                                <span className="flex items-center gap-1 font-bold text-amber-500">
-                                  <i className="bi bi-star-fill text-[11px]"></i>
-                                  {rating}
-                                </span>
-                                <span className="text-slate-400">({reviewsCount}+ Reviews)</span>
-                              </div>
-
-                              {/* Feature Tags */}
-                              <div className="mb-4 flex flex-wrap gap-1.5">
-                                {tags.map((t: any, tIdx: number) => (
-                                  <span
-                                    key={tIdx}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200/80 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700"
-                                  >
-                                    <span>{t.icon}</span>
-                                    <span className="truncate max-w-[95px]">{t.label}</span>
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-
-                            {/* Action Button */}
-                            <Link
-                              href={`/eshastho/hospitals/${hosp.slug}#doctors`}
-                              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532D] py-2.5 px-4 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#15803d]"
-                            >
-                              <i className="bi bi-calendar2-check"></i>
-                              <span>Book Appointment →</span>
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* View All Button */}
-                <div className="mt-8 flex justify-center">
-                  <Link
-                    href="/eshastho/hospitals"
-                    className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-white px-6 py-2.5 text-sm font-bold text-emerald-800 shadow-2xs transition hover:bg-emerald-50"
-                  >
-                    <span>View All Hospitals</span>
-                    <i className="bi bi-arrow-right"></i>
-                  </Link>
-                </div>
-              </div>
-            );
-          })()}
-
-          <hr className="my-10 border-slate-200" />
-
-          {/* Bottom Block: Diagnostics */}
-          {(() => {
-            const displayedDiagnostics = diagnostics && diagnostics.length > 0
-              ? (diagnostics.length < 4 ? [...diagnostics, ...FALLBACK_DIAGNOSTICS.slice(diagnostics.length, 4)] : diagnostics.slice(0, 4))
-              : FALLBACK_DIAGNOSTICS;
-
-            return (
-              <div>
-                <div className="mb-8 text-center">
-                  <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1 text-xs font-bold text-sky-800 shadow-2xs">
-                    <i className="bi bi-microscope text-sky-600"></i>
-                    <span>Diagnostic Center</span>
-                  </div>
-                  <h3 className="mb-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-                    Find Diagnostic Centers <span className="text-sky-600">Near You</span>
-                  </h3>
-                  <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                    Discover trusted diagnostic centers for laboratory tests, medical investigations and healthcare services.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  {displayedDiagnostics.map((diag: any, idx: number) => {
-                    const defaultImg = DEFAULT_DIAGNOSTIC_IMAGES[idx % DEFAULT_DIAGNOSTIC_IMAGES.length];
-                    const imgSrc = diag.image || diag.logo || defaultImg;
-                    const rating = diag.rating || (4.7 + (idx % 3) * 0.1).toFixed(1);
-                    const reviewsCount = diag.reviews_count || (220 + idx * 60);
-
-                    const defaultTags = [
-                      { icon: '🔬', label: 'Digital Lab' },
-                      { icon: '🧪', label: 'Blood Test' },
-                      { icon: '🩻', label: 'X-Ray & USG' },
-                    ];
-                    const tags = diag.services && diag.services.length > 0
-                      ? diag.services.slice(0, 3).map((s: string, i: number) => ({
-                          icon: i === 0 ? '🔬' : i === 1 ? '🧪' : '🩻',
-                          label: s
-                        }))
-                      : defaultTags;
-
-                    return (
-                      <div key={diag.id || idx} className="h-full">
-                        <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
-                          {/* Top Center Image */}
-                          <div className="relative h-44 w-full overflow-hidden bg-slate-100 sm:h-48">
-                            <img
-                              src={imgSrc}
-                              alt={diag.name}
-                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).src = defaultImg;
-                              }}
-                            />
-                            {/* NO VERIFIED BADGE as requested */}
-                            <div className="absolute right-2.5 top-2.5">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-emerald-700 shadow-xs backdrop-blur-xs">
-                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                Open Now
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Card Body */}
-                          <div className="flex grow flex-col justify-between p-4 sm:p-5">
-                            <div>
-                              {/* Center Name */}
-                              <h4 className="mb-1.5 truncate text-base font-extrabold text-slate-900 transition-colors group-hover:text-sky-700" title={diag.name}>
-                                <Link href={`/eshastho/diagnostic-centers/${diag.slug}`} className="text-slate-900 no-underline hover:text-sky-700">
-                                  {diag.name}
-                                </Link>
-                              </h4>
-
-                              {/* Location */}
-                              <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
-                                <i className="bi bi-geo-alt-fill shrink-0 text-red-500"></i>
-                                <span className="truncate">{diag.address || 'Dhanmondi, Dhaka'}</span>
-                              </div>
-
-                              {/* Rating & Reviews */}
-                              <div className="mb-3 flex items-center gap-1.5 text-xs">
-                                <span className="flex items-center gap-1 font-bold text-amber-500">
-                                  <i className="bi bi-star-fill text-[11px]"></i>
-                                  {rating}
-                                </span>
-                                <span className="text-slate-400">({reviewsCount}+ Reviews)</span>
-                              </div>
-
-                              {/* Feature Tags */}
-                              <div className="mb-4 flex flex-wrap gap-1.5">
-                                {tags.map((t: any, tIdx: number) => (
-                                  <span
-                                    key={tIdx}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200/80 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700"
-                                  >
-                                    <span>{t.icon}</span>
-                                    <span className="truncate max-w-[95px]">{t.label}</span>
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-
-                            {/* Action Button */}
-                            <Link
-                              href={`/eshastho/diagnostic-centers/${diag.slug}#doctors`}
-                              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532D] py-2.5 px-4 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#15803d]"
-                            >
-                              <i className="bi bi-card-checklist"></i>
-                              <span>View Tests & Book →</span>
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* View All Button */}
-                <div className="mt-8 flex justify-center">
-                  <Link
-                    href="/eshastho/diagnostic-centers"
-                    className="inline-flex items-center gap-2 rounded-full border border-sky-600/30 bg-white px-6 py-2.5 text-sm font-bold text-sky-800 shadow-2xs transition hover:bg-sky-50"
-                  >
-                    <span>View All Diagnostic Centers</span>
-                    <i className="bi bi-arrow-right"></i>
-                  </Link>
-                </div>
-              </div>
-            );
-          })()}
-        </div>
-      </section>
+      {/* 6. TUTORS STRIP (REPLACED HOSPITALS & DIAGNOSTICS) */}
+      <ServiceStripSection
+        id="tutors"
+        icon="school"
+        title="Find the Right Tutor for Your Future"
+        subtitle="Connect with qualified tutors to make learning easier, smarter and more effective."
+        seeAllUrl="/esheba/tuitions"
+        bg="slate"
+        fallbackIcon="school"
+        centerHeader={true}
+        cards={tutors.slice(0, 10).map((t: any) => ({
+          id: t.id,
+          image: t.image_url || t.image || null,
+          title: t.name || 'Tutor',
+          subtitle: t.qualification || undefined,
+          meta: [t.class_levels ? String(t.class_levels) : null, t.medium ? `Medium: ${t.medium}` : null].filter(Boolean) as string[],
+          badge: 'Available',
+        }))}
+      />
 
       {/* 6.5 HEALTH CARD SECTION */}
       <section className="bg-white py-5 sm:py-6" id="health-card">
