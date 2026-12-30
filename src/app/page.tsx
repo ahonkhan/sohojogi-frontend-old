@@ -621,7 +621,7 @@ export default function HomePage() {
               {/* Main Headline (Smaller, 1-Line, Desher Sera Smart Platform) */}
               <h1
                 className="mb-2.5 font-extrabold tracking-tight text-slate-900"
-                style={{ fontSize: 'clamp(1.45rem, 2.45vw, 2.15rem)', lineHeight: 1.22 }}
+                style={{ fontSize: 'clamp(1.85rem, 3.3vw, 2.9rem)', lineHeight: 1.18 }}
               >
                 দেশের সেরা স্মার্ট <span style={{ color: '#16a34a' }}>প্লাটফর্ম</span>
               </h1>
@@ -629,7 +629,7 @@ export default function HomePage() {
               <p
                 className="mb-4 text-slate-600 text-sm sm:text-[0.95rem] leading-relaxed max-w-[580px]"
               >
-                Doctors, blood donors, ambulances, home pathology, tutors, and countless services right at your fingertips.
+                ডাক্তার, ব্লাড ডোনার, অ্যাম্বুলেন্স, হোম প্যাথলজি, টিউটর সহ অজস্র সেবা একদম হাতের মুঠোয়।
               </p>
 
               {/* Service Type Chips */}
@@ -648,7 +648,7 @@ export default function HomePage() {
                       type="button"
                       className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[0.88rem] font-bold transition-all ${isActive
                         ? 'bg-brand text-white shadow-sm'
-                        : 'border border-slate-200/80 bg-white text-slate-700 shadow-sm hover:bg-slate-100'
+                        : 'border border-orange-300 bg-white text-slate-700 shadow-sm hover:border-orange-500 hover:bg-orange-50/40'
                         }`}
                       onClick={() => setSearchTab(tab.id as any)}
                     >
