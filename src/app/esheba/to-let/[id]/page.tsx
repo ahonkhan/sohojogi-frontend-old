@@ -53,9 +53,9 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
   if (!property) {
     return (
       <div className="min-h-screen bg-[#f8fafc] py-20 px-4 text-center">
-        <h1 className="text-xl font-black text-slate-900 mb-2">প্রোপার্টি খুঁজে পাওয়া যায়নি</h1>
+        <h1 className="text-xl font-black text-slate-900 mb-2">Property Not Found</h1>
         <Link href="/esheba/to-let" className="rounded-xl bg-sky-700 text-white px-5 py-2.5 text-xs font-bold">
-          সব টু-লেট দেখুন
+          View All To-Lets
         </Link>
       </div>
     );
@@ -70,9 +70,9 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
       <div className="max-w-6xl mx-auto px-4 pt-6 space-y-6">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-slate-500">
-          <Link href="/" className="hover:text-sky-700">হোম</Link>
+          <Link href="/" className="hover:text-sky-700">Home</Link>
           <FiChevronRight />
-          <Link href="/esheba/to-let" className="hover:text-sky-700">টু-লেট</Link>
+          <Link href="/esheba/to-let" className="hover:text-sky-700">To-Let</Link>
           <FiChevronRight />
           <span className="font-bold text-slate-900 truncate">{property.title}</span>
         </nav>
@@ -84,7 +84,7 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
               <div className="relative h-64 sm:h-88 bg-slate-100">
                 <img src={coverImg} alt={property.title} className="h-full w-full object-cover" />
                 <span className="absolute top-4 left-4 rounded-full bg-sky-700 text-white px-3.5 py-1 text-xs font-bold shadow">
-                  {property.type_label || 'ফ্ল্যাট'}
+                  {property.type_label || 'Flat'}
                 </span>
               </div>
 
@@ -99,32 +99,32 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
                   </div>
                   <div className="text-left sm:text-right">
                     <span className="text-2xl font-black text-sky-800 block">
-                      ৳{Number(property.rent).toLocaleString()} / মাস
+                      ৳{Number(property.rent).toLocaleString()} / mo
                     </span>
-                    <span className="text-xs text-slate-500">অ্যাডভান্স: {property.advance || 'আলোচনা সাপেক্ষে'}</span>
+                    <span className="text-xs text-slate-500">Advance: {property.advance || 'Negotiable'}</span>
                   </div>
                 </div>
 
                 {/* Specs Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 rounded-2xl bg-slate-50 border border-slate-100 p-4 text-center text-xs">
                   <div>
-                    <span className="text-slate-400 block mb-0.5">বেডরুম</span>
-                    <strong className="text-slate-900 text-sm">{property.bedrooms || 2} টি</strong>
+                    <span className="text-slate-400 block mb-0.5">Bedrooms</span>
+                    <strong className="text-slate-900 text-sm">{property.bedrooms || 2}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block mb-0.5">বাথরুম</span>
-                    <strong className="text-slate-900 text-sm">{property.bathrooms || 2} টি</strong>
+                    <span className="text-slate-400 block mb-0.5">Bathrooms</span>
+                    <strong className="text-slate-900 text-sm">{property.bathrooms || 2}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block mb-0.5">বারান্দা</span>
-                    <strong className="text-slate-900 text-sm">{property.balconies || 1} টি</strong>
+                    <span className="text-slate-400 block mb-0.5">Balconies</span>
+                    <strong className="text-slate-900 text-sm">{property.balconies || 1}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block mb-0.5">ফ্লোর</span>
-                    <strong className="text-slate-900 text-sm">{property.floor || '২য় তলা'}</strong>
+                    <span className="text-slate-400 block mb-0.5">Floor</span>
+                    <strong className="text-slate-900 text-sm">{property.floor || '2nd Floor'}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block mb-0.5">আয়তন</span>
+                    <span className="text-slate-400 block mb-0.5">Size</span>
                     <strong className="text-slate-900 text-sm">{property.size_sqft || 900} sqft</strong>
                   </div>
                 </div>
@@ -132,7 +132,7 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 {/* Amenities */}
                 {Array.isArray(property.features) && property.features.length > 0 && (
                   <div className="mt-6">
-                    <h2 className="text-sm font-black text-slate-900 mb-3">সুবিধাসমূহ (Amenities)</h2>
+                    <h2 className="text-sm font-black text-slate-900 mb-3">Amenities</h2>
                     <div className="flex flex-wrap gap-2">
                       {property.features.map((f: string, idx: number) => (
                         <span
@@ -153,27 +153,27 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
           <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-16">
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">বাড়িওয়ালা / যোগাযোগ</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Landlord / Contact</span>
                 <h3 className="text-base font-black text-slate-900 mb-1">
-                  {property.contact_person || 'বাড়িওয়ালা'}
+                  {property.contact_person || 'Landlord'}
                 </h3>
                 <a
                   href={`tel:${property.contact_phone}`}
                   className="inline-flex items-center gap-2 w-full justify-center rounded-xl bg-sky-700 hover:bg-sky-800 text-white py-2.5 text-xs sm:text-sm font-bold shadow-xs transition mt-2"
                 >
-                  <FiPhone /> কল করুন: {property.contact_phone}
+                  <FiPhone /> Call: {property.contact_phone}
                 </a>
               </div>
 
               <div className="border-t border-slate-100 pt-4">
                 <h4 className="text-xs font-black text-slate-900 mb-2.5 flex items-center gap-1.5">
                   <FiCalendar className="text-sky-700" />
-                  <span>বাসা দেখার সময় বুক করুন (Schedule Visit)</span>
+                  <span>Schedule a Visit</span>
                 </h4>
 
                 {visitScheduled ? (
                   <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center text-xs text-emerald-800 font-bold">
-                    ✓ আপনার ভিজিট রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে! বাড়িওয়ালা শীঘ্রই কল করবেন।
+                    ✓ Visit request sent successfully! The landlord will call you soon.
                   </div>
                 ) : (
                   <form
@@ -186,7 +186,7 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
                     <input
                       type="text"
                       required
-                      placeholder="আপনার নাম"
+                      placeholder="Your Name"
                       value={visitorName}
                       onChange={(e) => setVisitorName(e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2"
@@ -194,7 +194,7 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
                     <input
                       type="tel"
                       required
-                      placeholder="মোবাইল নম্বর"
+                      placeholder="Mobile Number"
                       value={visitorPhone}
                       onChange={(e) => setVisitorPhone(e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2"
@@ -210,7 +210,7 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
                       type="submit"
                       className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white py-2.5 font-bold cursor-pointer"
                     >
-                      ভিজিট শিডিউল করুন
+                      Schedule Visit
                     </button>
                   </form>
                 )}
@@ -222,7 +222,7 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
         {/* Similar Properties */}
         {similar.length > 0 && (
           <section className="pt-4">
-            <h2 className="text-lg font-black text-slate-900 mb-4">অনুরূপ আরও বাসা</h2>
+            <h2 className="text-lg font-black text-slate-900 mb-4">Similar Properties</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {similar.map((s) => (
                 <Link
@@ -232,7 +232,7 @@ function ToLetDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 >
                   <h3 className="text-sm font-extrabold text-slate-900 truncate mb-1">{s.title}</h3>
                   <p className="text-xs text-slate-500 mb-2">{s.location}</p>
-                  <span className="text-sm font-black text-sky-800">৳{Number(s.rent).toLocaleString()} / মাস</span>
+                  <span className="text-sm font-black text-sky-800">৳{Number(s.rent).toLocaleString()} / mo</span>
                 </Link>
               ))}
             </div>

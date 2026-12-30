@@ -14,7 +14,7 @@ export default function UserBookingsPage() {
         {/* Main */}
         <div className="md:col-span-3">
           <div className="mb-4 flex items-center justify-between">
-            <h4 className="mb-0 text-xl font-bold text-slate-900">আমার বুকিং সমূহ</h4>
+            <h4 className="mb-0 text-xl font-bold text-slate-900">My Bookings</h4>
           </div>
 
           <div className="card-tl border-0">
@@ -23,10 +23,10 @@ export default function UserBookingsPage() {
                 <table className="table-tl">
                   <thead>
                     <tr>
-                      <th>তারিখ</th>
-                      <th>সার্ভিস টাইপ</th>
-                      <th>স্ট্যাটাস</th>
-                      <th>বিস্তারিত</th>
+                      <th>Date</th>
+                      <th>Service Type</th>
+                      <th>Status</th>
+                      <th>Details</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -45,7 +45,7 @@ export default function UserBookingsPage() {
                       </td>
                       <td>
                         <Link href="#" className="btn-sm btn-outline rounded-full px-3">
-                          দেখুন
+                          View
                         </Link>
                       </td>
                     </tr>
@@ -57,10 +57,10 @@ export default function UserBookingsPage() {
 
               <div className="py-12 text-center text-slate-500">
                 <span className="material-symbols-rounded mb-4 text-[48px] opacity-50">history</span>
-                <h6 className="text-base font-semibold text-slate-900">কোন বুকিং পাওয়া যায়নি</h6>
-                <p className="mb-0 text-sm">আপনি এখনও কোন সার্ভিস রিকুয়েস্ট বা বুকিং করেননি।</p>
+                <h6 className="text-base font-semibold text-slate-900">No Bookings Found</h6>
+                <p className="mb-0 text-sm">You have not made any service requests or bookings yet.</p>
                 <Link href="/" className="btn-outline mt-4">
-                  সার্ভিস খুঁজুন
+                  Browse Services
                 </Link>
               </div>
             </div>

@@ -72,7 +72,7 @@ function CategoryServicesContent() {
 
 export default function CategoryServicesPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-slate-50 py-12 text-center text-sm text-slate-500">লোড হচ্ছে...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-slate-50 py-12 text-center text-sm text-slate-500">Loading...</div>}>
       <CategoryServicesContent />
     </Suspense>
   );

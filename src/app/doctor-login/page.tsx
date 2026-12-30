@@ -33,7 +33,7 @@ export default function DoctorLoginPage() {
 
       if (user && !isDoctor) {
         doctorAuthApi.logout();
-        setError('এই অ্যাকাউন্টটি ডাক্তার অ্যাকাউন্ট নয়। সাধারণ ব্যবহারকারী পোর্টালে লগইন করুন।');
+        setError('This account is not a doctor account. Please log in through the general user portal.');
         return;
       }
 
@@ -42,13 +42,13 @@ export default function DoctorLoginPage() {
       console.error('Login error:', err);
       let msg = err.response?.data?.message;
       if (msg === 'Invalid credentials provided.') {
-        msg = 'ভুল ইমেইল/ফোন অথবা পাসওয়ার্ড প্রদান করা হয়েছে।';
+        msg = 'Invalid email/phone or password.';
       } else if (msg === 'Your account is currently inactive or suspended.') {
-        msg = 'আপনার অ্যাকাউন্টটি নিষ্ক্রিয় বা স্থগিত অবস্থায় রয়েছে।';
+        msg = 'Your account is currently inactive or suspended.';
       } else if (err.response?.data?.errors?.login?.[0]) {
         msg = err.response.data.errors.login[0];
       } else if (!msg) {
-        msg = 'লগইন ব্যর্থ হয়েছে। আপনার ইমেইল/ফোন ও পাসওয়ার্ড চেক করুন।';
+        msg = 'Login failed. Please check your email/phone and password.';
       }
       setError(msg);
     } finally {
@@ -67,10 +67,10 @@ export default function DoctorLoginPage() {
               alt="Sohojogi"
               className="mb-2 h-[52px] w-auto rounded-xl object-contain shadow-sm"
             />
-            <span className="badge-green">ডাক্তার পোর্টাল</span>
+            <span className="badge-green">Doctor Portal</span>
           </Link>
-          <h1 className="text-2xl font-bold text-slate-900">ডাক্তার লগইন</h1>
-          <p className="mt-1 text-sm text-slate-500">আপনার চেম্বার ও ডিজিটাল প্রেসক্রিপশন পোর্টাল পরিচালনা করুন</p>
+          <h1 className="text-2xl font-bold text-slate-900">Doctor Login</h1>
+          <p className="mt-1 text-sm text-slate-500">Manage your chambers and digital prescription portal</p>
         </div>
 
         {/* Login Card */}
@@ -84,11 +84,11 @@ export default function DoctorLoginPage() {
 
           <form onSubmit={handleSubmit}>
             <div className="mb-4">
-              <label className="label-tl">ইমেইল অথবা মোবাইল নম্বর</label>
+              <label className="label-tl">Email or Mobile Number</label>
               <input
                 type="text"
                 className="input-tl"
-                placeholder="doctor@example.com অথবা 017xxxxxxxx"
+                placeholder="doctor@example.com or 017xxxxxxxx"
                 value={emailOrPhone}
                 onChange={(e) => setEmailOrPhone(e.target.value)}
                 required
@@ -97,8 +97,8 @@ export default function DoctorLoginPage() {
 
             <div className="mb-5">
               <div className="mb-1 flex items-center justify-between">
-                <label className="label-tl mb-0">পাসওয়ার্ড</label>
-                <a href="#" className="text-sm text-brand">পাসওয়ার্ড ভুলে গেছেন?</a>
+                <label className="label-tl mb-0">Password</label>
+                <a href="#" className="text-sm text-brand">Forgot password?</a>
               </div>
               <input
                 type="password"
@@ -118,10 +118,10 @@ export default function DoctorLoginPage() {
               {loading ? (
                 <span className="inline-flex items-center gap-2">
                   <span className="spinner h-4 w-4" role="status"></span>
-                  লগইন হচ্ছে...
+                  Logging in...
                 </span>
               ) : (
-                'পোর্টাল প্রবেশ করুন'
+                'Sign In to Portal'
               )}
             </button>
           </form>
@@ -130,9 +130,9 @@ export default function DoctorLoginPage() {
 
           <div className="text-center">
             <p className="mb-0 text-sm text-slate-500">
-              এখনও পোর্টাল একাউন্ট নেই?{' '}
+              Don&apos;t have a portal account yet?{' '}
               <Link href="/doctor-register" className="font-bold text-brand">
-                নতুন ডাক্তার নিবন্ধন করুন
+                Register as a Doctor
               </Link>
             </p>
           </div>
@@ -140,8 +140,8 @@ export default function DoctorLoginPage() {
 
         {/* Support helpline */}
         <div className="mt-5 text-center">
-          <span className="text-sm text-slate-500">সহায়তার জন্য হটলাইন: </span>
-          <strong className="text-sm text-slate-900">০৯৬১০-০১০৬১৬</strong>
+          <span className="text-sm text-slate-500">Support hotline: </span>
+          <strong className="text-sm text-slate-900">09610-010616</strong>
         </div>
       </div>
     </div>

@@ -25,10 +25,10 @@ export default function BloodDonorCard({ donor, index = 0 }: BloodDonorCardProps
   const locationName =
     donor.upazila?.bn_name || donor.upazila?.name
       ? `${donor.upazila?.bn_name || donor.upazila?.name}, ${donor.district?.bn_name || donor.district?.name || ''}`
-      : donor.district?.bn_name || donor.district?.name || donor.district_name || 'ঢাকা';
+      : donor.district?.bn_name || donor.district?.name || donor.district_name || 'Dhaka';
 
   const lastDonationLabel =
-    donor.last_donation_date || donor.last_donation_label || 'রক্তদানে প্রস্তুত';
+    donor.last_donation_date || donor.last_donation_label || 'Ready to donate';
 
   return (
     <article className="rounded-2xl border border-[#DCEBE4] bg-white p-4 flex flex-col justify-between shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md h-full">
@@ -74,15 +74,15 @@ export default function BloodDonorCard({ donor, index = 0 }: BloodDonorCardProps
       <div className="py-3 space-y-2">
         <p className="text-xs font-bold text-navy flex items-center gap-1.5">
           <i className="bi bi-droplet-fill text-[#C81E32] shrink-0" />
-          <span>রক্তের গ্রুপ অবস্থা</span>
+          <span>Blood Group Status</span>
         </p>
         <span className="inline-block px-3 py-1 rounded-full bg-[#FDF2F3] text-[#C81E32] text-xs font-bold">
-          {donor.blood_group} গ্রুপ
+          {donor.blood_group} Group
         </span>
         <p className="text-[11px] text-bodytext flex items-center gap-1.5 pt-0.5">
           <i className="bi bi-calendar-event text-[#C81E32] shrink-0" />
           <span>
-            শেষ রক্তদান: <strong className="text-navy">{lastDonationLabel}</strong>
+            Last Donation: <strong className="text-navy">{lastDonationLabel}</strong>
           </span>
         </p>
       </div>
@@ -104,7 +104,7 @@ export default function BloodDonorCard({ donor, index = 0 }: BloodDonorCardProps
           data-avatar={donorPhoto}
           data-available={isReady ? '1' : '0'}
         >
-          প্রোফাইল দেখুন
+          View Profile
         </button>
         {phoneRevealed ? (
           <a
@@ -121,7 +121,7 @@ export default function BloodDonorCard({ donor, index = 0 }: BloodDonorCardProps
             className="btn bg-[#C81E32] hover:bg-[#A61829] text-white py-2 px-2 text-xs rounded-xl font-bold flex items-center justify-center gap-1"
           >
             <i className="bi bi-telephone-fill text-[11px]" />
-            <span>কল করুন</span>
+            <span>Call Now</span>
           </button>
         )}
       </div>

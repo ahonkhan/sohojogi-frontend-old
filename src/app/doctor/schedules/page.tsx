@@ -43,15 +43,15 @@ export default function DoctorSchedulesPage() {
       {/* Header */}
       <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-center">
         <div>
-          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">চেম্বার শিডিউল ও ছুটির তালিকা</h1>
-          <p className="mb-0 text-sm text-slate-500">আপনার সকল চেম্বারের সাপ্তাহিক কর্মদিবস, ভিজিটিং আওয়ার্স এবং ছুটির তালিকা</p>
+          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">Chamber Schedules & Holidays</h1>
+          <p className="mb-0 text-sm text-slate-500">Weekly working days, visiting hours, and holidays for all your chambers</p>
         </div>
 
         <Link
           href="/doctor/chambers"
           className="btn-sm btn-outline-success w-full text-center sm:w-auto"
         >
-          চেম্বার ব্যবস্থাপনা &rarr;
+          Manage Chambers &rarr;
         </Link>
       </div>
 
@@ -74,7 +74,7 @@ export default function DoctorSchedulesPage() {
                   href={`/doctor/chambers/${chamber.id}`}
                   className="btn-sm btn-outline w-full px-3 text-center sm:w-auto"
                 >
-                  <i className="bi bi-pencil-square mr-1"></i>শিডিউল পরিবর্তন
+                  <i className="bi bi-pencil-square mr-1"></i>Edit Schedule
                 </Link>
               </div>
 
@@ -91,7 +91,7 @@ export default function DoctorSchedulesPage() {
                       </div>
                       {isPremium && (
                         <span className="text-xs text-slate-500">
-                          সর্বোচ্চ রোগী: {s.max_patients} জন
+                          Max patients: {s.max_patients}
                         </span>
                       )}
                     </div>
@@ -99,7 +99,7 @@ export default function DoctorSchedulesPage() {
                 ) : (
                   <div className="sm:col-span-2 md:col-span-3 xl:col-span-4">
                     <div className="alert-warning mb-0 text-sm">
-                      এই চেম্বারের জন্য এখনো কোনো সাপ্তাহিক শিডিউল নির্ধারণ করা হয়নি।
+                      No weekly schedule has been set for this chamber yet.
                     </div>
                   </div>
                 )}
@@ -108,14 +108,14 @@ export default function DoctorSchedulesPage() {
               {/* Exceptions count */}
               <div className="flex items-center gap-2 border-t border-slate-200 pt-4 text-sm text-slate-500">
                 <i className="bi bi-calendar-check text-emerald-600"></i>
-                <span>নির্ধারিত বিশেষ ছুটি / ব্যতিক্রম: <strong>{chamber.exceptions?.length || 0}</strong> টি</span>
+                <span>Scheduled holidays / exceptions: <strong>{chamber.exceptions?.length || 0}</strong></span>
               </div>
             </div>
           ))}
         </div>
       ) : (
         <div className="card-tl p-12 text-center text-slate-500">
-          <p className="mb-0">কোনো চেম্বার পাওয়া যায়নি।</p>
+          <p className="mb-0">No chambers found.</p>
         </div>
       )}
     </div>

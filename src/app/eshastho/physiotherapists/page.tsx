@@ -172,12 +172,12 @@ export default function PhysiotherapistsPage() {
     setBookingError(null);
 
     if (!startDate) {
-      setBookingError('অনুগ্রহ করে থেরাপি সেবা শুরুর তারিখ নির্বাচন করুন।');
+      setBookingError('Please select a therapy start date.');
       return;
     }
 
     if (assignmentMode === 'direct' && !selectedPhysioId) {
-      setBookingError('অনুগ্রহ করে তালিকা থেকে আপনার পছন্দের একজন বিশেষজ্ঞ নির্বাচন করুন অথবা "সহযোগীর প্রতিনিধি পাঠান" অপশনটি বেছে নিন।');
+      setBookingError('Please select a specialist from the list or choose the "Sohojogi Assigned Specialist" option.');
       return;
     }
 
@@ -202,7 +202,7 @@ export default function PhysiotherapistsPage() {
       setBookingSuccess(res?.data || res);
     } catch (err: any) {
       console.error('Package booking error:', err);
-      setBookingError(err.response?.data?.message || 'বুকিং সম্পন্ন করা যায়নি। অনুগ্রহ করে পুনরায় চেষ্টা করুন।');
+      setBookingError(err.response?.data?.message || 'Booking could not be completed. Please try again.');
     } finally {
       setSubmittingBooking(false);
     }
@@ -218,7 +218,7 @@ export default function PhysiotherapistsPage() {
               Physiotherapy & Rehabilitation
             </h2>
             <p className="mb-0 text-[0.95rem] text-slate-500">
-              অভিজ্ঞ কনসালট্যান্ট ফিজিওথেরাপিস্টদের পেশাদার সেবা ও বিশেষায়িত রিহ্যাব প্যাকেজ
+              Professional care from experienced consultant physiotherapists and specialized rehab packages
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -227,7 +227,7 @@ export default function PhysiotherapistsPage() {
               className="btn-outline-success inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold"
             >
               <i className="bi bi-person-plus"></i>
-              <span>ফিজিওথেরাপিস্ট হিসেবে যুক্ত হোন</span>
+              <span>Join as a Physiotherapist</span>
             </Link>
           </div>
         </div>
@@ -242,7 +242,7 @@ export default function PhysiotherapistsPage() {
             }`}
           >
             <i className="bi bi-box2-heart-fill mr-1.5"></i>
-            থেরাপি প্যাকেজ বুকিং
+            Book Therapy Package
           </button>
           <button
             type="button"
@@ -252,7 +252,7 @@ export default function PhysiotherapistsPage() {
             }`}
           >
             <i className="bi bi-people-fill mr-1.5"></i>
-            সকল বিশেষজ্ঞ ({totalFound})
+            All Specialists ({totalFound})
           </button>
         </div>
 
@@ -264,27 +264,27 @@ export default function PhysiotherapistsPage() {
                 <div className="mx-auto mb-4 inline-flex h-[70px] w-[70px] items-center justify-center rounded-full bg-green-100 text-green-600">
                   <i className="bi bi-check-circle-fill text-[2.5rem]"></i>
                 </div>
-                <h3 className="mb-2 text-2xl font-bold text-slate-900">ফিজিওথেরাপি প্যাকেজ বুকিং সম্পন্ন হয়েছে!</h3>
+                <h3 className="mb-2 text-2xl font-bold text-slate-900">Physiotherapy Package Booking Confirmed!</h3>
                 <p className="mx-auto mb-6 max-w-[540px] text-slate-500">
-                  আপনার অনুরোধটি সফলভাবে গ্রহণ করা হয়েছে। আমাদের বিশেষজ্ঞ ফিজিওথেরাপিস্ট অতি দ্রুত আপনার সাথে যোগাযোগ করে থেরাপি সেশনের সময়সূচী চূড়ান্ত করবেন।
+                  Your request has been received. Our specialist physiotherapist will contact you shortly to finalize the session schedule.
                 </p>
                 <div className="mx-auto mb-6 max-w-[460px] rounded-xl border bg-slate-100 p-3.5 text-left">
                   <div className="mb-2 flex justify-between">
-                    <span className="text-sm text-slate-500">বুকিং প্যাকেজ:</span>
+                    <span className="text-sm text-slate-500">Booked Package:</span>
                     <strong className="text-sm text-slate-900">{bookingSuccess.package_option_name}</strong>
                   </div>
                   <div className="mb-2 flex justify-between">
-                    <span className="text-sm text-slate-500">প্যাকেজ ফি:</span>
+                    <span className="text-sm text-slate-500">Package Fee:</span>
                     <strong className="text-sm font-bold text-emerald-600">৳ {Number(bookingSuccess.package_price).toLocaleString()}</strong>
                   </div>
                   <div className="mb-2 flex justify-between">
-                    <span className="text-sm text-slate-500">পদ্ধতি:</span>
+                    <span className="text-sm text-slate-500">Assignment Method:</span>
                     <strong className="text-sm capitalize text-slate-900">
-                      {bookingSuccess.assignment_mode === 'sohojogi_assigned' ? 'সহযোগীর অভিজ্ঞ প্রতিনিধি' : 'সরাসরি নির্বাচিত'}
+                      {bookingSuccess.assignment_mode === 'sohojogi_assigned' ? 'Sohojogi Assigned Specialist' : 'Directly Selected'}
                     </strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-slate-500">শুরুর তারিখ:</span>
+                    <span className="text-sm text-slate-500">Start Date:</span>
                     <strong className="text-sm text-slate-900">{bookingSuccess.start_date}</strong>
                   </div>
                 </div>
@@ -300,10 +300,10 @@ export default function PhysiotherapistsPage() {
                     }}
                     className="btn-outline-success w-full rounded-full px-4 py-2 font-semibold sm:w-auto"
                   >
-                    নতুন প্যাকেজ বুকিং করুন
+                    Book Another Package
                   </button>
                   <Link href="/" className="btn-primary w-full rounded-full px-4 py-2 font-semibold sm:w-auto">
-                    হোমপেজে ফিরে যান
+                    Back to Home
                   </Link>
                 </div>
               </div>
@@ -381,11 +381,11 @@ export default function PhysiotherapistsPage() {
                   <div className="mb-6 rounded-2xl border bg-white p-6 shadow-sm">
                     <h5 className="mb-4 text-xs font-bold uppercase tracking-[0.5px] text-slate-900">
                       <i className="bi bi-calendar-check mr-1.5 text-emerald-600"></i>
-                      সময়সূচী ও শিফট নির্বাচন (Schedule)
+                      Select Schedule &amp; Shift
                     </h5>
 
                     <div className="mb-4">
-                      <label className="mb-1.5 block text-xs font-semibold text-slate-500">থেরাপি শুরুর তারিখ *</label>
+                      <label className="mb-1.5 block text-xs font-semibold text-slate-500">Therapy Start Date *</label>
                       <input
                         type="date"
                         min={minDate || undefined}
@@ -397,12 +397,12 @@ export default function PhysiotherapistsPage() {
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-slate-500">পছন্দের সেশনের সময়সূচী (Session Time) *</label>
+                      <label className="mb-1.5 block text-xs font-semibold text-slate-500">Preferred Session Time *</label>
                       <div className="flex flex-col gap-2">
                         {[
-                          { id: 'morning', label: 'সকাল শিফট (সকাল ৯টা - দুপুর ১টা)', icon: 'bi-sun' },
-                          { id: 'evening', label: 'সন্ধ্যা শিফট (বিকাল ৪টা - রাত ৯টা)', icon: 'bi-moon-stars' },
-                          { id: 'home_visit', label: 'হোম ভিজিট স্পেশাল সেশন', icon: 'bi-house-heart' },
+                          { id: 'morning', label: 'Morning Shift (9:00 AM - 1:00 PM)', icon: 'bi-sun' },
+                          { id: 'evening', label: 'Evening Shift (4:00 PM - 9:00 PM)', icon: 'bi-moon-stars' },
+                          { id: 'home_visit', label: 'Home Visit Special Session', icon: 'bi-house-heart' },
                         ].map((shift) => (
                           <label
                             key={shift.id}
@@ -522,7 +522,7 @@ export default function PhysiotherapistsPage() {
                   <div className="mb-6 rounded-2xl border bg-white p-6 shadow-sm">
                     <h5 className="mb-4 text-xs font-bold uppercase tracking-[0.5px] text-slate-900">
                       <i className="bi bi-person-check-fill mr-1.5 text-emerald-600"></i>
-                      থেরাপিস্ট নির্ধারণের উপায় নির্বাচন করুন
+                      Choose How to Assign a Therapist
                     </h5>
 
                     <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -541,7 +541,7 @@ export default function PhysiotherapistsPage() {
                         >
                           <div className="mb-2 flex items-center justify-between">
                             <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[0.72rem] font-semibold text-white">
-                              প্রস্তাবিত (Recommended)
+                              Recommended
                             </span>
                             <input
                               type="radio"
@@ -552,10 +552,10 @@ export default function PhysiotherapistsPage() {
                             />
                           </div>
                           <h6 className="mb-1 text-[0.95rem] font-bold text-slate-900">
-                            সহযোগীর যাচাইকৃত বিশেষজ্ঞ
+                            Sohojogi Verified Specialist
                           </h6>
                           <p className="mb-0 text-[0.78rem] text-slate-500">
-                            আপনার শারীরিক সমস্যা ও রিহ্যাব শিডিউল অনুযায়ী সহযোগী টিম অভিজ্ঞ কনসালট্যান্ট থেরাপিস্ট নির্ধারণ করে দেবে।
+                            The Sohojogi team will assign an experienced consultant therapist based on your condition and rehab schedule.
                           </p>
                         </div>
                       </div>
@@ -572,7 +572,7 @@ export default function PhysiotherapistsPage() {
                         >
                           <div className="mb-2 flex items-center justify-between">
                             <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[0.72rem] font-semibold text-emerald-600">
-                              কাস্টম চয়েস
+                              Custom Choice
                             </span>
                             <input
                               type="radio"
@@ -583,10 +583,10 @@ export default function PhysiotherapistsPage() {
                             />
                           </div>
                           <h6 className="mb-1 text-[0.95rem] font-bold text-slate-900">
-                            সরাসরি পছন্দের থেরাপিস্ট নির্বাচন
+                            Select Your Preferred Therapist Directly
                           </h6>
                           <p className="mb-0 text-[0.78rem] text-slate-500">
-                            তালিকা থেকে প্রোফাইল দেখে আপনার পছন্দমতো সরাসরি থেরাপিস্ট নির্বাচন করুন।
+                            Browse profiles and directly choose the therapist you prefer from the list.
                           </p>
                         </div>
                       </div>
@@ -597,10 +597,10 @@ export default function PhysiotherapistsPage() {
                       <div className="border-t pt-4">
                         <div className="mb-2.5 flex items-center justify-between">
                           <span className="text-sm font-bold text-slate-900">
-                            নির্বাচিত সেশন সময়ে ({shiftPreference}) উপলব্ধ বিশেষজ্ঞবৃন্দ:
+                            Available specialists for selected session ({shiftPreference}):
                           </span>
                           <span className="badge badge-green rounded-full">
-                            {matchedPhysios.length} জন ম্যাচ করেছে
+                            {matchedPhysios.length} matched
                           </span>
                         </div>
 
@@ -628,7 +628,7 @@ export default function PhysiotherapistsPage() {
                                     </div>
                                     <div className="text-[0.72rem] font-semibold text-emerald-600">
                                       <i className="bi bi-clock-check mr-1"></i>
-                                      সময়: {pt.work_start_time || '09:00'} - {pt.work_end_time || '21:00'}
+                                      Time: {pt.work_start_time || '09:00'} - {pt.work_end_time || '21:00'}
                                     </div>
                                   </div>
                                 </div>
@@ -647,7 +647,7 @@ export default function PhysiotherapistsPage() {
                   <div className="rounded-2xl border bg-white p-6 shadow-sm">
                     <h5 className="mb-4 text-xs font-bold uppercase tracking-[0.5px] text-slate-900">
                       <i className="bi bi-file-earmark-person-fill mr-1.5 text-emerald-600"></i>
-                      রোগী ও থেরাপি বুকিং সংক্রান্ত তথ্য
+                      Patient &amp; Therapy Booking Details
                     </h5>
 
                     {bookingError && (
@@ -659,7 +659,7 @@ export default function PhysiotherapistsPage() {
                     <form onSubmit={handlePackageBookingSubmit}>
                       <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
-                          <label className="mb-1 block text-xs font-semibold text-slate-500">আপনার নাম *</label>
+                          <label className="mb-1 block text-xs font-semibold text-slate-500">Your Name *</label>
                           <input
                             type="text"
                             className="input-tl py-2"
@@ -670,7 +670,7 @@ export default function PhysiotherapistsPage() {
                           />
                         </div>
                         <div>
-                          <label className="mb-1 block text-xs font-semibold text-slate-500">মোবাইল নম্বর *</label>
+                          <label className="mb-1 block text-xs font-semibold text-slate-500">Mobile Number *</label>
                           <input
                             type="tel"
                             className="input-tl py-2"
@@ -681,7 +681,7 @@ export default function PhysiotherapistsPage() {
                           />
                         </div>
                         <div className="sm:col-span-2">
-                          <label className="mb-1 block text-xs font-semibold text-slate-500">থেরাপির ঠিকানা / বাসা নম্বর *</label>
+                          <label className="mb-1 block text-xs font-semibold text-slate-500">Therapy Address / House No. *</label>
                           <input
                             type="text"
                             className="input-tl py-2"
@@ -692,11 +692,11 @@ export default function PhysiotherapistsPage() {
                           />
                         </div>
                         <div className="sm:col-span-2">
-                          <label className="mb-1 block text-xs font-semibold text-slate-500">রোগীর শারীরিক সমস্যা ও থেরাপির ইতিহাস</label>
+                          <label className="mb-1 block text-xs font-semibold text-slate-500">Patient Condition &amp; Therapy History</label>
                           <textarea
                             rows={3}
                             className="input-tl py-2"
-                            placeholder="প্যারালাইসিস, স্ট্রোক, কোমর/হাঁটুর ব্যথা বা ফ্র্যাকচার পরবর্তী রিহ্যাব সংক্রান্ত সমস্যা উল্লেখ করুন..."
+                            placeholder="Describe paralysis, stroke, back/knee pain, or post-fracture rehab needs..."
                             value={patientDetails}
                             onChange={(e) => setPatientDetails(e.target.value)}
                           ></textarea>
@@ -706,11 +706,11 @@ export default function PhysiotherapistsPage() {
                       {/* Package Total Summary */}
                       <div className="mb-6 flex items-center justify-between rounded-xl border bg-slate-100 p-4">
                         <div>
-                          <div className="text-sm text-slate-500">নির্বাচিত প্যাকেজ:</div>
+                          <div className="text-sm text-slate-500">Selected Package:</div>
                           <strong className="text-slate-900">{selectedOption?.name || selectedPackage?.name}</strong>
                         </div>
                         <div className="text-right">
-                          <div className="text-sm text-slate-500">মোট ফি:</div>
+                          <div className="text-sm text-slate-500">Total Fee:</div>
                           <div className="text-xl font-bold text-emerald-600">
                             ৳ {Number((selectedOption?.price || selectedPackage?.starts_from_price || 0) * quantity).toLocaleString()}
                           </div>
@@ -726,7 +726,7 @@ export default function PhysiotherapistsPage() {
                         {submittingBooking ? (
                           <span className="inline-flex items-center gap-2">
                             <span className="spinner h-4 w-4" role="status"></span>
-                            বুকিং নিশ্চিত করা হচ্ছে...
+                            Confirming booking...
                           </span>
                         ) : (
                           'Submit Service Request'
@@ -871,14 +871,14 @@ export default function PhysiotherapistsPage() {
               ) : (
                 <div className="rounded-2xl border bg-white p-12 text-center shadow-sm">
                   <i className="bi bi-person-x mb-4 block text-[2.5rem] text-slate-500"></i>
-                  <h5 className="mb-1 text-lg font-bold text-slate-900">কোনো ফিজিওথেরাপিস্ট পাওয়া যায়নি</h5>
-                  <p className="mb-4 text-sm text-slate-500">আপনার নির্বাচিত জেলা বা উপজেলায় এই মুহূর্তে কোনো ফিজিওথেরাপি বিশেষজ্ঞ নথিভুক্ত নেই।</p>
+                  <h5 className="mb-1 text-lg font-bold text-slate-900">No Physiotherapists Found</h5>
+                  <p className="mb-4 text-sm text-slate-500">No physiotherapy specialists are currently listed in your selected district or upazila.</p>
                   <button
                     type="button"
                     onClick={handleClearFilters}
                     className="btn-primary btn-sm rounded-full px-3 py-1.5 font-semibold"
                   >
-                    সব ফিল্টার রিসেট করুন
+                    Reset All Filters
                   </button>
                 </div>
               )}

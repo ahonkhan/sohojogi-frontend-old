@@ -84,7 +84,7 @@ export default function HospitalsPage() {
           <ol className="flex flex-wrap list-none gap-1 p-0 text-sm text-slate-500">
             <li><Link href="/" className="text-slate-500 no-underline hover:text-brand">Home</Link><span className="mx-1">/</span></li>
             <li><Link href="/" className="text-slate-500 no-underline hover:text-brand">eSastho</Link><span className="mx-1">/</span></li>
-            <li aria-current="page" className="text-slate-700">হাসপাতাল ডিরেক্টরি</li>
+            <li aria-current="page" className="text-slate-700">Hospital Directory</li>
           </ol>
         </nav>
 
@@ -105,13 +105,13 @@ export default function HospitalsPage() {
         <div className="card-tl mb-6 p-4 sm:p-6">
           <form onSubmit={handleFilterSubmit} className="grid grid-cols-1 gap-4 md:grid-cols-12">
             <div className="md:col-span-5">
-              <label className="label-tl text-xs text-slate-500">হাসপাতালের নাম বা ঠিকানা</label>
+              <label className="label-tl text-xs text-slate-500">Hospital Name or Address</label>
               <div className="relative">
                 <span className="bi bi-search pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-400"></span>
                 <input
                   type="text"
                   className="input-tl pl-10"
-                  placeholder="হাসপাতালের নাম লিখুন..."
+                  placeholder="Enter hospital name..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -119,7 +119,7 @@ export default function HospitalsPage() {
             </div>
 
             <div className="md:col-span-3">
-              <label className="label-tl text-xs text-slate-500">জেলা</label>
+              <label className="label-tl text-xs text-slate-500">District</label>
               <SearchableSelect
                 options={districts.map((d) => ({
                   value: d.id,
@@ -127,13 +127,13 @@ export default function HospitalsPage() {
                 }))}
                 value={districtId}
                 onChange={handleDistrictChange}
-                placeholder="সকল জেলা"
-                searchPlaceholder="জেলা সার্চ করুন..."
+                placeholder="All Districts"
+                searchPlaceholder="Search district..."
               />
             </div>
 
             <div className="md:col-span-4">
-              <label className="label-tl text-xs text-slate-500">উপজেলা</label>
+              <label className="label-tl text-xs text-slate-500">Upazila</label>
               <SearchableSelect
                 options={upazilas.map((u) => ({
                   value: u.id,
@@ -142,17 +142,17 @@ export default function HospitalsPage() {
                 value={upazilaId}
                 onChange={(val) => setUpazilaId(val)}
                 disabled={!districtId || upazilas.length === 0}
-                placeholder="সকল উপজেলা"
-                searchPlaceholder="উপজেলা সার্চ করুন..."
+                placeholder="All Upazilas"
+                searchPlaceholder="Search upazila..."
               />
             </div>
 
             <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-4 md:col-span-12">
               <button type="button" className="btn-outline btn-sm w-full px-3 sm:w-auto" onClick={handleResetFilters}>
-                রিসেট
+                Reset
               </button>
               <button type="submit" className="btn-primary btn-sm w-full px-6 font-semibold text-white sm:w-auto">
-                <i className="bi bi-funnel mr-1"></i> ফিল্টার করুন
+                <i className="bi bi-funnel mr-1"></i> Filter
               </button>
             </div>
           </form>
@@ -166,10 +166,10 @@ export default function HospitalsPage() {
         ) : hospitals.length === 0 ? (
           <div className="card-tl p-10 text-center">
             <i className="bi bi-building-slash mb-2 block text-4xl text-slate-500"></i>
-            <h5 className="text-lg font-bold text-slate-900">কোনো হাসপাতাল পাওয়া যায়নি</h5>
-            <p className="mb-3 text-sm text-slate-500">অন্য জেলা বা কিওয়ার্ড দিয়ে পুনরায় অনুসন্ধান করুন।</p>
+            <h5 className="text-lg font-bold text-slate-900">No Hospitals Found</h5>
+            <p className="mb-3 text-sm text-slate-500">Try searching again with a different district or keyword.</p>
             <button className="btn-outline-success btn-sm" onClick={handleResetFilters}>
-              সকল হাসপাতাল দেখুন
+              View All Hospitals
             </button>
           </div>
         ) : (
@@ -186,7 +186,7 @@ export default function HospitalsPage() {
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="badge-red border border-red-200 text-[11px] font-semibold">
-                            <span className="pulse-dot-danger mr-1"></span>২৪/৭ ইমার্জেন্সি
+                            <span className="pulse-dot-danger mr-1"></span>24/7 Emergency
                           </span>
                         </div>
                         <span className="badge-slate border border-slate-200 font-medium text-[11px]">
@@ -209,16 +209,16 @@ export default function HospitalsPage() {
                             </Link>
                           </h4>
                           <p className="mb-1 truncate text-sm text-slate-500" style={{ lineHeight: 1.4 }}>
-                            <i className="bi bi-geo-alt-fill mr-1 text-red-600"></i> {hosp.address || (hosp.district?.name ? `${hosp.district.name}` : 'ঢাকা')}
+                            <i className="bi bi-geo-alt-fill mr-1 text-red-600"></i> {hosp.address || (hosp.district?.name ? `${hosp.district.name}` : 'Dhaka')}
                           </p>
                           <div className="flex items-center gap-3 text-xs text-slate-500">
                             <span className="font-bold text-amber-500">
                               <i className="bi bi-star-fill mr-1"></i>4.9
-                              <span className="ml-1 font-normal text-slate-500">(১১০+ রিভিউ)</span>
+                              <span className="ml-1 font-normal text-slate-500">(110+ Reviews)</span>
                             </span>
                             <span>•</span>
                             <span className="font-medium text-emerald-600">
-                              <i className="bi bi-shield-check mr-1"></i>বিশেষায়িত সেবা
+                              <i className="bi bi-shield-check mr-1"></i>Specialized Care
                             </span>
                           </div>
                         </div>
@@ -231,9 +231,9 @@ export default function HospitalsPage() {
                             <i className="bi bi-person-badge-fill text-emerald-600" style={{ fontSize: '16px' }}></i>
                             <div className="min-w-0">
                               <div className="truncate text-xs font-bold text-slate-900">
-                                {hosp.chambers_count > 0 ? `${hosp.chambers_count} জন বিশেষজ্ঞ` : 'বিশেষজ্ঞ চিকিৎসক'}
+                                {hosp.chambers_count > 0 ? `${hosp.chambers_count} Specialists` : 'Specialist Doctors'}
                               </div>
-                              <small className="block truncate text-[10px] text-slate-500">নিয়মিত কনসালটেশন</small>
+                              <small className="block truncate text-[10px] text-slate-500">Regular Consultation</small>
                             </div>
                           </div>
                         </div>
@@ -241,8 +241,8 @@ export default function HospitalsPage() {
                           <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-100 p-2">
                             <i className="bi bi-truck-front-fill text-red-600" style={{ fontSize: '16px' }}></i>
                             <div className="min-w-0">
-                              <div className="truncate text-xs font-bold text-slate-900">অ্যাম্বুলেন্স সুবিধা</div>
-                              <small className="block truncate text-[10px] text-slate-500">জরুরী কল সার্ভিস</small>
+                              <div className="truncate text-xs font-bold text-slate-900">Ambulance Service</div>
+                              <small className="block truncate text-[10px] text-slate-500">Emergency Call Service</small>
                             </div>
                           </div>
                         </div>
@@ -250,11 +250,11 @@ export default function HospitalsPage() {
 
                       {/* Facilities pills (with robust fallback) */}
                       <div className="mb-3">
-                        <small className="mb-1.5 block text-[11px] font-bold text-slate-500">উপলব্ধ প্রধান সুবিধাসমূহ:</small>
+                        <small className="mb-1.5 block text-[11px] font-bold text-slate-500">Key Available Facilities:</small>
                         <div className="flex flex-wrap gap-1.5">
                           {(hosp.facilities && hosp.facilities.length > 0
                             ? hosp.facilities.slice(0, 5)
-                            : ['২৪/৭ জরুরী বিভাগ', 'আইসিইউ ও সিসিইউ (ICU/CCU)', 'মডার্ন অপারেশন থিয়েটার', 'ডিজিটাল ল্যাব ও এক্স-রে', 'ক্যাবিনের সুব্যবস্থা']
+                            : ['24/7 Emergency', 'ICU & CCU', 'Modern Operation Theater', 'Digital Lab & X-Ray', 'Private Cabins']
                           ).map((f: string, idx: number) => (
                             <span
                               key={idx}
@@ -270,9 +270,9 @@ export default function HospitalsPage() {
                       <div className="mb-3 flex items-center justify-between gap-2 rounded-lg px-3.5 py-2" style={{ background: '#f0fdf4', border: '1px dashed #86efac' }}>
                         <div className="flex min-w-0 items-center gap-2">
                           <i className="bi bi-credit-card-2-front shrink-0 text-emerald-600"></i>
-                          <span className="truncate text-[11.5px] font-semibold text-slate-900">সহযোগী হেলথ কার্ডে কেবিনেট ও সেবায় ছাড়</span>
+                          <span className="truncate text-[11.5px] font-semibold text-slate-900">Discount on cabins &amp; services with Sohojogi Health Card</span>
                         </div>
-                        <span className="shrink-0 rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white">১০-২৫% ছাড়</span>
+                        <span className="shrink-0 rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white">10-25% Off</span>
                       </div>
 
                       {/* Action Footer */}
@@ -281,14 +281,14 @@ export default function HospitalsPage() {
                           <a
                             href={`tel:${hosp.phone_primary}`}
                             className="btn-outline btn-sm inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12.5px] font-semibold"
-                            title="সরাসরি কল করুন"
+                            title="Call Directly"
                           >
                             <i className="bi bi-telephone-fill text-emerald-600"></i>
                             <span>{hosp.phone_primary}</span>
                           </a>
                         ) : (
                           <span className="text-sm text-slate-500">
-                            <i className="bi bi-shield-check mr-1 text-emerald-600"></i>ভেরিফাইড প্রতিষ্ঠান
+                            <i className="bi bi-shield-check mr-1 text-emerald-600"></i>Verified Facility
                           </span>
                         )}
 
@@ -297,7 +297,7 @@ export default function HospitalsPage() {
                           className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[12.5px] font-bold text-white shadow-2xs transition-all duration-200 hover:opacity-90"
                           style={{ background: 'linear-gradient(135deg, #14532D 0%, #15803d 100%)' }}
                         >
-                          <span>ডাক্তারবৃন্দ ও অ্যাপয়েন্টমেন্ট</span>
+                          <span>Doctors &amp; Appointments</span>
                           <i className="bi bi-arrow-right"></i>
                         </Link>
                       </div>
@@ -315,17 +315,17 @@ export default function HospitalsPage() {
                   disabled={page <= 1}
                   onClick={() => loadHospitals(page - 1)}
                 >
-                  &larr; পূর্ববর্তী
+                  &larr; Previous
                 </button>
                 <span className="flex items-center px-3 text-sm text-slate-500">
-                  পৃষ্ঠা {meta.current_page} / {meta.last_page}
+                  Page {meta.current_page} / {meta.last_page}
                 </span>
                 <button
                   className="btn-outline-success btn-sm"
                   disabled={page >= meta.last_page}
                   onClick={() => loadHospitals(page + 1)}
                 >
-                  পরবর্তী &rarr;
+                  Next &rarr;
                 </button>
               </div>
             )}

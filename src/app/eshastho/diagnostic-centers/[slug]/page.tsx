@@ -68,7 +68,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
 
   const handleRemoveTest = (testId: number) => {
     if (bookingTests.length <= 1) {
-      alert('কমপক্ষে একটি টেস্ট বুকিংয়ে থাকতে হবে।');
+      alert('At least one test must remain in the booking.');
       return;
     }
     setBookingTests((prev) => prev.filter((t) => t.id !== testId));
@@ -113,9 +113,9 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
   if (!diagnostic) {
     return (
       <div className="page-container py-12 text-center">
-        <h4 className="text-xl font-bold text-slate-900">ডায়াগনস্টিক সেন্টার পাওয়া যায়নি</h4>
+        <h4 className="text-xl font-bold text-slate-900">Diagnostic Center Not Found</h4>
         <Link href="/eshastho/diagnostic-centers" className="btn-outline btn-sm mt-4 inline-block">
-          ডায়াগনস্টিক তালিকায় ফিরে যান
+          Back to Diagnostic Centers
         </Link>
       </div>
     );
@@ -145,23 +145,23 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
     setBookingError(null);
 
     if (!patientName.trim()) {
-      setBookingError('অনুগ্রহ করে রোগীর পূর্ণ নাম লিখুন।');
+      setBookingError('Please enter the patient\'s full name.');
       return;
     }
     const phoneClean = patientPhone.trim().replace(/\D/g, '');
     const phoneRegex = /^01[3-9]\d{8}$/;
     if (!phoneRegex.test(phoneClean)) {
-      setBookingError('সঠিক ১১ ডিজিটের মোবাইল নম্বর প্রদান করুন (যেমন: 017XXXXXXXX)।');
+      setBookingError('Please enter a valid 11-digit mobile number (e.g., 017XXXXXXXX).');
       return;
     }
     if (!requestedDate) {
-      setBookingError('অনুগ্রহ করে পরীক্ষার তারিখ নির্বাচন করুন।');
+      setBookingError('Please select a test date.');
       return;
     }
 
-    const effectiveAddress = patientAddress.trim() || (collectionType === 'center' ? `${diagnostic.name}, ${diagnostic.address || 'সেন্টার'}` : '');
+    const effectiveAddress = patientAddress.trim() || (collectionType === 'center' ? `${diagnostic.name}, ${diagnostic.address || 'Center'}` : '');
     if (collectionType === 'home' && !effectiveAddress) {
-      setBookingError('হোম স্যাম্পল কালেকশনের জন্য আপনার পূর্ণ ঠিকানা লিখুন।');
+      setBookingError('Please enter your full address for home sample collection.');
       return;
     }
 
@@ -201,11 +201,11 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
           center_name: diagnostic.name,
         });
       } else {
-        throw new Error(res?.message || 'বুকিং সম্পন্ন করতে ব্যর্থ হয়েছে।');
+        throw new Error(res?.message || 'Failed to complete booking.');
       }
     } catch (err: any) {
       console.error('Booking submission error:', err);
-      const errMsg = err?.response?.data?.message || err?.message || 'বুকিং সম্পন্ন করা যায়নি। পুনরায় চেষ্টা করুন।';
+      const errMsg = err?.response?.data?.message || err?.message || 'Booking could not be completed. Please try again.';
       setBookingError(errMsg);
     } finally {
       setIsSubmitting(false);
@@ -245,8 +245,8 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
           </p>
 
           <div className="flex flex-wrap gap-4 border-t border-slate-100 pt-3 text-sm text-slate-500">
-            <div><i className="bi bi-telephone-fill mr-1 text-blue-600"></i> <strong>হটলাইন:</strong> {diagnostic.phone_primary}</div>
-            {diagnostic.email && <div><i className="bi bi-envelope mr-1 text-slate-500"></i> <strong>ইমেইল:</strong> {diagnostic.email}</div>}
+            <div><i className="bi bi-telephone-fill mr-1 text-blue-600"></i> <strong>Hotline:</strong> {diagnostic.phone_primary}</div>
+            {diagnostic.email && <div><i className="bi bi-envelope mr-1 text-slate-500"></i> <strong>Email:</strong> {diagnostic.email}</div>}
             {diagnostic.website && <div><i className="bi bi-globe mr-1 text-slate-500"></i> <a href={diagnostic.website} target="_blank" rel="noreferrer" className="text-slate-500 no-underline">{diagnostic.website}</a></div>}
           </div>
         </div>
@@ -258,14 +258,14 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
             className="inline-flex items-center gap-1.5 rounded-full bg-sky-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-sky-700"
           >
             <i className="bi bi-droplet-half"></i>
-            <span>উপলব্ধ টেস্টসমূহ ({filteredTests.length})</span>
+            <span>Available Tests ({filteredTests.length})</span>
           </a>
           <a
             href="#doctors"
             className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-white px-4 py-2 text-xs font-bold text-emerald-800 shadow-2xs transition hover:bg-emerald-50"
           >
             <i className="bi bi-person-badge-fill text-emerald-600"></i>
-            <span>ডাক্তারবৃন্দ ও চেম্বার ({diagnostic.chambers?.length || 0})</span>
+            <span>Doctors &amp; Chambers ({diagnostic.chambers?.length || 0})</span>
           </a>
         </div>
 
@@ -277,10 +277,10 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
             <div>
               <h4 className="text-xl font-extrabold text-slate-900 flex items-center gap-2 mb-1">
                 <i className="bi bi-droplet-half text-sky-600"></i>
-                উপলব্ধ ডায়াগনস্টিক টেস্ট ও পরীক্ষা (Available Tests)
+                Available Diagnostic Tests
               </h4>
               <p className="text-xs text-slate-500 mb-0">
-                এই ডায়াগনস্টিক সেন্টারের সকল ল্যাব টেস্টের রেট, নমুনা ও রিপোর্ট ডেলিভারি সময়সূচী
+                Rates, sample types, and report delivery times for all lab tests at this center
               </p>
             </div>
 
@@ -289,7 +289,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
               <i className="bi bi-search absolute left-3 top-2.5 text-slate-400 text-xs"></i>
               <input
                 type="text"
-                placeholder="টেস্ট সার্চ করুন..."
+                placeholder="Search tests..."
                 value={testSearch}
                 onChange={(e) => setTestSearch(e.target.value)}
                 className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
@@ -312,7 +312,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
-                  {cat === 'all' ? 'সকল ক্যাটাগরি' : cat}
+                  {cat === 'all' ? 'All Categories' : cat}
                 </button>
               );
             })}
@@ -322,7 +322,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
           {filteredTests.length === 0 ? (
             <div className="py-12 text-center text-slate-400">
               <i className="bi bi-search mb-2 block text-4xl text-slate-300"></i>
-              <p className="text-sm font-semibold">কোনো টেস্ট পাওয়া যায়নি।</p>
+              <p className="text-sm font-semibold">No tests found.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -337,7 +337,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                       {/* Specimen / Category Tag */}
                       <div className="mb-2 flex items-center justify-between gap-1">
                         <span className="inline-flex items-center gap-1 rounded-md bg-sky-50 border border-sky-100 px-2 py-0.5 text-[11px] font-medium text-sky-800">
-                          <span>🧪</span> {test.specimen || 'নমুনা: রক্ত/ইউরিন'}
+                          <span>🧪</span> {test.specimen || 'Sample: Blood/Urine'}
                         </span>
                         {test.category_name && (
                           <span className="text-[10px] text-slate-400 font-semibold truncate max-w-[80px]">
@@ -359,7 +359,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                         <div className="flex items-center justify-between gap-2">
                           <div>
                             <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                              মূল্য / ফি
+                              Price / Fee
                             </span>
                             <span className="text-base font-extrabold text-sky-700 sm:text-lg">
                               ৳{Number(test.rate).toLocaleString()}
@@ -368,7 +368,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
 
                           <div className="text-right">
                             <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                              রিপোর্ট ডেলিভারি
+                              Report Delivery
                             </span>
                             <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-700 shadow-2xs">
                               <i className="bi bi-clock-history text-sky-600"></i>
@@ -387,7 +387,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                           onClick={() => toggleTestDetails(test.id || idx)}
                           className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-[0.78rem] font-semibold text-slate-500 transition hover:text-sky-700"
                         >
-                          <span>{isExpanded ? 'লুকান' : 'বিস্তারিত'}</span>
+                          <span>{isExpanded ? 'Hide' : 'Details'}</span>
                           <i className={`bi bi-chevron-${isExpanded ? 'up' : 'down'}`} style={{ fontSize: '10px' }}></i>
                         </button>
 
@@ -397,7 +397,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                           className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition active:scale-95"
                         >
                           <i className="bi bi-cart-plus text-xs"></i>
-                          <span>টেস্ট বুক করুন</span>
+                          <span>Book Test</span>
                         </button>
                       </div>
 
@@ -405,10 +405,10 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                       {isExpanded && (
                         <div className="mt-2.5 rounded-lg border border-slate-100 bg-white p-2.5 text-left text-[0.78rem] leading-[1.45] text-slate-600 animate-in fade-in duration-150">
                           <div className="mb-1">
-                            <strong className="text-slate-900">নমুনা (Specimen):</strong> {test.specimen || 'Blood Sample'}
+                            <strong className="text-slate-900">Specimen:</strong> {test.specimen || 'Blood Sample'}
                           </div>
                           <div className="mb-1">
-                            <strong className="text-slate-900">রিপোর্ট প্রদান:</strong> {test.report_delivery_time || 'Same Day'}
+                            <strong className="text-slate-900">Report Delivery:</strong> {test.report_delivery_time || 'Same Day'}
                           </div>
                           {test.short_description && (
                             <p className="mb-0 text-[0.75rem] text-slate-500">
@@ -434,7 +434,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
             <div className="card-tl h-full p-4 sm:p-6">
               <h5 className="mb-3 text-lg font-bold text-slate-900">
                 <i className="bi bi-shield-check mr-2 text-sky-600"></i>
-                প্রধান টেস্ট ক্যাটাগরি ও সার্ভিস
+                Key Test Categories &amp; Services
               </h5>
               <ul className="mb-0 list-none p-0">
                 {diagnostic.services && diagnostic.services.length > 0 ? (
@@ -445,7 +445,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                     </li>
                   ))
                 ) : (
-                  <li className="text-sm text-slate-500">সার্ভিসের তালিকা শীঘ্রই আপডেট হবে।</li>
+                  <li className="text-sm text-slate-500">Service list will be updated soon.</li>
                 )}
               </ul>
             </div>
@@ -458,15 +458,15 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                 <div>
                   <h5 className="mb-1 text-lg font-extrabold text-slate-900 flex items-center gap-2">
                     <i className="bi bi-person-badge-fill text-emerald-600"></i>
-                    এই সেন্টারে কর্মরত ডাক্তার ও চেম্বার
+                    Doctors &amp; Chambers at This Center
                   </h5>
                   <p className="mb-0 text-xs text-slate-500">
-                    সরাসরি অ্যাপয়েন্টমেন্ট বুকিং করুন এবং নির্ধারিত চেম্বারে পরামর্শ নিন
+                    Book an appointment directly and consult at the scheduled chamber
                   </p>
                 </div>
                 {diagnostic.chambers && diagnostic.chambers.length > 0 && (
                   <span className="badge-green rounded-full px-3 py-1 text-xs font-bold">
-                    {diagnostic.chambers.length} জন ডাক্তার
+                    {diagnostic.chambers.length} Doctors
                   </span>
                 )}
               </div>
@@ -554,7 +554,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                               {chamber.serial_phone && (
                                 <div className="flex items-center gap-1.5 text-slate-600 text-[11px]">
                                   <i className="bi bi-telephone-fill text-slate-400"></i>
-                                  <span>সিরিয়াল: {chamber.serial_phone}</span>
+                                  <span>Serial: {chamber.serial_phone}</span>
                                 </div>
                               )}
                             </div>
@@ -564,13 +564,13 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                         {/* Action Buttons & Fee Footer */}
                         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
                           <div className="flex items-baseline gap-1.5">
-                            <span className="text-xs text-slate-500 font-medium">পরামর্শ ফি:</span>
+                            <span className="text-xs text-slate-500 font-medium">Consultation Fee:</span>
                             <span className="text-base font-extrabold text-emerald-700">
                               ৳ {chamber.new_patient_fee}
                             </span>
                             {chamber.old_patient_fee && (
                               <span className="text-[11px] text-slate-400">
-                                (পুরাতন রোগী: ৳{chamber.old_patient_fee})
+                                (Follow-up: ৳{chamber.old_patient_fee})
                               </span>
                             )}
                           </div>
@@ -580,14 +580,14 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                               href={`/doctor/${doc?.slug}`}
                               className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition"
                             >
-                              প্রোফাইল
+                              Profile
                             </Link>
                             <Link
                               href={`/doctor/${doc?.slug}?chamber_id=${chamber.id}`}
                               className="inline-flex items-center gap-1.5 rounded-xl bg-[#14532D] hover:bg-[#15803d] px-4 py-1.5 text-xs font-bold text-white shadow-xs transition"
                             >
                               <i className="bi bi-calendar-check"></i>
-                              <span>অ্যাপয়েন্টমেন্ট নিন</span>
+                              <span>Book Appointment</span>
                             </Link>
                           </div>
                         </div>
@@ -598,10 +598,10 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
               ) : (
                 <div className="py-8 text-center text-slate-500">
                   <i className="bi bi-person-x mb-2 block text-4xl text-slate-400"></i>
-                  <p className="font-semibold text-slate-700 mb-1">বর্তমানে কোনো ডাক্তার চেম্বার বরাদ্দ নেই</p>
-                  <p className="text-xs text-slate-500 mb-3">আমাদের বিশেষজ্ঞ ডাক্তার ডিরেক্টরি থেকে ডাক্তার খুঁজুন</p>
+                  <p className="font-semibold text-slate-700 mb-1">No doctor chambers currently assigned</p>
+                  <p className="text-xs text-slate-500 mb-3">Find a doctor from our specialist directory</p>
                   <Link href="/doctor" className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-700">
-                    <span>সকল ডাক্তার দেখুন</span>
+                    <span>View All Doctors</span>
                     <i className="bi bi-arrow-right"></i>
                   </Link>
                 </div>
@@ -626,7 +626,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                     <i className="bi bi-droplet-half text-lg"></i>
                   </div>
                   <div>
-                    <h5 className="mb-0 text-base font-extrabold text-slate-900">ডায়াগনস্টিক টেস্ট বুকিং</h5>
+                    <h5 className="mb-0 text-base font-extrabold text-slate-900">Diagnostic Test Booking</h5>
                     <p className="mb-0 text-xs text-slate-500 truncate max-w-xs sm:max-w-md">
                       {diagnostic.name}
                     </p>
@@ -653,17 +653,17 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
 
                     <div>
                       <h4 className="text-xl font-extrabold text-slate-900 mb-1">
-                        আপনার টেস্ট বুকিং সফল হয়েছে!
+                        Your test booking is confirmed!
                       </h4>
                       <p className="text-xs text-slate-500 max-w-md mx-auto">
-                        আপনার টেস্ট বুকিং আবেদন সফলভাবে গ্রহণ করা হয়েছে। সেন্টারের প্রতিনিধি শীঘ্রই নিশ্চিতকরণের জন্য কল করবেন।
+                        Your test booking request has been received. A center representative will call you shortly to confirm.
                       </p>
                     </div>
 
                     {/* Booking Tracking Box */}
                     <div className="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/80 p-4 text-center">
                       <span className="block text-[11px] font-bold uppercase tracking-wider text-emerald-800">
-                        বুকিং ট্র্যাকিং নম্বর
+                        Booking Tracking Number
                       </span>
                       <span className="text-xl sm:text-2xl font-black text-emerald-800 tracking-wider">
                         {bookingSuccess.booking_number}
@@ -673,31 +673,31 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                     {/* Summary Card */}
                     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left text-xs text-slate-700 space-y-2">
                       <div className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                        <span className="text-slate-500">রোগীর নাম ও ফোন:</span>
+                        <span className="text-slate-500">Patient Name &amp; Phone:</span>
                         <span className="font-bold text-slate-900">{bookingSuccess.name} ({bookingSuccess.phone})</span>
                       </div>
                       <div className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                        <span className="text-slate-500">ডায়াগনস্টিক সেন্টার:</span>
+                        <span className="text-slate-500">Diagnostic Center:</span>
                         <span className="font-bold text-slate-900 truncate max-w-[220px]">{bookingSuccess.center_name}</span>
                       </div>
                       <div className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                        <span className="text-slate-500">সার্ভিস মাধ্যম:</span>
+                        <span className="text-slate-500">Service Mode:</span>
                         <span className="font-bold text-emerald-700">
-                          {bookingSuccess.type === 'home' ? '🏠 হোম স্যাম্পল কালেকশন' : '🏥 সেন্টারে গিয়ে পরীক্ষা'}
+                          {bookingSuccess.type === 'home' ? '🏠 Home Sample Collection' : '🏥 Lab Visit'}
                         </span>
                       </div>
                       <div className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                        <span className="text-slate-500">তারিখ ও শিফট:</span>
+                        <span className="text-slate-500">Date &amp; Shift:</span>
                         <span className="font-bold text-slate-900">{bookingSuccess.date} ({bookingSuccess.time_slot})</span>
                       </div>
                       <div className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                        <span className="text-slate-500">বুককৃত টেস্ট ({bookingSuccess.tests.length}টি):</span>
+                        <span className="text-slate-500">Booked Tests ({bookingSuccess.tests.length}):</span>
                         <span className="font-semibold text-slate-800 text-right">
                           {bookingSuccess.tests.map((t: any) => t.name).join(', ')}
                         </span>
                       </div>
                       <div className="flex justify-between pt-1 text-sm font-extrabold text-slate-900">
-                        <span>সর্বমোট প্রদেয়:</span>
+                        <span>Total Payable:</span>
                         <span className="text-emerald-700">৳{Number(bookingSuccess.total).toLocaleString()}</span>
                       </div>
                     </div>
@@ -709,7 +709,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition"
                       >
                         <i className="bi bi-clock-history"></i>
-                        <span>অর্ডার ট্র্যাক ও রসিদ দেখুন</span>
+                        <span>Track Order &amp; View Receipt</span>
                       </Link>
 
                       <button
@@ -724,7 +724,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                         }}
                         className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 transition"
                       >
-                        সম্পন্ন ও বন্ধ করুন
+                        Done &amp; Close
                       </button>
                     </div>
                   </div>
@@ -742,7 +742,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <label className="text-xs font-bold text-slate-700">
-                          নির্বাচিত টেস্টসমূহ ({bookingTests.length}টি):
+                          Selected Tests ({bookingTests.length}):
                         </label>
 
                         {otherAvailableTests.length > 0 && (
@@ -753,7 +753,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                               className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-700 hover:text-sky-900 bg-sky-50 border border-sky-200/80 px-2.5 py-1 rounded-lg transition"
                             >
                               <i className="bi bi-plus-circle"></i>
-                              <span>আরও টেস্ট যোগ করুন</span>
+                              <span>Add More Tests</span>
                             </button>
 
                             {showAddTestMenu && (
@@ -804,7 +804,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                                   type="button"
                                   onClick={() => handleRemoveTest(t.id)}
                                   className="text-slate-400 hover:text-red-500 p-1"
-                                  title="টেস্ট সরান"
+                                  title="Remove test"
                                 >
                                   <i className="bi bi-trash text-xs"></i>
                                 </button>
@@ -818,7 +818,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                     {/* Sample Collection Mode Choice */}
                     <div>
                       <label className="text-xs font-bold text-slate-700 block mb-1.5">
-                        নমুনা সংগ্রহের মাধ্যম নির্বাচন করুন:
+                        Select Sample Collection Mode:
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <label
@@ -837,13 +837,13 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                           />
                           <div>
                             <span className="block text-xs font-extrabold text-slate-900">
-                              🏥 সেন্টারে এসে পরীক্ষা (Lab Visit)
+                              🏥 Lab Visit
                             </span>
                             <span className="block text-[11px] text-slate-500 mt-0.5">
-                              সরাসরি ডায়াগনস্টিক সেন্টারে এসে নমুনা প্রদান করবেন।
+                              Visit the diagnostic center directly to provide your sample.
                             </span>
                             <span className="inline-block mt-1 text-[10.5px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
-                              ফি: ৳০ (ফ্রি)
+                              Fee: ৳0 (Free)
                             </span>
                           </div>
                         </label>
@@ -864,13 +864,13 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                           />
                           <div>
                             <span className="block text-xs font-extrabold text-slate-900">
-                              🏠 হোম কালেকশন (Home Collection)
+                              🏠 Home Collection
                             </span>
                             <span className="block text-[11px] text-slate-500 mt-0.5">
-                              ল্যাব টেকনিশিয়ান আপনার বাসায় গিয়ে স্যাম্পল সংগ্রহ করবেন।
+                              A lab technician will visit your home to collect the sample.
                             </span>
                             <span className="inline-block mt-1 text-[10.5px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
-                              চার্জ: ৳{diagnostic.home_collection_charge || 100}
+                              Charge: ৳{diagnostic.home_collection_charge || 100}
                             </span>
                           </div>
                         </label>
@@ -881,12 +881,12 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                       <div>
                         <label className="block text-xs font-bold text-slate-700 mb-1">
-                          রোগীর পূর্ণ নাম <span className="text-red-500">*</span>
+                          Patient Full Name <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="text"
                           required
-                          placeholder="যেমন: মোঃ কামরুল ইসলাম"
+                          placeholder="e.g., Md. Kamrul Islam"
                           value={patientName}
                           onChange={(e) => setPatientName(e.target.value)}
                           className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
@@ -895,7 +895,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
 
                       <div>
                         <label className="block text-xs font-bold text-slate-700 mb-1">
-                          মোবাইল নম্বর <span className="text-red-500">*</span>
+                          Mobile Number <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="tel"
@@ -909,7 +909,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
 
                       <div>
                         <label className="block text-xs font-bold text-slate-700 mb-1">
-                          পরীক্ষার তারিখ <span className="text-red-500">*</span>
+                          Test Date <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="date"
@@ -923,31 +923,31 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
 
                       <div>
                         <label className="block text-xs font-bold text-slate-700 mb-1">
-                          সময়সূচী / শিফট <span className="text-red-500">*</span>
+                          Time Slot / Shift <span className="text-red-500">*</span>
                         </label>
                         <select
                           value={timeSlot}
                           onChange={(e) => setTimeSlot(e.target.value)}
                           className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500 bg-white"
                         >
-                          <option value="Morning (8:00 AM - 11:00 AM)">সকাল (৮:০০ AM - ১১:০০ AM)</option>
-                          <option value="Noon (11:00 AM - 02:00 PM)">দুপুর (১১:০০ AM - ০২:০০ PM)</option>
-                          <option value="Afternoon (02:00 PM - 05:00 PM)">বিকাল (০২:০০ PM - ০৫:০০ PM)</option>
-                          <option value="Evening (05:00 PM - 08:00 PM)">সন্ধ্যা (০৫:০০ PM - ০৮:০০ PM)</option>
+                          <option value="Morning (8:00 AM - 11:00 AM)">Morning (8:00 AM - 11:00 AM)</option>
+                          <option value="Noon (11:00 AM - 02:00 PM)">Noon (11:00 AM - 02:00 PM)</option>
+                          <option value="Afternoon (02:00 PM - 05:00 PM)">Afternoon (02:00 PM - 05:00 PM)</option>
+                          <option value="Evening (05:00 PM - 08:00 PM)">Evening (05:00 PM - 08:00 PM)</option>
                         </select>
                       </div>
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        ঠিকানা {collectionType === 'home' && <span className="text-red-500">* (হোম কালেকশনের জন্য আবশ্যক)</span>}
+                        Address {collectionType === 'home' && <span className="text-red-500">* (Required for home collection)</span>}
                       </label>
                       <input
                         type="text"
                         placeholder={
                           collectionType === 'home'
-                            ? 'বাসার পূর্ণ ঠিকানা (বাড়ি নং, রোড নং, এলাকা)'
-                            : 'বর্তমান এলাকা / শহর (যেমন: ধানমন্ডি, ঢাকা)'
+                            ? 'Full home address (house no., road no., area)'
+                            : 'Current area / city (e.g., Dhanmondi, Dhaka)'
                         }
                         value={patientAddress}
                         onChange={(e) => setPatientAddress(e.target.value)}
@@ -957,11 +957,11 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        রোগী বা প্রেসক্রিপশন নোট (ঐচ্ছিক)
+                        Patient or Prescription Note (Optional)
                       </label>
                       <textarea
                         rows={2}
-                        placeholder="কোনো বিশেষ নির্দেশনা থাকলে লিখুন (যেমন: ফাস্টিং টেস্ট, ডায়াবেটিস রোগী ইত্যাদি)"
+                        placeholder="Any special instructions (e.g., fasting test, diabetic patient, etc.)"
                         value={patientNotes}
                         onChange={(e) => setPatientNotes(e.target.value)}
                         className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
@@ -971,21 +971,21 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                     {/* Summary & Price Total Box */}
                     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700 space-y-1.5">
                       <div className="flex justify-between">
-                        <span>টেস্টের মোট ফি:</span>
+                        <span>Total Test Fee:</span>
                         <span className="font-bold text-slate-900">৳{testsSubtotal.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>স্যাম্পল কালেকশন চার্জ:</span>
+                        <span>Sample Collection Charge:</span>
                         <span className="font-bold text-slate-900">
-                          {collectionCharge > 0 ? `৳${collectionCharge}` : '৳০ (ফ্রি)'}
+                          {collectionCharge > 0 ? `৳${collectionCharge}` : '৳0 (Free)'}
                         </span>
                       </div>
                       <div className="flex justify-between border-t border-slate-200/80 pt-1.5 text-sm font-black text-slate-900">
-                        <span>সর্বমোট প্রদেয়:</span>
+                        <span>Total Payable:</span>
                         <span className="text-sky-700">৳{grandTotal.toLocaleString()}</span>
                       </div>
                       <p className="text-[10.5px] text-slate-400 mb-0 pt-0.5">
-                        * বিল সরাসরি সেন্টারে পরীক্ষা বা নমুনা সংগ্রহের সময় পরিশোধ করা যাবে।
+                        * Bill can be paid directly at the center or during sample collection.
                       </p>
                     </div>
 
@@ -996,7 +996,7 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                         onClick={() => setIsBookingModalOpen(false)}
                         className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-700 transition"
                       >
-                        বাতিল
+                        Cancel
                       </button>
 
                       <button
@@ -1007,12 +1007,12 @@ function DiagnosticDetailContent({ params }: { params: Promise<{ slug: string }>
                         {isSubmitting ? (
                           <>
                             <span className="spinner-border spinner-border-sm" role="status"></span>
-                            <span>বুকিং প্রসেসিং হচ্ছে...</span>
+                            <span>Processing booking...</span>
                           </>
                         ) : (
                           <>
                             <i className="bi bi-check-circle"></i>
-                            <span>বুকিং নিশ্চিত করুন</span>
+                            <span>Confirm Booking</span>
                           </>
                         )}
                       </button>

@@ -35,7 +35,7 @@ export default function DoctorVerificationPage() {
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!file) {
-      setError('অনুগ্রহ করে একটি ফাইল নির্বাচন করুন।');
+      setError('Please select a file.');
       return;
     }
 
@@ -48,12 +48,12 @@ export default function DoctorVerificationPage() {
       formData.append('file', file);
 
       await doctorAuthApi.uploadDocument(formData);
-      setMessage('ডকুমেন্ট সফলভাবে আপলোড হয়েছে। কর্তৃপক্ষ কর্তৃক পর্যালোচনায় রয়েছে।');
+      setMessage('Document uploaded successfully. It is now under review.');
       setFile(null);
       loadProfile();
     } catch (err: any) {
       console.error('Upload error:', err);
-      setError(err.response?.data?.message || 'ডকুমেন্ট আপলোড ব্যর্থ হয়েছে।');
+      setError(err.response?.data?.message || 'Document upload failed.');
     } finally {
       setUploading(false);
     }
@@ -84,8 +84,8 @@ export default function DoctorVerificationPage() {
       {/* Header */}
       <div className="card-tl mb-6 flex flex-col items-start justify-between gap-4 p-6 md:flex-row md:items-center">
         <div>
-          <h1 className="mb-1 text-xl font-bold text-slate-900">বিএমডিসি ভেরিফিকেশন ও সনদপত্র</h1>
-          <p className="mb-0 text-sm text-slate-500">আপনার বাংলাদেশ মেডিকেল অ্যান্ড ডেন্টাল কাউন্সিল (BMDC) রেজিস্ট্রেশন ও সনদপত্রের স্ট্যাটাস</p>
+          <h1 className="mb-1 text-xl font-bold text-slate-900">BMDC Verification & Certificates</h1>
+          <p className="mb-0 text-sm text-slate-500">Status of your Bangladesh Medical & Dental Council (BMDC) registration and certificates</p>
         </div>
       </div>
 
@@ -108,11 +108,11 @@ export default function DoctorVerificationPage() {
             </div>
 
             <div>
-              <span className="block text-sm font-bold uppercase text-slate-500">ভেরিফিকেশন স্ট্যাটাস</span>
+              <span className="block text-sm font-bold uppercase text-slate-500">Verification Status</span>
               <h4 className="mb-0 text-xl font-bold text-slate-900">
-                {isVerified && 'ভেরিফাইড ডাক্তার (Verified Practitioner)'}
-                {isRejected && 'আবেদন প্রত্যাখ্যাত (Rejected)'}
-                {isPending && 'পর্যালোচনায় রয়েছে (Under Review)'}
+                {isVerified && 'Verified Practitioner'}
+                {isRejected && 'Application Rejected'}
+                {isPending && 'Under Review'}
               </h4>
               <span className="text-sm text-slate-500">
                 BMDC Reg: <strong className="font-mono text-slate-900">{profile.bmdc_number}</strong> ({profile.bmdc_type === 'medical' ? 'MBBS' : 'BDS'})
@@ -128,7 +128,7 @@ export default function DoctorVerificationPage() {
             )}
             {isPending && (
               <span className="badge-amber px-3 py-2 text-base">
-                ভেরিফিকেশন অপেক্ষমান
+                Pending Verification
               </span>
             )}
             {isRejected && (
@@ -141,7 +141,7 @@ export default function DoctorVerificationPage() {
 
         {isRejected && profile.rejection_reason && (
           <div className="alert-danger mt-4 mb-0 text-sm">
-            <strong>প্রত্যাখ্যানের কারণ: </strong>{profile.rejection_reason}
+            <strong>Rejection Reason: </strong>{profile.rejection_reason}
           </div>
         )}
       </div>
@@ -150,9 +150,9 @@ export default function DoctorVerificationPage() {
         {/* UPLOAD NEW DOCUMENT */}
         <div className="lg:col-span-5">
           <div className="card-tl h-full p-6">
-            <h5 className="mb-2 text-lg font-bold text-slate-900">সনদপত্র আপলোড করুন</h5>
+            <h5 className="mb-2 text-lg font-bold text-slate-900">Upload Certificate</h5>
             <p className="mb-4 text-sm text-slate-500">
-              আপনার BMDC সনদ, জাতীয় পরিচয়পত্র (NID) অথবা অভিজ্ঞতা সনদপত্রের স্ক্যান কপি আপলোড করুন (PDF বা JPG)।
+              Upload scanned copies of your BMDC certificate, National ID (NID), or experience certificate (PDF or JPG).
             </p>
 
             {message && (
@@ -169,21 +169,21 @@ export default function DoctorVerificationPage() {
 
             <form onSubmit={handleUpload}>
               <div className="mb-4">
-                <label className="label-tl">ডকুমেন্টের ধরন *</label>
+                <label className="label-tl">Document Type *</label>
                 <select
                   className="select-tl"
                   value={docType}
                   onChange={(e) => setDocType(e.target.value)}
                 >
-                  <option value="bmdc_certificate">BMDC রেজিস্ট্রেশন সনদপত্র</option>
-                  <option value="nid">জাতীয় পরিচয়পত্র (NID)</option>
-                  <option value="experience_cert">অভিজ্ঞতা / পোস্টগ্র্যাজুয়েশন সনদ</option>
-                  <option value="other">অন্যান্য ডকুমেন্ট</option>
+                  <option value="bmdc_certificate">BMDC Registration Certificate</option>
+                  <option value="nid">National ID (NID)</option>
+                  <option value="experience_cert">Experience / Postgraduate Certificate</option>
+                  <option value="other">Other Document</option>
                 </select>
               </div>
 
               <div className="mb-6">
-                <label className="label-tl">ফাইল নির্বাচন করুন (সর্বোচ্চ ১০MB) *</label>
+                <label className="label-tl">Select File (max 10MB) *</label>
                 <input
                   type="file"
                   className="input-tl py-2 file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-slate-700"
@@ -198,7 +198,7 @@ export default function DoctorVerificationPage() {
                 disabled={uploading}
                 className="btn-primary w-full"
               >
-                {uploading ? 'আপলোড হচ্ছে...' : 'আপলোড নিশ্চিত করুন'}
+                {uploading ? 'Uploading...' : 'Confirm Upload'}
               </button>
             </form>
           </div>
@@ -207,18 +207,18 @@ export default function DoctorVerificationPage() {
         {/* UPLOADED DOCUMENTS LIST */}
         <div className="lg:col-span-7">
           <div className="card-tl h-full p-6">
-            <h5 className="mb-4 text-lg font-bold text-slate-900">আপলোডকৃত নথিপত্র ({profile.documents?.length || 0})</h5>
+            <h5 className="mb-4 text-lg font-bold text-slate-900">Uploaded Documents ({profile.documents?.length || 0})</h5>
 
             {profile.documents && profile.documents.length > 0 ? (
               <div className="table-wrap">
                 <table className="table-tl text-[0.85rem]">
                   <thead>
                     <tr>
-                      <th>নথির নাম</th>
-                      <th>ধরন</th>
-                      <th>তারিখ</th>
-                      <th>স্ট্যাটাস</th>
-                      <th className="text-right">ফাইল</th>
+                      <th>Document Name</th>
+                      <th>Type</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                      <th className="text-right">File</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -234,13 +234,13 @@ export default function DoctorVerificationPage() {
                         </td>
                         <td>
                           <span className="badge border border-slate-200 bg-slate-100 text-slate-600">
-                            {doc.document_type === 'bmdc_certificate' && 'BMDC সনদ'}
+                            {doc.document_type === 'bmdc_certificate' && 'BMDC Cert'}
                             {doc.document_type === 'nid' && 'NID'}
-                            {doc.document_type === 'experience_cert' && 'অভিজ্ঞতা'}
-                            {doc.document_type === 'other' && 'অন্যান্য'}
+                            {doc.document_type === 'experience_cert' && 'Experience'}
+                            {doc.document_type === 'other' && 'Other'}
                           </span>
                         </td>
-                        <td>{new Date(doc.created_at).toLocaleDateString('bn-BD')}</td>
+                        <td>{new Date(doc.created_at).toLocaleDateString('en-US')}</td>
                         <td>
                           <span
                             className={`${
@@ -251,9 +251,9 @@ export default function DoctorVerificationPage() {
                                 : 'badge-amber'
                             }`}
                           >
-                            {doc.verification_status === 'verified' && 'অনুমোদিত'}
-                            {doc.verification_status === 'rejected' && 'বাতিল'}
-                            {doc.verification_status === 'pending' && 'পর্যালোচনায়'}
+                            {doc.verification_status === 'verified' && 'Approved'}
+                            {doc.verification_status === 'rejected' && 'Rejected'}
+                            {doc.verification_status === 'pending' && 'Under Review'}
                           </span>
                         </td>
                         <td className="text-right">
@@ -263,7 +263,7 @@ export default function DoctorVerificationPage() {
                             rel="noopener noreferrer"
                             className="btn-sm btn-outline rounded-full px-2.5 py-1"
                           >
-                            <i className="bi bi-box-arrow-up-right mr-1"></i>দেখুন
+                            <i className="bi bi-box-arrow-up-right mr-1"></i>View
                           </a>
                         </td>
                       </tr>
@@ -274,7 +274,7 @@ export default function DoctorVerificationPage() {
             ) : (
               <div className="py-10 text-center text-slate-500">
                 <i className="bi bi-folder-x mb-2 block text-4xl text-slate-400 opacity-50"></i>
-                <p className="mb-0">এখনো কোনো নথি আপলোড করা হয়নি।</p>
+                <p className="mb-0">No documents uploaded yet.</p>
               </div>
             )}
           </div>

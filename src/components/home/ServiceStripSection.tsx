@@ -34,7 +34,7 @@ export default function ServiceStripSection({
   title,
   subtitle,
   seeAllUrl,
-  seeAllLabel = 'সব দেখুন',
+  seeAllLabel = 'See All',
   cards,
   bg = 'white',
   fallbackIcon = 'category',

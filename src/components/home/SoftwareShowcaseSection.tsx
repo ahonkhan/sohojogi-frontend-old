@@ -41,86 +41,86 @@ const CUSTOM_SOFTWARES: SoftwareItem[] = [
   {
     id: 'custom-erp',
     type: 'custom',
-    title: 'কাস্টম এন্টারপ্রাইজ ইআরপি (Custom ERP)',
-    category: 'ফ্যাক্টরি, করপোরেট ও সাপ্লাই চেইন প্রতিষ্ঠান',
-    badge: 'এন্টারপ্রাইজ',
+    title: 'Custom Enterprise ERP',
+    category: 'Factory, Corporate & Supply Chain Organizations',
+    badge: 'Enterprise',
     badgeColor: '#6366f1',
     icon: 'bi-diagram-3-fill',
     features: [
-      'আপনার নিজস্ব ব্যবসায়িক পলিসি ও ওয়ার্কফ্লো অনুযায়ী কাস্টম তৈরি',
-      'এইচআর, বায়োমেট্রিক পে-রোল ও ইনভেন্টরি ম্যানেজমেন্ট',
-      'মাল্টি-লেয়ার রোল এক্সেস, সিকিউরিটি ও অডিট ট্রায়াল',
-      'সম্পূর্ণ সোর্স কোড ও বুদ্ধিবৃত্তিক সম্পত্তি (IP) হস্তান্তর',
-      'থার্ড-পার্টি হার্ডওয়্যার ও অ্যাকাউন্টিং সফটওয়্যার API সিঙ্ক',
+      'Custom built to match your business policies and workflow',
+      'HR, biometric payroll, and inventory management',
+      'Multi-layer role access, security, and audit trail',
+      'Full source code and intellectual property (IP) handover',
+      'Third-party hardware and accounting software API sync',
     ],
-    price: '৳ ৮০,০০০+',
-    priceNote: 'রিকোয়ারমেন্ট ও মডিউল অনুযায়ী বাজেট',
-    serviceCharge: '১ম বছর সম্পূর্ণ ফ্রি মেইনটেন্যান্স; পরবর্তী বছর ১৫% AMC',
-    paymentPolicy: '৩০% প্রজেক্ট স্টার্ট, ৪০% বিটা রিলিজ, ৩০% হ্যান্ডওভার',
-    deliveryTime: '১৫ - ৪৫ কার্যদিবস',
+    price: '৳ 80,000+',
+    priceNote: 'Budget based on requirements & modules',
+    serviceCharge: '1st year free maintenance; 15% AMC from next year',
+    paymentPolicy: '30% project start, 40% beta release, 30% handover',
+    deliveryTime: '15 - 45 working days',
   },
   {
     id: 'custom-mobile-app',
     type: 'custom',
-    title: 'অন-ডিমান্ড মোবাইল অ্যাপ (iOS ও Android)',
-    category: 'স্টার্টআপ, ডেলিভারি ও সার্ভিস বুকিং প্ল্যাটফর্ম',
-    badge: 'মোবাইল সলিউশন',
+    title: 'On-Demand Mobile App (iOS & Android)',
+    category: 'Startups, Delivery & Service Booking Platforms',
+    badge: 'Mobile Solution',
     badgeColor: '#ec4899',
     icon: 'bi-phone-fill',
     features: [
-      'Flutter / React Native ভিত্তিক সুপার-ফাস্ট মোবাইল অ্যাপস',
-      'লাইভ জিপিএস ট্র্যাকিং ও গুগল ম্যাপস রিয়েলটাইম নেভিগেশন',
-      'ইন-অ্যাপ পুশ নোটিফিকেশন ও ইনস্ট্যান্ট লাইভ চ্যাট',
-      'মোবাইল ওটিপি ভেরিফিকেশন ও বায়োমেট্রিক ফিঙ্গারপ্রিন্ট লগইন',
-      'প্লে স্টোর ও অ্যাপ স্টোর পাবলিশিং ও রিভিউ হ্যান্ডলিং সহায়তা',
+      'Super-fast Flutter / React Native mobile apps',
+      'Live GPS tracking and Google Maps real-time navigation',
+      'In-app push notifications and instant live chat',
+      'Mobile OTP verification and biometric fingerprint login',
+      'Play Store & App Store publishing and review support',
     ],
-    price: '৳ ৫০,০০০+',
-    priceNote: 'ফিচার ও স্ক্রিন সংখ্যা অনুযায়ী কাস্টম কোটেশন',
-    serviceCharge: '৬ মাস ডেডিকেটেড ফ্রি টেকনিক্যাল সাপোর্ট ও বাগ ফিক্সিং',
-    paymentPolicy: 'মাইলস্টোন ভিত্তিক কিস্তিতে ৩ ভাগে পরিশোধ',
-    deliveryTime: '২০ - ৩৫ দিন',
+    price: '৳ 50,000+',
+    priceNote: 'Custom quote based on features & screen count',
+    serviceCharge: '6 months dedicated free tech support & bug fixing',
+    paymentPolicy: '3 milestone-based installments',
+    deliveryTime: '20 - 35 days',
   },
   {
     id: 'custom-marketplace',
     type: 'custom',
-    title: 'মাল্টি-ভেন্ডর মার্কেটপ্লেস ও প্ল্যাটফর্ম',
-    category: 'ই-কমার্স মার্কেটপ্লেস, রাইড ও ফুড ডেলিভারি',
-    badge: 'হাই-স্কেল',
+    title: 'Multi-Vendor Marketplace & Platform',
+    category: 'E-commerce Marketplace, Ride & Food Delivery',
+    badge: 'High-Scale',
     badgeColor: '#f97316',
     icon: 'bi-shop-window',
     features: [
-      'ভেন্ডর পোর্টাল, কাস্টমার অ্যাপ ও ডেলিভারি বয় প্যানেল',
-      'অটোমেটিক কমিশন স্প্লিট ও মার্চেন্ট ব্যাংক পে-আউট',
-      'মাইক্রোসার্ভিসেস আর্কিটেকচার যা লক্ষাধিক ট্রাফিক হ্যান্ডেল করে',
-      'অ্যাডভান্সড সার্চ ইঞ্জিন, ফিল্টারিং ও রিকমেন্ডেশন সিস্টেম',
-      '২৪/৭ সার্ভার মনিটরিং ও ক্লাউড অটো-স্কেলিং কনফিগারেশন',
+      'Vendor portal, customer app, and delivery boy panel',
+      'Automatic commission split and merchant bank payout',
+      'Microservices architecture built for high-volume traffic',
+      'Advanced search engine, filtering, and recommendation system',
+      '24/7 server monitoring and cloud auto-scaling setup',
     ],
-    price: '৳ ৬০,০০০+',
-    priceNote: 'বিজনেস মডেল ও স্কেল অনুযায়ী কোটেশন',
-    serviceCharge: '৬ মাস ফ্রি ডেডিকেটেড সার্ভার ও সিস্টেম অপ্টিমাইজেশন',
-    paymentPolicy: '৩টি সমান কিস্তিতে মাইলস্টোন অনুযায়ী পেমেন্ট',
-    deliveryTime: '২৫ - ৪০ দিন',
+    price: '৳ 60,000+',
+    priceNote: 'Quote based on business model & scale',
+    serviceCharge: '6 months free dedicated server & system optimization',
+    paymentPolicy: '3 equal milestone-based installments',
+    deliveryTime: '25 - 40 days',
   },
   {
     id: 'custom-edutech',
     type: 'custom',
-    title: 'এডুকেশন ও ইনস্টিটিউট ERP (EduTech)',
-    category: 'স্কুল, কলেজ, বিশ্ববিদ্যালয় ও বড় কোচিং সেন্টার',
-    badge: 'এডুকেশন',
+    title: 'Education & Institute ERP (EduTech)',
+    category: 'Schools, Colleges, Universities & Large Coaching Centers',
+    badge: 'Education',
     badgeColor: '#14b8a6',
     icon: 'bi-mortarboard-fill',
     features: [
-      'অনলাইন ভর্তি আবেদন ও মোবাইল ব্যাংকিং ফি কালেকশন',
-      'বায়োমেট্রিক ও ডিজিটাল স্টুডেন্ট-টিচার অ্যাটেনডেন্স',
-      'স্বয়ংক্রিয় পরীক্ষার গ্রেডশিট, টেবুলেশন ও এসএমএস অ্যালার্ট',
-      'লাইব্রেরি বুক ট্র্যাকিং ও ডিজিটাল আইডি কার্ড জেনারেশন',
-      'অভিভাবক ও শিক্ষার্থীদের জন্য আলাদা ওয়েব ও অ্যাপ পোর্টাল',
+      'Online admission forms and mobile banking fee collection',
+      'Biometric & digital student-teacher attendance',
+      'Automated exam gradesheets, tabulation, and SMS alerts',
+      'Library book tracking and digital ID card generation',
+      'Dedicated web and app portals for parents & students',
     ],
-    price: '৳ ৩৫,০০০+',
-    priceNote: 'শিক্ষার্থী সংখ্যা ও ক্যাম্পাস মডিউল অনুযায়ী কোটেশন',
-    serviceCharge: 'প্রথম ৩ মাস ফ্রি সাপোর্ট; পরবর্তীতে সাশ্রয়ী বার্ষিক রিনিউয়াল',
-    paymentPolicy: '৫০% অগ্রিম ও ৫০% সফল ট্রেনিং শেষে',
-    deliveryTime: '১০ - ২০ দিন',
+    price: '৳ 35,000+',
+    priceNote: 'Quote based on student count & campus modules',
+    serviceCharge: 'First 3 months free support; affordable annual renewal after',
+    paymentPolicy: '50% advance and 50% after successful training',
+    deliveryTime: '10 - 20 days',
   },
 ];
 
@@ -182,7 +182,7 @@ export default function SoftwareShowcaseSection() {
           </h2>
 
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            আপনার ব্যবসার গতি বাড়াতে এবং কার্যক্রমকে ডিজিটাল ও স্বয়ংক্রিয় করতে আমাদের রেডিমেড ও অন-ডিমান্ড কাস্টম সফটওয়্যার সলিউশন।
+            Our ready-made and on-demand custom software solutions to accelerate your business and digitize operations.
           </p>
 
           {/* Tab Selector: Ready Software vs Customized Software */}
@@ -197,7 +197,7 @@ export default function SoftwareShowcaseSection() {
               }`}
             >
               <i className="bi bi-box-seam-fill text-base" />
-              <span>রেডি সফটওয়্যার (Ready Software)</span>
+              <span>Ready Software</span>
             </button>
 
             <button
@@ -210,7 +210,7 @@ export default function SoftwareShowcaseSection() {
               }`}
             >
               <i className="bi bi-gear-wide-connected text-base" />
-              <span>কাস্টমাইজড সফটওয়্যার (Custom Software)</span>
+              <span>Custom Software</span>
             </button>
           </div>
         </div>
@@ -225,13 +225,13 @@ export default function SoftwareShowcaseSection() {
               <div>
                 <h4 className="mb-0.5 text-base font-bold text-slate-900">
                   {activeTab === 'ready'
-                    ? 'তাত্ক্ষণিক ইনস্টলেশন ও ২৪ ঘণ্টার মধ্যে লাইভ ব্যবহারের উপযোগী রেডিমেড সলিউশন'
-                    : 'আপনার প্রতিষ্ঠানের রিকয়ারমেন্ট ও নির্দিষ্ট পলিসি অনুযায়ী শতভাগ নিজস্ব কাস্টম ডেভেলপমেন্ট'}
+                    ? 'Ready-made solutions with instant setup, live within 24 hours'
+                    : '100% custom development tailored to your requirements and policies'}
                 </h4>
                 <p className="mb-0 text-xs text-slate-500">
                   {activeTab === 'ready'
-                    ? 'লাইভ ডেমো দেখে যাচাই করুন এবং সহজ মাসিক সার্ভিস চার্জে সার্বক্ষণিক টেক সাপোর্ট পান।'
-                    : 'সম্পূর্ণ সোর্স কোড ও মেধা সম্পত্তি হস্তান্তর, নমনীয় কিস্তি এবং ডেডিকেটেড ডেভেলপমেন্ট টিম।'}
+                    ? 'Try the live demo and get round-the-clock tech support with simple monthly billing.'
+                    : 'Full source code & IP handover, flexible installments, and a dedicated dev team.'}
                 </p>
               </div>
             </div>
@@ -241,7 +241,7 @@ export default function SoftwareShowcaseSection() {
                 href="/esheba/software-services"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100"
               >
-                <span>সকল প্যাকেজ ও সার্ভিস</span>
+                <span>All Packages & Services</span>
                 <i className="bi bi-arrow-right" />
               </Link>
             </div>
@@ -285,7 +285,7 @@ export default function SoftwareShowcaseSection() {
                 {/* Features List */}
                 <div className="p-5">
                   <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    মূল ফিচারসমূহ:
+                    Key Features:
                   </div>
                   <ul className="mb-5 space-y-2 text-[0.82rem] text-slate-600">
                     {item.features.map((feature, idx) => (
@@ -299,7 +299,7 @@ export default function SoftwareShowcaseSection() {
                   {/* Pricing & Service Charge Breakdown Box */}
                   <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3.5 text-xs">
                     <div className="mb-2 flex items-baseline justify-between">
-                      <span className="font-semibold text-slate-600">মূল্য / সেটআপ:</span>
+                      <span className="font-semibold text-slate-600">Price / Setup:</span>
                       <div className="text-right">
                         <span className="text-lg font-black text-brand">{item.price}</span>
                         <div className="text-[10px] text-slate-500">{item.priceNote}</div>
@@ -309,7 +309,7 @@ export default function SoftwareShowcaseSection() {
                     <div className="mb-1.5 border-t border-emerald-200/60 pt-2">
                       <div className="font-bold text-slate-800">
                         <i className="bi bi-gear-fill text-emerald-600 mr-1" />
-                        সার্ভিস চার্জ ও সাপোর্ট:
+                        Service Charge & Support:
                       </div>
                       <div className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
                         {item.serviceCharge}
@@ -319,7 +319,7 @@ export default function SoftwareShowcaseSection() {
                     <div className="border-t border-emerald-200/60 pt-2">
                       <div className="font-bold text-slate-800">
                         <i className="bi bi-credit-card-2-front-fill text-emerald-600 mr-1" />
-                        পেমেন্ট পলিসি:
+                        Payment Policy:
                       </div>
                       <div className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
                         {item.paymentPolicy}
@@ -327,7 +327,7 @@ export default function SoftwareShowcaseSection() {
                     </div>
 
                     <div className="mt-2 flex items-center justify-between border-t border-emerald-200/60 pt-1.5 text-[11px] font-semibold text-slate-600">
-                      <span>ডেলিভারি সময়:</span>
+                      <span>Delivery Time:</span>
                       <span className="text-emerald-700 font-bold">{item.deliveryTime}</span>
                     </div>
                   </div>
@@ -344,7 +344,7 @@ export default function SoftwareShowcaseSection() {
                       className="btn-sm flex-1 rounded-xl border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50/50 hover:text-emerald-800"
                     >
                       <i className="bi bi-play-circle-fill mr-1 text-emerald-600" />
-                      লাইভ ডেমো
+                      Live Demo
                     </button>
                   )}
                   <button
@@ -353,7 +353,7 @@ export default function SoftwareShowcaseSection() {
                     className="btn-sm flex-1 rounded-xl bg-brand py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#166534] active:scale-[0.98]"
                   >
                     <i className="bi bi-cart-plus-fill mr-1" />
-                    {item.type === 'ready' ? 'অর্ডার করুন' : 'প্রস্তাবনা নিন'}
+                    {item.type === 'ready' ? 'Order Now' : 'Get Proposal'}
                   </button>
                 </div>
               </div>
@@ -367,13 +367,13 @@ export default function SoftwareShowcaseSection() {
             <div>
               <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
                 <i className="bi bi-headset" />
-                সরাসরি সফটওয়্যার কনসাল্টেশন
+                Direct Software Consultation
               </span>
               <h4 className="mb-1 text-xl font-extrabold text-slate-900">
-                আপনার প্রতিষ্ঠানের জন্য কোন সফটওয়্যারটি সঠিক বুঝতে পারছেন না?
+                Not sure which software is right for your organization?
               </h4>
               <p className="mb-0 text-sm text-slate-600">
-                আমাদের টেকনিক্যাল এক্সপার্টের সাথে কথা বলে বিনামূল্যে পরামর্শ ও ফ্রি লাইভ ডেমো শিডিউল বুক করুন।
+                Talk to our technical experts for free advice and book a live demo schedule.
               </p>
             </div>
 
@@ -385,7 +385,7 @@ export default function SoftwareShowcaseSection() {
                 className="btn inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#20ba5c]"
               >
                 <i className="bi bi-whatsapp text-base" />
-                <span>হোয়াটসঅ্যাপে কথা বলুন</span>
+                <span>Chat on WhatsApp</span>
               </a>
 
               <a
@@ -393,7 +393,7 @@ export default function SoftwareShowcaseSection() {
                 className="btn inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#166534]"
               >
                 <i className="bi bi-telephone-outbound-fill text-sm" />
-                <span>সরাসরি কল করুন</span>
+                <span>Call Directly</span>
               </a>
             </div>
           </div>
@@ -406,7 +406,7 @@ export default function SoftwareShowcaseSection() {
           <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
-                {selectedSoftware?.type === 'ready' ? 'সফটওয়্যার অর্ডার রিকোয়েস্ট' : 'কাস্টম প্রজেক্ট প্রস্তাবনা'}
+                {selectedSoftware?.type === 'ready' ? 'Software Order Request' : 'Custom Project Proposal'}
               </span>
               <h3 className="mb-0 text-lg font-bold text-slate-900 sm:text-xl">
                 {selectedSoftware?.title}
@@ -427,65 +427,65 @@ export default function SoftwareShowcaseSection() {
               <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-3xl text-emerald-600">
                 <i className="bi bi-check-lg" />
               </div>
-              <h4 className="mb-1 text-lg font-bold text-slate-900">আপনার রিকোয়েস্ট সফলভাবে গ্রহণ করা হয়েছে!</h4>
+              <h4 className="mb-1 text-lg font-bold text-slate-900">Your request has been received successfully!</h4>
               <p className="text-sm text-slate-600">
-                আমাদের সফটওয়্যার কনসাল্ট্যান্ট শীঘ্রই আপনার দেওয়া মোবাইল নম্বরে যোগাযোগ করবেন।
+                Our software consultant will contact you shortly on the mobile number provided.
               </p>
             </div>
           ) : (
             <form onSubmit={handleFormSubmit} className="space-y-3.5">
               <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600 border border-slate-200/70">
                 <div className="flex justify-between font-semibold">
-                  <span>প্রাইস / বাজেট: <strong className="text-brand font-bold">{selectedSoftware?.price}</strong></span>
-                  <span>ডেলিভারি: <strong className="text-slate-800">{selectedSoftware?.deliveryTime}</strong></span>
+                  <span>Price / Budget: <strong className="text-brand font-bold">{selectedSoftware?.price}</strong></span>
+                  <span>Delivery: <strong className="text-slate-800">{selectedSoftware?.deliveryTime}</strong></span>
                 </div>
                 <div className="mt-1 text-[11px] text-slate-500">
-                  সার্ভিস চার্জ: {selectedSoftware?.serviceCharge}
+                  Service Charge: {selectedSoftware?.serviceCharge}
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">আপনার নাম *</label>
+                <label className="mb-1 block text-xs font-bold text-slate-700">Your Name *</label>
                 <input
                   type="text"
                   required
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
-                  placeholder="যেমন: মোঃ রফিকুল ইসলাম"
+                  placeholder="e.g. Md. Rafiqul Islam"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">মোবাইল নম্বর *</label>
+                <label className="mb-1 block text-xs font-bold text-slate-700">Mobile Number *</label>
                 <input
                   type="tel"
                   required
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
-                  placeholder="যেমন: 01711XXXXXX"
+                  placeholder="e.g. 01711XXXXXX"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">প্রতিষ্ঠান বা ব্যবসার নাম (যদি থাকে)</label>
+                <label className="mb-1 block text-xs font-bold text-slate-700">Company or Business Name (if any)</label>
                 <input
                   type="text"
                   value={clientCompany}
                   onChange={(e) => setClientCompany(e.target.value)}
-                  placeholder="যেমন: আল-মদিনা ফার্মেসি / মেসার্স ট্রেডার্স"
+                  placeholder="e.g. Al-Madina Pharmacy / M/S Traders"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">আপনার নির্দিষ্ট কোনো বিশেষ চাহিদা / নোট</label>
+                <label className="mb-1 block text-xs font-bold text-slate-700">Specific Requirements / Notes</label>
                 <textarea
                   rows={2}
                   value={clientNote}
                   onChange={(e) => setClientNote(e.target.value)}
-                  placeholder="কোন কোন ফিচার চান বা বিস্তারিত..."
+                  placeholder="Which features do you need or other details..."
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand"
                 />
               </div>
@@ -495,7 +495,7 @@ export default function SoftwareShowcaseSection() {
                   type="submit"
                   className="btn w-full rounded-xl bg-brand py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#166534]"
                 >
-                  রিকোয়েস্ট সাবমিট করুন
+                  Submit Request
                 </button>
               </div>
             </form>
@@ -510,16 +510,16 @@ export default function SoftwareShowcaseSection() {
             <i className="bi bi-display" />
           </div>
           <h3 className="mb-1 text-lg font-bold text-slate-900 sm:text-xl">
-            {selectedSoftware?.title} - লাইভ ডেমো
+            {selectedSoftware?.title} - Live Demo
           </h3>
           <p className="mb-4 text-xs text-slate-500">
-            সফটওয়্যারের সকল ফিচার, ড্যাশবোর্ড ও রিপোর্ট নিজে পরীক্ষা করে দেখতে নিচের বাটনে ক্লিক করুন।
+            Click the button below to explore all features, dashboards, and reports yourself.
           </p>
 
           <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left text-xs space-y-1.5">
-            <div className="font-bold text-slate-700">ডেমো অ্যাক্সেস ডিটেইলস:</div>
-            <div>ইউজারনেম: <code className="bg-white px-2 py-0.5 rounded border border-slate-200 font-bold">admin@sohojogi360.com</code></div>
-            <div>পাসওয়ার্ড: <code className="bg-white px-2 py-0.5 rounded border border-slate-200 font-bold">demo1234</code></div>
+            <div className="font-bold text-slate-700">Demo Access Details:</div>
+            <div>Username: <code className="bg-white px-2 py-0.5 rounded border border-slate-200 font-bold">admin@sohojogi360.com</code></div>
+            <div>Password: <code className="bg-white px-2 py-0.5 rounded border border-slate-200 font-bold">demo1234</code></div>
           </div>
 
           <div className="flex flex-col gap-2 sm:flex-row">
@@ -531,7 +531,7 @@ export default function SoftwareShowcaseSection() {
               }}
               className="btn flex-1 rounded-xl border border-brand bg-white py-2 text-xs font-bold text-brand hover:bg-emerald-50"
             >
-              লাইসেন্স অর্ডার করুন
+              Order License
             </button>
             <a
               href={selectedSoftware?.demoUrl || '#'}
@@ -539,7 +539,7 @@ export default function SoftwareShowcaseSection() {
               rel="noopener noreferrer"
               className="btn flex-1 rounded-xl bg-brand py-2 text-xs font-bold text-white hover:bg-[#166534]"
             >
-              সরাসরি ডেমো পেইজে যান <i className="bi bi-box-arrow-up-right ml-1" />
+              Go to Live Demo Page <i className="bi bi-box-arrow-up-right ml-1" />
             </a>
           </div>
         </div>

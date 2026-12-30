@@ -116,7 +116,7 @@ export default function LiveDoctorsPage() {
               href="/doctor"
               className="shrink-0 rounded-xl border border-emerald-600/30 bg-white px-4 py-2 text-sm font-bold text-emerald-700 hover:bg-emerald-50"
             >
-              সকল ডাক্তার
+              All Doctors
             </Link>
           </div>
         </div>

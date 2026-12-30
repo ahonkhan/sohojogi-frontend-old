@@ -51,13 +51,13 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
   if (!biodata) {
     return (
       <div className="min-h-screen bg-[#f8f7fc] py-20 px-4 text-center">
-        <h1 className="text-xl font-extrabold text-slate-900 mb-2">বায়োডাটা খুঁজে পাওয়া যায়নি</h1>
-        <p className="text-xs text-slate-500 mb-5">দুঃখিত, এই নম্বরের কোনো বায়োডাটা পাওয়া যায়নি।</p>
+        <h1 className="text-xl font-extrabold text-slate-900 mb-2">Biodata not found</h1>
+        <p className="text-xs text-slate-500 mb-5">Sorry, no biodata was found with this number.</p>
         <Link
           href="/biyeshadi/biodatas"
           className="rounded-xl bg-[#5b2166] text-white px-5 py-2.5 text-xs font-bold"
         >
-          সকল বায়োডাটা দেখুন
+          Browse All Biodatas
         </Link>
       </div>
     );
@@ -83,13 +83,13 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
           <div className="flex items-center gap-6 whitespace-nowrap">
             <Link href="/biyeshadi" className="hover:text-[#5b2166] flex items-center gap-1.5 transition">
               <i className="bi bi-heart-fill text-[#a21caf]" />
-              <span>বিয়েশাদী হোম</span>
+              <span>Biyeshadi Home</span>
             </Link>
             <Link href="/biyeshadi/biodatas" className="hover:text-[#5b2166] transition">
-              সকল বায়োডাটা
+              All Biodatas
             </Link>
             <Link href="/biyeshadi/create" className="hover:text-[#5b2166] transition">
-              বায়োডাটা তৈরি করুন
+              Create Biodata
             </Link>
           </div>
           <span className="text-xs font-extrabold text-[#5b2166]">{biodata.biodata_code}</span>
@@ -106,24 +106,24 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
                 <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full border-4 border-white/30 bg-white text-[#5b2166] shadow-md">
                   <i className={`bi ${biodata.gender === 'groom' ? 'bi-person-fill' : 'bi-person-standing-dress'} text-4xl`} />
                 </div>
-                <span className="block text-[11px] text-purple-200 font-semibold">বায়োডাটা নং</span>
+                <span className="block text-[11px] text-purple-200 font-semibold">Biodata No.</span>
                 <h1 className="text-lg font-black tracking-wide mb-0 text-white">{biodata.biodata_code}</h1>
               </div>
 
               {/* Quick Info Table */}
               <div className="p-5 space-y-2.5 text-xs">
                 {[
-                  { icon: 'bi-person-check', label: 'বৈবাহিক অবস্থা', value: biodata.marital_status },
+                  { icon: 'bi-person-check', label: 'Marital Status', value: biodata.marital_status },
                   {
                     icon: 'bi-calendar3',
-                    label: 'জন্মসন',
-                    value: `${biodata.birth_month ? `${biodata.birth_month}, ` : ''}${toBnNum(biodata.birth_year || 1997)} (${toBnNum(biodata.age)} বছর)`,
+                    label: 'Birth Year',
+                    value: `${biodata.birth_month ? `${biodata.birth_month}, ` : ''}${toBnNum(biodata.birth_year || 1997)} (${toBnNum(biodata.age)} yrs)`,
                   },
-                  { icon: 'bi-rulers', label: 'উচ্চতা', value: biodata.height },
-                  { icon: 'bi-palette', label: 'গাত্রবর্ণ', value: biodata.complexion || 'উজ্জ্বল শ্যামলা' },
-                  { icon: 'bi-speedometer2', label: 'ওজন', value: biodata.weight || '৬২ কেজি' },
-                  { icon: 'bi-droplet-fill', label: 'রক্তের গ্রুপ', value: biodata.blood_group || 'O+' },
-                  { icon: 'bi-briefcase', label: 'পেশা', value: biodata.profession },
+                  { icon: 'bi-rulers', label: 'Height', value: biodata.height },
+                  { icon: 'bi-palette', label: 'Complexion', value: biodata.complexion || 'Light Wheatish' },
+                  { icon: 'bi-speedometer2', label: 'Weight', value: biodata.weight || '62 kg' },
+                  { icon: 'bi-droplet-fill', label: 'Blood Group', value: biodata.blood_group || 'O+' },
+                  { icon: 'bi-briefcase', label: 'Profession', value: biodata.profession },
                 ].map((row, i) => (
                   <div key={i} className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-b-0 last:pb-0">
                     <span className="text-slate-500 flex items-center gap-1.5">
@@ -134,7 +134,7 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
                   </div>
                 ))}
 
-                {/* Action Row: পছন্দ / অপছন্দ / শেয়ার */}
+                {/* Action Row: Shortlist / Ignore / Share */}
                 <div className="grid grid-cols-3 gap-2 pt-3">
                   <button
                     type="button"
@@ -146,7 +146,7 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
                     }`}
                   >
                     <i className={`bi ${isFav ? 'bi-heart-fill text-rose-600' : 'bi-heart'}`} />
-                    <span>পছন্দ</span>
+                    <span>Shortlist</span>
                   </button>
 
                   <button
@@ -159,7 +159,7 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
                     }`}
                   >
                     <i className="bi bi-slash-circle" />
-                    <span>অপছন্দ</span>
+                    <span>Ignore</span>
                   </button>
 
                   <button
@@ -168,11 +168,11 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
                     className="rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition cursor-pointer flex items-center justify-center gap-1"
                   >
                     <i className="bi bi-share" />
-                    <span>{copied ? 'কপি হয়েছে' : 'শেয়ার'}</span>
+                    <span>{copied ? 'Copied' : 'Share'}</span>
                   </button>
                 </div>
 
-                {/* যোগাযোগ তথ্য দেখুন CTA */}
+                {/* View Contact Info CTA */}
                 <button
                   type="button"
                   onClick={() => {
@@ -182,26 +182,26 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
                   className="w-full mt-2 rounded-xl bg-[#5b2166] hover:bg-[#4a1a54] py-3 text-xs sm:text-sm font-bold text-white shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
                 >
                   <i className="bi bi-telephone-fill" />
-                  <span>{showContact ? 'যোগাযোগ তথ্য নিচে দেখুন' : 'যোগাযোগ তথ্য দেখুন'}</span>
+                  <span>{showContact ? 'See Contact Info Below' : 'View Contact Info'}</span>
                 </button>
               </div>
             </div>
 
             {/* Verification Card */}
             <div className="rounded-2xl border border-purple-100 bg-white p-5 shadow-2xs">
-              <h3 className="text-sm font-extrabold text-slate-900 mb-3">ভেরিফিকেশন</h3>
+              <h3 className="text-sm font-extrabold text-slate-900 mb-3">Verification</h3>
               <ul className="space-y-2 text-xs text-slate-700 pl-0 list-none mb-0">
                 <li className="flex items-center gap-2">
                   <i className="bi bi-check-circle-fill text-emerald-600" />
-                  <span>মোবাইল নম্বর ভেরিফাইড</span>
+                  <span>Mobile Number Verified</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <i className={`bi ${biodata.is_email_verified ? 'bi-check-circle-fill text-emerald-600' : 'bi-dash-circle text-slate-400'}`} />
-                  <span>ইমেইল ভেরিফাইড</span>
+                  <span>Email Verified</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <i className="bi bi-check-circle-fill text-emerald-600" />
-                  <span>অভিভাবকের অনুমতি ভেরিফাইড</span>
+                  <span>Guardian Consent Verified</span>
                 </li>
               </ul>
             </div>
@@ -214,65 +214,65 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
               <div className="rounded-2xl border-2 border-[#5b2166] bg-purple-50/70 p-5 shadow-sm">
                 <div className="flex items-center justify-between mb-3">
                   <h2 className="text-base font-extrabold text-[#5b2166] mb-0 flex items-center gap-2">
-                    <i className="bi bi-telephone-inbound-fill" /> অভিভাবকের যোগাযোগ তথ্য
+                    <i className="bi bi-telephone-inbound-fill" /> Guardian Contact Info
                   </h2>
                   {isSent && (
                     <span className="rounded-full bg-emerald-100 text-emerald-800 px-3 py-0.5 text-[11px] font-bold">
-                      ✓ প্রস্তাব তালিকায় যুক্ত
+                      ✓ Added to Sent List
                     </span>
                   )}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                   <div className="rounded-xl bg-white p-3 border border-purple-100">
-                    <span className="text-slate-400 block mb-0.5">অভিভাবকের মোবাইল</span>
+                    <span className="text-slate-400 block mb-0.5">Guardian&apos;s Mobile</span>
                     <a href={`tel:${biodata.guardian_phone}`} className="text-sm font-black text-[#5b2166]">
                       {biodata.guardian_phone}
                     </a>
                   </div>
                   <div className="rounded-xl bg-white p-3 border border-purple-100">
-                    <span className="text-slate-400 block mb-0.5">অভিভাবকের সাথে সম্পর্ক</span>
-                    <span className="font-bold text-slate-900">{biodata.guardian_relationship || 'পিতা / অভিভাবক'}</span>
+                    <span className="text-slate-400 block mb-0.5">Relationship with Guardian</span>
+                    <span className="font-bold text-slate-900">{biodata.guardian_relationship || 'Father / Guardian'}</span>
                   </div>
                   <div className="rounded-xl bg-white p-3 border border-purple-100">
-                    <span className="text-slate-400 block mb-0.5">ইমেইল</span>
-                    <span className="font-bold text-slate-900 break-all">{biodata.email || 'প্রযোজ্য নয়'}</span>
+                    <span className="text-slate-400 block mb-0.5">Email</span>
+                    <span className="font-bold text-slate-900 break-all">{biodata.email || 'Not applicable'}</span>
                   </div>
                 </div>
               </div>
             )}
 
-            {/* ঠিকানা */}
+            {/* Address */}
             <div className="rounded-2xl border border-purple-100 bg-white p-5 sm:p-6 shadow-2xs">
               <h2 className="text-base font-extrabold text-[#5b2166] mb-4 flex items-center gap-2">
-                <i className="bi bi-geo-alt-fill" /> ঠিকানা
+                <i className="bi bi-geo-alt-fill" /> Address
               </h2>
               <div className="divide-y divide-slate-100 text-xs sm:text-sm">
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">স্থায়ী ঠিকানা</span>
+                  <span className="text-slate-500 font-semibold">Permanent Address</span>
                   <div className="sm:col-span-2 text-slate-900 font-bold">
                     {biodata.permanent_upazila ? `${biodata.permanent_upazila}, ` : ''}
                     {biodata.permanent_district}
                     {biodata.permanent_area && (
                       <span className="block text-xs font-normal text-slate-500 mt-0.5">
-                        এলাকা/গ্রামের নাম: {biodata.permanent_area}
+                        Area/Village: {biodata.permanent_area}
                       </span>
                     )}
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">বর্তমান ঠিকানা</span>
+                  <span className="text-slate-500 font-semibold">Present Address</span>
                   <div className="sm:col-span-2 text-slate-900 font-bold">
                     {biodata.present_upazila ? `${biodata.present_upazila}, ` : ''}
                     {biodata.present_district || biodata.permanent_district}
                     {biodata.present_area && (
                       <span className="block text-xs font-normal text-slate-500 mt-0.5">
-                        এলাকা/গ্রামের নাম: {biodata.present_area}
+                        Area/Village: {biodata.present_area}
                       </span>
                     )}
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">কোথায় বড় হয়েছেন?</span>
+                  <span className="text-slate-500 font-semibold">Where did you grow up?</span>
                   <span className="sm:col-span-2 text-slate-900 font-bold">
                     {biodata.grew_up_in || biodata.permanent_district}
                   </span>
@@ -280,44 +280,44 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
               </div>
             </div>
 
-            {/* শিক্ষাগত যোগ্যতা */}
+            {/* Educational Qualifications */}
             <div className="rounded-2xl border border-purple-100 bg-white p-5 sm:p-6 shadow-2xs">
               <h2 className="text-base font-extrabold text-[#5b2166] mb-4 flex items-center gap-2">
-                <i className="bi bi-mortarboard-fill" /> শিক্ষাগত যোগ্যতা
+                <i className="bi bi-mortarboard-fill" /> Educational Qualifications
               </h2>
               <div className="divide-y divide-slate-100 text-xs sm:text-sm">
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">শিক্ষার মাধ্যম</span>
+                  <span className="text-slate-500 font-semibold">Education Medium</span>
                   <span className="sm:col-span-2 font-bold text-slate-900">{biodata.education_medium}</span>
                 </div>
                 {(biodata.ssc_year || biodata.ssc_result) && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                    <span className="text-slate-500 font-semibold">এস.এস.সি / দাখিল</span>
+                    <span className="text-slate-500 font-semibold">SSC / Dakhil</span>
                     <div className="sm:col-span-2 text-slate-900 space-y-0.5">
-                      <div>পাসের সন: <strong>{biodata.ssc_year}</strong></div>
-                      {biodata.ssc_group && <div>বিভাগ: <strong>{biodata.ssc_group}</strong></div>}
-                      {biodata.ssc_result && <div>ফলাফল: <strong>{biodata.ssc_result}</strong></div>}
+                      <div>Passing Year: <strong>{biodata.ssc_year}</strong></div>
+                      {biodata.ssc_group && <div>Group: <strong>{biodata.ssc_group}</strong></div>}
+                      {biodata.ssc_result && <div>Result: <strong>{biodata.ssc_result}</strong></div>}
                     </div>
                   </div>
                 )}
                 {(biodata.hsc_year || biodata.hsc_result) && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                    <span className="text-slate-500 font-semibold">এইচ.এস.সি / আলিম</span>
+                    <span className="text-slate-500 font-semibold">HSC / Alim</span>
                     <div className="sm:col-span-2 text-slate-900 space-y-0.5">
-                      <div>পাসের সন: <strong>{biodata.hsc_year}</strong></div>
-                      {biodata.hsc_group && <div>বিভাগ: <strong>{biodata.hsc_group}</strong></div>}
-                      {biodata.hsc_result && <div>ফলাফল: <strong>{biodata.hsc_result}</strong></div>}
+                      <div>Passing Year: <strong>{biodata.hsc_year}</strong></div>
+                      {biodata.hsc_group && <div>Group: <strong>{biodata.hsc_group}</strong></div>}
+                      {biodata.hsc_result && <div>Result: <strong>{biodata.hsc_result}</strong></div>}
                     </div>
                   </div>
                 )}
                 {biodata.graduation_subject && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                    <span className="text-slate-500 font-semibold">স্নাতক / স্নাতকোত্তর</span>
+                    <span className="text-slate-500 font-semibold">Graduation / Post-graduation</span>
                     <div className="sm:col-span-2 font-bold text-slate-900">
                       {biodata.graduation_subject}
                       {biodata.graduation_institution && (
                         <span className="block text-xs font-normal text-slate-500 mt-0.5">
-                          শিক্ষাপ্রতিষ্ঠান: {biodata.graduation_institution} {biodata.graduation_year ? `(${biodata.graduation_year})` : ''}
+                          Institution: {biodata.graduation_institution} {biodata.graduation_year ? `(${biodata.graduation_year})` : ''}
                         </span>
                       )}
                     </div>
@@ -326,57 +326,57 @@ function BiodataDetailContent({ params }: { params: Promise<{ code: string }> })
               </div>
             </div>
 
-            {/* পারিবারিক তথ্য */}
+            {/* Family Information */}
             <div className="rounded-2xl border border-purple-100 bg-white p-5 sm:p-6 shadow-2xs">
               <h2 className="text-base font-extrabold text-[#5b2166] mb-4 flex items-center gap-2">
-                <i className="bi bi-people-fill" /> পারিবারিক তথ্য
+                <i className="bi bi-people-fill" /> Family Information
               </h2>
               <div className="divide-y divide-slate-100 text-xs sm:text-sm">
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">পিতার পেশা</span>
-                  <span className="sm:col-span-2 font-bold text-slate-900">{biodata.father_profession || 'তথ্য প্রদান করা হয়নি'}</span>
+                  <span className="text-slate-500 font-semibold">Father&apos;s Profession</span>
+                  <span className="sm:col-span-2 font-bold text-slate-900">{biodata.father_profession || 'Not provided'}</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">মাতার পেশা</span>
-                  <span className="sm:col-span-2 font-bold text-slate-900">{biodata.mother_profession || 'গৃহিণী'}</span>
+                  <span className="text-slate-500 font-semibold">Mother&apos;s Profession</span>
+                  <span className="sm:col-span-2 font-bold text-slate-900">{biodata.mother_profession || 'Homemaker'}</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">ভাই ও বোন</span>
+                  <span className="text-slate-500 font-semibold">Siblings</span>
                   <span className="sm:col-span-2 font-bold text-slate-900">
-                    ভাই: {biodata.brothers_count || 'তথ্য নেই'} | বোন: {biodata.sisters_count || 'তথ্য নেই'}
+                    Brothers: {biodata.brothers_count || 'N/A'} | Sisters: {biodata.sisters_count || 'N/A'}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">অর্থনৈতিক ও দ্বীনি পরিবেশ</span>
+                  <span className="text-slate-500 font-semibold">Financial & Religious Status</span>
                   <span className="sm:col-span-2 text-slate-700 leading-relaxed">
-                    <strong>{biodata.family_financial_status || 'মধ্যবিত্ত'}</strong> — {biodata.family_religious_environment || 'সুন্দর ইসলামিক পারিবারিক পরিবেশ'}
+                    <strong>{biodata.family_financial_status || 'Middle Class'}</strong> — {biodata.family_religious_environment || 'Pleasant Islamic family environment'}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* ব্যক্তিগত ও প্রত্যাশিত জীবনসঙ্গী */}
+            {/* Personal & Expected Partner */}
             <div className="rounded-2xl border border-purple-100 bg-white p-5 sm:p-6 shadow-2xs">
               <h2 className="text-base font-extrabold text-[#5b2166] mb-4 flex items-center gap-2">
-                <i className="bi bi-heart-pulse-fill" /> ব্যক্তিগত ও প্রত্যাশিত জীবনসঙ্গী
+                <i className="bi bi-heart-pulse-fill" /> Personal & Expected Partner
               </h2>
               <div className="divide-y divide-slate-100 text-xs sm:text-sm">
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">নামাজ ও দ্বীনি চর্চা</span>
+                  <span className="text-slate-500 font-semibold">Prayer & Religious Practice</span>
                   <span className="sm:col-span-2 font-bold text-slate-900">
-                    {biodata.prayer_habit || 'নিয়মিত পাঁচ ওয়াক্ত নামাজ'} {biodata.veil_or_beard ? `• ${biodata.veil_or_beard}` : ''}
+                    {biodata.prayer_habit || 'Prays five times a day regularly'} {biodata.veil_or_beard ? `• ${biodata.veil_or_beard}` : ''}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">প্রত্যাশিত বয়স ও উচ্চতা</span>
+                  <span className="text-slate-500 font-semibold">Expected Age & Height</span>
                   <span className="sm:col-span-2 font-bold text-slate-900">
-                    {biodata.partner_age_range || '২০ - ৩০ বছর'} | {biodata.partner_height_range || 'মানানসই'}
+                    {biodata.partner_age_range || '20 - 30 years'} | {biodata.partner_height_range || 'Matching'}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-3 gap-1">
-                  <span className="text-slate-500 font-semibold">প্রত্যাশিত বৈশিষ্ট্য</span>
+                  <span className="text-slate-500 font-semibold">Expected Qualities</span>
                   <span className="sm:col-span-2 text-slate-700 leading-relaxed">
-                    {biodata.partner_qualities || 'দ্বীনদার, সৎ ও পরিবারের প্রতি যত্নশীল জীবনসঙ্গী প্রত্যাশিত।'}
+                    {biodata.partner_qualities || 'Seeking a religious, honest, and family-oriented life partner.'}
                   </span>
                 </div>
               </div>

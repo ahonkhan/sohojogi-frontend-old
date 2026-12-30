@@ -30,7 +30,7 @@ export default function CreatePrescriptionPage() {
     duration: string;
     instructions: string;
   }>>([
-    { medicine_name: '', dosage: '১টি করে', frequency: '১+০+১', duration: '৭ দিন', instructions: 'খাবার পর' },
+    { medicine_name: '', dosage: '1 tab', frequency: '1+0+1', duration: '7 days', instructions: 'After meal' },
   ]);
 
   // Investigations Repeater
@@ -93,7 +93,7 @@ export default function CreatePrescriptionPage() {
   };
 
   const handleAddItem = () => {
-    setItems([...items, { medicine_name: '', dosage: '১টি করে', frequency: '১+০+১', duration: '৭ দিন', instructions: 'খাবার পর' }]);
+    setItems([...items, { medicine_name: '', dosage: '1 tab', frequency: '1+0+1', duration: '7 days', instructions: 'After meal' }]);
   };
 
   const handleRemoveItem = (index: number) => {
@@ -126,7 +126,7 @@ export default function CreatePrescriptionPage() {
 
     const validItems = items.filter((i) => i.medicine_name.trim().length > 0);
     if (validItems.length === 0) {
-      setError('অন্তত একটি ওষুধের নাম প্রদান করা আবশ্যক।');
+      setError('At least one medicine name is required.');
       return;
     }
 
@@ -156,7 +156,7 @@ export default function CreatePrescriptionPage() {
       if (errors) {
         setError(Object.values(errors).flat()[0] as string);
       } else {
-        setError(err.response?.data?.message || 'প্রেসক্রিপশন তৈরি করতে ব্যর্থ হয়েছে।');
+        setError(err.response?.data?.message || 'Failed to create prescription.');
       }
     } finally {
       setSubmitting(false);
@@ -175,13 +175,13 @@ export default function CreatePrescriptionPage() {
     return (
       <div className="card-tl p-6 text-center">
         <i className="bi bi-lock-fill mb-4 text-4xl text-amber-500"></i>
-        <h4 className="text-xl font-bold text-slate-900">প্রিমিয়াম সাবস্ক্রিপশন প্রয়োজন</h4>
+        <h4 className="text-xl font-bold text-slate-900">Premium Subscription Required</h4>
         <p className="mb-6 text-sm text-slate-500">
-          ডিজিটাল প্রেসক্রিপশন তৈরি ও প্রিন্ট করার সুবিধাটি শুধুমাত্র <strong>প্রিমিয়াম</strong> প্ল্যানে অন্তর্ভুক্ত।
+          Creating and printing digital prescriptions is available only on the <strong>Premium</strong> plan.
         </p>
         <div>
           <Link href="/doctor/subscription" className="btn-accent px-6">
-            সাবস্ক্রিপশন আপগ্রেড করুন
+            Upgrade Subscription
           </Link>
         </div>
       </div>
@@ -195,11 +195,11 @@ export default function CreatePrescriptionPage() {
         <div>
           <div className="mb-1 flex items-center gap-2">
             <Link href="/doctor/prescriptions" className="btn-sm btn-outline px-2 py-0">
-              &larr; প্রেসক্রিপশন তালিকা
+              &larr; Prescriptions
             </Link>
-            <span className="badge-green">প্রেসক্রিপশন রাইটার</span>
+            <span className="badge-green">Prescription Writer</span>
           </div>
-          <h1 className="mb-0 text-xl font-bold text-slate-900">নতুন ডিজিটাল প্রেসক্রিপশন</h1>
+          <h1 className="mb-0 text-xl font-bold text-slate-900">New Digital Prescription</h1>
         </div>
 
         <button
@@ -208,7 +208,7 @@ export default function CreatePrescriptionPage() {
           disabled={submitting}
           className="btn-primary w-full sm:w-auto px-6"
         >
-          {submitting ? 'সংরক্ষণ হচ্ছে...' : 'প্রেসক্রিপশন সংরক্ষণ ও প্রিন্ট'}
+          {submitting ? 'Saving...' : 'Save & Print Prescription'}
         </button>
       </div>
 
@@ -221,41 +221,41 @@ export default function CreatePrescriptionPage() {
       <form onSubmit={handleSubmit}>
         {/* PATIENT BASIC INFO CARD */}
         <div className="card-tl mb-6 p-6">
-          <h6 className="mb-4 border-b border-slate-200 pb-2 text-base font-bold text-slate-900">রোগীর পরিচিতি</h6>
+          <h6 className="mb-4 border-b border-slate-200 pb-2 text-base font-bold text-slate-900">Patient Information</h6>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
             <div className="md:col-span-5">
-              <label className="label-tl">রোগীর পুরো নাম *</label>
+              <label className="label-tl">Patient Full Name *</label>
               <input
                 type="text"
                 className="input-tl"
-                placeholder="যেমন: মোঃ কামরুল হাসান"
+                placeholder="e.g., Md. Kamrul Hasan"
                 value={patientName}
                 onChange={(e) => setPatientName(e.target.value)}
                 required
               />
             </div>
             <div className="md:col-span-3">
-              <label className="label-tl">বয়স (বছর)</label>
+              <label className="label-tl">Age (Years)</label>
               <input
                 type="number"
                 min="0"
                 max="125"
                 className="input-tl"
-                placeholder="যেমন: ৩২"
+                placeholder="e.g., 32"
                 value={patientAge}
                 onChange={(e) => setPatientAge(e.target.value)}
               />
             </div>
             <div className="md:col-span-4">
-              <label className="label-tl">লিঙ্গ *</label>
+              <label className="label-tl">Gender *</label>
               <select
                 className="select-tl"
                 value={patientGender}
                 onChange={(e) => setPatientGender(e.target.value)}
               >
-                <option value="male">পুরুষ (Male)</option>
-                <option value="female">মহিলা (Female)</option>
-                <option value="other">অন্যান্য</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
               </select>
             </div>
           </div>
@@ -265,36 +265,36 @@ export default function CreatePrescriptionPage() {
           {/* LEFT: CLINICAL OBSERVATIONS */}
           <div className="lg:col-span-1">
             <div className="card-tl h-full p-6">
-              <h6 className="mb-4 border-b border-slate-200 pb-2 text-base font-bold text-slate-900">ক্লিনিক্যাল অবজারভেশন</h6>
+              <h6 className="mb-4 border-b border-slate-200 pb-2 text-base font-bold text-slate-900">Clinical Observations</h6>
 
               <div className="mb-4">
-                <label className="label-tl">লক্ষণ ও উপসর্গ (Symptoms)</label>
+                <label className="label-tl">Symptoms</label>
                 <textarea
                   className="input-tl"
                   rows={3}
-                  placeholder="যেমন: জ্বর, সর্দি, কাশি (৩ দিন যাবৎ)..."
+                  placeholder="e.g., Fever, cold, cough (for 3 days)..."
                   value={symptoms}
                   onChange={(e) => setSymptoms(e.target.value)}
                 ></textarea>
               </div>
 
               <div className="mb-4">
-                <label className="label-tl">শারীরিক পরীক্ষা (Clinical Findings)</label>
+                <label className="label-tl">Clinical Findings</label>
                 <textarea
                   className="input-tl"
                   rows={3}
-                  placeholder="যেমন: BP: 120/80 mmHg, Pulse: 78 bpm, Temp: 101°F..."
+                  placeholder="e.g., BP: 120/80 mmHg, Pulse: 78 bpm, Temp: 101°F..."
                   value={clinicalFindings}
                   onChange={(e) => setClinicalFindings(e.target.value)}
                 ></textarea>
               </div>
 
               <div className="mb-4">
-                <label className="label-tl">রোগ নির্ণয় (Diagnosis)</label>
+                <label className="label-tl">Diagnosis</label>
                 <textarea
                   className="input-tl"
                   rows={2}
-                  placeholder="যেমন: Acute Upper Respiratory Tract Infection (URTI)..."
+                  placeholder="e.g., Acute Upper Respiratory Tract Infection (URTI)..."
                   value={diagnosis}
                   onChange={(e) => setDiagnosis(e.target.value)}
                 ></textarea>
@@ -303,13 +303,13 @@ export default function CreatePrescriptionPage() {
               {/* Investigations */}
               <div className="border-t border-slate-200 pt-4">
                 <div className="mb-2 flex items-center justify-between">
-                  <label className="label-tl mb-0">প্রয়োজনীয় টেস্ট (Investigation)</label>
+                  <label className="label-tl mb-0">Investigations</label>
                   <button
                     type="button"
                     onClick={handleAddInvestigation}
                     className="cursor-pointer text-sm font-semibold text-emerald-600 hover:underline"
                   >
-                    + টেস্ট যোগ করুন
+                    + Add Test
                   </button>
                 </div>
 
@@ -318,7 +318,7 @@ export default function CreatePrescriptionPage() {
                     <input
                       type="text"
                       className="input-tl py-2 text-[0.85rem]"
-                      placeholder="টেস্ট নাম (যেমন: CBC, Serum Creatinine)"
+                      placeholder="Test name (e.g., CBC, Serum Creatinine)"
                       value={inv.test_name}
                       onChange={(e) => handleInvestigationChange(idx, 'test_name', e.target.value)}
                     />
@@ -343,14 +343,14 @@ export default function CreatePrescriptionPage() {
               <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-2">
                 <div className="flex items-center gap-2">
                   <span className="font-serif text-2xl font-bold text-brand">℞</span>
-                  <h6 className="mb-0 text-base font-bold text-slate-900">ঔষধের তালিকা (Prescription Medicines)</h6>
+                  <h6 className="mb-0 text-base font-bold text-slate-900">Prescription Medicines</h6>
                 </div>
                 <button
                   type="button"
                   onClick={handleAddItem}
                   className="btn-sm btn-outline-success rounded-full px-3"
                 >
-                  + ঔষধ যোগ করুন
+                  + Add Medicine
                 </button>
               </div>
 
@@ -359,11 +359,11 @@ export default function CreatePrescriptionPage() {
                   <div key={idx} className="relative mb-2 rounded-xl border border-slate-200 bg-slate-100 p-4">
                     <div className="grid grid-cols-2 items-center gap-2 md:grid-cols-12">
                       <div className="relative col-span-2 md:col-span-4">
-                        <label className="label-tl mb-1 text-[0.75rem] font-medium text-slate-500">ওষুধের নাম *</label>
+                        <label className="label-tl mb-1 text-[0.75rem] font-medium text-slate-500">Medicine Name *</label>
                         <input
                           type="text"
                           className="input-tl py-2 text-[0.85rem] font-semibold"
-                          placeholder="যেমন: Napa Extra, Seclo 20"
+                          placeholder="e.g., Napa Extra, Seclo 20"
                           value={item.medicine_name}
                           onChange={(e) => handleSearchMedicine(e.target.value, idx)}
                           required
@@ -390,44 +390,44 @@ export default function CreatePrescriptionPage() {
                       </div>
 
                       <div className="md:col-span-2">
-                        <label className="label-tl mb-1 text-[0.75rem] font-medium text-slate-500">ডোজ (শক্তি)</label>
+                        <label className="label-tl mb-1 text-[0.75rem] font-medium text-slate-500">Dosage</label>
                         <input
                           type="text"
                           className="input-tl py-2 text-[0.85rem]"
-                          placeholder="১টি করে / 500mg"
+                          placeholder="1 tab / 500mg"
                           value={item.dosage}
                           onChange={(e) => handleItemChange(idx, 'dosage', e.target.value)}
                         />
                       </div>
 
                       <div className="md:col-span-2">
-                        <label className="label-tl mb-1 text-[0.75rem] font-medium text-slate-500">কতবার (ফ্রিকোয়েন্সি)</label>
+                        <label className="label-tl mb-1 text-[0.75rem] font-medium text-slate-500">Frequency</label>
                         <input
                           type="text"
                           className="input-tl py-2 text-[0.85rem] font-mono"
-                          placeholder="১+০+১"
+                          placeholder="1+0+1"
                           value={item.frequency}
                           onChange={(e) => handleItemChange(idx, 'frequency', e.target.value)}
                         />
                       </div>
 
                       <div className="md:col-span-2">
-                        <label className="label-tl mb-1 text-[0.75rem] font-medium text-slate-500">সময়কাল</label>
+                        <label className="label-tl mb-1 text-[0.75rem] font-medium text-slate-500">Duration</label>
                         <input
                           type="text"
                           className="input-tl py-2 text-[0.85rem]"
-                          placeholder="৭ দিন / ১ মাস"
+                          placeholder="7 days / 1 month"
                           value={item.duration}
                           onChange={(e) => handleItemChange(idx, 'duration', e.target.value)}
                         />
                       </div>
 
                       <div className="col-span-2 md:col-span-1">
-                        <label className="label-tl mb-1 text-[0.75rem] font-medium text-slate-500">নির্দেশনা</label>
+                        <label className="label-tl mb-1 text-[0.75rem] font-medium text-slate-500">Instructions</label>
                         <input
                           type="text"
                           className="input-tl py-2 text-[0.85rem]"
-                          placeholder="খাবার পর"
+                          placeholder="After meal"
                           value={item.instructions}
                           onChange={(e) => handleItemChange(idx, 'instructions', e.target.value)}
                         />
@@ -453,18 +453,18 @@ export default function CreatePrescriptionPage() {
               <div className="border-t border-slate-200 pt-4">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
                   <div className="md:col-span-8">
-                    <label className="label-tl">পরামর্শ ও উপদেশ (Advice)</label>
+                    <label className="label-tl">Advice</label>
                     <textarea
                       className="input-tl"
                       rows={2}
-                      placeholder="যেমন: পরিমিত বিশ্রাম নিন, পর্যাপ্ত বিশুদ্ধ পানি পান করুন..."
+                      placeholder="e.g., Get adequate rest, drink plenty of safe water..."
                       value={advice}
                       onChange={(e) => setAdvice(e.target.value)}
                     ></textarea>
                   </div>
 
                   <div className="md:col-span-4">
-                    <label className="label-tl">পরবর্তী সাক্ষাতের তারিখ (Follow-up)</label>
+                    <label className="label-tl">Follow-up Date</label>
                     <input
                       type="date"
                       className="input-tl"
@@ -489,20 +489,20 @@ export default function CreatePrescriptionPage() {
               onChange={(e) => setIsFinalized(e.target.checked)}
             />
             <label className="text-sm font-semibold text-slate-900" htmlFor="finalizeSwitch">
-              প্রেসক্রিপশন ফাইনাল করুন (প্রিন্টের জন্য প্রস্তুত)
+              Finalize prescription (ready to print)
             </label>
           </div>
 
           <div className="flex w-full gap-2 sm:w-auto">
             <Link href="/doctor/prescriptions" className="btn-outline w-full px-6 sm:w-auto">
-              বাতিল
+              Cancel
             </Link>
             <button
               type="submit"
               disabled={submitting}
               className="btn-primary w-full px-6 sm:w-auto"
             >
-              {submitting ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ ও প্রিন্ট প্রিভিউ'}
+              {submitting ? 'Saving...' : 'Save & Print Preview'}
             </button>
           </div>
         </div>

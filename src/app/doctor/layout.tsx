@@ -30,17 +30,17 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { href: '/doctor/dashboard', label: 'ড্যাশবোর্ড', icon: 'bi-grid-fill', minTier: 'starter' },
-  { href: '/doctor/queue', label: 'লাইভ কিউ কনসোল', icon: 'bi-broadcast-pin', badge: 'Live', minTier: 'standard' },
-  { href: '/doctor/appointments', label: 'অ্যাপয়েন্টমেন্ট', icon: 'bi-calendar2-check-fill', minTier: 'premium' },
-  { href: '/doctor/prescriptions', label: 'ডিজিটাল প্রেসক্রিপশন', icon: 'bi-file-earmark-medical-fill', minTier: 'premium' },
-  { href: '/doctor/chambers', label: 'চেম্বার ব্যবস্থাপনা', icon: 'bi-hospital-fill', minTier: 'standard' },
-  { href: '/doctor/schedules', label: 'শিডিউল ও ছুটি', icon: 'bi-clock-fill', minTier: 'standard' },
-  { href: '/doctor/patients', label: 'রোগী ডিরেক্টরি', icon: 'bi-people-fill', minTier: 'standard' },
-  { href: '/doctor/assistants', label: 'চেম্বার স্টাফ / সহকারী', icon: 'bi-person-badge-fill', minTier: 'standard' },
-  { href: '/doctor/subscription', label: 'সাবস্ক্রিপশন প্ল্যান', icon: 'bi-stars', minTier: 'starter' },
-  { href: '/doctor/verification', label: 'বিএমডিসি ভেরিফিকেশন', icon: 'bi-shield-check', minTier: 'starter' },
-  { href: '/doctor/profile', label: 'প্রোফাইল সেটিংস', icon: 'bi-gear-fill', minTier: 'starter' },
+  { href: '/doctor/dashboard', label: 'Dashboard', icon: 'bi-grid-fill', minTier: 'starter' },
+  { href: '/doctor/queue', label: 'Live Queue Console', icon: 'bi-broadcast-pin', badge: 'Live', minTier: 'standard' },
+  { href: '/doctor/appointments', label: 'Appointments', icon: 'bi-calendar2-check-fill', minTier: 'premium' },
+  { href: '/doctor/prescriptions', label: 'Digital Prescriptions', icon: 'bi-file-earmark-medical-fill', minTier: 'premium' },
+  { href: '/doctor/chambers', label: 'Chambers', icon: 'bi-hospital-fill', minTier: 'standard' },
+  { href: '/doctor/schedules', label: 'Schedules & Holidays', icon: 'bi-clock-fill', minTier: 'standard' },
+  { href: '/doctor/patients', label: 'Patients', icon: 'bi-people-fill', minTier: 'standard' },
+  { href: '/doctor/assistants', label: 'Assistants & Staff', icon: 'bi-person-badge-fill', minTier: 'standard' },
+  { href: '/doctor/subscription', label: 'Subscription Plan', icon: 'bi-stars', minTier: 'starter' },
+  { href: '/doctor/verification', label: 'BMDC Verification', icon: 'bi-shield-check', minTier: 'starter' },
+  { href: '/doctor/profile', label: 'Profile Settings', icon: 'bi-gear-fill', minTier: 'starter' },
 ];
 
 function DoctorPortalLayoutInner({
@@ -126,7 +126,7 @@ function DoctorPortalLayoutInner({
   if (pathname?.startsWith('/doctor/prescriptions') || pathname?.startsWith('/doctor/appointments')) {
     if (!isPremium) {
       isRouteLocked = true;
-      requiredTierName = 'Premium (প্রিমিয়াম)';
+      requiredTierName = 'Premium';
     }
   } else if (
     pathname?.startsWith('/doctor/chambers') ||
@@ -137,7 +137,7 @@ function DoctorPortalLayoutInner({
   ) {
     if (!isStandard) {
       isRouteLocked = true;
-      requiredTierName = 'Standard অথবা Premium';
+      requiredTierName = 'Standard or Premium';
     }
   }
 
@@ -183,11 +183,11 @@ function DoctorPortalLayoutInner({
             alt="Sohojogi"
             className="h-10 w-auto rounded-md object-contain shadow-2xs"
           />
-          <span className="badge-green !py-0.5 text-[0.68rem]">ডাক্তার পোর্টাল</span>
+          <span className="badge-green !py-0.5 text-[0.68rem]">Doctor Portal</span>
         </Link>
         <button
           type="button"
-          aria-label="বন্ধ করুন"
+          aria-label="Close"
           onClick={() => setSidebarOpen(false)}
           className="icon-btn lg:hidden"
         >
@@ -206,7 +206,7 @@ function DoctorPortalLayoutInner({
           </div>
           <div className="min-w-0">
             <span className="block truncate text-sm font-bold text-slate-900" title={doctorProfile?.user?.name}>
-              {doctorProfile?.user?.name || 'ডাক্তার'}
+              {doctorProfile?.user?.name || 'Doctor'}
             </span>
             <span className="block truncate text-xs text-slate-500">
               {doctorProfile?.bmdc_number || 'BMDC'}
@@ -229,11 +229,11 @@ function DoctorPortalLayoutInner({
           </span>
           {isVerified ? (
             <span className="badge bg-emerald-600 text-white" style={{ fontSize: '0.7rem' }}>
-              <i className="bi bi-patch-check-fill" /> ভেরিফাইড
+              <i className="bi bi-patch-check-fill" /> Verified
             </span>
           ) : (
             <span className="badge bg-slate-100 text-slate-500 ring-1 ring-slate-200 ring-inset" style={{ fontSize: '0.7rem' }}>
-              পর্যালোচনায়
+              Under Review
             </span>
           )}
         </div>
@@ -290,7 +290,7 @@ function DoctorPortalLayoutInner({
       <div className="mt-auto border-t border-slate-100 bg-white p-3">
         <button type="button" onClick={handleLogout} className="btn-outline-danger w-full">
           <i className="bi bi-box-arrow-right" />
-          <span>লগআউট</span>
+          <span>Logout</span>
         </button>
       </div>
     </>
@@ -320,14 +320,14 @@ function DoctorPortalLayoutInner({
           <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
-              aria-label="মেনু"
+              aria-label="Menu"
               className="icon-btn lg:hidden"
               onClick={() => setSidebarOpen(true)}
             >
               <i className="bi bi-list text-xl" />
             </button>
             <span className="hidden truncate text-sm text-slate-500 sm:block">
-              সহযোগী হেলথকেয়ার / ডাক্তার পোর্টাল
+              Sohojogi Healthcare / Doctor Portal
             </span>
           </div>
 
@@ -338,7 +338,7 @@ function DoctorPortalLayoutInner({
               className="btn-outline-success btn-sm hidden !rounded-full md:inline-flex"
             >
               <i className="bi bi-globe" />
-              <span>পাবলিক প্রোফাইল</span>
+              <span>Public Profile</span>
             </Link>
 
             {isStandard ? (
@@ -347,7 +347,7 @@ function DoctorPortalLayoutInner({
                 className="btn-sm flex items-center gap-1.5 !rounded-full bg-brand px-3 text-white shadow-sm transition hover:bg-brand-deep"
               >
                 <i className="bi bi-broadcast" />
-                <span>লাইভ কিউ</span>
+                <span>Live Queue</span>
               </Link>
             ) : (
               <Link
@@ -355,7 +355,7 @@ function DoctorPortalLayoutInner({
                 className="btn-sm flex items-center gap-1.5 !rounded-full bg-amber-400 px-3 font-bold text-slate-900 shadow-sm transition hover:bg-amber-500"
               >
                 <i className="bi bi-stars" />
-                <span>প্যাকেজ আপগ্রেড</span>
+                <span>Upgrade Plan</span>
               </Link>
             )}
           </div>
@@ -368,17 +368,17 @@ function DoctorPortalLayoutInner({
               <div className="mx-auto mb-3 flex h-18 w-18 items-center justify-center rounded-full bg-amber-50 text-amber-500 shadow-2xs" style={{ width: 72, height: 72 }}>
                 <i className="bi bi-lock-fill text-4xl" />
               </div>
-              <h4 className="mb-2 text-lg font-bold text-slate-900">ফিচারটি আনলক করতে প্যাকেজ আপগ্রেড করুন</h4>
+              <h4 className="mb-2 text-lg font-bold text-slate-900">Upgrade Your Plan to Unlock This Feature</h4>
               <p className="mb-4 text-sm leading-relaxed text-slate-500">
-                আপনার বর্তমান প্যাকেজ <strong>{activePackageName}</strong>। এই ফিচারটি ব্যবহার করার জন্য
-                <strong className="text-slate-900"> {requiredTierName}</strong> প্যাকেজ সক্রিয় থাকতে হবে।
+                Your current plan is <strong>{activePackageName}</strong>. To use this feature, you need an active
+                <strong className="text-slate-900"> {requiredTierName}</strong> plan.
               </p>
               <div className="flex flex-wrap justify-center gap-2">
                 <Link href="/doctor/subscription" className="btn w-full !bg-amber-400 !px-4 !py-2.5 font-bold text-slate-900 shadow-sm hover:!bg-amber-500 sm:w-auto">
-                  <i className="bi bi-stars" /> এখনই আপগ্রেড করুন
+                  <i className="bi bi-stars" /> Upgrade Now
                 </Link>
                 <Link href="/doctor/dashboard" className="btn-outline w-full !px-4 !py-2.5 sm:w-auto">
-                  ড্যাশবোর্ডে ফিরে যান
+                  Back to Dashboard
                 </Link>
               </div>
             </div>

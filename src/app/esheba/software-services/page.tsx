@@ -25,144 +25,144 @@ const TECH_CATEGORIES: TechCategory[] = [
   {
     id: 'website-development',
     title: 'Website Development',
-    bnTitle: 'ওয়েবসাইট ডেভেলপমেন্ট',
+    bnTitle: 'Website Development',
     icon: 'code',
-    description: 'ব্যবসায়িক, ই-কমার্স ও পার্সোনাল পোর্টফোলিও ওয়েবসাইটের আধুনিক, রেসপনসিভ ও এসইও ফ্রেন্ডলি সল্যুশন।',
+    description: 'Modern, responsive, and SEO-friendly solutions for business, e-commerce, and personal portfolio websites.',
     packages: [
       {
-        title: 'স্টার্টার বিজনেস',
-        price: '৳ ১২,০০০',
-        duration: '৫-৭ দিন',
-        features: ['৫টি ডায়নামিক পেজ', 'মোবাইল রেসপনসিভ ডিজাইন', 'হোয়াটসঅ্যাপ চ্যাট ইন্টিগ্রেশন', 'ফ্রি ডোমেইন ও হোস্টিং সাপোর্ট', '১ মাস ফ্রি টেকনিক্যাল সাপোর্ট'],
+        title: 'Starter Business',
+        price: '৳ 12,000',
+        duration: '5-7 Days',
+        features: ['5 dynamic pages', 'Mobile-responsive design', 'WhatsApp chat integration', 'Free domain & hosting support', '1-month free technical support'],
       },
       {
-        title: 'প্রফেশনাল ই-কমার্স',
-        price: '৳ ২৫,০০০',
-        duration: '১০-১৫ দিন',
+        title: 'Professional E-Commerce',
+        price: '৳ 25,000',
+        duration: '10-15 Days',
         popular: true,
-        features: ['আনলিমিটেড প্রোডাক্ট আপলোড', 'বিকাশ/নগদ পেমেন্ট গেটওয়ে', 'অর্ডার ট্র্যাকিং ও ইনভয়েস', 'কাস্টমার অ্যাকাউন্ট প্যানেল', '৩ মাস ফ্রি মেইনটেন্যান্স'],
+        features: ['Unlimited product uploads', 'bKash/Nagad payment gateway', 'Order tracking & invoicing', 'Customer account panel', '3-month free maintenance'],
       },
       {
-        title: 'কাস্টম এন্টারপ্রাইজ',
-        price: 'আলোচনা সাপেক্ষে',
-        duration: '১৫-৩০ দিন',
-        features: ['কাস্টম ফ্রেমওয়ার্ক (Next.js/Laravel)', 'হাই সিকিউরিটি আর্কিটেকচার', 'মাল্টি-ভেন্ডর বা ইআরপি ফিচার', 'ডেডিকেটেড প্রজেক্ট ম্যানেজার', '৬ মাস প্রায়োরিটি সাপোর্ট'],
+        title: 'Custom Enterprise',
+        price: 'Negotiable',
+        duration: '15-30 Days',
+        features: ['Custom framework (Next.js/Laravel)', 'High-security architecture', 'Multi-vendor or ERP features', 'Dedicated project manager', '6-month priority support'],
       },
     ],
   },
   {
     id: 'software-development',
     title: 'Software Development',
-    bnTitle: 'কাস্টম সফটওয়্যার তৈরি',
+    bnTitle: 'Custom Software Development',
     icon: 'window',
-    description: 'হাসপাতাল, ডায়াগনস্টিক, ফার্মেসি, স্কুল-কলেজ ও রিটেইল শপের জন্য ফুল-স্ট্যাক কাস্টম ম্যানেজমেন্ট সফটওয়্যার।',
+    description: 'Full-stack custom management software for hospitals, diagnostics, pharmacies, schools, colleges & retail shops.',
     packages: [
       {
-        title: 'পয়েন্ট অব সেলস (POS)',
-        price: '৳ ১৫,০০০',
-        duration: '৩-৫ দিন',
-        features: ['বারকোড স্ক্যানার ও রসিদ প্রিন্টিং', 'দৈনিক বিক্রি ও লাভ-ক্ষতির হিসাব', 'স্টক ও ইনভেন্টরি এলার্ট', 'অফলাইন ও অনলাইন ব্যাকআপ'],
+        title: 'Point of Sale (POS)',
+        price: '৳ 15,000',
+        duration: '3-5 Days',
+        features: ['Barcode scanner & receipt printing', 'Daily sales & profit/loss reports', 'Stock & inventory alerts', 'Offline & online backup'],
       },
       {
-        title: 'হসপিটাল / ডায়াগনস্টিক ERP',
-        price: '৳ ৪০,০০০',
-        duration: '১৫-২০ দিন',
+        title: 'Hospital / Diagnostic ERP',
+        price: '৳ 40,000',
+        duration: '15-20 Days',
         popular: true,
-        features: ['রোগীর ডিজিটাল সিরিয়াল ও ফাইল', 'ডাক্তারের প্রেসক্রিপশন মডিউল', 'ল্যাব টেস্ট রিপোর্টিং ও বিলিং', 'অ্যাকাউন্টিং ও স্টাফ রোল ম্যানেজমেন্ট'],
+        features: ['Digital patient serials & records', 'Doctor prescription module', 'Lab test reporting & billing', 'Accounting & staff role management'],
       },
       {
-        title: 'কাস্টম ইআরপি সল্যুশন',
-        price: 'আলোচনা সাপেক্ষে',
-        duration: 'প্রজেক্ট অনুযায়ী',
-        features: ['ক্লাউড হোস্টেড আর্কিটেকচার', 'রিয়েল-টাইম ডাটাবেস সিঙ্ক', 'কাস্টম রিপোর্টিং ও অ্যানালিটিক্স', '২৪/৭ ডেডিকেটেড টেকনিক্যাল টিম'],
+        title: 'Custom ERP Solution',
+        price: 'Negotiable',
+        duration: 'By Project',
+        features: ['Cloud-hosted architecture', 'Real-time database sync', 'Custom reporting & analytics', '24/7 dedicated technical team'],
       },
     ],
   },
   {
     id: 'mobile-app-development',
     title: 'Mobile App Development',
-    bnTitle: 'মোবাইল অ্যাপ ডেভেলপমেন্ট',
+    bnTitle: 'Mobile App Development',
     icon: 'smartphone',
-    description: 'অ্যান্ড্রয়েড এবং আইওএস উভয় প্ল্যাটফর্মের জন্য আধুনিক ও মসৃণ পারফরম্যান্সের নেটিভ ও হাইব্রিড অ্যাপস।',
+    description: 'Modern, smooth-performing native and hybrid apps for both Android and iOS platforms.',
     packages: [
       {
-        title: 'অ্যান্ড্রয়েড বেসিক অ্যাপ',
-        price: '৳ ২০,০০০',
-        duration: '১০-১২ দিন',
-        features: ['অ্যান্ড্রয়েড প্লে স্টোর রেডি', 'পুশ নোটিফিকেশন সিস্টেম', 'ব্যবহারকারী প্রোফাইল ও অথ', 'অফলাইন ক্যাশিং সুবিধা'],
+        title: 'Basic Android App',
+        price: '৳ 20,000',
+        duration: '10-12 Days',
+        features: ['Android Play Store ready', 'Push notification system', 'User profile & authentication', 'Offline caching support'],
       },
       {
-        title: 'ক্রস-প্ল্যাটফর্ম (iOS + Android)',
-        price: '৳ ৪৫,০০০',
-        duration: '২০-২৫ দিন',
+        title: 'Cross-Platform (iOS + Android)',
+        price: '৳ 45,000',
+        duration: '20-25 Days',
         popular: true,
-        features: ['Flutter / React Native টেকনোলজি', 'প্লে স্টোর ও অ্যাপ স্টোর আপলোড', 'পেমেন্ট গেটওয়ে ইন্টিগ্রেশন', 'রিয়েল-টাইম লাইভ ট্র্যাকিং'],
+        features: ['Flutter / React Native technology', 'Play Store & App Store upload', 'Payment gateway integration', 'Real-time live tracking'],
       },
     ],
   },
   {
     id: 'graphic-design',
     title: 'Graphic Design',
-    bnTitle: 'গ্রাফিক ডিজাইন ও ব্র্যান্ডিং',
+    bnTitle: 'Graphic Design & Branding',
     icon: 'draw',
-    description: 'লোগো ডিজাইন, ব্র্যান্ডিং কিট, সোশ্যাল মিডিয়া পোস্টার ও প্রিন্ট মিডিয়ার জন্য প্রিমিয়াম ভিজ্যুয়াল ক্রিয়েটিভ।',
+    description: 'Premium visual creatives for logo design, branding kits, social media posters & print media.',
     packages: [
       {
-        title: 'ব্র্যান্ড আইডেন্টিটি কিট',
-        price: '৳ ৫,০০০',
-        duration: '২-৩ দিন',
-        features: ['৩টি প্রিমিয়াম লোগো কনসেপ্ট', 'ভিজিটিং কার্ড ও লেটারহেড', 'সোশ্যাল মিডিয়া ব্যানার ও ডিপি', 'ভেক্টর সোর্স ফাইল (AI/PSD/PNG)'],
+        title: 'Brand Identity Kit',
+        price: '৳ 5,000',
+        duration: '2-3 Days',
+        features: ['3 premium logo concepts', 'Business card & letterhead', 'Social media banners & profile picture', 'Vector source files (AI/PSD/PNG)'],
       },
       {
-        title: 'সোশ্যাল মিডিয়া গ্রোথ প্যাক',
-        price: '৳ ৮,০০০',
-        duration: 'মাসিক',
+        title: 'Social Media Growth Pack',
+        price: '৳ 8,000',
+        duration: 'Monthly',
         popular: true,
-        features: ['১৫টি প্রিমিয়াম সোশ্যাল পোস্টার', '২টি মোশন গ্রাফিক্স/রিলস ভিডিও', 'বিজ্ঞাপনের জন্য অপ্টিমাইজড কপি', 'হাই-রেজ্যুলেশন এক্সপোর্ট ফাইল'],
+        features: ['15 premium social posters', '2 motion graphics/reels videos', 'Ad-optimized copywriting', 'High-resolution export files'],
       },
     ],
   },
   {
     id: 'digital-marketing',
     title: 'Digital Marketing',
-    bnTitle: 'ডিজিটাল মার্কেটিং ও এসইও',
+    bnTitle: 'Digital Marketing & SEO',
     icon: 'campaign',
-    description: 'গুগল অ্যাডস, সার্চ ইঞ্জিন অপ্টিমাইজেশন (SEO) এবং কনটেন্ট মার্কেটিংয়ের মাধ্যমে আপনার ব্যবসার বিক্রয় বৃদ্ধি করুন।',
+    description: 'Grow your business sales with Google Ads, Search Engine Optimization (SEO), and content marketing.',
     packages: [
       {
-        title: 'লোকাল এসইও বুস্ট',
-        price: '৳ ৭,৫০০',
-        duration: 'মাসিক',
-        features: ['গুগল ম্যাপ বিজনেসে শীর্ষস্থান', 'লোকাল সার্চ কি-ওয়ার্ড র‍্যাঙ্কিং', 'কাস্টমার রিভিউ অপ্টিমাইজেশন', 'অন-পেজ এসইও ফিক্স'],
+        title: 'Local SEO Boost',
+        price: '৳ 7,500',
+        duration: 'Monthly',
+        features: ['Top Google Maps business ranking', 'Local search keyword ranking', 'Customer review optimization', 'On-page SEO fixes'],
       },
       {
-        title: 'ফুল ফানেল মার্কেটিং',
-        price: '৳ ১৮,০০০',
-        duration: 'মাসিক',
+        title: 'Full-Funnel Marketing',
+        price: '৳ 18,000',
+        duration: 'Monthly',
         popular: true,
-        features: ['গুগল সার্চ ও ডিসপ্লে অ্যাডস', 'কনভার্সন ট্র্যাকিং ও রিটার্গেটিং', 'অডিয়েন্স রিসার্চ ও স্ট্র্যাটেজি', 'সাপ্তাহিক ও মাসিক পারফরম্যান্স রিপোর্ট'],
+        features: ['Google Search & Display Ads', 'Conversion tracking & retargeting', 'Audience research & strategy', 'Weekly & monthly performance reports'],
       },
     ],
   },
   {
     id: 'facebook-boosting',
     title: 'Facebook Boosting',
-    bnTitle: 'ফেসবুক বুস্টিং ও অ্যাডভার্টাইজিং',
+    bnTitle: 'Facebook Boosting & Advertising',
     icon: 'ads_click',
-    description: 'টার্গেটেড ফেসবুক ও ইনস্টাগ্রাম ক্যাম্পেইন—ন্যূনতম খরচে সঠিক কাস্টমারের কাছে আপনার প্রোডাক্ট পৌঁছে দিন।',
+    description: 'Targeted Facebook & Instagram campaigns—reach the right customers at minimum cost.',
     packages: [
       {
-        title: 'স্টার্টার ক্যাম্পেইন ($৫০ স্পেন্ড)',
-        price: '৳ ৬,৯০০',
-        duration: '৫-৭ দিন',
-        features: ['টার্গেটেড এরিয়া ও বয়স নির্বাচন', 'অ্যাড কপি ও ক্রিয়েটিভ সাপোর্ট', 'কনভার্সন ও মেসেজিং গোল', 'ডেইলি বাজেট মনিটরিং'],
+        title: 'Starter Campaign ($50 Spend)',
+        price: '৳ 6,900',
+        duration: '5-7 Days',
+        features: ['Targeted area & age selection', 'Ad copy & creative support', 'Conversion & messaging goals', 'Daily budget monitoring'],
       },
       {
-        title: 'বিজনেস গ্রোথ ($১৫০ স্পেন্ড)',
-        price: '৳ ১৯,৫০০',
-        duration: '১৫ দিন',
+        title: 'Business Growth ($150 Spend)',
+        price: '৳ 19,500',
+        duration: '15 Days',
         popular: true,
-        features: ['A/B টেস্ট অডিয়েন্স সেটআপ', 'ফেসবুক পিক্সেল ও ক্যাটালগ অ্যাড', 'হাই-কনভার্টিং ভিডিও অ্যাডভার্টাইজিং', 'ডেডিকেটেড সোশ্যাল অ্যাড ম্যানেজার'],
+        features: ['A/B test audience setup', 'Facebook Pixel & catalog ads', 'High-converting video advertising', 'Dedicated social ad manager'],
       },
     ],
   },
@@ -228,7 +228,7 @@ function SoftwareServicesContent() {
                 style={{ backgroundColor: '#25D366', borderColor: '#25D366', color: '#fff' }}
               >
                 <i className="bi bi-whatsapp text-xl"></i>
-                হোয়াটসঅ্যাপে পরামর্শ নিন
+                Consult on WhatsApp
               </a>
               <a
                 href="tel:09666767655"
@@ -237,7 +237,7 @@ function SoftwareServicesContent() {
                 <span className="material-symbols-rounded text-[20px]">
                   call
                 </span>
-                হটলাইন: ০৯৬৬৬ ৭৬ ৭৬ ৫৫
+                Hotline: 09666 76 76 55
               </a>
             </div>
           </div>
@@ -293,11 +293,11 @@ function SoftwareServicesContent() {
                 <span
                   className="badge absolute -top-2 right-4 rounded-full bg-indigo-600 px-3 py-1 text-[0.75rem] font-bold text-white shadow-sm"
                 >
-                  সবচেয়ে জনপ্রিয়
+                  Most Popular
                 </span>
               )}
               <h5 className="mb-1 text-lg font-bold text-slate-900">{pkg.title}</h5>
-              <small className="mb-3 block text-sm text-slate-500">ডেলিভারি সময়: {pkg.duration}</small>
+              <small className="mb-3 block text-sm text-slate-500">Delivery Time: {pkg.duration}</small>
               <div className="mb-4">
                 <span className="text-2xl font-bold text-slate-900">{pkg.price}</span>
               </div>
@@ -324,7 +324,7 @@ function SoftwareServicesContent() {
                   color: pkg.popular ? '#fff' : '#312E81',
                 }}
               >
-                অর্ডার বা কোটেশন চান
+                Order or Request Quote
               </button>
             </div>
           ))}
@@ -337,29 +337,29 @@ function SoftwareServicesContent() {
               <span className="material-symbols-rounded mb-1 block text-[32px] text-indigo-700">
                 verified_user
               </span>
-              <strong className="block text-sm text-slate-900">১০০% কোয়ালিটি গ্যারান্টি</strong>
-              <small className="text-sm text-slate-500">দক্ষ ও পরীক্ষিত ডেভেলপার টিম</small>
+              <strong className="block text-sm text-slate-900">100% Quality Guarantee</strong>
+              <small className="text-sm text-slate-500">Skilled & vetted developer team</small>
             </div>
             <div>
               <span className="material-symbols-rounded mb-1 block text-[32px] text-emerald-600">
                 support_agent
               </span>
-              <strong className="block text-sm text-slate-900">২৪/৭ টেকনিক্যাল সাপোর্ট</strong>
-              <small className="text-sm text-slate-500">যে কোনো সময় সরাসরি পরামর্শ</small>
+              <strong className="block text-sm text-slate-900">24/7 Technical Support</strong>
+              <small className="text-sm text-slate-500">Direct consultation anytime</small>
             </div>
             <div>
               <span className="material-symbols-rounded mb-1 block text-[32px] text-amber-500">
                 schedule
               </span>
-              <strong className="block text-sm text-slate-900">সময়মতো ডেলিভারি</strong>
-              <small className="text-sm text-slate-500">চুক্তিবদ্ধ নির্দিষ্ট সময়সীমায়</small>
+              <strong className="block text-sm text-slate-900">On-Time Delivery</strong>
+              <small className="text-sm text-slate-500">Within the agreed timeline</small>
             </div>
             <div>
               <span className="material-symbols-rounded mb-1 block text-[32px] text-cyan-600">
                 receipt_long
               </span>
-              <strong className="block text-sm text-slate-900">স্বচ্ছ বাজেট ও চুক্তি</strong>
-              <small className="text-sm text-slate-500">কোনো লুকানো চার্জ নেই</small>
+              <strong className="block text-sm text-slate-900">Transparent Budget & Contract</strong>
+              <small className="text-sm text-slate-500">No hidden charges</small>
             </div>
           </div>
         </div>
@@ -369,15 +369,15 @@ function SoftwareServicesContent() {
       <Modal open={orderModalOpen} onClose={() => setOrderModalOpen(false)} size="md">
         <div className="p-5 sm:p-6">
           <ModalCloseButton onClose={() => setOrderModalOpen(false)} />
-          <h5 className="mb-4 pr-8 text-lg font-bold text-slate-900">কোটেশন ও রিকোয়েস্ট পাঠান</h5>
+          <h5 className="mb-4 pr-8 text-lg font-bold text-slate-900">Request a Quotation</h5>
           {formSubmitted ? (
             <div className="py-4 text-center">
               <span className="material-symbols-rounded mb-3 block text-[56px] text-emerald-600">
                 task_alt
               </span>
-              <h5 className="mb-1 text-lg font-bold text-slate-900">আপনার রিকোয়েস্ট গৃহীত হয়েছে!</h5>
+              <h5 className="mb-1 text-lg font-bold text-slate-900">Your Request Has Been Received!</h5>
               <p className="mb-6 text-sm text-slate-500">
-                আমাদের আইটি ও টেকনিক্যাল টিম খুব শীঘ্রই <strong>{formData.phone}</strong> নম্বরে যোগাযোগ করে বিস্তারিত আলোচনা করবে।
+                Our IT & technical team will reach out shortly at <strong>{formData.phone}</strong> to discuss the details.
               </p>
               <button
                 type="button"
@@ -385,13 +385,13 @@ function SoftwareServicesContent() {
                 style={{ backgroundColor: '#312E81', borderColor: '#312E81' }}
                 onClick={() => setOrderModalOpen(false)}
               >
-                ঠিক আছে
+                OK
               </button>
             </div>
           ) : (
             <form onSubmit={handleFormSubmit}>
               <div className="mb-4">
-                <label className="label-tl text-xs">নির্বাচিত প্যাকেজ</label>
+                <label className="label-tl text-xs">Selected Package</label>
                 <input
                   type="text"
                   className="input-tl bg-slate-100"
@@ -400,18 +400,18 @@ function SoftwareServicesContent() {
                 />
               </div>
               <div className="mb-4">
-                <label className="label-tl text-xs">আপনার নাম <span className="text-red-600">*</span></label>
+                <label className="label-tl text-xs">Your Name <span className="text-red-600">*</span></label>
                 <input
                   type="text"
                   className="input-tl"
-                  placeholder="আপনার নাম লিখুন"
+                  placeholder="Enter your name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
                 />
               </div>
               <div className="mb-4">
-                <label className="label-tl text-xs">মোবাইল নম্বর <span className="text-red-600">*</span></label>
+                <label className="label-tl text-xs">Mobile Number <span className="text-red-600">*</span></label>
                 <input
                   type="tel"
                   className="input-tl"
@@ -422,11 +422,11 @@ function SoftwareServicesContent() {
                 />
               </div>
               <div className="mb-4">
-                <label className="label-tl text-xs">প্রজেক্ট সম্পর্কে সংক্ষেপে লিখুন</label>
+                <label className="label-tl text-xs">Brief Project Details</label>
                 <textarea
                   className="input-tl"
                   rows={3}
-                  placeholder="আপনার ব্যবসার ধরন ও কী কী ফিচার চান লিখুন..."
+                  placeholder="Describe your business type and desired features..."
                   value={formData.project_details}
                   onChange={(e) => setFormData({ ...formData, project_details: e.target.value })}
                 />
@@ -436,7 +436,7 @@ function SoftwareServicesContent() {
                 className="btn w-full rounded-full py-2.5 font-bold text-white shadow-sm"
                 style={{ backgroundColor: '#312E81', borderColor: '#312E81' }}
               >
-                রিকোয়েস্ট সাবমিট করুন
+                Submit Request
               </button>
             </form>
           )}
@@ -448,7 +448,7 @@ function SoftwareServicesContent() {
 
 export default function SoftwareServicesPage() {
   return (
-    <Suspense fallback={<div className="py-12 text-center">লোড হচ্ছে...</div>}>
+    <Suspense fallback={<div className="py-12 text-center">Loading...</div>}>
       <SoftwareServicesContent />
     </Suspense>
   );

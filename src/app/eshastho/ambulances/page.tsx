@@ -213,7 +213,7 @@ export default function AmbulancesPage() {
                                             <div className="grid grid-cols-2 gap-2">
                                                 <a href={`tel:${ambulance.contact_number}`} className="flex items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-xs font-bold text-red-700 no-underline hover:bg-red-100 transition">
                                                     <span className="material-symbols-rounded text-[17px]">call</span>
-                                                    <span>কল করুন</span>
+                                                    <span>Call Now</span>
                                                 </a>
                                                 <button
                                                     type="button"
@@ -224,7 +224,7 @@ export default function AmbulancesPage() {
                                                     className="flex items-center justify-center gap-1.5 rounded-xl bg-[#dc2626] px-3 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#b91c1c] transition cursor-pointer"
                                                 >
                                                     <span className="material-symbols-rounded text-[17px]">airport_shuttle</span>
-                                                    <span>বুক করুন</span>
+                                                    <span>Book Now</span>
                                                 </button>
                                             </div>
                                         </div>
@@ -253,7 +253,7 @@ export default function AmbulancesPage() {
                     <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                             <div>
-                                <h3 className="text-base font-black text-slate-900 mb-0">অ্যাম্বুলেন্স বুকিং ({bookingAmbulance.ambulance_type})</h3>
+                                <h3 className="text-base font-black text-slate-900 mb-0">Ambulance Booking ({bookingAmbulance.ambulance_type})</h3>
                                 <p className="text-xs text-slate-500 mb-0">{bookingAmbulance.name}</p>
                             </div>
                             <button type="button" onClick={() => setBookingAmbulance(null)} className="h-8 w-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
@@ -262,10 +262,10 @@ export default function AmbulancesPage() {
                         {bookingRef ? (
                             <div className="py-5 text-center space-y-3">
                                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-2xl">✓</div>
-                                <h4 className="text-lg font-extrabold text-slate-900">অ্যাম্বুলেন্স বুকিং নিশ্চিত হয়েছে!</h4>
-                                <p className="text-xs text-slate-500">বুকিং নম্বর: <strong className="text-red-600">{bookingRef}</strong></p>
-                                <p className="text-xs text-slate-600">ড্রাইভার ({bookingAmbulance.contact_number}) শীঘ্রই আপনার সাথে যোগাযোগ করবেন।</p>
-                                <button type="button" onClick={() => setBookingAmbulance(null)} className="rounded-xl bg-slate-900 text-white px-6 py-2 text-xs font-bold cursor-pointer">বন্ধ করুন</button>
+                                <h4 className="text-lg font-extrabold text-slate-900">Ambulance Booking Confirmed!</h4>
+                                <p className="text-xs text-slate-500">Booking Number: <strong className="text-red-600">{bookingRef}</strong></p>
+                                <p className="text-xs text-slate-600">The driver ({bookingAmbulance.contact_number}) will contact you shortly.</p>
+                                <button type="button" onClick={() => setBookingAmbulance(null)} className="rounded-xl bg-slate-900 text-white px-6 py-2 text-xs font-bold cursor-pointer">Close</button>
                             </div>
                         ) : (
                             <form
@@ -275,22 +275,22 @@ export default function AmbulancesPage() {
                                 }}
                                 className="space-y-3 text-xs"
                             >
-                                <input type="text" required placeholder="পিকআপ ঠিকানা (কোথা থেকে নেওয়া হবে) *" value={bookingForm.pickup} onChange={(e) => setBookingForm({ ...bookingForm, pickup: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-                                <input type="text" required placeholder="গন্তব্য (কোন হাসপাতালে যাবে) *" value={bookingForm.destination} onChange={(e) => setBookingForm({ ...bookingForm, destination: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                                <input type="text" required placeholder="Pickup Address *" value={bookingForm.pickup} onChange={(e) => setBookingForm({ ...bookingForm, pickup: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                                <input type="text" required placeholder="Destination (Hospital Name / Address) *" value={bookingForm.destination} onChange={(e) => setBookingForm({ ...bookingForm, destination: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
                                 <div>
-                                    <label className="block font-bold text-slate-600 mb-1">আনুমানিক দূরত্ব (কি.মি.): {bookingForm.distance_km} km</label>
+                                    <label className="block font-bold text-slate-600 mb-1">Estimated Distance (km): {bookingForm.distance_km} km</label>
                                     <input type="range" min={1} max={300} value={bookingForm.distance_km} onChange={(e) => setBookingForm({ ...bookingForm, distance_km: Number(e.target.value) })} className="w-full accent-red-600" />
                                 </div>
                                 <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex items-center justify-between font-bold">
-                                    <span>আনুমানিক মোট ভাড়া:</span>
+                                    <span>Estimated Total Fare:</span>
                                     <span className="text-base text-emerald-800">
                                         ৳{(Number(bookingAmbulance.base_charge || 1000) + bookingForm.distance_km * Number(bookingAmbulance.charge_per_km || 50)).toLocaleString()}
                                     </span>
                                 </div>
-                                <input type="text" required placeholder="রোগী / যোগাযোগকারীর নাম *" value={bookingForm.patient_name} onChange={(e) => setBookingForm({ ...bookingForm, patient_name: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-                                <input type="tel" required placeholder="মোবাইল নম্বর *" value={bookingForm.phone} onChange={(e) => setBookingForm({ ...bookingForm, phone: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                                <input type="text" required placeholder="Patient / Contact Name *" value={bookingForm.patient_name} onChange={(e) => setBookingForm({ ...bookingForm, patient_name: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                                <input type="tel" required placeholder="Mobile Number *" value={bookingForm.phone} onChange={(e) => setBookingForm({ ...bookingForm, phone: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
                                 <button type="submit" className="w-full rounded-xl bg-[#dc2626] hover:bg-[#b91c1c] text-white py-3 font-extrabold cursor-pointer">
-                                    জরুরি অ্যাম্বুলেন্স কনফার্ম করুন
+                                    Confirm Emergency Ambulance
                                 </button>
                             </form>
                         )}

@@ -110,7 +110,7 @@ function PhotographerContent() {
       });
       setBookingSuccess(res);
     } catch (err: any) {
-      alert(err?.response?.data?.message || 'সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।');
+      alert(err?.response?.data?.message || 'Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -128,32 +128,32 @@ function PhotographerContent() {
             href="/"
             className="inline-flex items-center gap-1.5 text-xs text-indigo-200 hover:text-white mb-4 transition font-medium"
           >
-            <FiArrowLeft /> হোম পেজে ফিরে যান
+            <FiArrowLeft /> Back to Home
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-white/20 mb-3 backdrop-blur-xs">
                 <FiCamera className="text-amber-400" />
-                <span>ই-সেবা ফটোগ্রাফি ও সিনেমাটোগ্রাফি প্যাকেজ</span>
+                <span>eSheba Photography & Cinematography Packages</span>
               </div>
               <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight">
-                প্রফেশনাল ফটোগ্রাফি প্যাকেজ ও বুকিং
+                Professional Photography Packages & Booking
               </h1>
               <p className="mt-2 text-indigo-100 text-sm md:text-base max-w-2xl leading-relaxed">
-                প্যাকেজ নির্বাচন করুন, নির্দিষ্ট ফটোগ্রাফার পছন্দ করুন অথবা সহযোগীর পক্ষ থেকে যাচাইকৃত অভিজ্ঞ ফটোগ্রাফার টিম বুক করুন।
+                Select a package, choose a specific photographer, or book a verified photography team assigned by Sohojogi.
               </p>
             </div>
 
             <div className="flex items-center gap-3 bg-white/10 p-4 rounded-2xl border border-white/15 backdrop-blur-sm shrink-0">
               <div className="text-center px-2">
-                <div className="text-2xl font-black text-amber-300">১০০%</div>
-                <div className="text-[11px] text-indigo-100">কোয়ালিটি গ্যারান্টি</div>
+                <div className="text-2xl font-black text-amber-300">100%</div>
+                <div className="text-[11px] text-indigo-100">Quality Guarantee</div>
               </div>
               <div className="h-8 w-px bg-white/20" />
               <div className="text-center px-2">
                 <div className="text-2xl font-black text-emerald-400">4K HDR</div>
-                <div className="text-[11px] text-indigo-100">ড্রোন ও সিনেমা</div>
+                <div className="text-[11px] text-indigo-100">Drone & Cinema</div>
               </div>
             </div>
           </div>
@@ -173,7 +173,7 @@ function PhotographerContent() {
             }`}
           >
             <FiAward className="text-base" />
-            <span>ফটোগ্রাফি প্যাকেজ ও বুকিং (Caregiver স্টাইল)</span>
+            <span>Photography Packages & Booking</span>
           </button>
           <button
             onClick={() => setActiveTab('directory')}
@@ -184,7 +184,7 @@ function PhotographerContent() {
             }`}
           >
             <FiCamera className="text-base" />
-            <span>সকল ফটোগ্রাফার ডিরেক্টরি ({photographers.length})</span>
+            <span>All Photographers Directory ({photographers.length})</span>
           </button>
         </div>
 
@@ -196,7 +196,7 @@ function PhotographerContent() {
               <div>
                 <h2 className="text-xl font-extrabold text-slate-900 mb-1">Select a service</h2>
                 <p className="text-xs text-slate-500 mb-4">
-                  আপনার অনুষ্ঠানের জন্য প্রযোজ্য প্যাকেজটি নির্বাচন করুন:
+                  Choose the right package for your event:
                 </p>
 
                 {/* Package Cards with Accordion (Image 1 Style) */}
@@ -226,7 +226,7 @@ function PhotographerContent() {
                             <div>
                               <h3 className="text-base font-bold text-slate-900">{pkg.name}</h3>
                               <div className="text-xs text-slate-500 font-medium mt-0.5">
-                                Starts from <b className="text-emerald-700 text-sm font-extrabold">৳{Number(pkg.starts_from_price).toLocaleString('bn-BD')}</b>
+                                Starts from <b className="text-emerald-700 text-sm font-extrabold">৳{Number(pkg.starts_from_price).toLocaleString('en-US')}</b>
                               </div>
                             </div>
                           </div>
@@ -302,7 +302,7 @@ function PhotographerContent() {
                                     <div>
                                       <h5 className="text-xs font-bold text-slate-800">{opt.name}</h5>
                                       <div className="text-sm font-black text-emerald-700 mt-1">
-                                        ৳ {Number(opt.price).toLocaleString('bn-BD')}
+                                        ৳ {Number(opt.price).toLocaleString('en-US')}
                                       </div>
                                     </div>
                                   </div>
@@ -320,10 +320,10 @@ function PhotographerContent() {
               {/* Assignment Mode: Sohojogi vs Choose Photographer */}
               <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
                 <h3 className="text-base font-bold text-slate-900 mb-1">
-                  ফটোগ্রাফার নির্বাচন পদ্ধতি
+                  Photographer Selection Method
                 </h3>
                 <p className="text-xs text-slate-500 mb-4">
-                  আপনি চাইলে সহযোগীর পক্ষ থেকে অটোমেটিক দক্ষ টিম নিতে পারেন অথবা তালিকা থেকে পছন্দের ফটোগ্রাফার বেছে নিতে পারেন:
+                  Let Sohojogi automatically assign a skilled team, or pick your preferred photographer from the list:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
@@ -348,10 +348,10 @@ function PhotographerContent() {
                       >
                         {assignmentMode === 'sohojogi_assigned' && <FiCheck className="text-[10px]" />}
                       </div>
-                      সহযোগীর পক্ষ থেকে পাঠানো হবে
+                      Assigned by Sohojogi
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1 pl-6">
-                      (আমরা ভেরিফাইড সেরা ফটোগ্রাফার শিডিউল অনুযায়ী আপনার ভেন্যুতে পাঠাবো)
+                      (We will send our best verified photographer to your venue on schedule)
                     </p>
                   </div>
 
@@ -373,10 +373,10 @@ function PhotographerContent() {
                       >
                         {assignmentMode === 'direct' && <FiCheck className="text-[10px]" />}
                       </div>
-                      নির্দিষ্ট ফটোগ্রাফার বেছে নিন
+                      Choose a Specific Photographer
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1 pl-6">
-                      (নিচের তালিকা থেকে আপনার পছন্দের ফটোগ্রাফার নির্বাচন করুন)
+                      (Select your preferred photographer from the list below)
                     </p>
                   </div>
                 </div>
@@ -385,7 +385,7 @@ function PhotographerContent() {
                 {assignmentMode === 'direct' && (
                   <div className="pt-3 border-t border-slate-100">
                     <div className="text-xs font-bold text-slate-800 mb-2">
-                      উপলব্ধ ফটোগ্রাফার তালিকা (শিডিউল ম্যাচিং):
+                      Available Photographers (Schedule Matching):
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-64 overflow-y-auto p-1">
                       {photographers.map((p) => {
@@ -434,52 +434,52 @@ function PhotographerContent() {
             <div className="lg:col-span-5">
               <div className="bg-white rounded-2xl border border-slate-200 shadow-md p-6 sticky top-6">
                 <h3 className="text-base font-bold text-slate-900 mb-1">
-                  বুকিং বিবরণ ও সারসংক্ষেপ
+                  Booking Details & Summary
                 </h3>
                 <p className="text-xs text-slate-500 mb-4">
-                  তথ্য দিয়ে আপনার শিডিউল রিজার্ভ করুন।
+                  Fill in your details to reserve your schedule.
                 </p>
 
                 {bookingSuccess ? (
                   <div className="p-5 rounded-2xl bg-indigo-50 border border-indigo-200 text-center text-indigo-950">
                     <FiCheckCircle className="text-4xl text-indigo-600 mx-auto mb-2" />
-                    <h4 className="text-base font-bold">বুকিং নিশ্চিত হয়েছে!</h4>
+                    <h4 className="text-base font-bold">Booking Confirmed!</h4>
                     <p className="text-xs text-indigo-800 mt-1">{bookingSuccess.message}</p>
                     <div className="mt-3 py-2 px-3 bg-white rounded-xl border border-indigo-200 text-xs font-mono font-bold text-indigo-700">
-                      বুকিং আইডি: {bookingSuccess.booking_id}
+                      Booking ID: {bookingSuccess.booking_id}
                     </div>
                     <button
                       onClick={() => setBookingSuccess(null)}
                       className="mt-4 px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 transition"
                     >
-                      আরেকটি বুকিং করুন
+                      Make Another Booking
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleBookingSubmit} className="space-y-3">
                     {/* Selected Summary Card */}
                     <div className="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 text-xs space-y-1">
-                      <div className="text-slate-500 text-[11px]">নির্বাচিত প্যাকেজ ও অপশন:</div>
+                      <div className="text-slate-500 text-[11px]">Selected Package & Option:</div>
                       <div className="font-bold text-indigo-950 text-sm">
                         {selectedPackage?.name}
                       </div>
                       <div className="font-semibold text-slate-700">
-                        {selectedOption ? selectedOption.name : 'স্ট্যান্ডার্ড অপশন'}
+                        {selectedOption ? selectedOption.name : 'Standard Option'}
                       </div>
                       <div className="text-emerald-700 font-extrabold text-base pt-1">
-                        ৳ {Number(selectedOption?.price || selectedPackage?.starts_from_price || 0).toLocaleString('bn-BD')}
+                        ৳ {Number(selectedOption?.price || selectedPackage?.starts_from_price || 0).toLocaleString('en-US')}
                       </div>
                       <div className="text-[11px] text-slate-600 pt-1 border-t border-indigo-100">
-                        <b>ফটোগ্রাফার:</b>{' '}
+                        <b>Photographer:</b>{' '}
                         {assignmentMode === 'sohojogi_assigned'
-                          ? 'সহযোগীর পক্ষ থেকে নির্ধারিত হবে'
-                          : photographers.find((p) => p.id === selectedPhotographerId)?.name || 'নির্বাচন করুন'}
+                          ? 'Will be assigned by Sohojogi'
+                          : photographers.find((p) => p.id === selectedPhotographerId)?.name || 'Please select'}
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">ইভেন্টের তারিখ *</label>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">Event Date *</label>
                         <input
                           type="date"
                           required
@@ -489,35 +489,35 @@ function PhotographerContent() {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">ইভেন্টের ধরন</label>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">Event Type</label>
                         <select
                           value={eventType}
                           onChange={(e) => setEventType(e.target.value)}
                           className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500 bg-white"
                         >
-                          <option value="wedding">বিয়ে / বৌভাত</option>
-                          <option value="haldi">গায়ে হলুদ / মেহেন্দী</option>
-                          <option value="birthday">জন্মদিন / বিবাহবার্ষিকী</option>
-                          <option value="corporate">কর্পোরেট সেমিনার / সভা</option>
-                          <option value="portrait">মডেলিং ও পোর্ট্রেট</option>
+                          <option value="wedding">Wedding / Reception</option>
+                          <option value="haldi">Holud / Mehendi</option>
+                          <option value="birthday">Birthday / Anniversary</option>
+                          <option value="corporate">Corporate Seminar / Meeting</option>
+                          <option value="portrait">Modeling & Portrait</option>
                         </select>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">আপনার নাম *</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
                       <input
                         type="text"
                         required
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        placeholder="নাম"
+                        placeholder="Name"
                         className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
                       <input
                         type="tel"
                         required
@@ -529,24 +529,24 @@ function PhotographerContent() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">ভেন্যু / এলাকা *</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Venue / Area *</label>
                       <input
                         type="text"
                         required
                         value={venue}
                         onChange={(e) => setVenue(e.target.value)}
-                        placeholder="যেমন: পুলিশ লাইন কমিউনিটি সেন্টার, রংপুর"
+                        placeholder="e.g. Police Line Community Center, Rangpur"
                         className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">বিশেষ নির্দেশনা (ঐচ্ছিক)</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Special Instructions (Optional)</label>
                       <textarea
                         rows={2}
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        placeholder="ড্রোন শুট বা নির্দিষ্ট সময়ের নির্দেশিকা..."
+                        placeholder="Drone shoot or specific timing notes..."
                         className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"
                       />
                     </div>
@@ -556,7 +556,7 @@ function PhotographerContent() {
                       disabled={submitting}
                       className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition disabled:opacity-50 mt-2"
                     >
-                      {submitting ? 'বুকিং পাঠানো হচ্ছে...' : 'প্যাকেজ বুকিং নিশ্চিত করুন'}
+                      {submitting ? 'Submitting Booking...' : 'Confirm Package Booking'}
                     </button>
                   </form>
                 )}
@@ -588,7 +588,7 @@ function PhotographerContent() {
                         <h3 className="text-base font-bold text-slate-900 mt-1 truncate">{p.name}</h3>
                         <div className="flex items-center gap-3 mt-1 text-xs text-slate-500">
                           <span className="flex items-center gap-1 text-amber-500 font-bold">
-                            <FiStar className="fill-amber-500" /> {p.rating} ({p.reviews_count} রিভিউ)
+                            <FiStar className="fill-amber-500" /> {p.rating} ({p.reviews_count} reviews)
                           </span>
                           <span>•</span>
                           <span>{p.experience}</span>
@@ -599,13 +599,13 @@ function PhotographerContent() {
                     <p className="text-xs text-slate-600 mt-3 line-clamp-2">{p.bio}</p>
 
                     <div className="mt-3 p-2.5 rounded-xl bg-slate-50 text-[11px] text-slate-600">
-                      <b className="text-slate-800">গিয়ার:</b> {p.gears}
+                      <b className="text-slate-800">Gear:</b> {p.gears}
                     </div>
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                     <div>
-                      <div className="text-[10px] text-slate-400">শুরু মাত্র</div>
+                      <div className="text-[10px] text-slate-400">Starts from</div>
                       <div className="text-base font-extrabold text-indigo-700">৳ {p.starting_price}</div>
                     </div>
                     <button
@@ -616,7 +616,7 @@ function PhotographerContent() {
                       }}
                       className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition"
                     >
-                      প্যাকেজ বুক করুন
+                      Book Package
                     </button>
                   </div>
                 </div>
@@ -631,7 +631,7 @@ function PhotographerContent() {
 
 export default function PhotographerPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-slate-400">লোড হচ্ছে...</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-slate-400">Loading...</div>}>
       <PhotographerContent />
     </Suspense>
   );

@@ -39,29 +39,29 @@ import {
 } from 'react-icons/fa';
 
 const DEFAULT_CLASS_LEVELS = [
-  { id: '', name: 'All Classes', shortName: 'All Classes', bnName: 'সকল শ্রেণী' },
-  { id: 'Class 1-5', name: 'Class 1–5 (Primary)', shortName: 'Class 1–5', bnName: '১ম-৫ম শ্রেণী' },
-  { id: 'Class 6-8', name: 'Class 6–8 (Junior)', shortName: 'Class 6–8', bnName: '৬ষ্ঠ-৮ম শ্রেণী' },
-  { id: 'Class 9-10', name: 'Class 9–10 (SSC)', shortName: 'SSC (৯ম-১০ম)', bnName: 'এসএসসি (৯ম-১০ম)' },
-  { id: 'Class 11-12', name: 'Class 11–12 (HSC)', shortName: 'HSC (১১শ-১২শ)', bnName: 'এইচএসসি (১১শ-১২শ)' },
-  { id: 'Admission', name: 'Admission Coaching', shortName: 'Admission', bnName: 'ভর্তি কোচিং' },
-  { id: 'Honors', name: 'Honors / Degree', shortName: 'Honors', bnName: 'অনার্স / ডিগ্রি' },
-  { id: 'IELTS', name: 'IELTS / Spoken', shortName: 'IELTS', bnName: 'আইইএলটিএস' },
+  { id: '', name: 'All Classes', shortName: 'All Classes', bnName: 'All Classes' },
+  { id: 'Class 1-5', name: 'Class 1–5 (Primary)', shortName: 'Class 1–5', bnName: 'Class 1–5' },
+  { id: 'Class 6-8', name: 'Class 6–8 (Junior)', shortName: 'Class 6–8', bnName: 'Class 6–8' },
+  { id: 'Class 9-10', name: 'Class 9–10 (SSC)', shortName: 'SSC (9–10)', bnName: 'SSC (9–10)' },
+  { id: 'Class 11-12', name: 'Class 11–12 (HSC)', shortName: 'HSC (11–12)', bnName: 'HSC (11–12)' },
+  { id: 'Admission', name: 'Admission Coaching', shortName: 'Admission', bnName: 'Admission' },
+  { id: 'Honors', name: 'Honors / Degree', shortName: 'Honors', bnName: 'Honors / Degree' },
+  { id: 'IELTS', name: 'IELTS / Spoken', shortName: 'IELTS', bnName: 'IELTS' },
 ];
 
 const DEFAULT_SUBJECTS = [
-  { id: 1, name: 'Mathematics', short: 'Math', bn_name: 'গণিত' },
-  { id: 2, name: 'Higher Mathematics', short: 'Higher Math', bn_name: 'উচ্চতর গণিত' },
-  { id: 3, name: 'Physics', short: 'Physics', bn_name: 'পদার্থবিজ্ঞান' },
-  { id: 4, name: 'Chemistry', short: 'Chemistry', bn_name: 'রসায়ন' },
-  { id: 5, name: 'Biology', short: 'Biology', bn_name: 'জীববিজ্ঞান' },
-  { id: 6, name: 'English', short: 'English', bn_name: 'ইংরেজি' },
-  { id: 7, name: 'Bangla', short: 'Bangla', bn_name: 'বাংলা' },
-  { id: 8, name: 'ICT', short: 'ICT', bn_name: 'আইসিটি' },
-  { id: 9, name: 'Accounting', short: 'Accounting', bn_name: 'হিসাববিজ্ঞান' },
-  { id: 10, name: 'General Science', short: 'Science', bn_name: 'সাধারণ বিজ্ঞান' },
-  { id: 11, name: 'Economics', short: 'Economics', bn_name: 'অর্থনীতি' },
-  { id: 12, name: 'Finance', short: 'Finance', bn_name: 'ফিন্যান্স' },
+  { id: 1, name: 'Mathematics', short: 'Math', bn_name: 'Mathematics' },
+  { id: 2, name: 'Higher Mathematics', short: 'Higher Math', bn_name: 'Higher Math' },
+  { id: 3, name: 'Physics', short: 'Physics', bn_name: 'Physics' },
+  { id: 4, name: 'Chemistry', short: 'Chemistry', bn_name: 'Chemistry' },
+  { id: 5, name: 'Biology', short: 'Biology', bn_name: 'Biology' },
+  { id: 6, name: 'English', short: 'English', bn_name: 'English' },
+  { id: 7, name: 'Bangla', short: 'Bangla', bn_name: 'Bangla' },
+  { id: 8, name: 'ICT', short: 'ICT', bn_name: 'ICT' },
+  { id: 9, name: 'Accounting', short: 'Accounting', bn_name: 'Accounting' },
+  { id: 10, name: 'General Science', short: 'Science', bn_name: 'General Science' },
+  { id: 11, name: 'Economics', short: 'Economics', bn_name: 'Economics' },
+  { id: 12, name: 'Finance', short: 'Finance', bn_name: 'Finance' },
 ];
 
 function getSubjectIcon(name: string) {
@@ -250,7 +250,7 @@ function TuitionsContent() {
             href="/"
             className="inline-flex items-center gap-1.5 text-xs text-emerald-200 hover:text-white mb-4 transition font-medium"
           >
-            <FiArrowLeft /> হোম পেজে ফিরে যান
+            <FiArrowLeft /> Back to Home
           </Link>
 
           <div className="mx-auto max-w-3xl text-center">
@@ -276,14 +276,14 @@ function TuitionsContent() {
                 href="#tutor-list"
                 className="bg-white text-slate-900 hover:bg-slate-100 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-2"
               >
-                <FiSearch /> টিউটর তালিকা দেখুন
+                <FiSearch /> Browse Tutors
               </a>
               <Link
                 href="/esheba/tutor/join"
                 className="bg-white/15 hover:bg-white/25 text-white font-semibold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition border border-white/20 inline-flex items-center gap-2"
                 style={{ color: '#ffffff' }}
               >
-                <FaChalkboardTeacher /> শিক্ষক হিসেবে যুক্ত হন
+                <FaChalkboardTeacher /> Join as a Tutor
               </Link>
             </div>
           </div>
@@ -304,9 +304,9 @@ function TuitionsContent() {
               </span>
               <div>
                 <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-0.5">
-                  ক্লাস অনুযায়ী ফিল্টার (Class-wise Filter)
+                  Class-wise Filter
                 </h3>
-                <p className="text-xs text-slate-500 mb-0">আপনার শিক্ষার্থীর শ্রেণী সিলেক্ট করে টিউটর খুঁজুন</p>
+                <p className="text-xs text-slate-500 mb-0">Select your student's class to find tutors</p>
               </div>
             </div>
             {classLevel && (
@@ -314,7 +314,7 @@ function TuitionsContent() {
                 onClick={() => handleClassClick('')}
                 className="text-xs font-bold text-rose-600 hover:underline flex items-center gap-1"
               >
-                <FiX /> রিসেট ক্লাস
+                <FiX /> Reset Class
               </button>
             )}
           </div>
@@ -356,9 +356,9 @@ function TuitionsContent() {
               </span>
               <div>
                 <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-0.5">
-                  বিষয় অনুযায়ী ফিল্টার (Subject-wise Filter)
+                  Subject-wise Filter
                 </h3>
-                <p className="text-xs text-slate-500 mb-0">যে বিষয়ে প্রাইভেট টিউটরিং দরকার সেটি ক্লিক করুন</p>
+                <p className="text-xs text-slate-500 mb-0">Click a subject to find private tutoring</p>
               </div>
             </div>
             {subject && (
@@ -366,7 +366,7 @@ function TuitionsContent() {
                 onClick={() => handleSubjectClick('')}
                 className="text-xs font-bold text-rose-600 hover:underline flex items-center gap-1"
               >
-                <FiX /> রিসেট বিষয়
+                <FiX /> Reset Subject
               </button>
             )}
           </div>
@@ -411,7 +411,7 @@ function TuitionsContent() {
                       className="text-[10px] truncate mt-0.5"
                       style={{ color: isActive ? '#a7f3d0' : '#64748b' }}
                     >
-                      {sub.bn_name || 'বিষয়'}
+                      {sub.bn_name || 'Subject'}
                     </div>
                   </div>
                 </button>
@@ -428,14 +428,14 @@ function TuitionsContent() {
               <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                 <h3 className="font-extrabold text-slate-900 flex items-center gap-2 text-sm">
                   <FiSliders className="text-emerald-700" />
-                  সকল ফিল্টার
+                  All Filters
                 </h3>
                 {(query || classLevel || subject || medium || districtId || upazilaId) && (
                   <button
                     onClick={handleClearFilters}
                     className="text-xs text-rose-600 font-bold hover:underline"
                   >
-                    ক্লিয়ার করুন
+                    Clear
                   </button>
                 )}
               </div>
@@ -444,14 +444,14 @@ function TuitionsContent() {
                 {/* Keyword / Name Search */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    শিক্ষক বা কিওয়ার্ড সার্চ
+                    Search Tutor or Keyword
                   </label>
                   <div className="relative">
                     <FiSearch className="absolute left-3 top-3 text-slate-400 text-sm" />
                     <input
                       type="text"
                       className="w-full text-xs pl-8 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                      placeholder="শিক্ষকের নাম, বিশ্ববিদ্যালয় বা এলাকা..."
+                      placeholder="Tutor name, university or area..."
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                     />
@@ -461,7 +461,7 @@ function TuitionsContent() {
                 {/* Class / Level Dropdown */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    ক্লাস নির্বাচন করুন
+                    Select Class
                   </label>
                   <select
                     className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -471,7 +471,7 @@ function TuitionsContent() {
                       fetchTuitions({ class_level: e.target.value });
                     }}
                   >
-                    <option value="">সকল ক্লাস (All Classes)</option>
+                    <option value="">All Classes</option>
                     {classLevels.filter(c => c.id).map((c: any) => (
                       <option key={c.id} value={c.id}>
                         {c.name}
@@ -483,7 +483,7 @@ function TuitionsContent() {
                 {/* Subject Dropdown */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    বিষয় নির্বাচন করুন
+                    Select Subject
                   </label>
                   <select
                     className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -493,7 +493,7 @@ function TuitionsContent() {
                       fetchTuitions({ subject: e.target.value });
                     }}
                   >
-                    <option value="">সকল বিষয় (All Subjects)</option>
+                    <option value="">All Subjects</option>
                     {subjects.map((s: any) => (
                       <option key={s.id || s.name} value={s.name}>
                         {s.name} ({s.bn_name || ''})
@@ -505,12 +505,12 @@ function TuitionsContent() {
                 {/* Medium (Bangla/English/Both) */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    মাধ্যম (Medium)
+                    Medium
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
                     {[
                       { id: '', label: 'All' },
-                      { id: 'Bangla', label: 'বাংলা' },
+                      { id: 'Bangla', label: 'Bangla' },
                       { id: 'English', label: 'English' },
                     ].map((med) => {
                       const isActive = medium === med.id;
@@ -536,7 +536,7 @@ function TuitionsContent() {
                 {/* District */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    জেলা (District)
+                    District
                   </label>
                   <SearchableSelect
                     options={districts?.map((d: any) => ({
@@ -545,15 +545,15 @@ function TuitionsContent() {
                     })) || []}
                     value={districtId}
                     onChange={handleDistrictChange}
-                    placeholder="সকল জেলা (All Districts)"
-                    searchPlaceholder="জেলা সার্চ করুন..."
+                    placeholder="All Districts"
+                    searchPlaceholder="Search district..."
                   />
                 </div>
 
                 {/* Upazila */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    উপজেলা / এলাকা (Upazila)
+                    Upazila / Area
                   </label>
                   <SearchableSelect
                     options={upazilas?.map((u: any) => ({
@@ -563,8 +563,8 @@ function TuitionsContent() {
                     value={upazilaId}
                     onChange={handleUpazilaChange}
                     disabled={!districtId || upazilas.length === 0}
-                    placeholder="সকল উপজেলা (All Upazilas)"
-                    searchPlaceholder="উপজেলা সার্চ করুন..."
+                    placeholder="All Upazilas"
+                    searchPlaceholder="Search upazila..."
                   />
                 </div>
 
@@ -573,7 +573,7 @@ function TuitionsContent() {
                   className="w-full bg-[#14532D] hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <FiSliders />
-                  ফিল্টার প্রয়োগ করুন
+                  Apply Filters
                 </button>
               </form>
             </div>
@@ -585,10 +585,10 @@ function TuitionsContent() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                  উপলব্ধ শিক্ষক ও টিউটরবৃন্দ ({tuitions.length})
+                  Available Tutors ({tuitions.length})
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  আপনার পছন্দের ক্লাস ও বিষয়ের সাথে মিলিয়ে সেরা শিক্ষক বেছে নিন
+                  Find the best tutor matching your preferred class and subject
                 </p>
               </div>
               <Link
@@ -596,17 +596,17 @@ function TuitionsContent() {
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl hover:bg-emerald-100 transition self-start sm:self-auto"
               >
                 <FaChalkboardTeacher />
-                আপনি কি একজন শিক্ষক? রেজিস্টার করুন
+                Are you a tutor? Register
               </Link>
             </div>
 
             {/* Active Filter Pills Bar */}
             {(query || classLevel || subject || medium || districtId || upazilaId) && (
               <div className="flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
-                <span className="text-xs font-bold text-slate-500">সক্রিয় ফিল্টার:</span>
+                <span className="text-xs font-bold text-slate-500">Active Filters:</span>
                 {classLevel && (
                   <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs px-2.5 py-1 rounded-full font-semibold">
-                    ক্লাস: {classLevel}
+                    Class: {classLevel}
                     <button
                       onClick={() => handleClassClick('')}
                       className="hover:text-emerald-950 font-bold ml-1 text-sm"
@@ -617,7 +617,7 @@ function TuitionsContent() {
                 )}
                 {subject && (
                   <span className="inline-flex items-center gap-1 bg-purple-50 text-purple-800 border border-purple-200 text-xs px-2.5 py-1 rounded-full font-semibold">
-                    বিষয়: {subject}
+                    Subject: {subject}
                     <button
                       onClick={() => handleSubjectClick('')}
                       className="hover:text-purple-950 font-bold ml-1 text-sm"
@@ -628,7 +628,7 @@ function TuitionsContent() {
                 )}
                 {medium && (
                   <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 text-xs px-2.5 py-1 rounded-full font-semibold">
-                    মিডিয়াম: {medium}
+                    Medium: {medium}
                     <button
                       onClick={() => handleMediumClick('')}
                       className="hover:text-amber-950 font-bold ml-1 text-sm"
@@ -639,7 +639,7 @@ function TuitionsContent() {
                 )}
                 {query && (
                   <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-800 border border-blue-200 text-xs px-2.5 py-1 rounded-full font-semibold">
-                    সার্চ: {query}
+                    Search: {query}
                     <button
                       onClick={() => {
                         setQuery('');
@@ -655,7 +655,7 @@ function TuitionsContent() {
                   onClick={handleClearFilters}
                   className="text-xs font-bold text-rose-600 hover:underline ml-auto"
                 >
-                  সব ক্লিয়ার করুন
+                  Clear All
                 </button>
               </div>
             )}
@@ -715,10 +715,10 @@ function TuitionsContent() {
                               )}
                             </div>
                             <p className="text-xs text-emerald-700 font-bold truncate mt-0.5">
-                              {tutor.qualification || 'শিক্ষক / টিউটর'}
+                              {tutor.qualification || 'Tutor'}
                             </p>
                             <p className="text-[11px] text-slate-500 truncate mt-0.5">
-                              {tutor.institution || 'শীর্ষ বিশ্ববিদ্যালয়'}
+                              {tutor.institution || 'Top University'}
                             </p>
                           </div>
                         </div>
@@ -728,7 +728,7 @@ function TuitionsContent() {
                           {/* Classes Taught Badges */}
                           <div>
                             <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
-                              যে যে ক্লাস পড়ান (Classes Taught):
+                              Classes Taught:
                             </span>
                             <div className="flex flex-wrap gap-1">
                               {tutorClasses.length > 0 ? (
@@ -752,7 +752,7 @@ function TuitionsContent() {
                           {/* Subjects Badges */}
                           <div>
                             <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
-                              প্রিয় বিষয়সমূহ (Subjects):
+                              Subjects:
                             </span>
                             <div className="flex flex-wrap gap-1">
                               {tutorSubjects.length > 0 ? (
@@ -795,12 +795,12 @@ function TuitionsContent() {
                       <div className="p-4 pt-3 border-t border-slate-100 flex items-center justify-between bg-slate-50/30">
                         <div>
                           <span className="text-[10px] text-slate-400 block font-medium">
-                            পারিশ্রমিক (Starting Fee)
+                            Starting Fee
                           </span>
                           <span className="text-sm font-extrabold text-emerald-800">
                             {startingPrice
                               ? `৳ ${Number(startingPrice).toLocaleString()}`
-                              : 'আলোচনা সাপেক্ষে'}
+                              : 'Negotiable'}
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5">
@@ -808,13 +808,13 @@ function TuitionsContent() {
                             href={`/esheba/tuitions/${tutor.id}`}
                             className="px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition"
                           >
-                            প্রোফাইল
+                            Profile
                           </Link>
                           <button
                             onClick={() => openRequestModal(tutor)}
                             className="bg-[#14532D] hover:bg-emerald-900 text-white font-bold px-3 py-1.5 rounded-xl text-xs transition shadow-xs"
                           >
-                            হায়ার করুন
+                            Hire Now
                           </button>
                         </div>
                       </div>
@@ -826,16 +826,16 @@ function TuitionsContent() {
               <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center text-slate-500">
                 <FiSearch className="text-5xl text-emerald-500/50 mx-auto mb-3" />
                 <h3 className="font-bold text-slate-900 text-base mb-1">
-                  কোনো শিক্ষক পাওয়া যায়নি
+                  No Tutors Found
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-500 mb-4 max-w-sm mx-auto">
-                  আপনার নির্বাচিত ক্লাস বা বিষয়ে এই মুহূর্তে কোনো টিউটর তালিকাভুক্ত নেই। অন্যান্য ক্লাস বা বিষয় নির্বাচন করে দেখুন।
+                  No tutors are currently listed for your selected class or subject. Try selecting other classes or subjects.
                 </p>
                 <button
                   onClick={handleClearFilters}
                   className="bg-[#14532D] text-white px-5 py-2 rounded-xl text-xs font-bold hover:bg-emerald-900 transition"
                 >
-                  সকল ফিল্টার রিসেট করুন
+                  Reset All Filters
                 </button>
               </div>
             )}
@@ -877,21 +877,21 @@ function TuitionsContent() {
               <div className="text-center py-6">
                 <FiCheckCircle className="text-emerald-600 text-5xl mx-auto mb-2" />
                 <h4 className="text-lg font-bold text-slate-900 mb-1">
-                  রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!
+                  Request Sent Successfully!
                 </h4>
                 <p className="text-xs text-slate-600 mb-4">
-                  আপনার যোগাযোগ তথ্য ও টিউশন রিকোয়েস্ট শিক্ষকের নিকট পৌঁছে দেওয়া হয়েছে। শীঘ্রই তিনি আপনার সাথে যোগাযোগ করবেন।
+                  Your contact details and tuition request have been shared with the tutor. They will contact you shortly.
                 </p>
                 <button
                   onClick={() => setSelectedTutor(null)}
                   className="bg-[#14532D] text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-emerald-900 transition"
                 >
-                  ঠিক আছে
+                  OK
                 </button>
               </div>
             ) : (
               <form onSubmit={handleRequestSubmit} className="space-y-3.5">
-                <h4 className="font-bold text-slate-900 text-sm">টিউশন রিকোয়েস্ট ফর্ম</h4>
+                <h4 className="font-bold text-slate-900 text-sm">Tuition Request Form</h4>
 
                 {requestError && (
                   <div className="p-3 rounded-xl bg-rose-50 text-rose-700 text-xs">
@@ -901,21 +901,21 @@ function TuitionsContent() {
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    আপনার নাম *
+                    Your Name *
                   </label>
                   <input
                     type="text"
                     required
                     value={reqName}
                     onChange={(e) => setReqName(e.target.value)}
-                    placeholder="অভিভাবক বা শিক্ষার্থীর নাম..."
+                    placeholder="Guardian or student name..."
                     className="w-full text-xs sm:text-sm px-3.5 py-2.5 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    মোবাইল নাম্বার *
+                    Mobile Number *
                   </label>
                   <input
                     type="tel"
@@ -930,28 +930,28 @@ function TuitionsContent() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      শ্রেণী (Class) *
+                      Class *
                     </label>
                     <input
                       type="text"
                       required
                       value={reqClass}
                       onChange={(e) => setReqClass(e.target.value)}
-                      placeholder="যেমন: Class 9"
+                      placeholder="e.g. Class 9"
                       className="w-full text-xs sm:text-sm px-3.5 py-2.5 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      বিষয়সমূহ *
+                      Subjects *
                     </label>
                     <input
                       type="text"
                       required
                       value={reqSubjects}
                       onChange={(e) => setReqSubjects(e.target.value)}
-                      placeholder="যেমন: Physics, Math"
+                      placeholder="e.g. Physics, Math"
                       className="w-full text-xs sm:text-sm px-3.5 py-2.5 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
@@ -959,13 +959,13 @@ function TuitionsContent() {
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    বার্তা বা বিশেষ রিকোয়ারমেন্ট
+                    Message or Special Requirements
                   </label>
                   <textarea
                     rows={3}
                     value={reqMessage}
                     onChange={(e) => setReqMessage(e.target.value)}
-                    placeholder="সপ্তাহে কয়দিন, সময় ও এলাকা সম্পর্কে লিখুন..."
+                    placeholder="Days per week, preferred time & area..."
                     className="w-full text-xs sm:text-sm px-3.5 py-2.5 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
@@ -975,7 +975,7 @@ function TuitionsContent() {
                   disabled={submitting}
                   className="w-full bg-[#14532D] hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition disabled:opacity-50 mt-2 shadow-sm"
                 >
-                  {submitting ? 'পাঠানো হচ্ছে...' : 'রিকোয়েস্ট পাঠান'}
+                  {submitting ? 'Sending...' : 'Send Request'}
                 </button>
               </form>
             )}

@@ -129,12 +129,12 @@ export default function DoctorProfilePage() {
           .filter((q) => q.degree && q.institute),
       });
 
-      setMessage('প্রোফাইল তথ্য সফলভাবে আপডেট করা হয়েছে!');
+      setMessage('Profile updated successfully!');
       setTimeout(() => setMessage(null), 3000);
       loadData();
     } catch (err: any) {
       console.error('Update profile error:', err);
-      setError(err.response?.data?.message || 'প্রোফাইল আপডেট ব্যর্থ হয়েছে।');
+      setError(err.response?.data?.message || 'Failed to update profile.');
     } finally {
       setSaving(false);
     }
@@ -175,8 +175,8 @@ export default function DoctorProfilePage() {
       {/* Header */}
       <div className="card-tl mb-6 flex flex-col items-start justify-between gap-4 p-6 md:flex-row md:items-center">
         <div>
-          <h1 className="mb-1 text-xl font-bold text-slate-900">ডাক্তার প্রোফাইল সেটিংস</h1>
-          <p className="mb-0 text-sm text-slate-500">পাবলিক ডিরেক্টরিতে প্রদর্শিত আপনার পরিচিতি, ডিগ্রি ও বিশেষায়িত বিভাগসমূহ</p>
+          <h1 className="mb-1 text-xl font-bold text-slate-900">Doctor Profile Settings</h1>
+          <p className="mb-0 text-sm text-slate-500">Your bio, degrees, and specialties displayed in the public directory</p>
         </div>
 
         <Link
@@ -185,7 +185,7 @@ export default function DoctorProfilePage() {
           className="btn-sm btn-outline-success rounded-full px-3 font-semibold"
         >
           <i className="bi bi-box-arrow-up-right"></i>
-          <span>পাবলিক ভিউ দেখুন</span>
+          <span>View Public Profile</span>
         </Link>
       </div>
 
@@ -207,10 +207,10 @@ export default function DoctorProfilePage() {
           {/* BASIC INFORMATION */}
           <div>
             <div className="card-tl h-full p-6">
-              <h5 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-900">মৌলিক পরিচিতি</h5>
+              <h5 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-900">Basic Information</h5>
 
               <div className="mb-4">
-                <label className="label-tl">পুরো নাম *</label>
+                <label className="label-tl">Full Name *</label>
                 <input
                   type="text"
                   className="input-tl"
@@ -222,18 +222,18 @@ export default function DoctorProfilePage() {
 
               <div className="mb-4 grid grid-cols-1 gap-2 md:grid-cols-2">
                 <div>
-                  <label className="label-tl">ইমেইল (লগইন আইডি)</label>
+                  <label className="label-tl">Email (Login ID)</label>
                   <input
                     type="text"
                     className="input-tl bg-slate-100"
                     value={profile.user?.email || ''}
                     disabled
                   />
-                  <div className="mt-1 text-sm text-slate-500">ইমেইল পরিবর্তন করতে সাপোর্টে যোগাযোগ করুন</div>
+                  <div className="mt-1 text-sm text-slate-500">Contact support to change your email</div>
                 </div>
 
                 <div>
-                  <label className="label-tl">মোবাইল নম্বর</label>
+                  <label className="label-tl">Mobile Number</label>
                   <input
                     type="text"
                     className="input-tl bg-slate-100"
@@ -245,7 +245,7 @@ export default function DoctorProfilePage() {
 
               <div className="mb-4 grid grid-cols-1 gap-2 md:grid-cols-2">
                 <div>
-                  <label className="label-tl">BMDC নম্বর (অপরিবর্তনযোগ্য)</label>
+                  <label className="label-tl">BMDC Number (Uneditable)</label>
                   <input
                     type="text"
                     className="input-tl bg-slate-100 font-mono font-bold"
@@ -255,7 +255,7 @@ export default function DoctorProfilePage() {
                 </div>
 
                 <div>
-                  <label className="label-tl">অভিজ্ঞতা (বছর) *</label>
+                  <label className="label-tl">Experience (Years) *</label>
                   <input
                     type="number"
                     min="0"
@@ -270,20 +270,20 @@ export default function DoctorProfilePage() {
 
               <div className="mb-4 grid grid-cols-1 gap-2 md:grid-cols-2">
                 <div>
-                  <label className="label-tl">লিঙ্গ *</label>
+                  <label className="label-tl">Gender *</label>
                   <select
                     className="select-tl"
                     value={gender}
                     onChange={(e) => setGender(e.target.value)}
                   >
-                    <option value="male">পুরুষ (Male)</option>
-                    <option value="female">মহিলা (Female)</option>
-                    <option value="other">অন্যান্য</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="label-tl">পদবী / পদমর্যাদা (Designation) *</label>
+                  <label className="label-tl">Designation *</label>
                   <select
                     className="select-tl"
                     value={designation}
@@ -299,7 +299,7 @@ export default function DoctorProfilePage() {
                     <input
                       type="text"
                       className="input-tl mt-2"
-                      placeholder="আপনার পদবী লিখুন..."
+                      placeholder="Enter your designation..."
                       value={customDesignation}
                       onChange={(e) => setCustomDesignation(e.target.value)}
                     />
@@ -308,7 +308,7 @@ export default function DoctorProfilePage() {
               </div>
 
               <div className="mb-4">
-                <label className="label-tl">বিভাগ (Department) *</label>
+                <label className="label-tl">Department *</label>
                 <select
                   className="select-tl"
                   value={department}
@@ -324,7 +324,7 @@ export default function DoctorProfilePage() {
                   <input
                     type="text"
                     className="input-tl mt-2"
-                    placeholder="আপনার বিভাগের নাম লিখুন..."
+                    placeholder="Enter your department name..."
                     value={customDepartment}
                     onChange={(e) => setCustomDepartment(e.target.value)}
                   />
@@ -332,7 +332,7 @@ export default function DoctorProfilePage() {
               </div>
 
               <div className="mb-0">
-                <label className="label-tl">সংক্ষিপ্ত পরিচিতি (Bio)</label>
+                <label className="label-tl">Short Bio</label>
                 <textarea
                   className="input-tl"
                   rows={3}
@@ -346,19 +346,19 @@ export default function DoctorProfilePage() {
           {/* SPECIALIZATIONS & DEGREES */}
           <div>
             <div className="card-tl h-full p-6">
-              <h5 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-900">বিশেষজ্ঞ বিভাগ ও ডিগ্রি</h5>
+              <h5 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-900">Specialties & Degrees</h5>
 
               {/* Specializations (Select + Custom Input + Selected Pills) */}
               <div className="mb-6">
                 <div className="mb-1 flex items-center justify-between">
-                  <label className="label-tl mb-0">বিশেষজ্ঞ বিভাগ (Speciality):</label>
+                  <label className="label-tl mb-0">Specialty:</label>
                   <button
                     type="button"
                     onClick={() => setShowCustomSpecialization(!showCustomSpecialization)}
                     className="cursor-pointer text-sm font-semibold text-emerald-600 hover:underline"
                   >
                     <i className="bi bi-plus-circle mr-1"></i>
-                    {showCustomSpecialization ? 'কাস্টম ইনপুট বন্ধ করুন' : '+ নতুন স্পেশালিটি'}
+                    {showCustomSpecialization ? 'Close custom input' : '+ New Specialty'}
                   </button>
                 </div>
 
@@ -378,27 +378,27 @@ export default function DoctorProfilePage() {
                     }
                   }}
                 >
-                  <option value="">-- বিভাগ সিলেক্ট করুন --</option>
+                  <option value="">-- Select Specialty --</option>
                   {specializations
                     .filter((spec) => spec && spec.name && spec.name.trim().length > 0)
                     .map((spec) => (
                       <option key={spec.id} value={spec.id}>
-                        {spec.name} {spec.bn_name ? `(${spec.bn_name})` : ''}
+                        {spec.name}
                       </option>
                     ))}
-                  <option value="other">✍️ তালিকার বাইরে নতুন স্পেশালিটি (Not in list)</option>
+                  <option value="other">Other (Not in list)</option>
                 </select>
 
                 {showCustomSpecialization && (
                   <div className="mb-2 rounded-xl border border-slate-200 bg-slate-100 p-4">
                     <label className="label-tl mb-1">
                       <i className="bi bi-pencil-square mr-1 text-emerald-600"></i>
-                      তালিকার বাইরে আপনার বিশেষজ্ঞ বিষয়ের নাম:
+                      Enter custom specialty name:
                     </label>
                     <input
                       type="text"
                       className="input-tl py-2 text-[0.85rem] bg-white"
-                      placeholder="যেমন: Pediatric Cardiology, Interventional Radiology..."
+                      placeholder="e.g., Pediatric Cardiology, Interventional Radiology..."
                       value={customSpecialization}
                       onChange={(e) => setCustomSpecialization(e.target.value)}
                     />
@@ -409,11 +409,11 @@ export default function DoctorProfilePage() {
                 {(selectedSpecializations.length > 0 || customSpecialization.trim()) && (
                   <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-100 p-2.5">
                     <span className="mr-1 text-[0.78rem] font-semibold text-slate-500">
-                      নির্বাচিত:
+                      Selected:
                     </span>
                     {selectedSpecializations.map((specId) => {
                       const found = specializations.find((s) => s.id === specId);
-                      const label = found ? (found.name || found.bn_name) : `Speciality #${specId}`;
+                      const label = found ? found.name : `Speciality #${specId}`;
                       return (
                         <span
                           key={specId}
@@ -438,7 +438,7 @@ export default function DoctorProfilePage() {
                         className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-brand-soft px-3 py-1.5 text-[0.8rem] font-semibold text-brand"
                       >
                         <i className="bi bi-plus-circle-fill text-[0.75rem] text-emerald-600"></i>
-                        {customSpecialization.trim()} (নতুন)
+                        {customSpecialization.trim()} (New)
                         <button
                           type="button"
                           onClick={() => setCustomSpecialization('')}
@@ -456,13 +456,13 @@ export default function DoctorProfilePage() {
               {/* Qualifications Repeater with Select Institution */}
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <label className="label-tl mb-0">ডিগ্রি ও শিক্ষা প্রতিষ্ঠান:</label>
+                  <label className="label-tl mb-0">Degrees & Institutions:</label>
                   <button
                     type="button"
                     onClick={() => setQualifications([...qualifications, { degree: '', institute: 'Dhaka Medical College (DMC)', customInstitute: '', passing_year: '' }])}
                     className="btn-sm btn-outline-success rounded-full px-2.5 py-0.5"
                   >
-                    + ডিগ্রি যোগ করুন
+                    + Add Degree
                   </button>
                 </div>
 
@@ -473,7 +473,7 @@ export default function DoctorProfilePage() {
                         <input
                           type="text"
                           className="input-tl py-2 text-[0.85rem]"
-                          placeholder="ডিগ্রি (যেমন: MBBS)"
+                          placeholder="Degree (e.g., MBBS)"
                           value={q.degree}
                           onChange={(e) => handleQualificationChange(idx, 'degree', e.target.value)}
                           required
@@ -486,7 +486,7 @@ export default function DoctorProfilePage() {
                           onChange={(e) => handleQualificationChange(idx, 'institute', e.target.value)}
                           required
                         >
-                          <option value="">-- প্রতিষ্ঠান সিলেক্ট করুন --</option>
+                          <option value="">-- Select Institution --</option>
                           {STANDARD_INSTITUTIONS.map((group, gIdx) => (
                             <optgroup key={gIdx} label={group.group}>
                               {group.items.map((item, iIdx) => (
@@ -496,14 +496,14 @@ export default function DoctorProfilePage() {
                               ))}
                             </optgroup>
                           ))}
-                          <option value="other">✍️ অন্যান্য (নিজে লিখুন)</option>
+                          <option value="other">Other (Enter manually)</option>
                         </select>
                       </div>
                       <div className="md:col-span-2">
                         <input
                           type="text"
                           className="input-tl py-2 text-[0.85rem]"
-                          placeholder="পাসের সাল"
+                          placeholder="Passing Year"
                           value={q.passing_year}
                           onChange={(e) => handleQualificationChange(idx, 'passing_year', e.target.value)}
                         />
@@ -525,7 +525,7 @@ export default function DoctorProfilePage() {
                         <input
                           type="text"
                           className="input-tl py-2 text-[0.85rem] bg-white"
-                          placeholder="মেডিকেল কলেজের পূর্ণ নাম লিখুন..."
+                          placeholder="Enter full name of medical college..."
                           value={q.customInstitute || ''}
                           onChange={(e) => handleQualificationChange(idx, 'customInstitute', e.target.value)}
                           required
@@ -546,7 +546,7 @@ export default function DoctorProfilePage() {
             disabled={saving}
             className="btn-primary w-full px-8 sm:w-auto"
           >
-            {saving ? 'সংরক্ষণ হচ্ছে...' : 'প্রোফাইল পরিবর্তন সংরক্ষণ করুন'}
+            {saving ? 'Saving...' : 'Save Profile Changes'}
           </button>
         </div>
       </form>

@@ -23,8 +23,8 @@ export default function SearchableSelect({
   options,
   value,
   onChange,
-  placeholder = 'নির্বাচন করুন',
-  searchPlaceholder = 'সার্চ করুন...',
+  placeholder = 'Select an option',
+  searchPlaceholder = 'Search...',
   disabled = false,
   className = '',
   id,
@@ -117,7 +117,7 @@ export default function SearchableSelect({
               tabIndex={0}
               onClick={handleClear}
               className="px-1 text-[13px] leading-none text-slate-400 transition hover:text-red-600"
-              title="মুছে ফেলুন"
+              title="Clear selection"
             >
               ✕
             </span>
@@ -176,7 +176,7 @@ export default function SearchableSelect({
             {filteredOptions.length === 0 ? (
               <div className="py-3 text-center text-xs text-slate-400">
                 <i className="bi bi-search mb-1 block text-lg opacity-50" />
-                কোনো ফলাফল পাওয়া যায়নি
+                No results found
               </div>
             ) : (
               filteredOptions.map((opt) => {

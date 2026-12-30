@@ -7,12 +7,12 @@ import { biyeshadiApi } from '@/lib/api';
 import { BD_DISTRICTS, toBnNum } from '@/lib/biyeshadiData';
 
 const STEPS = [
-  { id: 1, title: 'প্রাথমিক তথ্য', icon: 'bi-person-vcard' },
-  { id: 2, title: 'ঠিকানা', icon: 'bi-geo-alt' },
-  { id: 3, title: 'শিক্ষাগত যোগ্যতা', icon: 'bi-mortarboard' },
-  { id: 4, title: 'পারিবারিক তথ্য', icon: 'bi-people' },
-  { id: 5, title: 'প্রত্যাশিত জীবনসঙ্গী', icon: 'bi-heart' },
-  { id: 6, title: 'যোগাযোগ ও সাবমিট', icon: 'bi-telephone-check' },
+  { id: 1, title: 'Basic Info', icon: 'bi-person-vcard' },
+  { id: 2, title: 'Address', icon: 'bi-geo-alt' },
+  { id: 3, title: 'Education', icon: 'bi-mortarboard' },
+  { id: 4, title: 'Family Info', icon: 'bi-people' },
+  { id: 5, title: 'Expected Partner', icon: 'bi-heart' },
+  { id: 6, title: 'Contact & Submit', icon: 'bi-telephone-check' },
 ];
 
 export default function CreateBiodataMultiStepPage() {
@@ -24,30 +24,30 @@ export default function CreateBiodataMultiStepPage() {
 
   const [form, setForm] = useState({
     gender: 'groom',
-    marital_status: 'অবিবাহিত',
+    marital_status: 'Unmarried',
     birth_year: '1997',
-    birth_month: 'জানুয়ারি',
-    height: '৫ ফুট ৬ ইঞ্চি',
-    weight: '৬৫ কেজি',
-    complexion: 'উজ্জ্বল শ্যামলা',
+    birth_month: 'January',
+    height: '5 ft 6 in',
+    weight: '65 kg',
+    complexion: 'Light Wheatish',
     blood_group: 'O+',
     profession: '',
     monthly_income: '',
 
-    permanent_district: 'ঢাকা',
+    permanent_district: 'Dhaka',
     permanent_upazila: '',
     permanent_area: '',
-    present_district: 'ঢাকা',
+    present_district: 'Dhaka',
     present_upazila: '',
     present_area: '',
     grew_up_in: '',
 
-    education_medium: 'জেনারেল',
+    education_medium: 'General',
     ssc_year: '',
-    ssc_group: 'বিজ্ঞান',
+    ssc_group: 'Science',
     ssc_result: '',
     hsc_year: '',
-    hsc_group: 'বিজ্ঞান',
+    hsc_group: 'Science',
     hsc_result: '',
     graduation_subject: '',
     graduation_institution: '',
@@ -56,27 +56,27 @@ export default function CreateBiodataMultiStepPage() {
     father_name: '',
     father_profession: '',
     mother_name: '',
-    mother_profession: 'গৃহিণী',
+    mother_profession: 'Homemaker',
     brothers_count: '',
     sisters_count: '',
-    family_financial_status: 'মধ্যবিত্ত',
+    family_financial_status: 'Middle Class',
     family_religious_environment: '',
 
-    prayer_habit: 'নিয়মিত পাঁচ ওয়াক্ত নামাজ আদায় করি',
+    prayer_habit: 'Prays five times a day regularly',
     veil_or_beard: '',
     about_me: '',
-    partner_age_range: '২০ - ২৭ বছর',
-    partner_height_range: '৫\' ১" - ৫\' ৬"',
-    partner_complexion: 'যে কোনো',
+    partner_age_range: '20 - 27 years',
+    partner_height_range: '5\' 1" - 5\' 6"',
+    partner_complexion: 'Any',
     partner_education: '',
-    partner_district: 'যেকোনো জেলা',
-    partner_marital_status: 'অবিবাহিত',
+    partner_district: 'Any District',
+    partner_marital_status: 'Unmarried',
     partner_profession: '',
     partner_qualities: '',
 
     guardian_phone: '',
     email: '',
-    guardian_relationship: 'পিতা',
+    guardian_relationship: 'Father',
     agreed: true,
   });
 
@@ -87,20 +87,20 @@ export default function CreateBiodataMultiStepPage() {
   const validateCurrentStep = (): boolean => {
     setError(null);
     if (step === 1 && !form.profession.trim()) {
-      setError('অনুগ্রহ করে আপনার পেশা লিখুন।');
+      setError('Please enter your profession.');
       return false;
     }
     if (step === 2 && !form.permanent_district) {
-      setError('অনুগ্রহ করে স্থায়ী জেলা নির্বাচন করুন।');
+      setError('Please select your permanent district.');
       return false;
     }
     if (step === 6) {
       if (!form.guardian_phone.trim()) {
-        setError('অভিভাবকের মোবাইল নম্বর প্রদান করুন।');
+        setError('Please enter the guardian\'s mobile number.');
         return false;
       }
       if (!form.agreed) {
-        setError('শর্তাবলীতে সম্মতি প্রদান করুন।');
+        setError('Please agree to the terms and declaration.');
         return false;
       }
     }
@@ -136,10 +136,10 @@ export default function CreateBiodataMultiStepPage() {
       if (newCode) {
         setCreatedCode(newCode);
       } else {
-        throw new Error(res?.message || 'বায়োডাটা সংরক্ষণ করা যায়নি।');
+        throw new Error(res?.message || 'Could not save biodata.');
       }
     } catch (err: any) {
-      setError(err?.response?.data?.message || err?.message || 'সাবমিট করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।');
+      setError(err?.response?.data?.message || err?.message || 'Failed to submit. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -153,14 +153,14 @@ export default function CreateBiodataMultiStepPage() {
           <div className="flex items-center gap-6">
             <Link href="/biyeshadi" className="hover:text-[#5b2166] flex items-center gap-1.5">
               <i className="bi bi-heart-fill text-[#a21caf]" />
-              <span>বিয়েশাদী হোম</span>
+              <span>Biyeshadi Home</span>
             </Link>
             <Link href="/biyeshadi/biodatas" className="hover:text-[#5b2166]">
-              সকল বায়োডাটা
+              All Biodatas
             </Link>
           </div>
           <span className="text-xs font-extrabold text-[#5b2166]">
-            ধাপ {toBnNum(step)} / {toBnNum(6)}
+            Step {toBnNum(step)} / {toBnNum(6)}
           </span>
         </div>
       </div>
@@ -168,10 +168,10 @@ export default function CreateBiodataMultiStepPage() {
       <div className="mx-auto max-w-4xl px-4 pt-8">
         <div className="text-center mb-6">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#4c1d57] mb-1">
-            নতুন বায়োডাটা তৈরি করুন
+            Create New Biodata
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mb-0">
-            ধাপে ধাপে সঠিক তথ্য প্রদান করে সম্পূর্ণ বিনামূল্যে আপনার বায়োডাটা আপলোড করুন
+            Provide accurate information step by step to upload your biodata for free
           </p>
         </div>
 
@@ -206,10 +206,10 @@ export default function CreateBiodataMultiStepPage() {
               <i className="bi bi-check-circle-fill" />
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">
-              আলহামদুলিল্লাহ! আপনার বায়োডাটা সফলভাবে তৈরি হয়েছে
+              Alhamdulillah! Your biodata has been created successfully
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mb-5">
-              আপনার বায়োডাটা নম্বর: <strong className="text-[#5b2166] text-base">{createdCode}</strong>
+              Your Biodata Number: <strong className="text-[#5b2166] text-base">{createdCode}</strong>
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button
@@ -217,13 +217,13 @@ export default function CreateBiodataMultiStepPage() {
                 onClick={() => router.push(`/biyeshadi/biodatas/${encodeURIComponent(createdCode)}`)}
                 className="rounded-xl bg-[#5b2166] hover:bg-[#4a1a54] text-white px-6 py-2.5 text-xs sm:text-sm font-bold cursor-pointer"
               >
-                আপনার বায়োডাটা দেখুন →
+                View Your Biodata →
               </button>
               <Link
                 href="/biyeshadi/biodatas"
                 className="rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-xs sm:text-sm font-bold text-slate-700"
               >
-                সকল বায়োডাটা দেখুন
+                Browse All Biodatas
               </Link>
             </div>
           </div>
@@ -236,40 +236,40 @@ export default function CreateBiodataMultiStepPage() {
               </div>
             )}
 
-            {/* STEP 1: প্রাথমিক তথ্য */}
+            {/* STEP 1: Basic Info */}
             {step === 1 && (
               <div className="space-y-4">
                 <h2 className="text-lg font-extrabold text-[#5b2166] border-b border-slate-100 pb-2">
-                  ১. প্রাথমিক তথ্য
+                  1. Basic Information
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">বায়োডাটার ধরন *</label>
+                    <label className="block font-bold text-slate-700 mb-1">Biodata Type *</label>
                     <select
                       value={form.gender}
                       onChange={(e) => updateField('gender', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     >
-                      <option value="groom">পাত্রের বায়োডাটা</option>
-                      <option value="bride">পাত্রীর বায়োডাটা</option>
+                      <option value="groom">Groom&apos;s Biodata</option>
+                      <option value="bride">Bride&apos;s Biodata</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">বৈবাহিক অবস্থা *</label>
+                    <label className="block font-bold text-slate-700 mb-1">Marital Status *</label>
                     <select
                       value={form.marital_status}
                       onChange={(e) => updateField('marital_status', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     >
-                      <option value="অবিবাহিত">অবিবাহিত</option>
-                      <option value="বিবাহিত">বিবাহিত</option>
-                      <option value="ডিভোর্সড">ডিভোর্সড</option>
-                      <option value="বিধবা">বিধবা</option>
-                      <option value="বিপত্নীক">বিপত্নীক</option>
+                      <option value="Unmarried">Unmarried</option>
+                      <option value="Married">Married</option>
+                      <option value="Divorced">Divorced</option>
+                      <option value="Widow">Widow</option>
+                      <option value="Widower">Widower</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">জন্মসন *</label>
+                    <label className="block font-bold text-slate-700 mb-1">Birth Year *</label>
                     <input
                       type="number"
                       min={1960}
@@ -280,7 +280,7 @@ export default function CreateBiodataMultiStepPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">জন্ম মাস</label>
+                    <label className="block font-bold text-slate-700 mb-1">Birth Month</label>
                     <input
                       type="text"
                       value={form.birth_month}
@@ -289,40 +289,40 @@ export default function CreateBiodataMultiStepPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">উচ্চতা *</label>
+                    <label className="block font-bold text-slate-700 mb-1">Height *</label>
                     <input
                       type="text"
-                      placeholder="যেমন: ৫ ফুট ৬ ইঞ্চি"
+                      placeholder="e.g. 5 ft 6 in"
                       value={form.height}
                       onChange={(e) => updateField('height', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">ওজন</label>
+                    <label className="block font-bold text-slate-700 mb-1">Weight</label>
                     <input
                       type="text"
-                      placeholder="যেমন: ৬৫ কেজি"
+                      placeholder="e.g. 65 kg"
                       value={form.weight}
                       onChange={(e) => updateField('weight', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">গাত্রবর্ণ</label>
+                    <label className="block font-bold text-slate-700 mb-1">Complexion</label>
                     <select
                       value={form.complexion}
                       onChange={(e) => updateField('complexion', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     >
-                      <option value="ফর্সা">ফর্সা</option>
-                      <option value="উজ্জ্বল শ্যামলা">উজ্জ্বল শ্যামলা</option>
-                      <option value="শ্যামলা">শ্যামলা</option>
-                      <option value="কালো">কালো</option>
+                      <option value="Fair">Fair</option>
+                      <option value="Light Wheatish">Light Wheatish</option>
+                      <option value="Wheatish">Wheatish</option>
+                      <option value="Dark">Dark</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">রক্তের গ্রুপ</label>
+                    <label className="block font-bold text-slate-700 mb-1">Blood Group</label>
                     <select
                       value={form.blood_group}
                       onChange={(e) => updateField('blood_group', e.target.value)}
@@ -334,20 +334,20 @@ export default function CreateBiodataMultiStepPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">পেশা *</label>
+                    <label className="block font-bold text-slate-700 mb-1">Profession *</label>
                     <input
                       type="text"
-                      placeholder="যেমন: সফটওয়্যার ইঞ্জিনিয়ার / সরকারি চাকুরী / শিক্ষিকা"
+                      placeholder="e.g. Software Engineer / Government Job / Teacher"
                       value={form.profession}
                       onChange={(e) => updateField('profession', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">মাসিক আয় (ঐচ্ছিক)</label>
+                    <label className="block font-bold text-slate-700 mb-1">Monthly Income (optional)</label>
                     <input
                       type="text"
-                      placeholder="যেমন: ৫০,০০০ টাকা"
+                      placeholder="e.g. 50,000 BDT"
                       value={form.monthly_income}
                       onChange={(e) => updateField('monthly_income', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
@@ -357,72 +357,72 @@ export default function CreateBiodataMultiStepPage() {
               </div>
             )}
 
-            {/* STEP 2: ঠিকানা */}
+            {/* STEP 2: Address */}
             {step === 2 && (
               <div className="space-y-4">
                 <h2 className="text-lg font-extrabold text-[#5b2166] border-b border-slate-100 pb-2">
-                  ২. ঠিকানা
+                  2. Address
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">স্থায়ী জেলা *</label>
+                    <label className="block font-bold text-slate-700 mb-1">Permanent District *</label>
                     <select
                       value={form.permanent_district}
                       onChange={(e) => updateField('permanent_district', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     >
-                      {BD_DISTRICTS.filter((d) => d !== 'সকল জেলা').map((d) => (
+                      {BD_DISTRICTS.filter((d) => d !== 'All Districts').map((d) => (
                         <option key={d} value={d}>{d}</option>
                       ))}
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">স্থায়ী উপজেলা / থানা</label>
+                    <label className="block font-bold text-slate-700 mb-1">Permanent Upazila / Thana</label>
                     <input
                       type="text"
-                      placeholder="যেমন: পীরগঞ্জ / মিরপুর"
+                      placeholder="e.g. Pirganj / Mirpur"
                       value={form.permanent_upazila}
                       onChange={(e) => updateField('permanent_upazila', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block font-bold text-slate-700 mb-1">এলাকা / গ্রামের নাম (স্থায়ী)</label>
+                    <label className="block font-bold text-slate-700 mb-1">Area / Village Name (Permanent)</label>
                     <input
                       type="text"
-                      placeholder="গ্রাম বা এলাকার নাম লিখুন"
+                      placeholder="Enter village or area name"
                       value={form.permanent_area}
                       onChange={(e) => updateField('permanent_area', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">বর্তমান জেলা</label>
+                    <label className="block font-bold text-slate-700 mb-1">Present District</label>
                     <select
                       value={form.present_district}
                       onChange={(e) => updateField('present_district', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     >
-                      {BD_DISTRICTS.filter((d) => d !== 'সকল জেলা').map((d) => (
+                      {BD_DISTRICTS.filter((d) => d !== 'All Districts').map((d) => (
                         <option key={d} value={d}>{d}</option>
                       ))}
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">বর্তমান এলাকা</label>
+                    <label className="block font-bold text-slate-700 mb-1">Present Area</label>
                     <input
                       type="text"
-                      placeholder="বর্তমান বসবাসের এলাকা"
+                      placeholder="Current residential area"
                       value={form.present_area}
                       onChange={(e) => updateField('present_area', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block font-bold text-slate-700 mb-1">কোথায় বড় হয়েছেন?</label>
+                    <label className="block font-bold text-slate-700 mb-1">Where did you grow up?</label>
                     <input
                       type="text"
-                      placeholder="যেমন: রংপুর / ঢাকা"
+                      placeholder="e.g. Rangpur / Dhaka"
                       value={form.grew_up_in}
                       onChange={(e) => updateField('grew_up_in', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
@@ -432,37 +432,37 @@ export default function CreateBiodataMultiStepPage() {
               </div>
             )}
 
-            {/* STEP 3: শিক্ষাগত যোগ্যতা */}
+            {/* STEP 3: Education */}
             {step === 3 && (
               <div className="space-y-4">
                 <h2 className="text-lg font-extrabold text-[#5b2166] border-b border-slate-100 pb-2">
-                  ৩. শিক্ষাগত যোগ্যতা
+                  3. Educational Qualifications
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                   <div className="sm:col-span-3">
-                    <label className="block font-bold text-slate-700 mb-1">শিক্ষার মাধ্যম *</label>
+                    <label className="block font-bold text-slate-700 mb-1">Education Medium *</label>
                     <select
                       value={form.education_medium}
                       onChange={(e) => updateField('education_medium', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     >
-                      <option value="জেনারেল">জেনারেল</option>
-                      <option value="কওমি">কওমি</option>
-                      <option value="আলিয়া">আলিয়া</option>
+                      <option value="General">General</option>
+                      <option value="Qawmi">Qawmi</option>
+                      <option value="Alia">Alia</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">এস.এস.সি / দাখিল সন</label>
+                    <label className="block font-bold text-slate-700 mb-1">SSC / Dakhil Year</label>
                     <input
                       type="text"
-                      placeholder="যেমন: ২০১৪"
+                      placeholder="e.g. 2014"
                       value={form.ssc_year}
                       onChange={(e) => updateField('ssc_year', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">বিভাগ</label>
+                    <label className="block font-bold text-slate-700 mb-1">Group</label>
                     <input
                       type="text"
                       value={form.ssc_group}
@@ -471,27 +471,27 @@ export default function CreateBiodataMultiStepPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">ফলাফল (GPA)</label>
+                    <label className="block font-bold text-slate-700 mb-1">Result (GPA)</label>
                     <input
                       type="text"
-                      placeholder="যেমন: GPA 5.00"
+                      placeholder="e.g. GPA 5.00"
                       value={form.ssc_result}
                       onChange={(e) => updateField('ssc_result', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">এইচ.এস.সি / আলিম সন</label>
+                    <label className="block font-bold text-slate-700 mb-1">HSC / Alim Year</label>
                     <input
                       type="text"
-                      placeholder="যেমন: ২০১৬"
+                      placeholder="e.g. 2016"
                       value={form.hsc_year}
                       onChange={(e) => updateField('hsc_year', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">বিভাগ</label>
+                    <label className="block font-bold text-slate-700 mb-1">Group</label>
                     <input
                       type="text"
                       value={form.hsc_group}
@@ -500,30 +500,30 @@ export default function CreateBiodataMultiStepPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">ফলাফল</label>
+                    <label className="block font-bold text-slate-700 mb-1">Result</label>
                     <input
                       type="text"
-                      placeholder="যেমন: GPA 5.00"
+                      placeholder="e.g. GPA 5.00"
                       value={form.hsc_result}
                       onChange={(e) => updateField('hsc_result', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block font-bold text-slate-700 mb-1">স্নাতক / স্নাতকোত্তর বিষয়</label>
+                    <label className="block font-bold text-slate-700 mb-1">Graduation / Post-graduation Subject</label>
                     <input
                       type="text"
-                      placeholder="যেমন: বিএসসি ইন সিএসই / কামিল"
+                      placeholder="e.g. BSc in CSE / Kamil"
                       value={form.graduation_subject}
                       onChange={(e) => updateField('graduation_subject', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">শিক্ষাপ্রতিষ্ঠান</label>
+                    <label className="block font-bold text-slate-700 mb-1">Institution</label>
                     <input
                       type="text"
-                      placeholder="বিশ্ববিদ্যালয় / মাদ্রাসার নাম"
+                      placeholder="University / Madrasa name"
                       value={form.graduation_institution}
                       onChange={(e) => updateField('graduation_institution', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
@@ -533,25 +533,25 @@ export default function CreateBiodataMultiStepPage() {
               </div>
             )}
 
-            {/* STEP 4: পারিবারিক তথ্য */}
+            {/* STEP 4: Family Info */}
             {step === 4 && (
               <div className="space-y-4">
                 <h2 className="text-lg font-extrabold text-[#5b2166] border-b border-slate-100 pb-2">
-                  ৪. পারিবারিক তথ্য
+                  4. Family Information
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">পিতার পেশা</label>
+                    <label className="block font-bold text-slate-700 mb-1">Father&apos;s Profession</label>
                     <input
                       type="text"
-                      placeholder="যেমন: ব্যবসায়ী / সরকারি চাকুরীজীবী"
+                      placeholder="e.g. Businessman / Government Officer"
                       value={form.father_profession}
                       onChange={(e) => updateField('father_profession', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">মাতার পেশা</label>
+                    <label className="block font-bold text-slate-700 mb-1">Mother&apos;s Profession</label>
                     <input
                       type="text"
                       value={form.mother_profession}
@@ -560,43 +560,43 @@ export default function CreateBiodataMultiStepPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">ভাই কয়জন?</label>
+                    <label className="block font-bold text-slate-700 mb-1">Number of Brothers</label>
                     <input
                       type="text"
-                      placeholder="যেমন: ১ ভাই (বিবাহিত)"
+                      placeholder="e.g. 1 brother (married)"
                       value={form.brothers_count}
                       onChange={(e) => updateField('brothers_count', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">বোন কয়জন?</label>
+                    <label className="block font-bold text-slate-700 mb-1">Number of Sisters</label>
                     <input
                       type="text"
-                      placeholder="যেমন: ২ বোন (১ জন বিবাহিতা)"
+                      placeholder="e.g. 2 sisters (1 married)"
                       value={form.sisters_count}
                       onChange={(e) => updateField('sisters_count', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">পারিবারিক অর্থনৈতিক অবস্থা</label>
+                    <label className="block font-bold text-slate-700 mb-1">Family Financial Status</label>
                     <select
                       value={form.family_financial_status}
                       onChange={(e) => updateField('family_financial_status', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     >
-                      <option value="উচ্চবিত্ত">উচ্চবিত্ত</option>
-                      <option value="উচ্চ মধ্যবিত্ত">উচ্চ মধ্যবিত্ত</option>
-                      <option value="মধ্যবিত্ত">মধ্যবিত্ত</option>
-                      <option value="নিম্ন মধ্যবিত্ত">নিম্ন মধ্যবিত্ত</option>
+                      <option value="Upper Class">Upper Class</option>
+                      <option value="Upper Middle Class">Upper Middle Class</option>
+                      <option value="Middle Class">Middle Class</option>
+                      <option value="Lower Middle Class">Lower Middle Class</option>
                     </select>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block font-bold text-slate-700 mb-1">পারিবারিক দ্বীনি পরিবেশ</label>
+                    <label className="block font-bold text-slate-700 mb-1">Family Religious Environment</label>
                     <textarea
                       rows={3}
-                      placeholder="আপনার পরিবারের দ্বীনি ও সামাজিক পরিবেশ সম্পর্কে সংক্ষেপে লিখুন..."
+                      placeholder="Briefly describe your family's religious and social environment..."
                       value={form.family_religious_environment}
                       onChange={(e) => updateField('family_religious_environment', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
@@ -606,15 +606,15 @@ export default function CreateBiodataMultiStepPage() {
               </div>
             )}
 
-            {/* STEP 5: ব্যক্তিগত ও প্রত্যাশিত জীবনসঙ্গী */}
+            {/* STEP 5: Personal & Expected Partner */}
             {step === 5 && (
               <div className="space-y-4">
                 <h2 className="text-lg font-extrabold text-[#5b2166] border-b border-slate-100 pb-2">
-                  ৫. ব্যক্তিগত ও প্রত্যাশিত জীবনসঙ্গী
+                  5. Personal & Expected Partner
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">নামাজ ও ইবাদত</label>
+                    <label className="block font-bold text-slate-700 mb-1">Prayer & Worship</label>
                     <input
                       type="text"
                       value={form.prayer_habit}
@@ -623,17 +623,17 @@ export default function CreateBiodataMultiStepPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">পর্দা / সুন্নতি দাড়ি</label>
+                    <label className="block font-bold text-slate-700 mb-1">Purdah / Sunnah Beard</label>
                     <input
                       type="text"
-                      placeholder="যেমন: সুন্নতি দাড়ি আছে / নিকাবসহ পর্দা করি"
+                      placeholder="e.g. Sunnah beard / Purdah with niqab"
                       value={form.veil_or_beard}
                       onChange={(e) => updateField('veil_or_beard', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">প্রত্যাশিত বয়স</label>
+                    <label className="block font-bold text-slate-700 mb-1">Expected Age</label>
                     <input
                       type="text"
                       value={form.partner_age_range}
@@ -642,7 +642,7 @@ export default function CreateBiodataMultiStepPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">প্রত্যাশিত উচ্চতা</label>
+                    <label className="block font-bold text-slate-700 mb-1">Expected Height</label>
                     <input
                       type="text"
                       value={form.partner_height_range}
@@ -651,10 +651,10 @@ export default function CreateBiodataMultiStepPage() {
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block font-bold text-slate-700 mb-1">জীবনসঙ্গীর যেসব গুণাবলি প্রত্যাশা করেন</label>
+                    <label className="block font-bold text-slate-700 mb-1">Qualities Expected in a Life Partner</label>
                     <textarea
                       rows={3}
-                      placeholder="যেমন: দ্বীনদার, পর্দাশীল, বিনয়ী ও পরিবারের প্রতি যত্নশীল..."
+                      placeholder="e.g. Religious, modest, humble, and caring towards family..."
                       value={form.partner_qualities}
                       onChange={(e) => updateField('partner_qualities', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
@@ -664,15 +664,15 @@ export default function CreateBiodataMultiStepPage() {
               </div>
             )}
 
-            {/* STEP 6: যোগাযোগ ও সাবমিট */}
+            {/* STEP 6: Contact & Submit */}
             {step === 6 && (
               <div className="space-y-4">
                 <h2 className="text-lg font-extrabold text-[#5b2166] border-b border-slate-100 pb-2">
-                  ৬. অভিভাবকের যোগাযোগ তথ্য ও সাবমিট
+                  6. Guardian Contact Information & Submit
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">অভিভাবকের মোবাইল নম্বর *</label>
+                    <label className="block font-bold text-slate-700 mb-1">Guardian&apos;s Mobile Number *</label>
                     <input
                       type="tel"
                       placeholder="017XXXXXXXX"
@@ -682,17 +682,17 @@ export default function CreateBiodataMultiStepPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">অভিভাবকের সাথে সম্পর্ক</label>
+                    <label className="block font-bold text-slate-700 mb-1">Relationship with Guardian</label>
                     <input
                       type="text"
-                      placeholder="যেমন: পিতা / মাতা / বড় ভাই"
+                      placeholder="e.g. Father / Mother / Elder Brother"
                       value={form.guardian_relationship}
                       onChange={(e) => updateField('guardian_relationship', e.target.value)}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2.5"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block font-bold text-slate-700 mb-1">ইমেইল (ঐচ্ছিক)</label>
+                    <label className="block font-bold text-slate-700 mb-1">Email (optional)</label>
                     <input
                       type="email"
                       placeholder="example@email.com"
@@ -710,7 +710,7 @@ export default function CreateBiodataMultiStepPage() {
                         className="mt-0.5 accent-[#5b2166]"
                       />
                       <span>
-                        আমি আল্লাহর নামে শপথ করে বলছি যে, বায়োডাটায় প্রদত্ত সকল তথ্য সত্য এবং অভিভাবকের পূর্ণ সম্মতিতে প্রকাশ করা হচ্ছে।
+                        I solemnly declare that all information provided in this biodata is true and is being published with the full consent of my guardian.
                       </span>
                     </label>
                   </div>
@@ -726,11 +726,11 @@ export default function CreateBiodataMultiStepPage() {
                   onClick={handlePrev}
                   className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
                 >
-                  ← পূর্ববর্তী ধাপ
+                  ← Previous Step
                 </button>
               ) : (
                 <Link href="/biyeshadi" className="text-xs font-bold text-slate-500 hover:text-slate-800">
-                  বাতিল করুন
+                  Cancel
                 </Link>
               )}
 
@@ -740,7 +740,7 @@ export default function CreateBiodataMultiStepPage() {
                   onClick={handleNext}
                   className="rounded-xl bg-[#5b2166] hover:bg-[#4a1a54] px-6 py-2.5 text-xs font-bold text-white shadow-sm cursor-pointer"
                 >
-                  পরবর্তী ধাপ →
+                  Next Step →
                 </button>
               ) : (
                 <button
@@ -748,7 +748,7 @@ export default function CreateBiodataMultiStepPage() {
                   disabled={submitting}
                   className="rounded-xl bg-[#5b2166] hover:bg-[#4a1a54] px-7 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm disabled:opacity-50 cursor-pointer"
                 >
-                  {submitting ? 'সাবমিট হচ্ছে...' : 'বায়োডাটা পাবলিশ করুন ✓'}
+                  {submitting ? 'Submitting...' : 'Publish Biodata ✓'}
                 </button>
               )}
             </div>

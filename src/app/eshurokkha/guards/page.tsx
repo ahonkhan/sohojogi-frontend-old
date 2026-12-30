@@ -107,7 +107,7 @@ function GuardsContent() {
         contact_name: contactName,
         phone,
         total_monthly_cost: totalPrice,
-        notes: `শুরুর তারিখ: ${startDate || 'অতি দ্রুত'} | ভেন্যু: ${location} | ${notes}`,
+        notes: `Start date: ${startDate || 'ASAP'} | Venue: ${location} | ${notes}`,
       });
 
       setBookingSuccess({
@@ -117,11 +117,11 @@ function GuardsContent() {
         guard_count: guardCount,
         total_price: totalPrice,
         assignment_mode: assignmentMode,
-        guard_name: assignmentMode === 'direct' ? selectedGuard?.name : 'সহযোগীর ভেরিফাইড টিম',
-        start_date: startDate || 'অতি দ্রুত',
+        guard_name: assignmentMode === 'direct' ? selectedGuard?.name : 'Sohojogi Verified Team',
+        start_date: startDate || 'ASAP',
       });
     } catch (err: any) {
-      alert(err?.response?.data?.message || 'সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।');
+      alert(err?.response?.data?.message || 'Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -139,33 +139,32 @@ function GuardsContent() {
             href="/"
             className="inline-flex items-center gap-1.5 text-xs text-sky-200 hover:text-white mb-4 transition font-medium"
           >
-            <FiArrowLeft /> হোম পেজে ফিরে যান
+            <FiArrowLeft /> Back to Home
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 border border-white/20 mb-3 backdrop-blur-xs">
                 <FiShield className="text-amber-300" />
-                <span>ই-সুরক্ষা পেশাদার সিকিউরিটি গার্ড সার্ভিস</span>
+                <span>eSurokkha Professional Security Guard Service</span>
               </div>
               <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight">
-                স্মার্ট ও প্রশিক্ষিত সিকিউরিটি গার্ড
+                Smart & Trained Security Guards
               </h1>
               <p className="mt-2 text-sky-100 text-sm md:text-base max-w-2xl leading-relaxed">
-                ফ্ল্যাট বাসা, আবাসন সমিতি, করপোরেট অফিস, শোরুম ও ভিআইপি প্রটোকলের জন্য
-                ১০০% এনআইডি ও পুলিশ ভেরিফাইড সুসজ্জিত নিরাপত্তাকর্মী সরবরাহ।
+                100% NID & police-verified uniformed security personnel for apartments, housing societies, corporate offices, showrooms & VIP protocols.
               </p>
             </div>
 
             <div className="flex items-center gap-4 bg-white/10 p-4 rounded-2xl border border-white/15 backdrop-blur-sm shrink-0">
               <div className="text-center px-2">
                 <div className="text-2xl font-black text-amber-300">{totalGuards}+</div>
-                <div className="text-[11px] text-sky-100 font-medium">নিরাপত্তাকর্মী কর্মরত</div>
+                <div className="text-[11px] text-sky-100 font-medium">Guards Deployed</div>
               </div>
               <div className="w-[1px] h-9 bg-white/20"></div>
               <div className="text-center px-2">
-                <div className="text-2xl font-black text-white">২৪/৭</div>
-                <div className="text-[11px] text-sky-100 font-medium">সুপারভাইজার সাপোর্ট</div>
+                <div className="text-2xl font-black text-white">24/7</div>
+                <div className="text-[11px] text-sky-100 font-medium">Supervisor Support</div>
               </div>
             </div>
           </div>
@@ -186,7 +185,7 @@ function GuardsContent() {
             }`}
           >
             <FiShield />
-            সার্ভিস প্যাকেজ বুকিং
+            Service Package Booking
           </button>
           <button
             type="button"
@@ -198,7 +197,7 @@ function GuardsContent() {
             }`}
           >
             <FiUsers />
-            সকল সিকিউরিটি গার্ড ({guards.length})
+            All Security Guards ({guards.length})
           </button>
         </div>
 
@@ -209,38 +208,38 @@ function GuardsContent() {
               ✓
             </div>
             <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
-              বুকিং রেফারেন্স: #{bookingSuccess.booking_id}
+              Booking Ref: #{bookingSuccess.booking_id}
             </span>
             <h2 className="text-2xl font-black text-slate-800 mb-2">
-              সিকিউরিটি গার্ড রিকোয়েস্ট সফলভাবে গ্রহণ করা হয়েছে!
+              Security Guard Request Received!
             </h2>
             <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-              আমাদের নিরাপত্তা ফিল্ড অফিসার আপনার লোকেশন ভিজিট করে ভেন্যু নিরাপত্তা মূল্যায়ন ও ডিউটি রোস্টার চূড়ান্ত করবেন।
+              Our security field officer will visit your location to assess the venue and finalize the duty roster.
             </p>
 
             <div className="bg-slate-50 rounded-2xl p-4 text-left border border-slate-100 mb-6 space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-500">প্যাকেজ:</span>
+                <span className="text-slate-500">Package:</span>
                 <span className="font-bold text-slate-800">{bookingSuccess.package_name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">শিফট / প্ল্যান:</span>
+                <span className="text-slate-500">Shift / Plan:</span>
                 <span className="font-bold text-slate-800">{bookingSuccess.option_name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">নিরাপত্তাকর্মী সংখ্যা:</span>
-                <span className="font-bold text-indigo-700">{bookingSuccess.guard_count} জন</span>
+                <span className="text-slate-500">Guard Count:</span>
+                <span className="font-bold text-indigo-700">{bookingSuccess.guard_count}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">কর্মী নির্বাচন:</span>
+                <span className="text-slate-500">Assignment:</span>
                 <span className="font-bold text-slate-800">
                   {bookingSuccess.assignment_mode === 'sohojogi_assigned'
-                    ? 'সহযোগীর সেরা প্রতিনিধি (Assigned)'
+                    ? 'Sohojogi Best Representative (Assigned)'
                     : bookingSuccess.guard_name}
                 </span>
               </div>
               <div className="flex justify-between border-t border-slate-200 pt-2 font-bold text-base">
-                <span className="text-slate-700">মোট মাসিক রেট:</span>
+                <span className="text-slate-700">Total Monthly Rate:</span>
                 <span className="text-emerald-700">৳ {Number(bookingSuccess.total_price).toLocaleString()}</span>
               </div>
             </div>
@@ -251,13 +250,13 @@ function GuardsContent() {
                 onClick={() => setBookingSuccess(null)}
                 className="px-5 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 text-sm transition"
               >
-                নতুন রিকোয়েস্ট করুন
+                New Request
               </button>
               <Link
                 href="/"
                 className="px-6 py-2.5 rounded-xl bg-[#1e3a8a] text-white font-semibold text-sm hover:bg-blue-900 transition"
               >
-                হোমে ফিরুন
+                Back to Home
               </Link>
             </div>
           </div>
@@ -272,17 +271,17 @@ function GuardsContent() {
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h2 className="text-xl font-bold text-slate-900">Select a service</h2>
-                    <p className="text-xs text-slate-500">আপনার প্রয়োজন অনুযায়ী উপযুক্ত সিকিউরিটি ক্যাটাগরি বেছে নিন</p>
+                    <p className="text-xs text-slate-500">Choose the right security category for your needs</p>
                   </div>
                   <span className="text-xs font-semibold px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full border border-blue-200">
-                    ৩টি ক্যাটাগরি
+                    3 Categories
                   </span>
                 </div>
 
                 {loading ? (
                   <div className="py-12 text-center text-slate-400">
                     <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
-                    প্যাকেজ লোড হচ্ছে...
+                    Loading packages...
                   </div>
                 ) : (
                   <div className="space-y-3.5">
@@ -340,7 +339,7 @@ function GuardsContent() {
                           {isSelected && pkg.options && pkg.options.length > 0 && (
                             <div className="mt-3.5 pt-3.5 border-t border-slate-200 space-y-2">
                               <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                                শিফট ও সময়সূচী অপশন:
+                                Shift & Schedule Options:
                               </div>
                               {pkg.options.map((opt: any, idx: number) => {
                                 const isOptSelected = selectedOption?.name === opt.name;
@@ -396,7 +395,7 @@ function GuardsContent() {
               <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm">
                 <h4 className="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2">
                   <FiAward className="text-blue-600" />
-                  সহযোগী সিকিউরিটি নিশ্চয়তা
+                  Sohojogi Security Guarantee
                 </h4>
                 <div className="space-y-2 text-xs text-slate-600">
                   {features.map((feat, i) => (
@@ -414,13 +413,13 @@ function GuardsContent() {
               <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm">
                 <div className="border-b border-slate-100 pb-4 mb-5">
                   <span className="text-xs font-semibold px-2.5 py-0.5 bg-blue-100 text-blue-800 rounded-full">
-                    পদক্ষেপ ২: কর্মী নির্ধারণ ও বুকিং
+                    Step 2: Staff Assignment & Booking
                   </span>
                   <h3 className="text-xl font-black text-slate-900 mt-2">
-                    নিরাপত্তাকর্মী নির্বাচন ও অর্ডার বিবরণ
+                    Select Security Staff & Order Details
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    আপনি নির্বাচন করেছেন: <span className="font-bold text-slate-800">{selectedPackage?.name}</span> ({selectedOption?.name})
+                    You selected: <span className="font-bold text-slate-800">{selectedPackage?.name}</span> ({selectedOption?.name})
                   </p>
                 </div>
 
@@ -428,7 +427,7 @@ function GuardsContent() {
                   {/* Step 2.1: Staff Assignment Mode (Caregiver Style) */}
                   <div>
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      কর্মী এসাইনমেন্ট পদ্ধতি
+                      Staff Assignment Method
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div
@@ -447,10 +446,10 @@ function GuardsContent() {
                           >
                             ✓
                           </span>
-                          সহযোগীর পক্ষ থেকে পাঠানো হবে
+                          Assigned by Sohojogi
                         </div>
                         <p className="text-xs text-slate-500 mt-1 pl-6 leading-relaxed">
-                          আপনার লোকেশন অনুযায়ী সহযোগী টিম সবচেয়ে অভিজ্ঞ, দ্রুততম ও ভেরিফাইড সিকিউরিটি গার্ড এসাইন করবে।
+                          The Sohojogi team will assign the most experienced, fastest & verified guard for your location.
                         </p>
                       </div>
 
@@ -470,10 +469,10 @@ function GuardsContent() {
                           >
                             ✓
                           </span>
-                          নির্দিষ্ট সিকিউরিটি গার্ড নির্বাচন করুন
+                          Choose a Specific Guard
                         </div>
                         <p className="text-xs text-slate-500 mt-1 pl-6 leading-relaxed">
-                          তালিকা থেকে গার্ডের অভিজ্ঞতা, হাইট ও প্রোফাইল দেখে আপনার পছন্দসই ব্যক্তিকে বেছে নিন।
+                          Browse guard experience, height & profile from the list to pick your preferred person.
                         </p>
                       </div>
                     </div>
@@ -483,8 +482,8 @@ function GuardsContent() {
                   {assignmentMode === 'direct' && (
                     <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                       <div className="text-xs font-bold text-slate-700 flex items-center justify-between">
-                        <span>উপলব্ধ সিকিউরিটি গার্ড প্রোফাইল:</span>
-                        <span className="text-[11px] text-blue-700">{guards.length} জন প্রস্তুত</span>
+                        <span>Available Security Guard Profiles:</span>
+                        <span className="text-[11px] text-blue-700">{guards.length} ready</span>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
@@ -520,7 +519,7 @@ function GuardsContent() {
                                   </span>
                                 </div>
                                 <div className="text-[10px] text-emerald-700 font-medium">
-                                  ব্যাজ: {g.badge_number || 'ভেরিফাইড'}
+                                  Badge: {g.badge_number || 'Verified'}
                                 </div>
                               </div>
                               {isGSelected && (
@@ -539,7 +538,7 @@ function GuardsContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                        প্রয়োজনীয় গার্ড সংখ্যা (Staff Count)
+                        Required Guard Count (Staff Count)
                       </label>
                       <div className="flex items-center border border-slate-300 rounded-xl bg-white overflow-hidden p-1">
                         <button
@@ -550,7 +549,7 @@ function GuardsContent() {
                           <FiMinus />
                         </button>
                         <span className="flex-1 text-center font-bold text-base text-slate-900">
-                          {guardCount} জন
+                          {guardCount} {guardCount === 1 ? 'Guard' : 'Guards'}
                         </span>
                         <button
                           type="button"
@@ -564,18 +563,18 @@ function GuardsContent() {
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                        সম্পত্তি / প্রতিষ্ঠানের ধরন
+                        Property / Organization Type
                       </label>
                       <select
                         value={propertyType}
                         onChange={(e) => setPropertyType(e.target.value)}
                         className="w-full h-11 px-3 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                       >
-                        <option value="residential">আবাসিক বাড়ি / ফ্ল্যাট সোসাইটি</option>
-                        <option value="corporate">কর্পোরেট অফিস / শোরুম</option>
-                        <option value="factory">ফ্যাক্টরি / ওয়ারহাউজ / কারখানা</option>
-                        <option value="bank">ব্যাংক শাখা / এটিএম বুথ</option>
-                        <option value="event">ইভেন্ট / এক্সিবিশন / মেলা</option>
+                        <option value="residential">Residential Home / Apartment Society</option>
+                        <option value="corporate">Corporate Office / Showroom</option>
+                        <option value="factory">Factory / Warehouse</option>
+                        <option value="bank">Bank Branch / ATM Booth</option>
+                        <option value="event">Event / Exhibition / Fair</option>
                       </select>
                     </div>
                   </div>
@@ -584,28 +583,28 @@ function GuardsContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                        আপনার নাম (Client Name) *
+                        Your Name (Client Name) *
                       </label>
                       <input
                         type="text"
                         required
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        placeholder="যেমন: মোঃ জাহিদ হাসান"
+                        placeholder="e.g. Md. Jahid Hasan"
                         className="w-full h-11 px-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                        মোবাইল নম্বর (Phone) *
+                        Mobile Number (Phone) *
                       </label>
                       <input
                         type="tel"
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="যেমন: 017xxxxxxxx"
+                        placeholder="e.g. 017xxxxxxxx"
                         className="w-full h-11 px-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
@@ -614,7 +613,7 @@ function GuardsContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                        ডিউটি শুরুর সম্ভাব্য তারিখ
+                        Expected Start Date
                       </label>
                       <input
                         type="date"
@@ -626,14 +625,14 @@ function GuardsContent() {
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                        লোকেশন / ভেন্যুর ঠিকানা *
+                        Location / Venue Address *
                       </label>
                       <input
                         type="text"
                         required
                         value={location}
                         onChange={(e) => setLocation(e.target.value)}
-                        placeholder="যেমন: আরডিআরএস মোড়, জেল রোড, রংপুর"
+                        placeholder="e.g. RDRS Mor, Jail Road, Rangpur"
                         className="w-full h-11 px-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
@@ -641,13 +640,13 @@ function GuardsContent() {
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      অতিরিক্ত নির্দেশনা বা বিশেষ নোট (ঐচ্ছিক)
+                      Additional Instructions or Notes (Optional)
                     </label>
                     <textarea
                       rows={2}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      placeholder="গেটে সিসিটিভি রয়েছে কিনা, রাতের টহলের সময় ইত্যাদি..."
+                      placeholder="Whether the gate has CCTV, night patrol timings, etc..."
                       className="w-full p-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
@@ -656,11 +655,11 @@ function GuardsContent() {
                   <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div>
                       <div className="text-xs text-slate-600">
-                        আনুমানিক রেট: ৳ {Number(unitPrice).toLocaleString()} × {guardCount} জন গার্ড
+                        Estimated Rate: ৳ {Number(unitPrice).toLocaleString()} × {guardCount} {guardCount === 1 ? 'guard' : 'guards'}
                       </div>
                       <div className="text-lg font-extrabold text-[#1e3a8a]">
-                        মোট: ৳ {Number(totalPrice).toLocaleString()}
-                        <span className="text-xs text-slate-500 font-normal ml-1">/ মাসিক চুক্তি</span>
+                        Total: ৳ {Number(totalPrice).toLocaleString()}
+                        <span className="text-xs text-slate-500 font-normal ml-1">/ monthly contract</span>
                       </div>
                     </div>
 
@@ -669,7 +668,7 @@ function GuardsContent() {
                       disabled={submitting}
                       className="w-full sm:w-auto px-7 py-3 rounded-xl bg-[#1e3a8a] text-white font-bold text-sm hover:bg-blue-900 transition flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
                     >
-                      {submitting ? 'প্রসেসিং হচ্ছে...' : 'বুকিং রিকোয়েস্ট নিশ্চিত করুন →'}
+                      {submitting ? 'Processing...' : 'Confirm Booking Request →'}
                     </button>
                   </div>
                 </form>
@@ -683,9 +682,9 @@ function GuardsContent() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-slate-200">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">ভেরিফাইড সিকিউরিটি গার্ড ডিরেক্টরি</h3>
+                <h3 className="text-lg font-bold text-slate-900">Verified Security Guard Directory</h3>
                 <p className="text-xs text-slate-500">
-                  সহযোগীর নিবন্ধিত প্রতিটি নিরাপত্তাকর্মী পুলিশ ভেরিফাইড এবং সুশৃঙ্খল দায়িত্ব পালনে পারদর্শী।
+                  Every guard registered with Sohojogi is police-verified and trained for disciplined duty.
                 </p>
               </div>
               <button
@@ -693,7 +692,7 @@ function GuardsContent() {
                 onClick={() => setActiveTab('packages')}
                 className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition"
               >
-                প্যাকেজ থেকে বুকিং করুন
+                Book from Packages
               </button>
             </div>
 
@@ -716,12 +715,12 @@ function GuardsContent() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                          {g.badge_number || 'ভেরিফাইড গার্ড'}
+                          {g.badge_number || 'Verified Guard'}
                         </span>
                         <h4 className="font-bold text-slate-900 text-sm mt-1">{g.name}</h4>
                         <div className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
                           <FiAward className="text-blue-600" />
-                          <span>{g.experience_years} অভিজ্ঞতা</span>
+                          <span>{g.experience_years} experience</span>
                           <span>•</span>
                           <span className="text-amber-600 font-semibold flex items-center">
                             ★ {g.rating}
@@ -732,14 +731,14 @@ function GuardsContent() {
 
                     <div className="space-y-1.5 text-xs text-slate-600 my-3 bg-slate-50 p-3 rounded-2xl border border-slate-100">
                       <div>
-                        <b>উচ্চতা:</b> {g.height || "৫' ৯\""}
+                        <b>Height:</b> {g.height || "5' 9\""}
                       </div>
                       <div>
-                        <b>ব্যাকগ্রাউন্ড:</b> {g.background_type || 'প্রশিক্ষিত আবাসিক ও করপোরেট গার্ড'}
+                        <b>Background:</b> {g.background_type || 'Trained Residential & Corporate Guard'}
                       </div>
                       <div className="flex items-center gap-2 pt-1 text-emerald-700 font-medium">
                         <FiCheckCircle className="text-emerald-600" />
-                        <span>১০০% এনআইডি ও পুলিশ ক্লিয়ারেন্স ভেরিফাইড</span>
+                        <span>100% NID & Police Clearance Verified</span>
                       </div>
                     </div>
                   </div>
@@ -753,7 +752,7 @@ function GuardsContent() {
                     }}
                     className="w-full py-2.5 rounded-xl border border-blue-600 text-blue-700 font-bold text-xs hover:bg-blue-50 transition text-center"
                   >
-                    এই গার্ড নির্বাচন করে বুকিং করুন →
+                    Select This Guard & Book →
                   </button>
                 </div>
               ))}
@@ -770,7 +769,7 @@ export default function GuardsPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-500 text-sm">
-          লোড হচ্ছে...
+          Loading...
         </div>
       }
     >

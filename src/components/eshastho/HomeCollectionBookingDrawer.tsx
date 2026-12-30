@@ -97,21 +97,21 @@ export default function HomeCollectionBookingDrawer({
     setBookingError(null);
 
     if (selectedTests.length === 0) {
-      setBookingError('অনুগ্রহ করে কমপক্ষে একটি টেস্ট নির্বাচন করুন।');
+      setBookingError('Please select at least one test.');
       return;
     }
     if (!formData.name.trim()) {
-      setBookingError('রোগীর পূর্ণ নাম প্রদান করুন।');
+      setBookingError('Please provide the patient\'s full name.');
       return;
     }
     const cleanPhone = formData.phone.trim().replace(/\D/g, '');
     const phoneRegex = /^01[3-9]\d{8}$/;
     if (!phoneRegex.test(cleanPhone)) {
-      setBookingError('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)।');
+      setBookingError('Please enter a valid 11-digit mobile number (e.g. 017XXXXXXXX).');
       return;
     }
     if (hasHomeCollection && !formData.address.trim()) {
-      setBookingError('হোম স্যাম্পল কালেকশনের জন্য পূর্ণ ঠিকানা লিখুন।');
+      setBookingError('Please enter the full address for home sample collection.');
       return;
     }
 
@@ -151,10 +151,10 @@ export default function HomeCollectionBookingDrawer({
           lab_name: selectedLabName,
         });
       } else {
-        throw new Error(res?.message || 'বুকিং সম্পন্ন করতে ব্যর্থ হয়েছে।');
+        throw new Error(res?.message || 'Failed to complete booking.');
       }
     } catch (err: any) {
-      const errMsg = err?.response?.data?.message || err?.message || 'বুকিং সাবমিট করা যায়নি। অনুগ্রহ করে পুনরায় চেষ্টা করুন।';
+      const errMsg = err?.response?.data?.message || err?.message || 'Could not submit booking. Please try again.';
       setBookingError(errMsg);
     } finally {
       setIsSubmitting(false);
@@ -173,14 +173,14 @@ export default function HomeCollectionBookingDrawer({
               </div>
               <div>
                 <p className="text-xs font-bold text-slate-500 mb-0">
-                  {selectedTests.length}টি টেস্ট নির্বাচিত হয়েছে
+                  {selectedTests.length} {selectedTests.length === 1 ? 'test' : 'tests'} selected
                 </p>
                 <div className="flex items-baseline gap-2">
                   <span className="text-base sm:text-lg font-black text-slate-900">
-                    মোট: ৳{testsSubtotal.toLocaleString()}
+                    Total: ৳{testsSubtotal.toLocaleString()}
                   </span>
                   <span className="text-[11px] text-slate-400 hidden sm:inline">
-                    (+ ৳{homeCharge} হোম কালেকশন চার্জ প্রযোজ্য)
+                    (+ ৳{homeCharge} home collection charge applicable)
                   </span>
                 </div>
               </div>
@@ -203,7 +203,7 @@ export default function HomeCollectionBookingDrawer({
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#00796B] hover:bg-[#00695c] text-white px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer"
               >
-                <span>বুকিং সম্পন্ন করুন</span>
+                <span>Complete Booking</span>
                 <FiArrowRight />
               </button>
             </div>
@@ -226,10 +226,10 @@ export default function HomeCollectionBookingDrawer({
                 </div>
                 <div>
                   <h4 className="mb-0 text-base font-black text-slate-900">
-                    ল্যাব টেস্ট ও হোম কালেকশন বুকিং
+                    Lab Test & Home Collection Booking
                   </h4>
                   <p className="mb-0 text-xs text-slate-500">
-                    {selectedLabName} • {selectedTests.length}টি টেস্ট নির্বাচিত
+                    {selectedLabName} • {selectedTests.length} {selectedTests.length === 1 ? 'test' : 'tests'} selected
                   </p>
                 </div>
               </div>
@@ -253,16 +253,16 @@ export default function HomeCollectionBookingDrawer({
 
                   <div>
                     <h4 className="text-xl font-extrabold text-slate-900 mb-1">
-                      আপনার টেস্ট বুকিং সফল হয়েছে!
+                      Your test booking is successful!
                     </h4>
                     <p className="text-xs text-slate-500 max-w-md mx-auto">
-                      আমাদের মেডিকেল প্রতিনিধি শীঘ্রই কল করে আপনার নমুনা সংগ্রহের শিডিউল নিশ্চিত করবেন।
+                      Our medical representative will call shortly to confirm your sample collection schedule.
                     </p>
                   </div>
 
                   <div className="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/80 p-4 text-center">
                     <span className="block text-[11px] font-bold uppercase tracking-wider text-emerald-800">
-                      বুকিং ট্র্যাকিং নম্বর
+                      Booking Tracking Number
                     </span>
                     <span className="text-xl sm:text-2xl font-black text-emerald-800 tracking-wider">
                       {bookingSuccess.booking_number}
@@ -271,31 +271,31 @@ export default function HomeCollectionBookingDrawer({
 
                   <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left text-xs text-slate-700 space-y-2">
                     <div className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                      <span className="text-slate-500">রোগীর নাম ও ফোন:</span>
+                      <span className="text-slate-500">Patient Name & Phone:</span>
                       <span className="font-bold text-slate-900">{bookingSuccess.name} ({bookingSuccess.phone})</span>
                     </div>
                     <div className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                      <span className="text-slate-500">নির্বাচিত ল্যাব:</span>
+                      <span className="text-slate-500">Selected Lab:</span>
                       <span className="font-bold text-slate-900">{bookingSuccess.lab_name}</span>
                     </div>
                     <div className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                      <span className="text-slate-500">সার্ভিস মাধ্যম:</span>
+                      <span className="text-slate-500">Service Type:</span>
                       <span className="font-bold text-emerald-700">
-                        {bookingSuccess.type === 'home' ? 'হোম স্যাম্পল কালেকশন' : 'সরাসরি সেন্টারে পরীক্ষা (ল্যাব ভিজিট)'}
+                        {bookingSuccess.type === 'home' ? 'Home Sample Collection' : 'Walk-in Lab Visit'}
                       </span>
                     </div>
                     <div className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                      <span className="text-slate-500">তারিখ ও শিফট:</span>
+                      <span className="text-slate-500">Date & Shift:</span>
                       <span className="font-bold text-slate-900">{bookingSuccess.date} ({bookingSuccess.time_slot})</span>
                     </div>
                     <div className="flex justify-between border-b border-slate-200/80 pb-1.5">
-                      <span className="text-slate-500">বুককৃত টেস্ট ({bookingSuccess.tests.length}টি):</span>
+                      <span className="text-slate-500">Booked Tests ({bookingSuccess.tests.length}):</span>
                       <span className="font-semibold text-slate-800 text-right">
                         {bookingSuccess.tests.map((t: any) => t.name).join(', ')}
                       </span>
                     </div>
                     <div className="flex justify-between pt-1 text-sm font-extrabold text-slate-900">
-                      <span>সর্বমোট বিল:</span>
+                      <span>Total Bill:</span>
                       <span className="text-emerald-700">৳{Number(bookingSuccess.total).toLocaleString()}</span>
                     </div>
                   </div>
@@ -306,7 +306,7 @@ export default function HomeCollectionBookingDrawer({
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition"
                     >
                       <FiClock />
-                      <span>অর্ডার ট্র্যাক ও রসিদ দেখুন</span>
+                      <span>Track Order & View Receipt</span>
                     </Link>
 
                     <button
@@ -318,7 +318,7 @@ export default function HomeCollectionBookingDrawer({
                       }}
                       className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 transition"
                     >
-                      সম্পন্ন ও বন্ধ করুন
+                      Done & Close
                     </button>
                   </div>
                 </div>
@@ -333,7 +333,7 @@ export default function HomeCollectionBookingDrawer({
 
                   <div>
                     <label className="text-xs font-bold text-slate-700 block mb-1.5">
-                      নির্বাচিত টেস্টসমূহ ({selectedTests.length}টি):
+                      Selected Tests ({selectedTests.length}):
                     </label>
                     <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
                       {selectedTests.map((t) => (
@@ -356,7 +356,7 @@ export default function HomeCollectionBookingDrawer({
                               type="button"
                               onClick={() => removeSelectedTest(t.id)}
                               className="text-slate-400 hover:text-red-500 p-1"
-                              title="টেস্ট সরান"
+                              title="Remove test"
                             >
                               <FiTrash2 className="text-xs" />
                             </button>
@@ -368,7 +368,7 @@ export default function HomeCollectionBookingDrawer({
 
                   <div>
                     <label className="text-xs font-bold text-slate-700 block mb-1">
-                      ল্যাব পার্টনার নির্বাচন করুন:
+                      Select Lab Partner:
                     </label>
                     <select
                       value={selectedLabName}
@@ -386,7 +386,7 @@ export default function HomeCollectionBookingDrawer({
 
                   <div>
                     <label className="text-xs font-bold text-slate-700 block mb-1.5">
-                      নমুনা সংগ্রহের মাধ্যম নির্বাচন করুন:
+                      Select Sample Collection Method:
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <label
@@ -406,13 +406,13 @@ export default function HomeCollectionBookingDrawer({
                         <div>
                           <span className="flex items-center gap-1.5 text-xs font-black text-slate-900">
                             <FiHome className="text-emerald-700 text-sm" />
-                            <span>হোম স্যাম্পল কালেকশন</span>
+                            <span>Home Sample Collection</span>
                           </span>
                           <span className="block text-[11px] text-slate-500 mt-0.5">
-                            ল্যাব টেকনিশিয়ান বাসায় গিয়ে নমুনা সংগ্রহ করবেন
+                            A lab technician will visit your home to collect the sample
                           </span>
                           <span className="inline-block mt-1 text-[10.5px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
-                            চার্জ: ৳{homeCharge}
+                            Charge: ৳{homeCharge}
                           </span>
                         </div>
                       </label>
@@ -434,13 +434,13 @@ export default function HomeCollectionBookingDrawer({
                         <div>
                           <span className="flex items-center gap-1.5 text-xs font-black text-slate-900">
                             <MdLocalHospital className="text-sky-700 text-sm" />
-                            <span>সেন্টারে এসে পরীক্ষা (Walk-in)</span>
+                            <span>Walk-in Lab Visit</span>
                           </span>
                           <span className="block text-[11px] text-slate-500 mt-0.5">
-                            সরাসরি ডায়াগনস্টিক সেন্টারে নমুনা প্রদান করবেন
+                            Provide your sample directly at the diagnostic center
                           </span>
                           <span className="inline-block mt-1 text-[10.5px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
-                            ফি: ৳০ (ফ্রি)
+                            Fee: ৳0 (Free)
                           </span>
                         </div>
                       </label>
@@ -450,12 +450,12 @@ export default function HomeCollectionBookingDrawer({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        রোগীর পূর্ণ নাম <span className="text-red-500">*</span>
+                        Patient Full Name <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="text"
                         required
-                        placeholder="যেমন: মোঃ সাকিব হাসান"
+                        placeholder="e.g. Md. Sakib Hasan"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
@@ -464,7 +464,7 @@ export default function HomeCollectionBookingDrawer({
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        মোবাইল নম্বর <span className="text-red-500">*</span>
+                        Mobile Number <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="tel"
@@ -478,7 +478,7 @@ export default function HomeCollectionBookingDrawer({
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        পরীক্ষার তারিখ <span className="text-red-500">*</span>
+                        Test Date <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="date"
@@ -492,17 +492,17 @@ export default function HomeCollectionBookingDrawer({
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        সময়সূচী / শিফট <span className="text-red-500">*</span>
+                        Preferred Shift <span className="text-red-500">*</span>
                       </label>
                       <select
                         value={formData.time_slot}
                         onChange={(e) => setFormData({ ...formData, time_slot: e.target.value })}
                         className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 bg-white"
                       >
-                        <option value="Morning (8:00 AM - 11:00 AM)">সকাল (৮:০০ AM - ১১:০০ AM)</option>
-                        <option value="Noon (11:00 AM - 02:00 PM)">দুপুর (১১:০০ AM - ০২:০০ PM)</option>
-                        <option value="Afternoon (02:00 PM - 05:00 PM)">বিকাল (০২:০০ PM - ০৫:০০ PM)</option>
-                        <option value="Evening (05:00 PM - 08:00 PM)">সন্ধ্যা (০৫:০০ PM - ০৮:০০ PM)</option>
+                        <option value="Morning (8:00 AM - 11:00 AM)">Morning (8:00 AM - 11:00 AM)</option>
+                        <option value="Noon (11:00 AM - 02:00 PM)">Noon (11:00 AM - 02:00 PM)</option>
+                        <option value="Afternoon (02:00 PM - 05:00 PM)">Afternoon (02:00 PM - 05:00 PM)</option>
+                        <option value="Evening (05:00 PM - 08:00 PM)">Evening (05:00 PM - 08:00 PM)</option>
                       </select>
                     </div>
                   </div>
@@ -510,13 +510,13 @@ export default function HomeCollectionBookingDrawer({
                   {districts.length > 0 && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">জেলা (District)</label>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">District</label>
                         <select
                           value={selectedDistrictId}
                           onChange={(e) => setSelectedDistrictId(e.target.value ? Number(e.target.value) : '')}
                           className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 bg-white"
                         >
-                          <option value="">সকল জেলা (ঢাকা / রংপুর / ইত্যাদি)</option>
+                          <option value="">All Districts (Dhaka / Rangpur / etc.)</option>
                           {districts.map((d) => (
                             <option key={d.id} value={d.id}>
                               {d.bn_name || d.name}
@@ -526,7 +526,7 @@ export default function HomeCollectionBookingDrawer({
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">থানা / উপজেলা (Upazila)</label>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">Upazila / Thana</label>
                         <select
                           value={selectedUpazilaId}
                           disabled={!selectedDistrictId}
@@ -538,7 +538,7 @@ export default function HomeCollectionBookingDrawer({
                           }}
                           className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 bg-white disabled:opacity-50"
                         >
-                          <option value="">উপজেলা নির্বাচন করুন</option>
+                          <option value="">Select Upazila</option>
                           {upazilas.map((u) => (
                             <option key={u.id} value={u.id}>
                               {u.bn_name || u.name}
@@ -551,14 +551,14 @@ export default function HomeCollectionBookingDrawer({
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      ঠিকানা {hasHomeCollection && <span className="text-red-500">* (হোম কালেকশনের জন্য আবশ্যক)</span>}
+                      Address {hasHomeCollection && <span className="text-red-500">* (Required for home collection)</span>}
                     </label>
                     <input
                       type="text"
                       placeholder={
                         hasHomeCollection
-                          ? 'বাসার পূর্ণ ঠিকানা (বাড়ি নং, ফ্ল্যাট, রোড নং, এলাকা)'
-                          : 'বর্তমান এলাকা / শহর'
+                          ? 'Full home address (House No., Flat, Road No., Area)'
+                          : 'Current area / city'
                       }
                       value={formData.address}
                       onChange={(e) => setFormData({ ...formData, address: e.target.value })}
@@ -568,11 +568,11 @@ export default function HomeCollectionBookingDrawer({
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      রোগী বা প্রেসক্রিপশন নোট (ঐচ্ছিক)
+                      Patient or Prescription Note (Optional)
                     </label>
                     <textarea
                       rows={2}
-                      placeholder="কোনো বিশেষ নির্দেশনা থাকলে লিখুন (যেমন: ফাস্টিং টেস্ট, ডায়াবেটিস রোগী ইত্যাদি)"
+                      placeholder="Add any special instructions (e.g. fasting test, diabetic patient, etc.)"
                       value={formData.patient_notes}
                       onChange={(e) => setFormData({ ...formData, patient_notes: e.target.value })}
                       className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
@@ -581,21 +581,21 @@ export default function HomeCollectionBookingDrawer({
 
                   <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700 space-y-1.5">
                     <div className="flex justify-between">
-                      <span>টেস্টের মোট ফি:</span>
+                      <span>Total Test Fee:</span>
                       <span className="font-bold text-slate-900">৳{testsSubtotal.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>হোম কালেকশন চার্জ:</span>
+                      <span>Home Collection Charge:</span>
                       <span className="font-bold text-slate-900">
-                        {homeCharge > 0 ? `৳${homeCharge}` : '৳০ (ফ্রি)'}
+                        {homeCharge > 0 ? `৳${homeCharge}` : '৳0 (Free)'}
                       </span>
                     </div>
                     <div className="flex justify-between border-t border-slate-200/80 pt-1.5 text-sm font-black text-slate-900">
-                      <span>সর্বমোট প্রদেয়:</span>
+                      <span>Total Payable:</span>
                       <span className="text-emerald-800">৳{grandTotal.toLocaleString()}</span>
                     </div>
                     <p className="text-[10.5px] text-slate-400 mb-0 pt-0.5">
-                      * বিল স্যাম্পল সংগ্রহের সময় বা সেন্টারে সরাসরি পরিশোধ করা যাবে।
+                      * Bill can be paid at the time of sample collection or directly at the center.
                     </p>
                   </div>
 
@@ -605,7 +605,7 @@ export default function HomeCollectionBookingDrawer({
                       onClick={() => setIsCheckoutOpen(false)}
                       className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-700 transition"
                     >
-                      বাতিল
+                      Cancel
                     </button>
 
                     <button
@@ -614,11 +614,11 @@ export default function HomeCollectionBookingDrawer({
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[#00796B] hover:bg-[#00695c] px-6 py-2.5 text-xs font-bold text-white shadow-xs transition disabled:opacity-50 cursor-pointer"
                     >
                       {isSubmitting ? (
-                        <span>বুকিং প্রসেসিং হচ্ছে...</span>
+                        <span>Processing booking...</span>
                       ) : (
                         <>
                           <FiCheck className="text-sm" />
-                          <span>বুকিং নিশ্চিত করুন (Confirm)</span>
+                          <span>Confirm Booking</span>
                         </>
                       )}
                     </button>

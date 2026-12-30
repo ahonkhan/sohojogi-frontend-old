@@ -120,7 +120,7 @@ function CaregiverDetailContent({ params }: { params: Promise<{ id: string }> })
             className="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 no-underline hover:text-brand"
           >
             <i className="bi bi-arrow-left"></i>
-            <span>সকল কেয়ারগিভার তালিকায় ফিরে যান</span>
+            <span>Back to All Caregivers</span>
           </Link>
         </div>
 
@@ -205,7 +205,7 @@ function CaregiverDetailContent({ params }: { params: Promise<{ id: string }> })
 
                 {/* Rates / Contact info if available */}
                 <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-500">
-                  <span>সার্ভিস রেট / ফি:</span>
+                  <span>Service Rate / Fee:</span>
                   <strong className="font-bold text-slate-900">{caregiver.rate_type || 'Negotiable'}</strong>
                 </div>
               </div>

@@ -43,7 +43,7 @@ function LiveQueueContent() {
       setQueueData(data);
     } catch (err: any) {
       console.error('Error fetching live queue:', err);
-      setError('লাইভ কিউ ডাটা লোড করতে ব্যর্থ হয়েছে।');
+      setError('Failed to load live queue data.');
     } finally {
       setLoading(false);
     }
@@ -61,7 +61,7 @@ function LiveQueueContent() {
       await fetchQueue();
     } catch (err: any) {
       console.error('Transition error:', err);
-      alert(err.response?.data?.message || 'স্ট্যাটাস আপডেট ব্যর্থ হয়েছে।');
+      alert(err.response?.data?.message || 'Failed to update status.');
     } finally {
       setActionLoading(false);
     }
@@ -75,7 +75,7 @@ function LiveQueueContent() {
       await fetchQueue();
     } catch (err: any) {
       console.error('Payment error:', err);
-      alert('পেমেন্ট গ্রহণ আপডেট ব্যর্থ হয়েছে।');
+      alert('Failed to update payment status.');
     } finally {
       setActionLoading(false);
     }
@@ -91,8 +91,8 @@ function LiveQueueContent() {
       {/* Top Filter Bar */}
       <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-center">
         <div>
-          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">লাইভ কিউ কলিং কনসোল</h1>
-          <p className="mb-0 text-sm text-slate-500">চেম্বারের লাইভ সিরিয়াল কলিং, পরামর্শ স্ট্যাটাস এবং রোগী ট্র্যাকিং</p>
+          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">Live Queue Calling Console</h1>
+          <p className="mb-0 text-sm text-slate-500">Live serial calling, consultation status, and patient tracking</p>
         </div>
 
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
@@ -121,7 +121,7 @@ function LiveQueueContent() {
             type="button"
             onClick={fetchQueue}
             className="icon-btn shrink-0"
-            title="রিফ্রেশ"
+            title="Refresh"
           >
             <i className="bi bi-arrow-clockwise"></i>
           </button>
@@ -134,7 +134,7 @@ function LiveQueueContent() {
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {/* Currently Consulting Big Token */}
         <div className="relative h-full overflow-hidden rounded-2xl bg-brand p-4 text-center text-white shadow-lg">
-          <span className="mb-1 block text-xs font-bold uppercase opacity-75">বর্তমান পরামর্শরত সিরিয়াল</span>
+          <span className="mb-1 block text-xs font-bold uppercase opacity-75">Now Consulting</span>
           <div className="my-2 font-mono text-5xl font-bold md:text-6xl">
             {consulting ? `#${String(consulting.serial_number).padStart(3, '0')}` : '—'}
           </div>
@@ -142,7 +142,7 @@ function LiveQueueContent() {
             <div>
               <strong className="mb-1 block truncate text-lg">{consulting.patient_name}</strong>
               <span className="badge border border-emerald-200/40 bg-emerald-50/20 text-xs text-emerald-100">
-                পরামর্শ চলছে
+                Consulting
               </span>
               <div className="mt-4 flex justify-center gap-2 border-t border-white/20 pt-4">
                 <button
@@ -151,7 +151,7 @@ function LiveQueueContent() {
                   onClick={() => handleTransition(consulting.id, 'completed')}
                   className="btn-sm btn rounded-full bg-white font-bold text-emerald-600 hover:bg-emerald-50"
                 >
-                  <i className="bi bi-check2-circle mr-1"></i>সম্পন্ন করুন
+                  <i className="bi bi-check2-circle mr-1"></i>Complete
                 </button>
                 <button
                   type="button"
@@ -159,18 +159,18 @@ function LiveQueueContent() {
                   onClick={() => handleTransition(consulting.id, 'cancelled')}
                   className="btn-sm btn rounded-full border border-white/40 text-white hover:bg-white/10"
                 >
-                  বাতিল
+                  Cancel
                 </button>
               </div>
             </div>
           ) : (
-            <span className="text-sm text-white/50">বর্তমানে কেউ চেম্বারে নেই</span>
+            <span className="text-sm text-white/50">No one currently in chamber</span>
           )}
         </div>
 
         {/* Next Called Token */}
         <div className="card-tl h-full border-l-4 border-l-amber-400 p-4 text-center">
-          <span className="mb-1 block text-xs font-bold uppercase text-slate-500">ডাকা হয়েছে (Called)</span>
+          <span className="mb-1 block text-xs font-bold uppercase text-slate-500">Called</span>
           <div className="my-2 font-mono text-5xl font-bold text-amber-700 md:text-6xl">
             {called ? `#${String(called.serial_number).padStart(3, '0')}` : '—'}
           </div>
@@ -178,7 +178,7 @@ function LiveQueueContent() {
             <div>
               <strong className="mb-1 block truncate text-lg text-slate-900">{called.patient_name}</strong>
               <span className="badge-amber">
-                চেম্বারে প্রবেশ করুন
+                Please enter the chamber
               </span>
               <div className="mt-4 flex justify-center gap-2 border-t border-slate-200 pt-4">
                 <button
@@ -187,7 +187,7 @@ function LiveQueueContent() {
                   onClick={() => handleTransition(called.id, 'consulting')}
                   className="btn-sm btn-primary rounded-full"
                 >
-                  <i className="bi bi-play-fill mr-1"></i>পরামর্শ শুরু
+                  <i className="bi bi-play-fill mr-1"></i>Start Consultation
                 </button>
                 <button
                   type="button"
@@ -195,29 +195,29 @@ function LiveQueueContent() {
                   onClick={() => handleTransition(called.id, 'skipped')}
                   className="btn-sm btn-outline rounded-full"
                 >
-                  স্কিপ
+                  Skip
                 </button>
               </div>
             </div>
           ) : (
-            <span className="text-sm text-slate-500">কোনো রোগীকে এখনো ডাকা হয়নি</span>
+            <span className="text-sm text-slate-500">No patient called yet</span>
           )}
         </div>
 
         {/* Queue Summary Status Cards */}
         <div className="card-tl flex h-full flex-col justify-around p-4 md:col-span-2 xl:col-span-1">
           <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-            <span className="text-sm text-slate-500">মোট বুকিং:</span>
+            <span className="text-sm text-slate-500">Total Booked:</span>
             <strong className="font-mono text-lg text-slate-900">{summary?.total_booked || 0}</strong>
           </div>
           <div className="flex items-center justify-between border-b border-slate-200 py-2">
-            <span className="text-sm font-semibold text-amber-700">অপেক্ষমান রোগী:</span>
+            <span className="text-sm font-semibold text-amber-700">Waiting Patients:</span>
             <span className="badge-amber px-2.5 font-mono text-base">
               {summary?.waiting || 0}
             </span>
           </div>
           <div className="flex items-center justify-between pt-2">
-            <span className="text-sm font-semibold text-emerald-600">পরামর্শ সম্পন্ন:</span>
+            <span className="text-sm font-semibold text-emerald-600">Completed:</span>
             <span className="badge-green px-2.5 font-mono text-base">
               {summary?.completed || 0}
             </span>
@@ -228,9 +228,9 @@ function LiveQueueContent() {
       {/* PATIENT QUEUE TABLE WITH ACTIONS */}
       <div className="card-tl p-4">
         <div className="mb-4 flex items-center justify-between">
-          <h5 className="mb-0 text-xl font-bold text-slate-900">সিরিয়াল কিউ তালিকা</h5>
+          <h5 className="mb-0 text-xl font-bold text-slate-900">Serial Queue List</h5>
           <span className="badge border border-slate-200 bg-slate-100 text-slate-500">
-            তারিখ: {selectedDate}
+            Date: {selectedDate}
           </span>
         </div>
 
@@ -239,13 +239,13 @@ function LiveQueueContent() {
             <table className="table-tl text-[0.85rem]">
               <thead>
                 <tr>
-                  <th>সিরিয়াল</th>
-                  <th>রোগীর নাম ও ফোন</th>
-                  <th>ধরণ</th>
-                  <th>বুকিং উৎস</th>
-                  <th>ফি ও পেমেন্ট</th>
-                  <th>কিউ স্ট্যাটাস</th>
-                  <th className="text-right">অ্যাকশন</th>
+                  <th>Serial</th>
+                  <th>Patient Name & Phone</th>
+                  <th>Type</th>
+                  <th>Source</th>
+                  <th>Fee & Payment</th>
+                  <th>Queue Status</th>
+                  <th className="text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -279,16 +279,16 @@ function LiveQueueContent() {
 
                       <td>
                         <span className="badge-slate">
-                          {apt.patient_type === 'new' ? 'নতুন রোগী' : 'পুরাতন রোগী'}
+                          {apt.patient_type === 'new' ? 'New Patient' : 'Old Patient'}
                         </span>
                       </td>
 
                       <td>
                         <span className="badge border border-slate-200 bg-slate-100 text-slate-900">
                           {apt.booking_source === 'online' ? (
-                            <><i className="bi bi-globe mr-1 text-blue-600"></i>অনলাইন</>
+                            <><i className="bi bi-globe mr-1 text-blue-600"></i>Online</>
                           ) : (
-                            <><i className="bi bi-building mr-1 text-emerald-600"></i>কাউন্টার</>
+                            <><i className="bi bi-building mr-1 text-emerald-600"></i>Counter</>
                           )}
                         </span>
                       </td>
@@ -296,15 +296,15 @@ function LiveQueueContent() {
                       <td>
                         <strong className="block text-slate-900">৳ {apt.consultation_fee}</strong>
                         {apt.payment_status === 'paid' ? (
-                          <span className="badge-green">পরিশোধিত</span>
+                          <span className="badge-green">Paid</span>
                         ) : (
                           <button
                             type="button"
                             onClick={() => handleMarkPayment(apt.id)}
                             className="badge-amber cursor-pointer border-0 underline"
-                            title="ফি গ্রহণ করুন"
+                            title="Collect fee"
                           >
-                            বকেয়া (গৃহীত?)
+                            Due (Mark Paid?)
                           </button>
                         )}
                       </td>
@@ -325,13 +325,13 @@ function LiveQueueContent() {
                               : 'border border-slate-200 bg-slate-100 text-slate-900'
                           }`}
                         >
-                          {apt.queue_status === 'waiting' && 'অপেক্ষমান'}
-                          {apt.queue_status === 'called' && 'ডাকা হয়েছে'}
-                          {apt.queue_status === 'consulting' && 'পরামর্শ চলছে'}
-                          {apt.queue_status === 'completed' && 'সম্পন্ন'}
-                          {apt.queue_status === 'skipped' && 'স্কিপড'}
-                          {apt.queue_status === 'cancelled' && 'বাতিল'}
-                          {apt.queue_status === 'no_show' && 'অনুপস্থিত'}
+                          {apt.queue_status === 'waiting' && 'Waiting'}
+                          {apt.queue_status === 'called' && 'Called'}
+                          {apt.queue_status === 'consulting' && 'Consulting'}
+                          {apt.queue_status === 'completed' && 'Completed'}
+                          {apt.queue_status === 'skipped' && 'Skipped'}
+                          {apt.queue_status === 'cancelled' && 'Cancelled'}
+                          {apt.queue_status === 'no_show' && 'No Show'}
                         </span>
                       </td>
 
@@ -346,7 +346,7 @@ function LiveQueueContent() {
                               onClick={() => handleTransition(apt.id, 'called')}
                               className="btn-sm btn-primary rounded-full"
                             >
-                              <i className="bi bi-megaphone-fill mr-1"></i>কল করুন
+                              <i className="bi bi-megaphone-fill mr-1"></i>Call
                             </button>
                           )}
 
@@ -359,7 +359,7 @@ function LiveQueueContent() {
                                 onClick={() => handleTransition(apt.id, 'consulting')}
                                 className="btn-sm btn-primary rounded-full"
                               >
-                                পরামর্শ শুরু
+                                Start
                               </button>
                               <button
                                 type="button"
@@ -367,7 +367,7 @@ function LiveQueueContent() {
                                 onClick={() => handleTransition(apt.id, 'skipped')}
                                 className="btn-sm btn-outline rounded-full"
                               >
-                                স্কিপ
+                                Skip
                               </button>
                             </>
                           )}
@@ -380,7 +380,7 @@ function LiveQueueContent() {
                               onClick={() => handleTransition(apt.id, 'called')}
                               className="btn-sm btn-outline rounded-full"
                             >
-                              পুনরায় ডাকুন
+                              Recall
                             </button>
                           )}
 
@@ -392,14 +392,14 @@ function LiveQueueContent() {
                               onClick={() => handleTransition(apt.id, 'completed')}
                               className="btn-sm btn-outline-success rounded-full"
                             >
-                              <i className="bi bi-check2 mr-1"></i>সম্পন্ন
+                              <i className="bi bi-check2 mr-1"></i>Complete
                             </button>
                           )}
 
                           {/* Completed */}
                           {apt.queue_status === 'completed' && (
                             <span className="text-sm font-semibold text-emerald-600">
-                              <i className="bi bi-check-circle-fill mr-1"></i>সম্পন্ন
+                              <i className="bi bi-check-circle-fill mr-1"></i>Completed
                             </span>
                           )}
                         </div>
@@ -413,7 +413,7 @@ function LiveQueueContent() {
         ) : (
           <div className="py-12 text-center text-slate-500">
             <i className="bi bi-inbox mb-2 block text-4xl text-slate-500 opacity-50"></i>
-            <p className="mb-0">নির্বাচিত তারিখে এই চেম্বারে কোনো রোগী বুকিং নেই।</p>
+            <p className="mb-0">No patients booked for this chamber on the selected date.</p>
           </div>
         )}
       </div>

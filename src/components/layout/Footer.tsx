@@ -132,9 +132,9 @@ export default function Footer() {
                 <FiMapPin className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-[10px] font-bold tracking-wide text-emerald-200 uppercase">প্রধান কার্যালয়</div>
+                <div className="text-[10px] font-bold tracking-wide text-emerald-200 uppercase">Head Office</div>
                 <div className="text-xs leading-snug font-semibold text-white">
-                  ধাপ সার্কিট হাউস লেন (গুড হেলথ হাসপাতাল গলি), রংপুর
+                  Dhap Circuit House Lane (Good Health Hospital Alley), Rangpur
                 </div>
               </div>
             </div>
@@ -278,13 +278,13 @@ export default function Footer() {
               <li>
                 <Link href="/esheba/buy-sell" className={linkCls} style={{ color: '#d1fae5' }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-emerald-400" />
-                  <span>বাই অ্যান্ড সেল মার্কেট</span>
+                  <span>Buy & Sell Market</span>
                 </Link>
               </li>
               <li>
                 <Link href="/eshastho/diagnostic-centers/track" className={linkCls} style={{ color: '#7dd3fc', fontWeight: 600 }}>
                   <FiArrowRight className="h-3 w-3 shrink-0 text-sky-400" />
-                  <span>অর্ডার ট্র্যাকার</span>
+                  <span>Order Tracker</span>
                 </Link>
               </li>
             </ul>
@@ -294,17 +294,17 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <h5 className="mb-3 flex items-center gap-2 text-[15px] font-bold text-white">
               <span className="inline-block h-2 w-2 rounded-full bg-amber-400" />
-              যুক্ত থাকুন সহযোগী-এর সাথে
+              Stay Connected with Sohojogi
             </h5>
             <p className="mb-3 text-xs leading-relaxed text-emerald-100/85 sm:text-sm">
-              নতুন সেবা, ডিসকাউন্ট অফার ও জরুরি স্বাস্থ্য পরামর্শের নিয়মিত আপডেট পেতে আপনার ইমেইল দিয়ে সাবস্ক্রাইব করুন।
+              Subscribe with your email to get regular updates on new services, discount offers, and urgent health tips.
             </p>
 
             <form onSubmit={handleSubscribe} className="mb-3">
               <div className="relative flex items-center">
                 <input
                   type="email"
-                  placeholder="আপনার ইমেইল অ্যাড্রেস..."
+                  placeholder="Your email address..."
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -317,19 +317,19 @@ export default function Footer() {
                   style={{ backgroundColor: '#ea580c' }}
                 >
                   <FiSend className="mr-1 inline h-3 w-3" />
-                  <span>যুক্ত হন</span>
+                  <span>Subscribe</span>
                 </button>
               </div>
               {subscribed && (
                 <div className="mt-2 flex items-center gap-1 text-[11px] text-yellow-300">
-                  <FiCheckCircle /> ধন্যবাদ! আপনার সাবস্ক্রিপশন সফল হয়েছে।
+                  <FiCheckCircle /> Thank you! Your subscription was successful.
                 </div>
               )}
             </form>
 
             <div className="border-t pt-3" style={{ borderColor: 'rgba(255,255,255,0.12)' }}>
               <div className="mb-1 text-[10px] font-bold tracking-wide text-emerald-200 uppercase">
-                সহযোগিতা বা অনুসন্ধানে:
+                For support or inquiries:
               </div>
               <div className="flex items-center gap-2 text-xs">
                 <FiMail className="text-yellow-300" />
@@ -344,7 +344,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-3 pt-4 text-center text-xs text-emerald-100/75 sm:flex-row sm:text-left">
           <div>
-            &copy; 2026 <strong className="text-white">Sohojogi Services</strong>. সর্বস্বত্ব সংরক্ষিত। Built with Trust in Bangladesh.
+            &copy; 2026 <strong className="text-white">Sohojogi Services</strong>. All rights reserved. Built with Trust in Bangladesh.
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="/privacy-policy" className="text-emerald-100/85 no-underline hover:text-white">Privacy Policy</Link>

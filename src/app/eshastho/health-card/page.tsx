@@ -79,7 +79,7 @@ function HealthCardContent() {
     setFormError(null);
 
     if (!applicantName || !phone || !nidNumber || !districtId || !upazilaId || !deliveryAddress || !trxId) {
-      setFormError('অনুগ্রহ করে সকল আবশ্যকীয় তথ্য সঠিকভাবে পূরণ করুন।');
+      setFormError('Please fill in all required fields accurately.');
       return;
     }
 
@@ -104,7 +104,7 @@ function HealthCardContent() {
       setActiveTab('apply');
     } catch (err: any) {
       console.error("Application error:", err);
-      const errMsg = err.response?.data?.message || 'আবেদন জমা দিতে সমস্যা হয়েছে। তথ্য যাচাই করে পুনরায় চেষ্টা করুন।';
+      const errMsg = err.response?.data?.message || 'Failed to submit application. Please verify your details and try again.';
       setFormError(errMsg);
     } finally {
       setSubmitting(false);
@@ -122,7 +122,7 @@ function HealthCardContent() {
       const res = await healthCardApi.track(trackQuery.trim());
       setTrackingResult(res);
     } catch (err: any) {
-      setTrackingError('কোনো আবেদন খুঁজে পাওয়া যায়নি। অনুগ্রহ করে সঠিক ট্র্যাকিং আইডি প্রদান করুন।');
+      setTrackingError('No application found. Please enter a valid tracking ID.');
     } finally {
       setTrackingLoading(false);
     }
@@ -131,20 +131,20 @@ function HealthCardContent() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'submitted':
-        return <span className="badge badge-blue">জমা পড়েছে (Submitted)</span>;
+        return <span className="badge badge-blue">Submitted</span>;
       case 'under_review':
-        return <span className="badge badge-amber">পর্যালোচনা চলছে (Under Review)</span>;
+        return <span className="badge badge-amber">Under Review</span>;
       case 'approved':
-        return <span className="badge badge-green">অনুমোদিত (Approved)</span>;
+        return <span className="badge badge-green">Approved</span>;
       case 'card_processing':
-        return <span className="badge inline-flex items-center gap-1 rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-cyan-600">কার্ড প্রস্তুত হচ্ছে (Processing)</span>;
+        return <span className="badge inline-flex items-center gap-1 rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-cyan-600">Processing</span>;
       case 'ready_for_delivery':
       case 'dispatched':
-        return <span className="badge badge-slate">ডেলিভারিতে আছে (Dispatched)</span>;
+        return <span className="badge badge-slate">Dispatched</span>;
       case 'delivered':
-        return <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white">ডেলিভারি সম্পন্ন (Delivered)</span>;
+        return <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white">Delivered</span>;
       case 'rejected':
-        return <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-1 text-xs font-semibold text-white">বাতিল (Rejected)</span>;
+        return <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-1 text-xs font-semibold text-white">Rejected</span>;
       default:
         return <span className="badge badge-slate">{status}</span>;
     }
@@ -164,7 +164,7 @@ function HealthCardContent() {
               <Link href="/" className="text-slate-500 no-underline hover:underline">eSastho</Link>
               <span className="ml-2 text-slate-400">/</span>
             </li>
-            <li className="font-medium text-slate-700" aria-current="page">সহযোগী হেলথ কার্ড</li>
+            <li className="font-medium text-slate-700" aria-current="page">Sohojogi Health Card</li>
           </ol>
         </nav>
 
@@ -187,17 +187,17 @@ function HealthCardContent() {
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <span className="badge badge-green mb-2 px-3 py-1">
-                <i className="bi bi-shield-check mr-1"></i> সিটিজেন হেলথ মেম্বারশিপ
+                <i className="bi bi-shield-check mr-1"></i> Citizen Health Membership
               </span>
-              <h2 className="mb-2 text-3xl font-extrabold text-slate-900">সহযোগী হেলথ কার্ড</h2>
+              <h2 className="mb-2 text-3xl font-extrabold text-slate-900">Sohojogi Health Card</h2>
               <p className="text-[1.05rem] text-slate-500">
-                সারা দেশে আমাদের পার্টনার ডায়াগনস্টিক সেন্টারে আকর্ষণীয় ছাড়, অগ্রাধিকার সিরিয়াল ও জরুরি স্বাস্থ্যসেবা সহায়তা পেতে আজই আবেদন করুন।
+                Apply today to get exclusive discounts at partner diagnostic centers, priority serials, and emergency healthcare support across Bangladesh.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-6 pt-2 text-sm text-slate-500">
-                <div><i className="bi bi-clock-history mr-1 text-emerald-600"></i> মেয়াদ: <strong>{plan?.validity_months || 12} মাস (১ বছর)</strong></div>
-                <div><i className="bi bi-tag-fill mr-1 text-emerald-600"></i> বার্ষিক ফি: <strong className="text-base text-slate-900">৳ {plan?.annual_fee || '500.00'}</strong></div>
-                <div><i className="bi bi-arrow-repeat mr-1 text-emerald-600"></i> নবায়ন ফি: <strong className="text-slate-900">৳ {plan?.renewal_fee || '400.00'}</strong></div>
+                <div><i className="bi bi-clock-history mr-1 text-emerald-600"></i> Validity: <strong>{plan?.validity_months || 12} Months (1 Year)</strong></div>
+                <div><i className="bi bi-tag-fill mr-1 text-emerald-600"></i> Annual Fee: <strong className="text-base text-slate-900">৳ {plan?.annual_fee || '500.00'}</strong></div>
+                <div><i className="bi bi-arrow-repeat mr-1 text-emerald-600"></i> Renewal Fee: <strong className="text-slate-900">৳ {plan?.renewal_fee || '400.00'}</strong></div>
               </div>
             </div>
 
@@ -235,7 +235,7 @@ function HealthCardContent() {
             }`}
             onClick={() => setActiveTab('benefits')}
           >
-            <i className="bi bi-star-fill mr-1"></i> কার্ডের সুবিধাসমূহ
+            <i className="bi bi-star-fill mr-1"></i> Card Benefits
           </button>
           <button
             type="button"
@@ -244,7 +244,7 @@ function HealthCardContent() {
             }`}
             onClick={() => setActiveTab('apply')}
           >
-            <i className="bi bi-pencil-square mr-1"></i> অনলাইনে আবেদন
+            <i className="bi bi-pencil-square mr-1"></i> Apply Online
           </button>
           <button
             type="button"
@@ -253,7 +253,7 @@ function HealthCardContent() {
             }`}
             onClick={() => setActiveTab('track')}
           >
-            <i className="bi bi-geo-alt-fill mr-1"></i> আবেদন ট্র্যাকিং
+            <i className="bi bi-geo-alt-fill mr-1"></i> Track Application
           </button>
         </div>
 
@@ -265,9 +265,9 @@ function HealthCardContent() {
                 <div className="mb-4 inline-flex rounded-full bg-emerald-50 p-4 text-[1.75rem] text-emerald-600">
                   <i className="bi bi-percent"></i>
                 </div>
-                <h5 className="mb-2 text-lg font-bold text-slate-900">টেস্টে বিশেষ ছাড়</h5>
+                <h5 className="mb-2 text-lg font-bold text-slate-900">Special Discounts on Tests</h5>
                 <p className="mb-0 text-sm text-slate-500">
-                  সকল পার্টনার প্যাথলজি ও ডায়াগনস্টিক সেন্টারে এমআরআই, সিটি স্ক্যান, এক্স-রে সহ সকল সাধারণ ও বিশেষ রক্ত পরীক্ষায় ২০% থেকে ৩৫% নিশ্চিত ছাড়।
+                  Guaranteed 20% to 35% discount on MRI, CT Scan, X-Ray, and all routine and specialized blood tests at all partner pathology and diagnostic centers.
                 </p>
               </div>
             </div>
@@ -277,9 +277,9 @@ function HealthCardContent() {
                 <div className="mb-4 inline-flex rounded-full bg-blue-50 p-4 text-[1.75rem] text-blue-600">
                   <i className="bi bi-calendar2-check"></i>
                 </div>
-                <h5 className="mb-2 text-lg font-bold text-slate-900">অগ্রাধিকার সিরিয়াল বুকিং</h5>
+                <h5 className="mb-2 text-lg font-bold text-slate-900">Priority Serial Booking</h5>
                 <p className="mb-0 text-sm text-slate-500">
-                  শীর্ষস্থানীয় হাসপাতালে বিশেষজ্ঞ চিকিৎসকদের চেম্বারে প্রায়োরিটি ভিত্তিতে সিরিয়াল নিশ্চিতকরণ ও ডিজিটাল রিমাইন্ডার সুবিধা।
+                  Priority appointment confirmation with specialist doctors at leading hospitals plus digital reminders.
                 </p>
               </div>
             </div>
@@ -289,9 +289,9 @@ function HealthCardContent() {
                 <div className="mb-4 inline-flex rounded-full bg-red-50 p-4 text-[1.75rem] text-red-600">
                   <i className="bi bi-telephone-plus"></i>
                 </div>
-                <h5 className="mb-2 text-lg font-bold text-slate-900">জরুরি সহায়তা হটলাইন</h5>
+                <h5 className="mb-2 text-lg font-bold text-slate-900">Emergency Support Hotline</h5>
                 <p className="mb-0 text-sm text-slate-500">
-                  জরুরি পরিস্থিতিতে রক্তদাতা সমন্বয় ও অ্যাম্বুলেন্স সহায়তার জন্য নিবেদিত হেল্পডেস্ক সমন্বয় টিম।
+                  Dedicated helpdesk coordination team for blood donor matching and ambulance assistance in emergencies.
                 </p>
               </div>
             </div>
@@ -302,7 +302,7 @@ function HealthCardContent() {
                 className="btn-primary rounded-xl px-10 py-2.5 font-semibold"
                 onClick={() => setActiveTab('apply')}
               >
-                এখনই হেলথ কার্ডের জন্য আবেদন করুন &rarr;
+                Apply for Health Card Now &rarr;
               </button>
             </div>
           </div>
@@ -314,26 +314,26 @@ function HealthCardContent() {
             {applicationResult ? (
               <div className="rounded-xl border border-emerald-600 bg-emerald-50 p-6 text-center">
                 <i className="bi bi-check-circle-fill mb-2 block text-[2.5rem] text-emerald-600"></i>
-                <h4 className="mb-1 text-xl font-bold text-emerald-600">আবেদন সফলভাবে গৃহীত হয়েছে!</h4>
+                <h4 className="mb-1 text-xl font-bold text-emerald-600">Application Received Successfully!</h4>
                 <p className="mb-6 text-sm text-slate-500">
-                  আপনার ট্র্যাকিং আইডি সংরক্ষণ করে রাখুন। অ্যাডমিন ভেরিফিকেশন শেষে কার্ড প্রিন্ট ও ডেলিভারির জন্য পাঠানো হবে।
+                  Please save your tracking ID. After admin verification, your card will be printed and dispatched for delivery.
                 </p>
 
                 <div className="mb-6 inline-block min-w-[320px] rounded-xl border bg-white p-6 text-left shadow-sm">
                   <div className="mb-2 flex justify-between text-sm">
-                    <span className="text-slate-500">ট্র্যাকিং নম্বর:</span>
+                    <span className="text-slate-500">Tracking Number:</span>
                     <strong className="text-xl font-mono text-emerald-600">{applicationResult.tracking_id}</strong>
                   </div>
                   <div className="mb-2 flex justify-between text-sm">
-                    <span className="text-slate-500">আবেদনকারীর নাম:</span>
+                    <span className="text-slate-500">Applicant Name:</span>
                     <strong>{applicationResult.applicant_name}</strong>
                   </div>
                   <div className="mb-2 flex justify-between text-sm">
-                    <span className="text-slate-500">ফি পরিমাণ:</span>
+                    <span className="text-slate-500">Fee Amount:</span>
                     <strong>৳ {applicationResult.fee_amount}</strong>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-slate-500">পেমেন্ট স্ট্যাটাস:</span>
+                    <span className="text-slate-500">Payment Status:</span>
                     <span className="badge badge-amber">Under Verification</span>
                   </div>
                 </div>
@@ -347,7 +347,7 @@ function HealthCardContent() {
                       setTrxId('');
                     }}
                   >
-                    আরেকটি আবেদন করুন
+                    Submit Another Application
                   </button>
                   <button
                     type="button"
@@ -357,14 +357,14 @@ function HealthCardContent() {
                       setActiveTab('track');
                     }}
                   >
-                    স্ট্যাটাস ট্র্যাক করুন
+                    Track Status
                   </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleApplySubmit} className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div className="md:col-span-2">
-                  <h5 className="border-b pb-2 text-lg font-bold text-slate-900">১. ব্যক্তিগত তথ্য</h5>
+                  <h5 className="border-b pb-2 text-lg font-bold text-slate-900">1. Personal Information</h5>
                 </div>
 
                 {formError && (
@@ -376,19 +376,19 @@ function HealthCardContent() {
                 )}
 
                 <div>
-                  <label className="label-tl">পূর্ণ নাম (NID অনুযায়ী) *</label>
+                  <label className="label-tl">Full Name (as per NID) *</label>
                   <input
                     type="text"
                     required
                     className="input-tl"
-                    placeholder="যেমন: মো: রফিকুল ইসলাম"
+                    placeholder="e.g., Md. Rafiqul Islam"
                     value={applicantName}
                     onChange={(e) => setApplicantName(e.target.value)}
                   />
                 </div>
 
                 <div>
-                  <label className="label-tl">মোবাইল নম্বর *</label>
+                  <label className="label-tl">Mobile Number *</label>
                   <input
                     type="tel"
                     required
@@ -401,19 +401,19 @@ function HealthCardContent() {
                 </div>
 
                 <div>
-                  <label className="label-tl">জাতীয় পরিচয়পত্র (NID) বা জন্ম নিবন্ধন নম্বর *</label>
+                  <label className="label-tl">National ID (NID) or Birth Registration Number *</label>
                   <input
                     type="text"
                     required
                     className="input-tl"
-                    placeholder="১০, ১৩ বা ১৭ ডিজিটের নম্বর"
+                    placeholder="10, 13, or 17 digit number"
                     value={nidNumber}
                     onChange={(e) => setNidNumber(e.target.value)}
                   />
                 </div>
 
                 <div>
-                  <label className="label-tl">ইমেইল (ঐচ্ছিক)</label>
+                  <label className="label-tl">Email (Optional)</label>
                   <input
                     type="email"
                     className="input-tl"
@@ -424,7 +424,7 @@ function HealthCardContent() {
                 </div>
 
                 <div>
-                  <label className="label-tl">জেলা *</label>
+                  <label className="label-tl">District *</label>
                   <SearchableSelect
                     options={districts.map((d) => ({
                       value: d.id,
@@ -432,13 +432,13 @@ function HealthCardContent() {
                     }))}
                     value={districtId}
                     onChange={handleDistrictChange}
-                    placeholder="জেলা নির্বাচন করুন"
-                    searchPlaceholder="জেলা সার্চ করুন..."
+                    placeholder="Select district"
+                    searchPlaceholder="Search district..."
                   />
                 </div>
 
                 <div>
-                  <label className="label-tl">উপজেলা *</label>
+                  <label className="label-tl">Upazila *</label>
                   <SearchableSelect
                     options={upazilas.map((u) => ({
                       value: u.id,
@@ -447,25 +447,25 @@ function HealthCardContent() {
                     value={upazilaId}
                     onChange={(val) => setUpazilaId(val)}
                     disabled={!districtId || upazilas.length === 0}
-                    placeholder="উপজেলা নির্বাচন করুন"
-                    searchPlaceholder="উপজেলা সার্চ করুন..."
+                    placeholder="Select upazila"
+                    searchPlaceholder="Search upazila..."
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="label-tl">কার্ড ডেলিভারির ঠিকানা *</label>
+                  <label className="label-tl">Card Delivery Address *</label>
                   <textarea
                     required
                     rows={2}
                     className="input-tl"
-                    placeholder="বাসা নম্বর, রোড, এলাকা, পোস্ট কোড..."
+                    placeholder="House no., road, area, postal code..."
                     value={deliveryAddress}
                     onChange={(e) => setDeliveryAddress(e.target.value)}
                   ></textarea>
                 </div>
 
                 <div>
-                  <label className="label-tl">আবেদনকারীর ছবি (পাসপোর্ট সাইজ)</label>
+                  <label className="label-tl">Applicant Photo (Passport Size)</label>
                   <input
                     type="file"
                     accept="image/*"
@@ -476,42 +476,42 @@ function HealthCardContent() {
 
                 {/* Section 2: Payment */}
                 <div className="mt-4 md:col-span-2">
-                  <h5 className="border-b pb-2 text-lg font-bold text-slate-900">২. আবেদন ফি পরিশোধ</h5>
+                  <h5 className="border-b pb-2 text-lg font-bold text-slate-900">2. Application Fee Payment</h5>
                 </div>
 
                 <div className="md:col-span-2">
                   <div className="rounded-xl border bg-slate-100 p-4">
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="text-sm text-slate-500">১ বছরের মেম্বারশিপ ফি:</span>
+                      <span className="text-sm text-slate-500">1-Year Membership Fee:</span>
                       <strong className="text-xl text-emerald-600">৳ {plan?.annual_fee || '500.00'}</strong>
                     </div>
                     <p className="mb-0 text-sm text-slate-500">
-                      নিচের যে কোনো বিকাশ, নগদ বা রকেট মার্চেন্ট/পার্সোনাল নম্বরে <strong>৳ {plan?.annual_fee || '500.00'}</strong> সেন্ড মানি বা পেমেন্ট করে প্রাপ্ত TrxID প্রদান করুন।
+                      Send Money or Pay <strong>৳ {plan?.annual_fee || '500.00'}</strong> to any bKash, Nagad, or Rocket merchant/personal number below and enter the TrxID.
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <label className="label-tl">পেমেন্ট মাধ্যম *</label>
+                  <label className="label-tl">Payment Method *</label>
                   <select
                     className="select-tl"
                     value={paymentMethod}
                     onChange={(e) => setPaymentMethod(e.target.value)}
                   >
-                    <option value="bKash">bKash (বিকাশ) - 01700000000</option>
-                    <option value="Nagad">Nagad (নগদ) - 01700000000</option>
-                    <option value="Rocket">Rocket (রকেট) - 01700000000</option>
-                    <option value="Bank_Transfer">ব্যাংক ট্রান্সফার (City Bank)</option>
+                    <option value="bKash">bKash - 01700000000</option>
+                    <option value="Nagad">Nagad - 01700000000</option>
+                    <option value="Rocket">Rocket - 01700000000</option>
+                    <option value="Bank_Transfer">Bank Transfer (City Bank)</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="label-tl">পেমেন্ট ট্রানজেকশন আইডি (TrxID) *</label>
+                  <label className="label-tl">Payment Transaction ID (TrxID) *</label>
                   <input
                     type="text"
                     required
                     className="input-tl font-mono"
-                    placeholder="যেমন: BKASH892749X"
+                    placeholder="e.g., BKASH892749X"
                     value={trxId}
                     onChange={(e) => setTrxId(e.target.value.toUpperCase())}
                   />
@@ -523,7 +523,7 @@ function HealthCardContent() {
                     disabled={submitting}
                     className="btn-primary w-full py-2.5 font-semibold"
                   >
-                    {submitting ? 'আবেদন জমা দেওয়া হচ্ছে...' : 'আবেদনপত্র জমা দিন'}
+                    {submitting ? 'Submitting application...' : 'Submit Application'}
                   </button>
                 </div>
               </form>
@@ -534,8 +534,8 @@ function HealthCardContent() {
         {/* TAB 3: TRACKING */}
         {activeTab === 'track' && (
           <div className="rounded-2xl border bg-white p-6 shadow-sm md:p-12">
-            <h5 className="mb-2 text-lg font-bold text-slate-900">হেলথ কার্ড আবেদন ট্র্যাকিং</h5>
-            <p className="mb-6 text-sm text-slate-500">আবেদনের সময় প্রাপ্ত ট্র্যাকিং আইডি প্রদান করে বর্তমান স্ট্যাটাস জানুন</p>
+            <h5 className="mb-2 text-lg font-bold text-slate-900">Health Card Application Tracking</h5>
+            <p className="mb-6 text-sm text-slate-500">Enter the tracking ID received upon applying to check your current status</p>
 
             <form onSubmit={handleTrackSubmit} className="mb-6 grid max-w-[600px] grid-cols-1 gap-2 sm:grid-cols-[2fr_1fr]">
               <div>
@@ -543,7 +543,7 @@ function HealthCardContent() {
                   type="text"
                   required
                   className="input-tl font-mono"
-                  placeholder="যেমন: HC-2026-XXXXX"
+                  placeholder="e.g., HC-2026-XXXXX"
                   value={trackQuery}
                   onChange={(e) => setTrackQuery(e.target.value)}
                 />
@@ -554,7 +554,7 @@ function HealthCardContent() {
                   disabled={trackingLoading}
                   className="btn-primary w-full font-semibold"
                 >
-                  {trackingLoading ? 'যাচাই হচ্ছে...' : 'ট্র্যাক করুন'}
+                  {trackingLoading ? 'Checking...' : 'Track'}
                 </button>
               </div>
             </form>
@@ -577,19 +577,19 @@ function HealthCardContent() {
 
                 <div className="mb-4 grid grid-cols-1 gap-4 text-sm text-slate-500 sm:grid-cols-2">
                   <div>
-                    <span className="block text-slate-500">মোবাইল:</span>
+                    <span className="block text-slate-500">Mobile:</span>
                     <strong className="text-slate-900">{trackingResult.phone}</strong>
                   </div>
                   <div>
-                    <span className="block text-slate-500">ঠিকানা:</span>
+                    <span className="block text-slate-500">Address:</span>
                     <strong className="text-slate-900">{trackingResult.delivery_address}</strong>
                   </div>
                   <div>
-                    <span className="block text-slate-500">আবেদন ফি:</span>
+                    <span className="block text-slate-500">Application Fee:</span>
                     <strong className="text-emerald-600">৳ {trackingResult.fee_amount}</strong>
                   </div>
                   <div>
-                    <span className="block text-slate-500">পেমেন্ট ভেরিফিকেশন:</span>
+                    <span className="block text-slate-500">Payment Verification:</span>
                     <strong className="text-slate-900">{trackingResult.payment_status} ({trackingResult.payment_method})</strong>
                   </div>
                 </div>
@@ -598,7 +598,7 @@ function HealthCardContent() {
                   <div className="rounded-xl border border-emerald-600 bg-emerald-50 p-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <small className="block font-bold text-emerald-600">ইস্যুকৃত কার্ড নম্বর:</small>
+                        <small className="block font-bold text-emerald-600">Issued Card Number:</small>
                         <span className="font-mono text-xl font-bold text-slate-900">{trackingResult.card.card_number}</span>
                       </div>
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white">ACTIVE</span>

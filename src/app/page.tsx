@@ -414,7 +414,7 @@ export default function HomePage() {
     const chamber = doc?.chambers?.[0];
     const specText = doc?.specializations?.length > 0
       ? doc.specializations.map((s: any) => s.bn_name ? `${s.name} — ${s.bn_name}` : s.name).join(', ')
-      : (doc?.department ? `${doc.department} — বিশেষজ্ঞ` : 'Gynecology & Obstetrics — স্ত্রীরোগ ও প্রসূতি বিশেষজ্ঞ');
+      : (doc?.department ? `${doc.department} — Specialist` : 'Gynecology & Obstetrics Specialist');
 
     return {
       id: doc.id || idx,
@@ -520,7 +520,7 @@ export default function HomePage() {
           <div className="min-w-0 flex-1 text-center sm:text-left">
             {/* Primary Tagline in Green */}
             <div className="mb-1 truncate text-[0.95rem] font-bold" style={{ color: '#14532D' }}>
-              {item.designation || 'বিশেষায়িত সেবা'}
+              {item.designation || 'Specialized Service'}
             </div>
 
             {/* Category / Subtitle */}
@@ -528,7 +528,7 @@ export default function HomePage() {
               className="mb-3 truncate text-[0.82rem] leading-snug text-slate-500"
               title={item.category}
             >
-              {item.category || 'সোসাইটি ও জনকল্যাণমূলক সেবা'}
+              {item.category || 'Society & Public Welfare Service'}
             </div>
 
             {/* Meta Rows with Icons */}
@@ -898,7 +898,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. TRENDING SPECIALISTS SECTION (ডাক্তার সিরিয়াল ও চেম্বার) */}
+      {/* 4. TRENDING SPECIALISTS SECTION (Doctor Serial & Chamber) */}
       <section className="bg-slate-50 py-5 sm:py-6">
         <div className="page-container">
           <div className="relative mb-6 sm:mb-8">
@@ -1009,7 +1009,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. EMERGENCY BLOOD DONOR QUICK SEARCH */}
-      {/* 5. রক্ত দিন, জীবন বাঁচান (BLOOD DONATION FINDER SHOWCASE) */}
+      {/* 5. DONATE BLOOD, SAVE LIVES (BLOOD DONATION FINDER SHOWCASE) */}
       <section id="blood-donation" className="section-padding bg-white relative overflow-hidden pb-10 sm:pb-12">
         {/* Background Waves, Botanical Leaves, Medical Crosses & IV Bag Graphic */}
         <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
@@ -1087,7 +1087,7 @@ export default function HomePage() {
           </div>
 
           {/* Blood Group Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-9" role="tablist" aria-label="রক্তের গ্রুপ অনুযায়ী খুঁজুন">
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-9" role="tablist" aria-label="Search by blood group">
             <button
               type="button"
               onClick={() => setSelectedBloodGroup('all')}
@@ -1192,9 +1192,9 @@ export default function HomePage() {
         cards={tutors.slice(0, 10).map((t: any) => ({
           id: t.id,
           image: t.image_url || t.image || null,
-          title: t.name || 'শিক্ষক',
+          title: t.name || 'Tutor',
           subtitle: t.qualification || undefined,
-          meta: [t.class_levels ? String(t.class_levels) : null, t.medium ? `মাধ্যম: ${t.medium}` : null].filter(Boolean) as string[],
+          meta: [t.class_levels ? String(t.class_levels) : null, t.medium ? `Medium: ${t.medium}` : null].filter(Boolean) as string[],
           badge: 'Available',
         }))}
       />
@@ -1213,7 +1213,7 @@ export default function HomePage() {
           image: p.image || null,
           title: p.name,
           subtitle: p.description || undefined,
-          price: p.starts_from_price ? `৳ ${Number(p.starts_from_price).toLocaleString('en-US')} থেকে শুরু` : undefined,
+          price: p.starts_from_price ? `Starts from ৳ ${Number(p.starts_from_price).toLocaleString('en-US')}` : undefined,
         }))}
       />
 
@@ -1232,7 +1232,7 @@ export default function HomePage() {
           image: g.image_url || null,
           title: g.name,
           subtitle: g.designation || undefined,
-          meta: [g.district ? `জেলা: ${g.district?.name || g.district}` : null, g.experience_years ? `অভিজ্ঞতা: ${g.experience_years} বছর` : null].filter(Boolean) as string[],
+          meta: [g.district ? `District: ${g.district?.name || g.district}` : null, g.experience_years ? `Experience: ${g.experience_years} yrs` : null].filter(Boolean) as string[],
           badge: 'Available',
         }))}
       />
@@ -1251,7 +1251,7 @@ export default function HomePage() {
           image: p.image || null,
           title: p.name,
           subtitle: p.description || undefined,
-          price: p.starts_from_price ? `৳ ${Number(p.starts_from_price).toLocaleString('en-US')} থেকে শুরু` : undefined,
+          price: p.starts_from_price ? `Starts from ৳ ${Number(p.starts_from_price).toLocaleString('en-US')}` : undefined,
         }))}
       />
 
@@ -1315,7 +1315,7 @@ export default function HomePage() {
                             <div className="absolute right-2.5 top-2.5">
                               <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-red-600 shadow-xs backdrop-blur-xs">
                                 <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                                ২৪/৭ জরুরী
+                                24/7 Emergency
                               </span>
                             </div>
                           </div>
@@ -1333,7 +1333,7 @@ export default function HomePage() {
                               {/* Location */}
                               <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
                                 <i className="bi bi-geo-alt-fill shrink-0 text-red-500"></i>
-                                <span className="truncate">{hosp.address || 'ঢাকা'}</span>
+                                <span className="truncate">{hosp.address || 'Dhaka'}</span>
                               </div>
 
                               {/* Rating & Reviews */}
@@ -1447,7 +1447,7 @@ export default function HomePage() {
                             <div className="absolute right-2.5 top-2.5">
                               <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-emerald-700 shadow-xs backdrop-blur-xs">
                                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                খোলা আছে
+                                Open Now
                               </span>
                             </div>
                           </div>
@@ -1465,7 +1465,7 @@ export default function HomePage() {
                               {/* Location */}
                               <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
                                 <i className="bi bi-geo-alt-fill shrink-0 text-red-500"></i>
-                                <span className="truncate">{diag.address || 'ধানমন্ডি, ঢাকা'}</span>
+                                <span className="truncate">{diag.address || 'Dhanmondi, Dhaka'}</span>
                               </div>
 
                               {/* Rating & Reviews */}
@@ -1541,7 +1541,7 @@ export default function HomePage() {
                 href="/eshastho/health-card"
                 className="btn-sm inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-1.5 font-bold text-emerald-700 transition hover:bg-emerald-100"
               >
-                <span>হেলথ কার্ড আবেদন ও বিস্তারিত</span>
+                <span>Health Card Application & Details</span>
                 <i className="bi bi-arrow-right text-xs" />
               </Link>
             </div>
@@ -1551,10 +1551,10 @@ export default function HomePage() {
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-8">
                 <h3 className="mb-2 text-xl font-bold text-emerald-950 sm:text-2xl">
-                  সহযোগী হেলথ কার্ড মেম্বারশিপ
+                  Sohojogi Health Card Membership
                 </h3>
                 <p className="mb-4 text-sm text-slate-700 sm:text-base">
-                  দেশজুড়ে পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টারে আকর্ষনীয় ছাড় এবং অগ্রাধিকার সিরিয়াল সুবিধা গ্রহণ করুন।
+                  Enjoy attractive discounts and priority serial benefits at partner hospitals and diagnostic centers nationwide.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
@@ -1562,13 +1562,13 @@ export default function HomePage() {
                     className="btn rounded-xl bg-emerald-700 px-5 py-2.5 font-bold text-white shadow-sm hover:bg-emerald-800"
                   >
                     <i className="bi bi-card-checklist mr-2" />
-                    কার্ডের জন্য আবেদন করুন
+                    Apply for Card
                   </Link>
                   <Link
                     href="/eshastho/health-card"
                     className="btn rounded-xl border border-emerald-300 bg-white px-5 py-2.5 font-bold text-emerald-700 shadow-sm hover:bg-emerald-50"
                   >
-                    সুবিধাসমূহ জানুন
+                    Explore Benefits
                   </Link>
                 </div>
               </div>
@@ -1598,18 +1598,18 @@ export default function HomePage() {
             <span className="text-xs font-bold tracking-wider text-emerald-600 uppercase">Smart Healthcare</span>
           </div>
           <h2 className="mb-2 font-extrabold tracking-tight text-slate-900" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>
-            সহযোগী কেন আপনার আস্থার ঠিকানা
+            Why Sohojogi Is Your Trusted Choice
           </h2>
           <p className="mx-auto mb-8 text-slate-500 sm:mb-12" style={{ maxWidth: '600px', fontSize: '0.95rem' }}>
-            সাধারণ রোগ নির্ণয় থেকে শুরু করে জটিল চিকিৎসার পরামর্শ — প্রতিটি সেবায় আমরা নিশ্চিত করি স্বচ্ছতা, গতি ও মান।
+            From routine checkups to complex medical consultations — we ensure transparency, speed, and quality in every service.
           </p>
 
           <div className="grid grid-cols-1 gap-6 text-left sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: 'patch-check-fill', tone: 'bg-emerald-50 text-emerald-600', title: '১০০% ভেরিফাইড ডাক্তার', text: 'প্রতিটি ডাক্তারের বিএমডিসি সনদ যাচাই করে প্রোফাইল অনুমোদন করা হয়। কোনো প্রকার ভুয়া তথ্যের সুযোগ নেই।' },
-              { icon: 'ticket-perforated-fill', tone: 'bg-sky-50 text-primary', title: 'স্মার্ট স্লট বুকিং', text: 'প্রতিটি চেম্বারের খালি স্লট সরাসরি দেখে তাৎক্ষণিক পছন্দের সিরিয়াল নিশ্চিত করতে পারবেন।' },
-              { icon: 'credit-card-2-front-fill', tone: 'bg-amber-50 text-amber-500', title: 'হেলথ কার্ডে ৩৫% ছাড়', text: 'শীর্ষ ডায়াগনস্টিক সেন্টারে যেকোনো ল্যাব টেস্ট ও প্যাথলজিক্যাল পরীক্ষায় সর্বোচ্চ ডিসকাউন্ট উপভোগ করুন।' },
-              { icon: 'heart-pulse-fill', tone: 'bg-red-50 text-danger', title: 'জরুরী স্বাস্থ্য সহায়তা', text: 'ব্লাড ব্যাংক ডিরেক্টরি, ভেরিফাইড রক্তদাতা ও ২৪/৭ টেলিমেডিসিন হেল্পলাইন সর্বদা আপনার সেবায় প্রস্তুত।' },
+              { icon: 'patch-check-fill', tone: 'bg-emerald-50 text-emerald-600', title: '100% Verified Doctors', text: 'Every doctor profile is approved after verifying their BMDC certification. Zero room for fake information.' },
+              { icon: 'ticket-perforated-fill', tone: 'bg-sky-50 text-primary', title: 'Smart Slot Booking', text: 'View available slots for each chamber live and instantly confirm your preferred serial.' },
+              { icon: 'credit-card-2-front-fill', tone: 'bg-amber-50 text-amber-500', title: '35% Off with Health Card', text: 'Enjoy maximum discounts on lab tests and pathological exams at top diagnostic centers.' },
+              { icon: 'heart-pulse-fill', tone: 'bg-red-50 text-danger', title: 'Emergency Health Support', text: 'Blood bank directory, verified donors, and 24/7 telemedicine helpline always ready to serve you.' },
             ].map((pillar, idx) => (
               <div key={idx} className="h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-sm hover-elevate">
                 <div className={`mb-4 inline-flex rounded-xl p-3 text-3xl ${pillar.tone}`}>
@@ -1623,7 +1623,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. DOCTOR ONBOARDING BANNER (ডাক্তারদের জন্য ডিজিটাল চেম্বার আহ্বান) */}
+      {/* 8. DOCTOR ONBOARDING BANNER (Digital Chamber Invitation for Doctors) */}
       <section className="bg-slate-50 py-5 sm:py-6">
         <div className="page-container">
           <div
@@ -1636,13 +1636,13 @@ export default function HomePage() {
               <div className="lg:col-span-8">
                 <span className="mb-4 inline-flex items-center rounded-full bg-white px-3 py-1.5 text-[0.78rem] font-bold text-emerald-700">
                   <i className="bi bi-star-fill mr-1 text-warning" />
-                  ডাক্তার ও স্বাস্থ্য পেশাজীবীদের জন্য
+                  For Doctors & Healthcare Professionals
                 </span>
                 <h2 className="mb-2 font-extrabold tracking-tight text-white" style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.4rem)' }}>
-                  আপনার চেম্বারকে যুক্ত করুন সহযোগী স্মার্ট প্ল্যাটফর্মে
+                  Connect Your Chamber to the Sohojogi Smart Platform
                 </h2>
                 <p className="mb-0 leading-relaxed text-emerald-50/80" style={{ fontSize: '1.02rem', maxWidth: '620px' }}>
-                  ডিজিটাল প্রেসক্রিপশন, অনলাইন সিরিয়াল ম্যানেজমেন্ট, রোগী তালিকা ও চেম্বার স্লট নিয়ন্ত্রণ করুন একটিমাত্র সুরক্ষিত ড্যাশবোর্ড থেকে।
+                  Manage digital prescriptions, online serials, patient lists, and chamber slots from one secure dashboard.
                 </p>
               </div>
               <div className="lg:col-span-4">
@@ -1651,13 +1651,13 @@ export default function HomePage() {
                     href="/doctor-register"
                     className="btn w-full rounded-xl bg-warning px-4 py-2.5 text-[0.95rem] font-bold text-slate-900 shadow-sm hover:brightness-105 sm:w-auto"
                   >
-                    <i className="bi bi-person-plus-fill mr-1" /> ডাক্তার হিসেবে যোগ দিন
+                    <i className="bi bi-person-plus-fill mr-1" /> Join as a Doctor
                   </Link>
                   <Link
                     href="/doctor-login"
                     className="btn w-full rounded-xl border-white/70 bg-transparent px-4 py-2.5 text-[0.95rem] font-semibold text-white hover:bg-white/10 sm:w-auto"
                   >
-                    <i className="bi bi-box-arrow-in-right mr-1" /> ডাক্তার পোর্টাল লগইন
+                    <i className="bi bi-box-arrow-in-right mr-1" /> Doctor Portal Login
                   </Link>
                 </div>
               </div>

@@ -32,55 +32,55 @@ interface Job {
 const INITIAL_JOBS: Job[] = [
   {
     id: 1,
-    title: 'ল্যাব টেকনোলজিস্ট (মেডিকেল প্যাথলজি)',
-    company: 'সহযোগী হেলথকেয়ার লিমিটেড',
-    location: 'রংপুর সদর',
-    type: 'ফুল-টাইম',
-    salary: '৳ ১৮,০০০ - ২৫,০০০',
-    deadline: '৩০ ডিসেম্বর, ২০২৬',
-    category: 'স্বাস্থ্যসেবা',
-    experience: '১-৩ বছর',
-    description: 'হোম স্যাম্পল কালেকশন ও আধুনিক অটোমেটেড অ্যানালাইজারে প্যাথলজি টেস্ট পরিচালনার অভিজ্ঞতা থাকতে হবে।',
-    skills: ['ডিপ্লোমা ইন মেডিকেল টেকনোলজি', 'স্যাম্পল কালেকশন', 'ল্যাব অটোমেশন'],
+    title: 'Lab Technologist (Medical Pathology)',
+    company: 'Sohojogi Healthcare Limited',
+    location: 'Rangpur Sadar',
+    type: 'Full-Time',
+    salary: '৳ 18,000 - 25,000',
+    deadline: '30 December, 2026',
+    category: 'Healthcare',
+    experience: '1-3 years',
+    description: 'Experience in home sample collection and running pathology tests on modern automated analyzers.',
+    skills: ['Diploma in Medical Technology', 'Sample Collection', 'Lab Automation'],
   },
   {
     id: 2,
-    title: 'সিকিউরিটি ফিল্ড সুপারভাইজার',
-    company: 'সহযোগী ই-সুরক্ষা ফোর্স',
-    location: 'ঢাকা ও রংপুর',
-    type: 'ফুল-টাইম',
-    salary: '৳ ১৬,০০০ - ২২,০০০',
-    deadline: '২৫ ডিসেম্বর, ২০২৬',
-    category: 'নিরাপত্তা',
-    experience: '২+ বছর',
-    description: 'আবাসিক ও বাণিজ্যিক ভবনের সিকিউরিটি গার্ড টিম পরিচালনা এবং সিসিটিভি মনিটরিং তদারকি করা।',
-    skills: ['গার্ড মনিটরিং', 'সিসিটিভি পর্যবেক্ষণ', 'রিপোর্টিং'],
+    title: 'Security Field Supervisor',
+    company: 'Sohojogi e-Shurokkha Force',
+    location: 'Dhaka & Rangpur',
+    type: 'Full-Time',
+    salary: '৳ 16,000 - 22,000',
+    deadline: '25 December, 2026',
+    category: 'Security',
+    experience: '2+ years',
+    description: 'Manage security guard teams for residential and commercial buildings and supervise CCTV monitoring.',
+    skills: ['Guard Monitoring', 'CCTV Surveillance', 'Reporting'],
   },
   {
     id: 3,
-    title: 'জুনিয়র ওয়েব ও সফটওয়্যার ডেভেলপার',
-    company: 'সহযোগী ডিজিটাল ল্যাব',
-    location: 'রিমোট / ঢাকা',
-    type: 'রিমোট',
-    salary: '৳ ২৫,০০০ - ৪০,০০০',
-    deadline: '১৫ জানুয়ারি, ২০২৭',
-    category: 'আইটি ও টেকনোলজি',
-    experience: '১-২ বছর',
-    description: 'Next.js, TypeScript এবং Laravel REST API ব্যবহার করে পূর্ণাঙ্গ ওয়েব অ্যাপ্লিকেশন ডেভেলপমেন্ট।',
+    title: 'Junior Web & Software Developer',
+    company: 'Sohojogi Digital Lab',
+    location: 'Remote / Dhaka',
+    type: 'Remote',
+    salary: '৳ 25,000 - 40,000',
+    deadline: '15 January, 2027',
+    category: 'IT & Technology',
+    experience: '1-2 years',
+    description: 'Full-stack web application development using Next.js, TypeScript, and Laravel REST APIs.',
     skills: ['Next.js', 'Laravel PHP', 'MySQL', 'REST API'],
   },
   {
     id: 4,
-    title: 'কাস্টমার কেয়ার ও সাপোর্ট এক্সিকিউটিভ',
-    company: 'সহযোগী হটলাইন সেন্টার',
-    location: 'ঢাকা',
-    type: 'পার্ট-টাইম',
-    salary: '৳ ১৪,০০০ - ১৮,০০০',
-    deadline: '২০ ডিসেম্বর, ২০২৬',
-    category: 'কাস্টমার সাপোর্ট',
-    experience: 'ফ্রেশার',
-    description: 'রোগী ও সেবাগ্রহীতাদের ফোন কল ও হোয়াটসঅ্যাপ মেসেজে দ্রুত ও মার্জিতভাবে সহায়তা প্রদান।',
-    skills: ['বাংলা ও ইংরেজিতে যোগাযোগ', 'ফোন কল হ্যান্ডলিং', 'কম্পিউটার টাইপিং'],
+    title: 'Customer Care & Support Executive',
+    company: 'Sohojogi Hotline Center',
+    location: 'Dhaka',
+    type: 'Part-Time',
+    salary: '৳ 14,000 - 18,000',
+    deadline: '20 December, 2026',
+    category: 'Customer Support',
+    experience: 'Fresher',
+    description: 'Provide prompt, polite assistance to patients and customers via phone calls and WhatsApp messages.',
+    skills: ['Bangla & English Communication', 'Call Handling', 'Computer Typing'],
   },
 ];
 
@@ -107,12 +107,12 @@ export default function CareerJobsPage() {
   const [newJob, setNewJob] = useState({
     title: '',
     company: '',
-    location: 'ঢাকা',
-    type: 'ফুল-টাইম',
+    location: 'Dhaka',
+    type: 'Full-Time',
     salary: '',
-    deadline: '৩১ ডিসেম্বর, ২০২৬',
-    category: 'আইটি ও টেকনোলজি',
-    experience: '১-২ বছর',
+    deadline: '31 December, 2026',
+    category: 'IT & Technology',
+    experience: '1-2 years',
     description: '',
     skills: '',
   });
@@ -175,7 +175,7 @@ export default function CareerJobsPage() {
       company: newJob.company,
       location: newJob.location,
       type: newJob.type,
-      salary: newJob.salary || 'আলোচনা সাপেক্ষে',
+      salary: newJob.salary || 'Negotiable',
       deadline: newJob.deadline,
       category: newJob.category,
       experience: newJob.experience,
@@ -190,12 +190,12 @@ export default function CareerJobsPage() {
     setNewJob({
       title: '',
       company: '',
-      location: 'ঢাকা',
-      type: 'ফুল-টাইম',
+      location: 'Dhaka',
+      type: 'Full-Time',
       salary: '',
-      deadline: '৩১ ডিসেম্বর, ২০২৬',
-      category: 'আইটি ও টেকনোলজি',
-      experience: '১-২ বছর',
+      deadline: '31 December, 2026',
+      category: 'IT & Technology',
+      experience: '1-2 years',
       description: '',
       skills: '',
     });
@@ -210,16 +210,16 @@ export default function CareerJobsPage() {
       >
         <div className="max-w-7xl mx-auto">
           <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white mb-3">
-            <FiArrowLeft /> হোম পেজে ফিরে যান
+            <FiArrowLeft /> Back to Home
           </Link>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amber-300 mb-2">
-                <FiBriefcase /> সহযোগী ক্যারিয়ার ও জব পোর্টাল
+                <FiBriefcase /> Sohojogi Career & Job Portal
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold mb-1">পছন্দের চাকরি খুঁজুন ও আবেদন করুন</h1>
+              <h1 className="text-2xl sm:text-3xl font-extrabold mb-1">Find & Apply for Your Next Job</h1>
               <p className="text-xs sm:text-sm text-slate-300 mb-0">
-                স্বাস্থ্যসেবা, আইটি, নিরাপত্তা ও কর্পোরেট সেক্টরে যাচাইকৃত চাকরির সুযোগ।
+                Verified job opportunities in healthcare, IT, security, and corporate sectors.
               </p>
             </div>
             <button
@@ -227,7 +227,7 @@ export default function CareerJobsPage() {
               onClick={() => setShowPostModal(true)}
               className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-3 text-xs sm:text-sm font-extrabold shadow cursor-pointer"
             >
-              <FiPlusCircle /> নতুন চাকরি পোস্ট করুন
+              <FiPlusCircle /> Post a New Job
             </button>
           </div>
         </div>
@@ -240,7 +240,7 @@ export default function CareerJobsPage() {
             <FiSearch className="absolute left-3.5 top-3 text-slate-400" />
             <input
               type="text"
-              placeholder="পদের নাম, কোম্পানির নাম বা এলাকা দিয়ে খুঁজুন..."
+              placeholder="Search by job title, company, or location..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2 text-xs sm:text-sm outline-none focus:border-slate-500 focus:bg-white"
@@ -254,7 +254,7 @@ export default function CareerJobsPage() {
             }`}
           >
             <FiBookmark className={showSavedOnly ? 'fill-amber-600' : ''} />
-            <span>সেভড জব ({savedIds.length})</span>
+            <span>Saved Jobs ({savedIds.length})</span>
           </button>
         </div>
 
@@ -262,9 +262,9 @@ export default function CareerJobsPage() {
           {/* Sidebar */}
           <aside className="w-full lg:w-68 shrink-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-5">
             <div>
-              <h3 className="text-xs font-black text-slate-800 mb-2.5">ক্যাটাগরি</h3>
+              <h3 className="text-xs font-black text-slate-800 mb-2.5">Category</h3>
               <div className="space-y-1.5 text-xs">
-                {['all', 'স্বাস্থ্যসেবা', 'আইটি ও টেকনোলজি', 'নিরাপত্তা', 'কাস্টমার সাপোর্ট'].map((c) => (
+                {['all', 'Healthcare', 'IT & Technology', 'Security', 'Customer Support'].map((c) => (
                   <label key={c} className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="radio"
@@ -274,7 +274,7 @@ export default function CareerJobsPage() {
                       className="accent-slate-900"
                     />
                     <span className={selectedCategory === c ? 'font-bold text-slate-900' : 'text-slate-600'}>
-                      {c === 'all' ? 'সকল ক্যাটাগরি' : c}
+                      {c === 'all' ? 'All Categories' : c}
                     </span>
                   </label>
                 ))}
@@ -282,9 +282,9 @@ export default function CareerJobsPage() {
             </div>
 
             <div className="border-t border-slate-100 pt-4">
-              <h3 className="text-xs font-black text-slate-800 mb-2.5">চাকরির ধরন</h3>
+              <h3 className="text-xs font-black text-slate-800 mb-2.5">Job Type</h3>
               <div className="space-y-1.5 text-xs">
-                {['all', 'ফুল-টাইম', 'পার্ট-টাইম', 'রিমোট'].map((t) => (
+                {['all', 'Full-Time', 'Part-Time', 'Remote'].map((t) => (
                   <label key={t} className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="radio"
@@ -293,7 +293,7 @@ export default function CareerJobsPage() {
                       onChange={() => setSelectedType(t)}
                       className="accent-slate-900"
                     />
-                    <span>{t === 'all' ? 'যেকোনো ধরন' : t}</span>
+                    <span>{t === 'all' ? 'Any Type' : t}</span>
                   </label>
                 ))}
               </div>
@@ -303,7 +303,7 @@ export default function CareerJobsPage() {
           {/* Job Cards */}
           <div className="flex-1 w-full space-y-3.5">
             <div className="text-xs font-semibold text-slate-600">
-              মোট <strong className="text-slate-900">{filteredJobs.length}</strong> টি চাকরির বিজ্ঞপ্তি পাওয়া গেছে
+              Total <strong className="text-slate-900">{filteredJobs.length}</strong> job openings found
             </div>
 
             {filteredJobs.map((job) => {
@@ -323,7 +323,7 @@ export default function CareerJobsPage() {
                         <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-700">
                           {job.type}
                         </span>
-                        <span className="text-[11px] text-slate-500">অভিজ্ঞতা: {job.experience}</span>
+                        <span className="text-[11px] text-slate-500">Experience: {job.experience}</span>
                       </div>
 
                       <h2
@@ -337,7 +337,7 @@ export default function CareerJobsPage() {
                       <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 mb-3">
                         <span className="flex items-center gap-1"><FiMapPin className="text-rose-500" /> {job.location}</span>
                         <span className="flex items-center gap-1 font-bold text-emerald-700"><FiDollarSign /> {job.salary}</span>
-                        <span className="flex items-center gap-1"><FiClock /> শেষ তারিখ: {job.deadline}</span>
+                        <span className="flex items-center gap-1"><FiClock /> Deadline: {job.deadline}</span>
                       </div>
 
                       <div className="flex flex-wrap gap-1.5">
@@ -356,7 +356,7 @@ export default function CareerJobsPage() {
                         className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer flex items-center gap-1"
                       >
                         <FiBookmark className={isSaved ? 'fill-amber-500 text-amber-500' : ''} />
-                        <span>{isSaved ? 'সেভড' : 'সেভ'}</span>
+                        <span>{isSaved ? 'Saved' : 'Save'}</span>
                       </button>
 
                       <button
@@ -371,7 +371,7 @@ export default function CareerJobsPage() {
                             : 'bg-slate-900 hover:bg-slate-800 text-white'
                         }`}
                       >
-                        {isApplied ? '✓ আবেদন করা হয়েছে' : 'আবেদন করুন'}
+                        {isApplied ? '✓ Applied' : 'Apply Now'}
                       </button>
                     </div>
                   </div>
@@ -407,7 +407,7 @@ export default function CareerJobsPage() {
                 }}
                 className="rounded-xl bg-slate-900 text-white px-5 py-2.5 text-xs font-bold cursor-pointer"
               >
-                এখনই আবেদন করুন
+                Apply Now
               </button>
             </div>
           </div>
@@ -419,7 +419,7 @@ export default function CareerJobsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
           <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-black text-slate-900 mb-0">আবেদন করুন: {applyModalJob.title}</h3>
+              <h3 className="text-base font-black text-slate-900 mb-0">Apply: {applyModalJob.title}</h3>
               <button type="button" onClick={() => setApplyModalJob(null)} className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer">
                 <FiX />
               </button>
@@ -428,21 +428,21 @@ export default function CareerJobsPage() {
             {appliedSuccess ? (
               <div className="py-6 text-center space-y-3">
                 <FiCheckCircle className="mx-auto text-5xl text-emerald-600" />
-                <h4 className="text-base font-extrabold text-slate-900">আপনার আবেদন সফলভাবে জমা হয়েছে!</h4>
-                <p className="text-xs text-slate-500">শর্টলিস্ট হলে এইচআর টিম শীঘ্রই আপনার সাথে যোগাযোগ করবে।</p>
+                <h4 className="text-base font-extrabold text-slate-900">Your application has been submitted!</h4>
+                <p className="text-xs text-slate-500">If shortlisted, the HR team will contact you soon.</p>
                 <button type="button" onClick={() => setApplyModalJob(null)} className="rounded-xl bg-slate-900 text-white px-5 py-2 text-xs font-bold cursor-pointer">
-                  বন্ধ করুন
+                  Close
                 </button>
               </div>
             ) : (
               <form onSubmit={handleApplySubmit} className="space-y-3 text-xs">
-                <input type="text" required placeholder="আপনার পূর্ণ নাম *" value={applicant.name} onChange={(e) => setApplicant({ ...applicant, name: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-                <input type="tel" required placeholder="মোবাইল নম্বর *" value={applicant.phone} onChange={(e) => setApplicant({ ...applicant, phone: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-                <input type="email" required placeholder="ইমেইল *" value={applicant.email} onChange={(e) => setApplicant({ ...applicant, email: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-                <input type="url" required placeholder="CV / Resume Google Drive বা PDF লিংক *" value={applicant.resume_link} onChange={(e) => setApplicant({ ...applicant, resume_link: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-                <textarea rows={2} placeholder="সংক্ষিপ্ত কভার লেটার (ঐচ্ছিক)" value={applicant.cover_letter} onChange={(e) => setApplicant({ ...applicant, cover_letter: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                <input type="text" required placeholder="Full Name *" value={applicant.name} onChange={(e) => setApplicant({ ...applicant, name: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                <input type="tel" required placeholder="Mobile Number *" value={applicant.phone} onChange={(e) => setApplicant({ ...applicant, phone: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                <input type="email" required placeholder="Email *" value={applicant.email} onChange={(e) => setApplicant({ ...applicant, email: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                <input type="url" required placeholder="CV / Resume Google Drive or PDF link *" value={applicant.resume_link} onChange={(e) => setApplicant({ ...applicant, resume_link: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                <textarea rows={2} placeholder="Short cover letter (optional)" value={applicant.cover_letter} onChange={(e) => setApplicant({ ...applicant, cover_letter: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
                 <button type="submit" className="w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 font-bold cursor-pointer">
-                  আবেদন জমা দিন
+                  Submit Application
                 </button>
               </form>
             )}
@@ -455,22 +455,22 @@ export default function CareerJobsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
           <div className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl my-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-black text-slate-900 mb-0">নতুন চাকরির বিজ্ঞপ্তি দিন</h3>
+              <h3 className="text-base font-black text-slate-900 mb-0">Post a New Job Circular</h3>
               <button type="button" onClick={() => setShowPostModal(false)} className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer">
                 <FiX />
               </button>
             </div>
             <form onSubmit={handlePostJob} className="space-y-3 text-xs">
-              <input type="text" required placeholder="পদের নাম *" value={newJob.title} onChange={(e) => setNewJob({ ...newJob, title: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
-              <input type="text" required placeholder="কোম্পানির নাম *" value={newJob.company} onChange={(e) => setNewJob({ ...newJob, company: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
+              <input type="text" required placeholder="Job Title *" value={newJob.title} onChange={(e) => setNewJob({ ...newJob, title: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
+              <input type="text" required placeholder="Company Name *" value={newJob.company} onChange={(e) => setNewJob({ ...newJob, company: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
               <div className="grid grid-cols-2 gap-3">
-                <input type="text" placeholder="লোকেশন" value={newJob.location} onChange={(e) => setNewJob({ ...newJob, location: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
-                <input type="text" placeholder="বেতন (যেমন: ৳ ২০,০০০)" value={newJob.salary} onChange={(e) => setNewJob({ ...newJob, salary: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
+                <input type="text" placeholder="Location" value={newJob.location} onChange={(e) => setNewJob({ ...newJob, location: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
+                <input type="text" placeholder="Salary (e.g. ৳ 20,000)" value={newJob.salary} onChange={(e) => setNewJob({ ...newJob, salary: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
               </div>
-              <input type="text" placeholder="দক্ষতা (কমা দিয়ে লিখুন)" value={newJob.skills} onChange={(e) => setNewJob({ ...newJob, skills: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
-              <textarea rows={3} required placeholder="চাকরির বিবরণ *" value={newJob.description} onChange={(e) => setNewJob({ ...newJob, description: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
+              <input type="text" placeholder="Skills (comma separated)" value={newJob.skills} onChange={(e) => setNewJob({ ...newJob, skills: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
+              <textarea rows={3} required placeholder="Job Description *" value={newJob.description} onChange={(e) => setNewJob({ ...newJob, description: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2" />
               <button type="submit" className="w-full rounded-xl bg-slate-900 text-white py-2.5 font-bold cursor-pointer">
-                সার্কুলার পাবলিশ করুন
+                Publish Circular
               </button>
             </form>
           </div>

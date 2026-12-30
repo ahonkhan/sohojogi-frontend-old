@@ -51,7 +51,7 @@ export default function DoctorAssistantsPage() {
   const handleCreateAssistant = async (e: React.FormEvent) => {
     e.preventDefault();
     if (selectedChamberIds.length === 0) {
-      setError('অনুগ্রহ করে অন্তত একটি চেম্বার বরাদ্দ করুন।');
+      setError('Please assign at least one chamber.');
       return;
     }
 
@@ -77,14 +77,14 @@ export default function DoctorAssistantsPage() {
       loadData();
     } catch (err: any) {
       console.error('Create assistant error:', err);
-      setError(err.response?.data?.message || 'অ্যাসিস্ট্যান্ট যুক্ত করতে ব্যর্থ হয়েছে।');
+      setError(err.response?.data?.message || 'Failed to add assistant.');
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleDelete = async (id: number) => {
-    if (!confirm('আপনি কি এই সহকারীকে নিষ্ক্রিয় করতে চান?')) return;
+    if (!confirm('Are you sure you want to deactivate this assistant?')) return;
     try {
       await doctorAssistantApi.delete(id);
       loadData();
@@ -98,8 +98,8 @@ export default function DoctorAssistantsPage() {
       {/* Header */}
       <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-center">
         <div>
-          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">চেম্বার সহকারী / স্টাফ ব্যবস্থাপনা</h1>
-          <p className="mb-0 text-sm text-slate-500">আপনার চেম্বারের রিসেপশনিস্ট বা সহকারীদের যুক্ত করুন এবং নির্দিষ্ট চেম্বার বরাদ্দ দিন</p>
+          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">Chamber Assistants & Staff</h1>
+          <p className="mb-0 text-sm text-slate-500">Add receptionists or assistants and assign them to specific chambers</p>
         </div>
 
         <button
@@ -108,7 +108,7 @@ export default function DoctorAssistantsPage() {
           className="btn-primary"
         >
           <i className="bi bi-person-plus-fill"></i>
-          <span>নতুন সহকারী যোগ করুন</span>
+          <span>Add New Assistant</span>
         </button>
       </div>
 
@@ -121,12 +121,12 @@ export default function DoctorAssistantsPage() {
             <table className="table-tl text-[0.85rem]">
               <thead>
                 <tr>
-                  <th>সহকারীর নাম</th>
-                  <th>মোবাইল নম্বর</th>
-                  <th>ইমেইল (লগইন)</th>
-                  <th>বরাদ্দকৃত চেম্বারসমূহ</th>
-                  <th>স্ট্যাটাস</th>
-                  <th className="text-right">অ্যাকশন</th>
+                  <th>Assistant Name</th>
+                  <th>Mobile Number</th>
+                  <th>Email (Login)</th>
+                  <th>Assigned Chambers</th>
+                  <th>Status</th>
+                  <th className="text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -151,7 +151,7 @@ export default function DoctorAssistantsPage() {
                           ))}
                         </div>
                       ) : (
-                        <span className="text-sm text-red-600">কোনো চেম্বার বরাদ্দ নেই</span>
+                        <span className="text-sm text-red-600">No chamber assigned</span>
                       )}
                     </td>
                     <td>
@@ -162,7 +162,7 @@ export default function DoctorAssistantsPage() {
                             : 'bg-slate-500 text-white'
                         }`}
                       >
-                        {ass.is_active ? 'সক্রিয়' : 'নিষ্ক্রিয়'}
+                        {ass.is_active ? 'Active' : 'Inactive'}
                       </span>
                     </td>
                     <td className="text-right">
@@ -172,7 +172,7 @@ export default function DoctorAssistantsPage() {
                           onClick={() => handleDelete(ass.id)}
                           className="btn-sm btn-outline-danger rounded-full px-2.5"
                         >
-                          নিষ্ক্রিয় করুন
+                          Deactivate
                         </button>
                       )}
                     </td>
@@ -184,7 +184,7 @@ export default function DoctorAssistantsPage() {
         ) : (
           <div className="py-12 text-center text-slate-500">
             <i className="bi bi-person-badge mb-2 block text-4xl text-slate-500 opacity-50"></i>
-            <p className="mb-0">কোনো চেম্বার সহকারী যুক্ত করা হয়নি।</p>
+            <p className="mb-0">No chamber assistants added yet.</p>
           </div>
         )}
       </div>
@@ -193,7 +193,7 @@ export default function DoctorAssistantsPage() {
       <Modal open={showModal} onClose={() => setShowModal(false)} size="md">
         <ModalCloseButton onClose={() => setShowModal(false)} />
         <div className="border-b border-slate-100 px-5 pb-3 pt-4">
-          <h5 className="text-xl font-bold text-slate-900">নতুন সহকারী আমন্ত্রণ জানান</h5>
+          <h5 className="text-xl font-bold text-slate-900">Invite New Assistant</h5>
         </div>
 
         <form onSubmit={handleCreateAssistant}>
@@ -205,11 +205,11 @@ export default function DoctorAssistantsPage() {
             )}
 
             <div>
-              <label className="label-tl">সহকারীর নাম *</label>
+              <label className="label-tl">Assistant Name *</label>
               <input
                 type="text"
                 className="input-tl"
-                placeholder="যেমন: মোঃ শামীম হোসেন"
+                placeholder="e.g., Md. Shamim Hossain"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -218,7 +218,7 @@ export default function DoctorAssistantsPage() {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <label className="label-tl">ইমেইল *</label>
+                <label className="label-tl">Email *</label>
                 <input
                   type="email"
                   className="input-tl"
@@ -229,7 +229,7 @@ export default function DoctorAssistantsPage() {
                 />
               </div>
               <div>
-                <label className="label-tl">মোবাইল নম্বর *</label>
+                <label className="label-tl">Mobile Number *</label>
                 <input
                   type="text"
                   className="input-tl"
@@ -242,11 +242,11 @@ export default function DoctorAssistantsPage() {
             </div>
 
             <div>
-              <label className="label-tl">পাসওয়ার্ড (লগইনের জন্য) *</label>
+              <label className="label-tl">Password (for login) *</label>
               <input
                 type="password"
                 className="input-tl"
-                placeholder="নূন্যতম ৬ অক্ষর"
+                placeholder="Minimum 6 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -255,7 +255,7 @@ export default function DoctorAssistantsPage() {
 
             {/* Assign Chambers */}
             <div>
-              <label className="label-tl mb-1">বরাদ্দকৃত চেম্বার নির্বাচন করুন *</label>
+              <label className="label-tl mb-1">Select Assigned Chambers *</label>
               <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-100 p-4">
                 {chambers.map((c) => (
                   <div key={c.id} className="flex items-center gap-2">
@@ -281,14 +281,14 @@ export default function DoctorAssistantsPage() {
               className="btn-outline w-full sm:w-auto"
               onClick={() => setShowModal(false)}
             >
-              বাতিল
+              Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
               className="btn-primary w-full sm:w-auto"
             >
-              {submitting ? 'যুক্ত হচ্ছে...' : 'সহকারী সংরক্ষণ করুন'}
+              {submitting ? 'Adding...' : 'Save Assistant'}
             </button>
           </div>
         </form>

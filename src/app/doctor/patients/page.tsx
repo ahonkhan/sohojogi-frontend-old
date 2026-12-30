@@ -73,7 +73,7 @@ export default function DoctorPatientsPage() {
       loadPatients(1);
     } catch (err: any) {
       console.error('Create patient error:', err);
-      setError(err.response?.data?.message || 'রোগী যুক্ত করতে ব্যর্থ হয়েছে।');
+      setError(err.response?.data?.message || 'Failed to add patient.');
     } finally {
       setSubmitting(false);
     }
@@ -84,8 +84,8 @@ export default function DoctorPatientsPage() {
       {/* Header */}
       <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-center">
         <div>
-          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">রোগী ডিরেক্টরি</h1>
-          <p className="mb-0 text-sm text-slate-500">আপনার নিয়মিত চিকিৎসা গ্রহণকারী রোগীদের প্রোফাইল ও অতীত ইতিহাস</p>
+          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">Patient Directory</h1>
+          <p className="mb-0 text-sm text-slate-500">Profiles and visit history of your patients</p>
         </div>
 
         <button
@@ -94,7 +94,7 @@ export default function DoctorPatientsPage() {
           className="btn-primary"
         >
           <i className="bi bi-person-plus-fill"></i>
-          <span>নতুন রোগী যোগ করুন</span>
+          <span>Add New Patient</span>
         </button>
       </div>
 
@@ -104,11 +104,11 @@ export default function DoctorPatientsPage() {
           <input
             type="text"
             className="input-tl flex-1"
-            placeholder="রোগীর নাম অথবা ফোন নম্বর..."
+            placeholder="Patient name or phone number..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
-          <button type="submit" className="icon-btn shrink-0" aria-label="খুঁজুন">
+          <button type="submit" className="icon-btn shrink-0" aria-label="Search">
             <i className="bi bi-search"></i>
           </button>
         </form>
@@ -124,12 +124,12 @@ export default function DoctorPatientsPage() {
               <table className="table-tl text-[0.85rem]">
                 <thead>
                   <tr>
-                    <th>রোগীর নাম</th>
-                    <th>মোবাইল নম্বর</th>
-                    <th>লিঙ্গ</th>
-                    <th>রক্তের গ্রুপ</th>
-                    <th>মোট ভিজিট</th>
-                    <th className="text-right">অ্যাকশন</th>
+                    <th>Patient Name</th>
+                    <th>Mobile Number</th>
+                    <th>Gender</th>
+                    <th>Blood Group</th>
+                    <th>Total Visits</th>
+                    <th className="text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -143,7 +143,7 @@ export default function DoctorPatientsPage() {
                         <span className="font-mono text-slate-900">{p.phone}</span>
                       </td>
                       <td>
-                        {p.gender === 'male' ? 'পুরুষ' : p.gender === 'female' ? 'মহিলা' : 'অন্যান্য'}
+                        {p.gender === 'male' ? 'Male' : p.gender === 'female' ? 'Female' : 'Other'}
                       </td>
                       <td>
                         {p.blood_group ? (
@@ -154,7 +154,7 @@ export default function DoctorPatientsPage() {
                       </td>
                       <td>
                         <span className="badge border border-slate-200 bg-slate-100 font-mono text-slate-900">
-                          {p.appointments_count || 0} বার
+                          {p.appointments_count || 0}
                         </span>
                       </td>
                       <td className="text-right">
@@ -162,7 +162,7 @@ export default function DoctorPatientsPage() {
                           href={`/doctor/patients/${p.id}`}
                           className="btn-sm btn-outline-success rounded-full px-3"
                         >
-                          ইতিহাস দেখুন &rarr;
+                          View History &rarr;
                         </Link>
                       </td>
                     </tr>
@@ -175,7 +175,7 @@ export default function DoctorPatientsPage() {
             {meta && meta.last_page > 1 && (
               <div className="mt-4 flex flex-col items-center justify-between gap-2 border-t border-slate-200 pt-4 sm:flex-row">
                 <span className="text-sm text-slate-500">
-                  মোট {meta.total} জন রোগী (পৃষ্ঠা {meta.current_page} / {meta.last_page})
+                  Total {meta.total} patients (Page {meta.current_page} / {meta.last_page})
                 </span>
                 <div className="flex w-full gap-2 sm:w-auto">
                   <button
@@ -183,14 +183,14 @@ export default function DoctorPatientsPage() {
                     disabled={page <= 1}
                     onClick={() => loadPatients(page - 1)}
                   >
-                    পূর্ববর্তী
+                    Previous
                   </button>
                   <button
                     className="btn-sm btn-outline w-full sm:w-auto"
                     disabled={page >= meta.last_page}
                     onClick={() => loadPatients(page + 1)}
                   >
-                    পরবর্তী
+                    Next
                   </button>
                 </div>
               </div>
@@ -199,7 +199,7 @@ export default function DoctorPatientsPage() {
         ) : (
           <div className="py-12 text-center text-slate-500">
             <i className="bi bi-people mb-2 block text-4xl text-slate-500 opacity-50"></i>
-            <p className="mb-0">কোনো রোগী পাওয়া যায়নি।</p>
+            <p className="mb-0">No patients found.</p>
           </div>
         )}
       </div>
@@ -208,7 +208,7 @@ export default function DoctorPatientsPage() {
       <Modal open={showModal} onClose={() => setShowModal(false)} size="md">
         <ModalCloseButton onClose={() => setShowModal(false)} />
         <div className="border-b border-slate-100 px-5 pb-3 pt-4">
-          <h5 className="text-xl font-bold text-slate-900">নতুন রোগী যুক্ত করুন</h5>
+          <h5 className="text-xl font-bold text-slate-900">Add New Patient</h5>
         </div>
 
         <form onSubmit={handleCreatePatient}>
@@ -220,11 +220,11 @@ export default function DoctorPatientsPage() {
             )}
 
             <div>
-              <label className="label-tl">রোগীর পুরো নাম *</label>
+              <label className="label-tl">Patient Full Name *</label>
               <input
                 type="text"
                 className="input-tl"
-                placeholder="যেমন: মোঃ কামরুল ইসলাম"
+                placeholder="e.g., Md. Kamrul Islam"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -233,7 +233,7 @@ export default function DoctorPatientsPage() {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <label className="label-tl">মোবাইল নম্বর *</label>
+                <label className="label-tl">Mobile Number *</label>
                 <input
                   type="text"
                   className="input-tl"
@@ -244,35 +244,35 @@ export default function DoctorPatientsPage() {
                 />
               </div>
               <div>
-                <label className="label-tl">লিঙ্গ *</label>
+                <label className="label-tl">Gender *</label>
                 <select
                   className="select-tl"
                   value={gender}
                   onChange={(e) => setGender(e.target.value)}
                 >
-                  <option value="male">পুরুষ</option>
-                  <option value="female">মহিলা</option>
-                  <option value="other">অন্যান্য</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <label className="label-tl">রক্তের গ্রুপ</label>
+                <label className="label-tl">Blood Group</label>
                 <select
                   className="select-tl"
                   value={bloodGroup}
                   onChange={(e) => setBloodGroup(e.target.value)}
                 >
-                  <option value="">নির্বাচন করুন</option>
+                  <option value="">Select</option>
                   {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
                     <option key={bg} value={bg}>{bg}</option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="label-tl">জন্ম তারিখ</label>
+                <label className="label-tl">Date of Birth</label>
                 <input
                   type="date"
                   className="input-tl"
@@ -283,11 +283,11 @@ export default function DoctorPatientsPage() {
             </div>
 
             <div>
-              <label className="label-tl">ঠিকানা</label>
+              <label className="label-tl">Address</label>
               <input
                 type="text"
                 className="input-tl"
-                placeholder="বাড়ি নং, এলাকা, জেলা..."
+                placeholder="House no., area, district..."
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
               />
@@ -300,14 +300,14 @@ export default function DoctorPatientsPage() {
               className="btn-outline w-full sm:w-auto"
               onClick={() => setShowModal(false)}
             >
-              বাতিল
+              Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
               className="btn-primary w-full sm:w-auto"
             >
-              {submitting ? 'সংরক্ষণ হচ্ছে...' : 'রোগী সংরক্ষণ করুন'}
+              {submitting ? 'Saving...' : 'Save Patient'}
             </button>
           </div>
         </form>

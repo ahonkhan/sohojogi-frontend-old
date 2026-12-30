@@ -18,7 +18,7 @@ export default function DoctorDashboardPage() {
         setDashboardData(data);
       } catch (err: any) {
         console.error('Failed to load dashboard:', err);
-        setError('ড্যাশবোর্ড তথ্য লোড করতে ব্যর্থ হয়েছে।');
+        setError('Failed to load dashboard data.');
       } finally {
         setLoading(false);
       }
@@ -41,7 +41,7 @@ export default function DoctorDashboardPage() {
   if (error || !dashboardData) {
     return (
       <div className="alert-danger">
-        {error || 'ডাটা পাওয়া যায়নি। অনুগ্রহ করে পুনরায় চেষ্টা করুন।'}
+        {error || 'No data found. Please try again.'}
       </div>
     );
   }
@@ -53,24 +53,24 @@ export default function DoctorDashboardPage() {
       {/* Welcome Banner */}
       <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-center">
         <div>
-          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">স্বাগতম, ডাক্তার সাহেব!</h1>
-          <p className="mb-0 text-sm text-slate-500">আজকের রোগী তালিকা, চেম্বার শিডিউল এবং অ্যাপয়েন্টমেন্ট একনজরে পর্যালোচনা করুন।</p>
+          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">Welcome, Doctor!</h1>
+          <p className="mb-0 text-sm text-slate-500">Review today&apos;s patient list, chamber schedule, and appointments at a glance.</p>
         </div>
 
         {/* Subscription status pill */}
         <div className="flex items-center gap-2">
           <div className="rounded-xl border border-slate-200 bg-slate-100 px-3 p-2.5 text-right">
-            <span className="block text-xs text-slate-500">বর্তমান প্ল্যান:</span>
+            <span className="block text-xs text-slate-500">Current Plan:</span>
             <strong className="text-emerald-600">{subscription.package_name}</strong>
             {subscription.days_remaining !== null && (
               <span className="badge-amber ml-2">
-                {subscription.days_remaining} দিন বাকি
+                {subscription.days_remaining} days left
               </span>
             )}
           </div>
           {subscription.package_name !== 'Premium' && (
             <Link href="/doctor/subscription" className="btn btn-sm btn-outline font-semibold">
-              আপগ্রেড
+              Upgrade
             </Link>
           )}
         </div>
@@ -81,59 +81,59 @@ export default function DoctorDashboardPage() {
         <div className="card-tl h-full border-l-4 border-l-emerald-600 p-4">
           <div className="flex items-center justify-between">
             <div>
-              <span className="block text-sm font-semibold text-slate-500">আজকের মোট রোগী</span>
+              <span className="block text-sm font-semibold text-slate-500">Today&apos;s Patients</span>
               <span className="block text-2xl font-bold text-slate-900">{statistics.today_appointments}</span>
             </div>
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
               <i className="bi bi-calendar-event text-xl"></i>
             </div>
           </div>
-          <span className="mt-2 block text-xs text-slate-500">আজকের তারিখে বুকিংকৃত</span>
+          <span className="mt-2 block text-xs text-slate-500">Booked for today</span>
         </div>
 
         <div className="card-tl h-full border-l-4 border-l-amber-400 p-4">
           <div className="flex items-center justify-between">
             <div>
-              <span className="block text-sm font-semibold text-slate-500">অপেক্ষমান রোগী</span>
+              <span className="block text-sm font-semibold text-slate-500">Waiting Patients</span>
               <span className="block text-2xl font-bold text-amber-700">{statistics.waiting_patients}</span>
             </div>
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-500">
               <i className="bi bi-hourglass-split text-xl"></i>
             </div>
           </div>
-          <span className="mt-2 block text-xs text-slate-500">বর্তমানে সিরিয়ালে অপেক্ষারত</span>
+          <span className="mt-2 block text-xs text-slate-500">Currently in queue</span>
         </div>
 
         <div className="card-tl h-full border-l-4 border-l-blue-600 p-4">
           <div className="flex items-center justify-between">
             <div>
-              <span className="block text-sm font-semibold text-slate-500">পরামর্শ সম্পন্ন</span>
+              <span className="block text-sm font-semibold text-slate-500">Completed</span>
               <span className="block text-2xl font-bold text-blue-600">{statistics.completed_appointments}</span>
             </div>
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600">
               <i className="bi bi-check2-circle text-xl"></i>
             </div>
           </div>
-          <span className="mt-2 block text-xs text-slate-500">সফলভাবে পরামর্শ গ্রহণকারী</span>
+          <span className="mt-2 block text-xs text-slate-500">Consultations completed</span>
         </div>
 
         <div className="card-tl h-full border-l-4 border-l-cyan-500 p-4">
           <div className="flex items-center justify-between">
             <div>
-              <span className="block text-sm font-semibold text-slate-500">সক্রিয় চেম্বার</span>
+              <span className="block text-sm font-semibold text-slate-500">Active Chambers</span>
               <span className="block text-2xl font-bold text-cyan-700">{statistics.active_chambers}</span>
             </div>
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-50 text-cyan-600">
               <i className="bi bi-hospital text-xl"></i>
             </div>
           </div>
-          <span className="mt-2 block text-xs text-slate-500">পরিচালিত চেম্বার সংখ্যা</span>
+          <span className="mt-2 block text-xs text-slate-500">Total active chambers</span>
         </div>
       </div>
 
       {/* Quick Actions Bar */}
       <div className="card-tl mb-6 p-4">
-        <h6 className="mb-4 text-base font-bold text-slate-900">কুইক অ্যাকশন</h6>
+        <h6 className="mb-4 text-base font-bold text-slate-900">Quick Actions</h6>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           <Link
             href="/doctor/queue"
@@ -141,8 +141,8 @@ export default function DoctorDashboardPage() {
           >
             <i className="bi bi-broadcast text-2xl"></i>
             <span>
-              <span className="block text-sm font-bold">লাইভ কিউ</span>
-              <span className="block text-xs opacity-75">রোগী ডাকুন</span>
+              <span className="block text-sm font-bold">Live Queue</span>
+              <span className="block text-xs opacity-75">Call next patient</span>
             </span>
           </Link>
 
@@ -152,8 +152,8 @@ export default function DoctorDashboardPage() {
           >
             <i className="bi bi-person-plus-fill text-2xl text-emerald-600"></i>
             <span>
-              <span className="block text-sm font-bold">অফলাইন সিরিয়াল</span>
-              <span className="block text-xs text-slate-500">কাউন্টার রোগী</span>
+              <span className="block text-sm font-bold">Walk-in Serial</span>
+              <span className="block text-xs text-slate-500">Counter patient</span>
             </span>
           </Link>
 
@@ -163,8 +163,8 @@ export default function DoctorDashboardPage() {
           >
             <i className="bi bi-file-earmark-medical text-2xl text-blue-600"></i>
             <span>
-              <span className="block text-sm font-bold">প্রেসক্রিপশন</span>
-              <span className="block text-xs text-slate-500">ডিজিটাল প্রেসক্রিপশন</span>
+              <span className="block text-sm font-bold">Prescription</span>
+              <span className="block text-xs text-slate-500">Digital Rx</span>
             </span>
           </Link>
 
@@ -174,8 +174,8 @@ export default function DoctorDashboardPage() {
           >
             <i className="bi bi-calendar-plus text-2xl text-amber-700"></i>
             <span>
-              <span className="block text-sm font-bold">চেম্বার শিডিউল</span>
-              <span className="block text-xs text-slate-500">শিডিউল ও ছুটি</span>
+              <span className="block text-sm font-bold">Chamber Schedule</span>
+              <span className="block text-xs text-slate-500">Schedules & holidays</span>
             </span>
           </Link>
         </div>
@@ -186,9 +186,9 @@ export default function DoctorDashboardPage() {
         <div className="lg:col-span-5">
           <div className="card-tl h-full p-4">
             <div className="mb-4 flex items-center justify-between">
-              <h6 className="mb-0 text-base font-bold text-slate-900">আজকের চেম্বার শিডিউল</h6>
+              <h6 className="mb-0 text-base font-bold text-slate-900">Today&apos;s Chamber Schedule</h6>
               <Link href="/doctor/schedules" className="text-sm text-brand hover:underline">
-                সকল শিডিউল &rarr;
+                All Schedules &rarr;
               </Link>
             </div>
 
@@ -198,19 +198,19 @@ export default function DoctorDashboardPage() {
                   <div key={chamber.id} className="mb-2 rounded-xl border border-slate-200 bg-slate-100 p-3 last:mb-0">
                     <div className="mb-1 flex items-start justify-between">
                       <strong className="text-sm text-slate-900">{chamber.name}</strong>
-                      <span className="badge-green">আজ সক্রিয়</span>
+                      <span className="badge-green">Active Today</span>
                     </div>
                     <span className="mb-2 block text-[0.8rem] text-slate-500">
                       <i className="bi bi-geo-alt mr-1"></i>
                       {chamber.address}
                     </span>
                     <div className="flex items-center justify-between border-t border-slate-200 pt-2">
-                      <span className="text-sm text-slate-500">ফি: ৳ {chamber.new_patient_fee}</span>
+                      <span className="text-sm text-slate-500">Fee: ৳ {chamber.new_patient_fee}</span>
                       <Link
                         href={`/doctor/queue?chamber=${chamber.id}`}
                         className="btn-sm btn-outline-success rounded-full px-3 py-1"
                       >
-                        কিউ চালু করুন
+                        Start Queue
                       </Link>
                     </div>
                   </div>
@@ -219,7 +219,7 @@ export default function DoctorDashboardPage() {
             ) : (
               <div className="py-8 text-center text-slate-500">
                 <i className="bi bi-calendar-x mb-2 block text-3xl text-slate-500 opacity-50"></i>
-                <p className="mb-0 text-sm">আজ কোনো নিয়মিত চেম্বার শিডিউল নেই।</p>
+                <p className="mb-0 text-sm">No regular chamber schedule for today.</p>
               </div>
             )}
           </div>
@@ -229,9 +229,9 @@ export default function DoctorDashboardPage() {
         <div className="lg:col-span-7">
           <div className="card-tl h-full p-4">
             <div className="mb-4 flex items-center justify-between">
-              <h6 className="mb-0 text-base font-bold text-slate-900">আসন্ন অ্যাপয়েন্টমেন্ট তালিকা</h6>
+              <h6 className="mb-0 text-base font-bold text-slate-900">Upcoming Appointments</h6>
               <Link href="/doctor/appointments" className="text-sm text-brand hover:underline">
-                সম্পূর্ণ তালিকা &rarr;
+                View All &rarr;
               </Link>
             </div>
 
@@ -240,11 +240,11 @@ export default function DoctorDashboardPage() {
                 <table className="table-tl text-[0.85rem]">
                   <thead>
                     <tr>
-                      <th>সিরিয়াল</th>
-                      <th>রোগীর নাম</th>
-                      <th>চেম্বার</th>
-                      <th>তারিখ</th>
-                      <th>স্ট্যাটাস</th>
+                      <th>Serial</th>
+                      <th>Patient Name</th>
+                      <th>Chamber</th>
+                      <th>Date</th>
+                      <th>Status</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -277,12 +277,12 @@ export default function DoctorDashboardPage() {
                                 : 'border border-slate-200 bg-slate-100 text-slate-900'
                             }`}
                           >
-                            {apt.queue_status === 'waiting' && 'অপেক্ষমান'}
-                            {apt.queue_status === 'called' && 'ডাকা হয়েছে'}
-                            {apt.queue_status === 'consulting' && 'পরামর্শ চলছে'}
-                            {apt.queue_status === 'completed' && 'সম্পন্ন'}
-                            {apt.queue_status === 'skipped' && 'স্কিপড'}
-                            {apt.queue_status === 'cancelled' && 'বাতিল'}
+                            {apt.queue_status === 'waiting' && 'Waiting'}
+                            {apt.queue_status === 'called' && 'Called'}
+                            {apt.queue_status === 'consulting' && 'Consulting'}
+                            {apt.queue_status === 'completed' && 'Completed'}
+                            {apt.queue_status === 'skipped' && 'Skipped'}
+                            {apt.queue_status === 'cancelled' && 'Cancelled'}
                           </span>
                         </td>
                       </tr>
@@ -293,7 +293,7 @@ export default function DoctorDashboardPage() {
             ) : (
               <div className="py-8 text-center text-slate-500">
                 <i className="bi bi-inbox mb-2 block text-3xl text-slate-500 opacity-50"></i>
-                <p className="mb-0 text-sm">বর্তমানে কোনো আসন্ন অ্যাপয়েন্টমেন্ট পাওয়া যায়নি।</p>
+                <p className="mb-0 text-sm">No upcoming appointments found.</p>
               </div>
             )}
           </div>

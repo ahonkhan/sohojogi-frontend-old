@@ -5,13 +5,13 @@ import Link from 'next/link';
 import { doctorChamberApi, doctorAuthApi } from '@/lib/api';
 
 const DAYS_OF_WEEK = [
-  { key: 'sunday', label: 'রবিবার (Sunday)' },
-  { key: 'monday', label: 'সোমবার (Monday)' },
-  { key: 'tuesday', label: 'মঙ্গলবার (Tuesday)' },
-  { key: 'wednesday', label: 'বুধবার (Wednesday)' },
-  { key: 'thursday', label: 'বৃহস্পতিবার (Thursday)' },
-  { key: 'friday', label: 'শুক্রবার (Friday)' },
-  { key: 'saturday', label: 'শনিবার (Saturday)' },
+  { key: 'sunday', label: 'Sunday' },
+  { key: 'monday', label: 'Monday' },
+  { key: 'tuesday', label: 'Tuesday' },
+  { key: 'wednesday', label: 'Wednesday' },
+  { key: 'thursday', label: 'Thursday' },
+  { key: 'friday', label: 'Friday' },
+  { key: 'saturday', label: 'Saturday' },
 ];
 
 function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
@@ -41,7 +41,7 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
   const [reservedSerials, setReservedSerials] = useState<any[]>([]);
   const [newReserveSerial, setNewReserveSerial] = useState('');
   const [newReserveDate, setNewReserveDate] = useState('');
-  const [newReserveReason, setNewReserveReason] = useState('ম্যানুয়াল অ্যাপয়েন্টমেন্ট / VIP কোটা');
+  const [newReserveReason, setNewReserveReason] = useState('Manual appointment / VIP quota');
   const [savingReserve, setSavingReserve] = useState(false);
 
   // Slot Mode & Segmentation State
@@ -144,12 +144,12 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
       });
 
       await doctorChamberApi.saveSchedules(chamberId, payload);
-      setToastMessage('সাপ্তাহিক শিডিউল সফলভাবে সংরক্ষণ করা হয়েছে!');
+      setToastMessage('Weekly schedule saved successfully!');
       setTimeout(() => setToastMessage(null), 3000);
       loadChamberData();
     } catch (err: any) {
       console.error('Save schedule error:', err);
-      alert(err.response?.data?.message || 'শিডিউল সংরক্ষণে সমস্যা হয়েছে।');
+      alert(err.response?.data?.message || 'Failed to save schedule.');
     } finally {
       setSavingSchedules(false);
     }
@@ -172,12 +172,12 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
       setNewExceptionDate('');
       setNewExceptionReason('');
       setNewExceptionMaxPatients('');
-      setToastMessage('তারিখের ব্যতিক্রম/ছুটি সফলভাবে যোগ করা হয়েছে!');
+      setToastMessage('Holiday/exception date added successfully!');
       setTimeout(() => setToastMessage(null), 3000);
       loadChamberData();
     } catch (err: any) {
       console.error('Add exception error:', err);
-      alert(err.response?.data?.message || 'ছুটি সংরক্ষণে সমস্যা হয়েছে।');
+      alert(err.response?.data?.message || 'Failed to save holiday.');
     } finally {
       setSavingException(false);
     }
@@ -185,7 +185,7 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
 
   // Delete Date Exception
   const handleDeleteException = async (exceptionId: number) => {
-    if (!confirm('আপনি কি এই ছুটির ব্যতিক্রমটি মুছে ফেলতে চান?')) return;
+    if (!confirm('Are you sure you want to delete this holiday exception?')) return;
     try {
       await doctorChamberApi.deleteException(chamberId, exceptionId);
       loadChamberData();
@@ -206,26 +206,26 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
         reserved_for: newReserveReason,
       });
       setNewReserveSerial('');
-      setToastMessage(`সিরিয়াল #${newReserveSerial} সফলভাবে রিজার্ভ করা হয়েছে।`);
+      setToastMessage(`Serial #${newReserveSerial} reserved successfully.`);
       const resList = await doctorChamberApi.getReservedSerials(chamberId);
       setReservedSerials(resList || []);
     } catch (err: any) {
       console.error(err);
-      alert(err.response?.data?.message || 'সিরিয়াল রিজার্ভ করতে সমস্যা হয়েছে।');
+      alert(err.response?.data?.message || 'Failed to reserve serial.');
     } finally {
       setSavingReserve(false);
     }
   };
 
   const handleDeleteReservedSerial = async (reservedId: number) => {
-    if (!confirm('আপনি কি এই সংরক্ষিত সিরিয়ালটি মুক্ত করতে চান?')) return;
+    if (!confirm('Are you sure you want to release this reserved serial?')) return;
     try {
       await doctorChamberApi.deleteReservedSerial(chamberId, reservedId);
-      setToastMessage('সংরক্ষিত সিরিয়ালটি সফলভাবে মুক্ত করা হয়েছে।');
+      setToastMessage('Reserved serial released successfully.');
       setReservedSerials((prev) => prev.filter((r) => r.id !== reservedId));
     } catch (err) {
       console.error(err);
-      alert('সিরিয়াল মুক্ত করতে সমস্যা হয়েছে।');
+      alert('Failed to release serial.');
     }
   };
 
@@ -237,12 +237,12 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
         new_patient_slots: slotMode === 'typed' ? Number(newPatientSlots || 20) : null,
         old_patient_slots: slotMode === 'typed' ? Number(oldPatientSlots || 10) : null,
       });
-      setToastMessage('স্লট মোড সেটিংস সফলভাবে সংরক্ষণ করা হয়েছে!');
+      setToastMessage('Slot mode settings saved successfully!');
       setTimeout(() => setToastMessage(null), 3000);
       loadChamberData();
     } catch (err: any) {
       console.error('Save slot mode error:', err);
-      alert(err.response?.data?.message || 'স্লট মোড সংরক্ষণে সমস্যা হয়েছে।');
+      alert(err.response?.data?.message || 'Failed to save slot mode.');
     } finally {
       setSavingSlotMode(false);
     }
@@ -252,7 +252,7 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
     return (
       <div className="py-12 text-center">
         <span className="spinner text-emerald-600" role="status"></span>
-        <p className="mt-2 text-sm text-slate-500">চেম্বার শিডিউল লোড হচ্ছে...</p>
+        <p className="mt-2 text-sm text-slate-500">Loading chamber schedule...</p>
       </div>
     );
   }
@@ -272,9 +272,9 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
         <div>
           <div className="mb-1 flex flex-wrap items-center gap-2">
             <Link href="/doctor/chambers" className="btn-sm btn-outline px-2 py-0">
-              &larr; চেম্বারসমূহ
+              &larr; Chambers
             </Link>
-            <span className="badge-green">শিডিউল কনফিগারেটর</span>
+            <span className="badge-green">Schedule Configurator</span>
           </div>
           <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">{chamber.name}</h1>
           <p className="mb-0 text-sm text-slate-500">
@@ -287,7 +287,7 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
             href={`/doctor/queue?chamber=${chamber.id}`}
             className="btn-sm btn-primary rounded-full px-3"
           >
-            <i className="bi bi-broadcast mr-1"></i>লাইভ কিউ
+            <i className="bi bi-broadcast mr-1"></i>Live Queue
           </Link>
         </div>
       </div>
@@ -300,10 +300,10 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
               <div>
                 <h5 className="mb-1 text-lg font-bold text-slate-900 flex items-center gap-2">
                   <i className="bi bi-ui-checks-grid text-emerald-600" />
-                  রোগী দেখার স্লট মোড কনফিগারেশন (General / New / Old Slots)
+                  Patient Slot Mode Configuration (General / New / Old Slots)
                 </h5>
                 <p className="mb-0 text-xs sm:text-sm text-slate-500">
-                  নতুন এবং পুরাতন রোগী একসাথে দেখবেন (General) নাকি আলাদা আলাদা স্লটে ভাগ করে দেখবেন তা নির্ধারণ করুন।
+                  Choose whether to see new and old patients together (General) or split them into separate slots.
                 </p>
               </div>
               <button
@@ -312,7 +312,7 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 disabled={savingSlotMode}
                 className="btn-primary shrink-0 w-full sm:w-auto text-xs sm:text-sm py-2 px-4"
               >
-                {savingSlotMode ? 'সংরক্ষণ হচ্ছে...' : 'স্লট মোড সংরক্ষণ করুন'}
+                {savingSlotMode ? 'Saving...' : 'Save Slot Mode'}
               </button>
             </div>
 
@@ -336,10 +336,10 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                   />
                   <div>
                     <strong className="block text-sm font-bold text-slate-900">
-                      General (সাধারণ - নতুন ও পুরাতন রোগী একসাথে)
+                      General (Combined - New & Old Patients Together)
                     </strong>
                     <p className="text-xs text-slate-600 mb-0 mt-1 leading-relaxed">
-                      কোনো ডাক্তার পুরাতন ও নতুন রোগী আলাদা না করে একসাথে দেখলে এটি নির্বাচন করুন। অনলাইন বুকিংয়ে রোগী জেনারেল সিলেক্ট করলে সব স্লট উন্মুক্ত থাকবে।
+                      Select this if you see new and old patients in the same pool. During online booking, all slots remain open under General.
                     </p>
                   </div>
                 </div>
@@ -364,10 +364,10 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                   />
                   <div>
                     <strong className="block text-sm font-bold text-slate-900">
-                      Typed / Separate (নতুন ও পুরাতন রোগীর আলাদা স্লট)
+                      Typed / Separate (Separate Slots for New & Old Patients)
                     </strong>
                     <p className="text-xs text-slate-600 mb-0 mt-1 leading-relaxed">
-                      নতুন রোগীর জন্য নির্দিষ্ট সংখ্যক স্লট এবং পুরাতন রোগীর জন্য আলাদা স্লট নির্ধারিত থাকবে। রোগী নিউ সিলেক্ট করলে শুধু নিউ স্লট এবং ওল্ড সিলেক্ট করলে শুধু ওল্ড স্লট দেখাবে।
+                      Dedicated slot counts are allocated separately for new and old patients. Selecting New shows only new slots, and Old shows only old slots.
                     </p>
                   </div>
                 </div>
@@ -380,35 +380,35 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="mb-1 block text-xs font-bold text-emerald-800">
-                      নতুন রোগীর স্লট সংখ্যা (New Patient Slots) *
+                      New Patient Slots *
                     </label>
                     <input
                       type="number"
                       min="1"
                       className="input-tl text-sm"
-                      placeholder="যেমন: ২০"
+                      placeholder="e.g., 20"
                       value={newPatientSlots}
                       onChange={(e) => setNewPatientSlots(e.target.value)}
                     />
                     <small className="text-[11px] text-slate-500 mt-1 block">
-                      স্লট ১ থেকে শুরু করে এই সংখ্যা পর্যন্ত নতুন রোগীদের জন্য বরাদ্দ থাকবে।
+                      Slots from 1 up to this number will be allocated for new patients.
                     </small>
                   </div>
 
                   <div>
                     <label className="mb-1 block text-xs font-bold text-emerald-800">
-                      পুরাতন রোগীর স্লট সংখ্যা (Old Patient Slots) *
+                      Old Patient Slots *
                     </label>
                     <input
                       type="number"
                       min="0"
                       className="input-tl text-sm"
-                      placeholder="যেমন: ১০"
+                      placeholder="e.g., 10"
                       value={oldPatientSlots}
                       onChange={(e) => setOldPatientSlots(e.target.value)}
                     />
                     <small className="text-[11px] text-slate-500 mt-1 block">
-                      পরবর্তী স্লটগুলো পুরাতন ও ফলো-আপ রোগীদের জন্য বরাদ্দ থাকবে।
+                      Subsequent slots will be allocated for returning and follow-up patients.
                     </small>
                   </div>
                 </div>
@@ -422,8 +422,8 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
           <div className="card-tl p-4">
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h5 className="mb-0 text-xl font-bold text-slate-900">সাপ্তাহিক ভিজিটিং শিডিউল</h5>
-                <span className="text-sm text-slate-500">সপ্তাহের ৭ দিনের নিয়মিত সময় ও রোগী সংখ্যা নির্ধারণ করুন</span>
+                <h5 className="mb-0 text-xl font-bold text-slate-900">Weekly Visiting Schedule</h5>
+                <span className="text-sm text-slate-500">Set regular hours and patient limits for all 7 days of the week</span>
               </div>
               <button
                 type="button"
@@ -431,7 +431,7 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 disabled={savingSchedules}
                 className="btn-primary w-full sm:w-auto"
               >
-                {savingSchedules ? 'সংরক্ষণ হচ্ছে...' : 'শিডিউল সংরক্ষণ করুন'}
+                {savingSchedules ? 'Saving...' : 'Save Schedule'}
               </button>
             </div>
 
@@ -439,11 +439,11 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
               <table className="table-tl text-[0.85rem]">
                 <thead>
                   <tr>
-                    <th className="w-10">সক্রিয়</th>
-                    <th>বার (Day)</th>
-                    <th>শুরুর সময়</th>
-                    <th>শেষের সময়</th>
-                    {isPremium && <th>সর্বোচ্চ রোগী</th>}
+                    <th className="w-10">Active</th>
+                    <th>Day</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    {isPremium && <th>Max Patients</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -518,15 +518,15 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
         {/* DATE EXCEPTIONS & HOLIDAYS */}
         <div className="xl:col-span-4">
           <div className="card-tl h-full p-4">
-            <h5 className="mb-1 text-xl font-bold text-slate-900">তারিখভিত্তিক ছুটি ও ব্যতিক্রম</h5>
-            <p className="mb-4 text-sm text-slate-500">জরুরি বন্ধ অথবা কোনো নির্দিষ্ট দিনের পরিবর্তিত শিডিউল</p>
+            <h5 className="mb-1 text-xl font-bold text-slate-900">Date-based Holidays & Exceptions</h5>
+            <p className="mb-4 text-sm text-slate-500">Emergency closures or modified schedules for specific dates</p>
 
             {/* Add Exception Form */}
             <form onSubmit={handleAddException} className="mb-6 space-y-3 rounded-xl border border-slate-200 bg-slate-100 p-4">
-              <h6 className="mb-1 text-sm font-bold text-slate-900">+ নতুন ছুটি / ব্যতিক্রম যোগ করুন</h6>
+              <h6 className="mb-1 text-sm font-bold text-slate-900">+ Add Holiday / Exception</h6>
 
               <div>
-                <label className="mb-1 block text-xs text-slate-500">তারিখ *</label>
+                <label className="mb-1 block text-xs text-slate-500">Date *</label>
                 <input
                   type="date"
                   className="input-tl"
@@ -546,19 +546,19 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                     onChange={(e) => setNewExceptionClosed(e.target.checked)}
                   />
                   <label className="text-sm font-semibold text-slate-900" htmlFor="closedSwitch">
-                    {newExceptionClosed ? 'চেম্বার সম্পূর্ণ বন্ধ থাকবে' : 'পরিবর্তিত ধারণক্ষমতায় খোলা'}
+                    {newExceptionClosed ? 'Chamber completely closed' : 'Open with modified capacity'}
                   </label>
                 </div>
               </div>
 
               {!newExceptionClosed && (
                 <div>
-                  <label className="mb-1 block text-xs text-slate-500">ওই দিনের সর্বোচ্চ রোগী</label>
+                  <label className="mb-1 block text-xs text-slate-500">Max patients on this date</label>
                   <input
                     type="number"
                     min="1"
                     className="input-tl"
-                    placeholder="যেমন: ২০"
+                    placeholder="e.g., 20"
                     value={newExceptionMaxPatients}
                     onChange={(e) => setNewExceptionMaxPatients(e.target.value)}
                   />
@@ -566,11 +566,11 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
               )}
 
               <div>
-                <label className="mb-1 block text-xs text-slate-500">ছুটির কারণ</label>
+                <label className="mb-1 block text-xs text-slate-500">Reason</label>
                 <input
                   type="text"
                   className="input-tl"
-                  placeholder="যেমন: ঈদ উল ফিতর / ব্যক্তিগত ছুটি"
+                  placeholder="e.g., Eid-ul-Fitr / Personal leave"
                   value={newExceptionReason}
                   onChange={(e) => setNewExceptionReason(e.target.value)}
                 />
@@ -581,12 +581,12 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 disabled={savingException}
                 className="btn-sm btn-primary w-full"
               >
-                {savingException ? 'যোগ হচ্ছে...' : '+ ব্যতিক্রম সংরক্ষণ করুন'}
+                {savingException ? 'Adding...' : '+ Save Exception'}
               </button>
             </form>
 
             {/* Existing Exceptions List */}
-            <h6 className="mb-2 text-sm font-bold text-slate-900">সংরক্ষিত ব্যতিক্রমসমূহ ({exceptions.length})</h6>
+            <h6 className="mb-2 text-sm font-bold text-slate-900">Saved Exceptions ({exceptions.length})</h6>
             {exceptions.length > 0 ? (
               <div className="max-h-[300px] space-y-2 overflow-y-auto">
                 {exceptions.map((ex) => (
@@ -595,9 +595,9 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                       <strong className="block text-sm text-slate-900">{ex.exception_date}</strong>
                       <span className="text-xs text-slate-500">
                         {ex.is_closed ? (
-                          <span className="font-semibold text-red-600">সম্পূর্ণ বন্ধ</span>
+                          <span className="font-semibold text-red-600">Closed</span>
                         ) : (
-                          <span className="text-amber-700">সীমিত: {ex.override_max_patients} জন</span>
+                          <span className="text-amber-700">Limited: {ex.override_max_patients}</span>
                         )}
                         {ex.reason && ` • ${ex.reason}`}
                       </span>
@@ -607,7 +607,7 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                       type="button"
                       onClick={() => handleDeleteException(ex.id)}
                       className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-red-600 transition hover:bg-red-50"
-                      title="মুছুন"
+                      title="Delete"
                     >
                       <i className="bi bi-trash"></i>
                     </button>
@@ -615,7 +615,7 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 ))}
               </div>
             ) : (
-              <p className="mb-0 text-sm text-slate-500">বর্তমানে কোনো ছুটির ব্যতিক্রম সংরক্ষিত নেই।</p>
+              <p className="mb-0 text-sm text-slate-500">No holiday exceptions saved currently.</p>
             )}
           </div>
         </div>
@@ -628,14 +628,14 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
               <div>
                 <h5 className="mb-1 text-xl font-bold text-slate-900">
                   <i className="bi bi-shield-lock-fill mr-2 text-amber-500"></i>
-                  ম্যানুয়াল ও ভিআইপি অ্যাপয়েন্টমেন্টের জন্য সিরিয়াল রিজার্ভেশন
+                  Serial Reservation for Manual & VIP Appointments
                 </h5>
                 <p className="mb-0 text-sm text-slate-500">
-                  যেসব সিরিয়াল নম্বর আপনি সরাসরি চেম্বারের অফলাইন বা ভিআইপি রোগীর জন্য রাখতে চান, সেগুলি এখানে রিজার্ভ করুন। পাবলিক রোগীরা অনলাইনে এই সিরিয়াল বুক করতে পারবে না।
+                  Reserve serial numbers you want to keep for offline or VIP patients. Public patients will not be able to book these serials online.
                 </p>
               </div>
               <span className="badge shrink-0 rounded-full border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-slate-900">
-                মোট সংরক্ষিত কোটা: {reservedSerials.length} টি
+                Total Reserved: {reservedSerials.length}
               </span>
             </div>
 
@@ -643,27 +643,27 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
               {/* Add Reserve Form */}
               <div className="lg:col-span-4">
                 <form onSubmit={handleAddReservedSerial} className="space-y-3 rounded-xl border border-slate-200 bg-slate-100 p-4">
-                  <h6 className="mb-1 text-sm font-bold text-slate-900">+ নতুন সিরিয়াল স্লট রিজার্ভ করুন</h6>
+                  <h6 className="mb-1 text-sm font-bold text-slate-900">+ Reserve New Serial Slot</h6>
 
                   <div>
-                    <label className="mb-1 block text-xs text-slate-500">সিরিয়াল নম্বর *</label>
+                    <label className="mb-1 block text-xs text-slate-500">Serial Number *</label>
                     <input
                       type="number"
                       min="1"
                       max={chamber.max_capacity || 500}
                       className="input-tl font-mono"
-                      placeholder="যেমন: ১, ২, ৩..."
+                      placeholder="e.g., 1, 2, 3..."
                       value={newReserveSerial}
                       onChange={(e) => setNewReserveSerial(e.target.value)}
                       required
                     />
                     <span className="text-[0.72rem] text-slate-500">
-                      ১ থেকে {chamber.max_capacity || 45} এর মধ্যে যেকোনো নম্বর
+                      Any number between 1 and {chamber.max_capacity || 45}
                     </span>
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-xs text-slate-500">নির্দিষ্ট তারিখ (ঐচ্ছিক)</label>
+                    <label className="mb-1 block text-xs text-slate-500">Specific Date (Optional)</label>
                     <input
                       type="date"
                       className="input-tl"
@@ -672,16 +672,16 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                       min={new Date().toISOString().split('T')[0]}
                     />
                     <span className="text-[0.72rem] text-slate-500">
-                      খালি রাখলে সব কর্মদিবসে এই সিরিয়াল সংরক্ষিত থাকবে
+                      Leave blank to reserve this serial on all working days
                     </span>
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-xs text-slate-500">সংরক্ষণের কারণ / নোট</label>
+                    <label className="mb-1 block text-xs text-slate-500">Reason / Note</label>
                     <input
                       type="text"
                       className="input-tl"
-                      placeholder="যেমন: অফলাইন চেম্বার টিকিট / VIP"
+                      placeholder="e.g., Offline chamber ticket / VIP"
                       value={newReserveReason}
                       onChange={(e) => setNewReserveReason(e.target.value)}
                     />
@@ -692,14 +692,14 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                     disabled={savingReserve}
                     className="btn btn-sm w-full bg-amber-400 font-bold text-slate-900 hover:bg-amber-500"
                   >
-                    {savingReserve ? 'সংরক্ষণ হচ্ছে...' : 'সিরিয়াল স্লট রিজার্ভ করুন'}
+                    {savingReserve ? 'Reserving...' : 'Reserve Serial Slot'}
                   </button>
                 </form>
               </div>
 
               {/* Reserved Serials List */}
               <div className="lg:col-span-8">
-                <h6 className="mb-3 text-sm font-bold text-slate-900">বর্তমানে সংরক্ষিত সিরিয়াল তালিকা:</h6>
+                <h6 className="mb-3 text-sm font-bold text-slate-900">Currently Reserved Serials:</h6>
 
                 {reservedSerials.length > 0 ? (
                   <div className="grid max-h-[350px] grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2 md:grid-cols-3">
@@ -711,10 +711,10 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                               #{res.serial_number}
                             </span>
                             <div className="max-w-[140px] truncate text-sm font-semibold text-slate-900" title={res.reserved_for}>
-                              {res.reserved_for || 'সংরক্ষিত সিরিয়াল'}
+                              {res.reserved_for || 'Reserved Serial'}
                             </div>
                             <span className="text-[0.72rem] text-slate-500">
-                              {res.specific_date ? res.specific_date : 'সকল কর্মদিবস'}
+                              {res.specific_date ? res.specific_date : 'All working days'}
                             </span>
                           </div>
 
@@ -722,7 +722,7 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                             type="button"
                             onClick={() => handleDeleteReservedSerial(res.id)}
                             className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-red-600 transition hover:bg-white"
-                            title="সিরিয়াল মুক্ত করুন"
+                            title="Release serial"
                           >
                             <i className="bi bi-trash text-base"></i>
                           </button>
@@ -733,7 +733,7 @@ function ChamberDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 ) : (
                   <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 text-center text-sm text-slate-500">
                     <i className="bi bi-shield-check mb-1 block text-2xl text-slate-500"></i>
-                    বর্তমানে এই চেম্বারে কোনো সিরিয়াল রিজার্ভ করা নেই। সকল সিরিয়াল সাধারণ রোগীদের জন্য অনলাইনে উন্মুক্ত।
+                    No serials are currently reserved for this chamber. All serials are open for online booking.
                   </div>
                 )}
               </div>

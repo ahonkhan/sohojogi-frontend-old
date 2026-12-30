@@ -27,7 +27,7 @@ export default function VerifyLoginOtpPage() {
     e.preventDefault();
     const code = otp.join('');
     if (code.length < 4) {
-      setError('অনুগ্রহ করে ৪ ডিজিটের ওটিপি কোড সম্পূর্ণ লিখুন।');
+      setError('Please enter the complete 4-digit OTP code.');
       return;
     }
 
@@ -46,9 +46,9 @@ export default function VerifyLoginOtpPage() {
             <span className="material-symbols-rounded text-[32px]">lock_clock</span>
           </div>
 
-          <h4 className="mb-1 text-xl font-bold text-slate-900">লগইন ওটিপি যাচাই</h4>
+          <h4 className="mb-1 text-xl font-bold text-slate-900">Login OTP Verification</h4>
           <p className="mb-5 text-sm text-slate-500">
-            আপনার মোবাইল নম্বরে পাঠানো ৪ ডিজিটের ওটিপি (OTP) কোডটি লিখুন
+            Enter the 4-digit OTP code sent to your mobile number
           </p>
 
           {error && (
@@ -79,16 +79,16 @@ export default function VerifyLoginOtpPage() {
               disabled={loading}
               className="btn-primary btn-lg mb-3 w-full rounded-full"
             >
-              {loading ? 'যাচাই করা হচ্ছে...' : 'ওটিপি যাচাই করুন'}
+              {loading ? 'Verifying...' : 'Verify OTP'}
             </button>
 
             <p className="mb-0 text-sm text-slate-500">
-              কোড পাননি?{' '}
+              Didn't receive the code?{' '}
               <button
                 type="button"
                 className="cursor-pointer bg-transparent p-0 align-baseline text-sm font-semibold text-brand"
               >
-                পুনরায় কোড পাঠান
+                Resend Code
               </button>
             </p>
           </form>

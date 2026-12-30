@@ -51,9 +51,9 @@ function HospitalDetailContent({ params }: { params: Promise<{ id: string }> }) 
   if (!hospital) {
     return (
       <div className="page-container py-12 text-center">
-        <h4 className="text-xl font-bold text-slate-900">হাসপাতাল খুঁজে পাওয়া যায়নি</h4>
+        <h4 className="text-xl font-bold text-slate-900">Hospital Not Found</h4>
         <Link href="/eshastho/hospitals" className="btn-outline-success btn-sm mt-4 inline-block">
-          হাসপাতাল তালিকায় ফিরে যান
+          Back to Hospital List
         </Link>
       </div>
     );
@@ -92,8 +92,8 @@ function HospitalDetailContent({ params }: { params: Promise<{ id: string }> }) 
           </p>
 
           <div className="flex flex-wrap gap-4 border-t border-slate-100 pt-3 text-sm text-slate-500">
-            <div><i className="bi bi-telephone-fill mr-1 text-emerald-600"></i> <strong>হটলাইন:</strong> {hospital.phone_primary}</div>
-            {hospital.email && <div><i className="bi bi-envelope mr-1 text-blue-600"></i> <strong>ইমেইল:</strong> {hospital.email}</div>}
+            <div><i className="bi bi-telephone-fill mr-1 text-emerald-600"></i> <strong>Hotline:</strong> {hospital.phone_primary}</div>
+            {hospital.email && <div><i className="bi bi-envelope mr-1 text-blue-600"></i> <strong>Email:</strong> {hospital.email}</div>}
             {hospital.website && <div><i className="bi bi-globe mr-1 text-slate-500"></i> <a href={hospital.website} target="_blank" rel="noreferrer" className="text-slate-500 no-underline">{hospital.website}</a></div>}
           </div>
         </div>
@@ -105,7 +105,7 @@ function HospitalDetailContent({ params }: { params: Promise<{ id: string }> }) 
             <div className="card-tl h-full p-4 sm:p-6">
               <h5 className="mb-3 text-lg font-bold text-slate-900 flex items-center gap-2">
                 <i className="bi bi-shield-plus text-emerald-600"></i>
-                উপলব্ধ সেবাসমূহ (Facilities)
+                Available Services (Facilities)
               </h5>
               <ul className="mb-0 list-none p-0">
                 {hospital.facilities && hospital.facilities.length > 0 ? (
@@ -116,7 +116,7 @@ function HospitalDetailContent({ params }: { params: Promise<{ id: string }> }) 
                     </li>
                   ))
                 ) : (
-                  <li className="text-sm text-slate-500">সেবার তালিকা শীঘ্রই আপডেট হবে।</li>
+                  <li className="text-sm text-slate-500">Service list will be updated soon.</li>
                 )}
               </ul>
             </div>
@@ -129,15 +129,15 @@ function HospitalDetailContent({ params }: { params: Promise<{ id: string }> }) 
                 <div>
                   <h5 className="mb-1 text-lg font-extrabold text-slate-900 flex items-center gap-2">
                     <i className="bi bi-person-badge-fill text-emerald-600"></i>
-                    হাসপাতালে রোগী দেখছেন এমন ডাক্তারবৃন্দ
+                    Doctors Practicing at This Hospital
                   </h5>
                   <p className="mb-0 text-xs text-slate-500">
-                    সরাসরি অ্যাপয়েন্টমেন্ট বুকিং করুন এবং নির্ধারিত সময়ে চেম্বারে পরামর্শ নিন
+                    Book an appointment directly and consult at the scheduled chamber time
                   </p>
                 </div>
                 {hospital.chambers && hospital.chambers.length > 0 && (
                   <span className="badge-green rounded-full px-3 py-1 text-xs font-bold">
-                    {hospital.chambers.length} জন বিশেষজ্ঞ
+                    {hospital.chambers.length} Specialists
                   </span>
                 )}
               </div>
@@ -225,7 +225,7 @@ function HospitalDetailContent({ params }: { params: Promise<{ id: string }> }) 
                               {chamber.serial_phone && (
                                 <div className="flex items-center gap-1.5 text-slate-600 text-[11px]">
                                   <i className="bi bi-telephone-fill text-slate-400"></i>
-                                  <span>সিরিয়াল: {chamber.serial_phone}</span>
+                                  <span>Serial: {chamber.serial_phone}</span>
                                 </div>
                               )}
                             </div>
@@ -235,13 +235,13 @@ function HospitalDetailContent({ params }: { params: Promise<{ id: string }> }) 
                         {/* Action Buttons & Fee Footer */}
                         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
                           <div className="flex items-baseline gap-1.5">
-                            <span className="text-xs text-slate-500 font-medium">পরামর্শ ফি:</span>
+                            <span className="text-xs text-slate-500 font-medium">Consultation Fee:</span>
                             <span className="text-base font-extrabold text-emerald-700">
                               ৳ {chamber.new_patient_fee}
                             </span>
                             {chamber.old_patient_fee && (
                               <span className="text-[11px] text-slate-400">
-                                (পুরাতন রোগী: ৳{chamber.old_patient_fee})
+                                (Follow-up: ৳{chamber.old_patient_fee})
                               </span>
                             )}
                           </div>
@@ -251,14 +251,14 @@ function HospitalDetailContent({ params }: { params: Promise<{ id: string }> }) 
                               href={`/doctor/${doc?.slug}`}
                               className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition"
                             >
-                              প্রোফাইল
+                              Profile
                             </Link>
                             <Link
                               href={`/doctor/${doc?.slug}?chamber_id=${chamber.id}`}
                               className="inline-flex items-center gap-1.5 rounded-xl bg-[#14532D] hover:bg-[#15803d] px-4 py-1.5 text-xs font-bold text-white shadow-xs transition"
                             >
                               <i className="bi bi-calendar-check"></i>
-                              <span>অ্যাপয়েন্টমেন্ট নিন</span>
+                              <span>Book Appointment</span>
                             </Link>
                           </div>
                         </div>
@@ -269,10 +269,10 @@ function HospitalDetailContent({ params }: { params: Promise<{ id: string }> }) 
               ) : (
                 <div className="py-8 text-center text-slate-500">
                   <i className="bi bi-person-x mb-2 block text-4xl text-slate-400"></i>
-                  <p className="font-semibold text-slate-700 mb-1">বর্তমানে কোনো চেম্বার বরাদ্দ নেই</p>
-                  <p className="text-xs text-slate-500 mb-3">আমাদের বিশেষজ্ঞ ডাক্তার ডিরেক্টরি থেকে ডাক্তার খুঁজুন</p>
+                  <p className="font-semibold text-slate-700 mb-1">No chambers currently assigned</p>
+                  <p className="text-xs text-slate-500 mb-3">Find a doctor from our specialist directory</p>
                   <Link href="/doctor" className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-700">
-                    <span>সকল ডাক্তার দেখুন</span>
+                    <span>View All Doctors</span>
                     <i className="bi bi-arrow-right"></i>
                   </Link>
                 </div>

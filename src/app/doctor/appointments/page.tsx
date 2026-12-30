@@ -116,7 +116,7 @@ function DoctorAppointmentsContent() {
       if (errors) {
         setModalError(Object.values(errors).flat()[0] as string);
       } else {
-        setModalError(err.response?.data?.message || 'বুকিং সম্পন্ন করতে ব্যর্থ হয়েছে।');
+        setModalError(err.response?.data?.message || 'Failed to complete booking.');
       }
     } finally {
       setSubmittingModal(false);
@@ -146,8 +146,8 @@ function DoctorAppointmentsContent() {
       {/* Header & New Offline Button */}
       <div className="card-tl flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="mb-1 text-lg font-bold text-slate-800 sm:text-xl">রোগী অ্যাপয়েন্টমেন্ট তালিকা</h1>
-          <p className="mb-0 text-xs text-slate-500">অনলাইন ও চেম্বার কাউন্টার থেকে আগত সকল রোগীর বুকিং ও পেমেন্ট রেকর্ড</p>
+          <h1 className="mb-1 text-lg font-bold text-slate-800 sm:text-xl">Patient Appointments</h1>
+          <p className="mb-0 text-xs text-slate-500">All online and walk-in booking and payment records</p>
         </div>
 
         <button
@@ -156,7 +156,7 @@ function DoctorAppointmentsContent() {
           className="btn btn-primary inline-flex items-center gap-2 px-4 py-2"
         >
           <i className="bi bi-person-plus-fill"></i>
-          <span>নতুন অফলাইন সিরিয়াল</span>
+          <span>New Walk-in Serial</span>
         </button>
       </div>
 
@@ -168,7 +168,7 @@ function DoctorAppointmentsContent() {
             value={selectedChamberId}
             onChange={(e) => setSelectedChamberId(e.target.value)}
           >
-            <option value="">সকল চেম্বার</option>
+            <option value="">All Chambers</option>
             {chambers.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
@@ -188,24 +188,24 @@ function DoctorAppointmentsContent() {
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
           >
-            <option value="">সকল স্ট্যাটাস</option>
-            <option value="waiting">অপেক্ষমান</option>
-            <option value="called">ডাকা হয়েছে</option>
-            <option value="consulting">পরামর্শ চলছে</option>
-            <option value="completed">সম্পন্ন</option>
-            <option value="skipped">স্কিপড</option>
-            <option value="cancelled">বাতিল</option>
+            <option value="">All Statuses</option>
+            <option value="waiting">Waiting</option>
+            <option value="called">Called</option>
+            <option value="consulting">Consulting</option>
+            <option value="completed">Completed</option>
+            <option value="skipped">Skipped</option>
+            <option value="cancelled">Cancelled</option>
           </select>
 
           <div className="flex w-full items-stretch overflow-hidden rounded-xl border border-slate-200 sm:w-auto sm:min-w-[220px] sm:flex-1">
             <input
               type="text"
               className="w-full border-0 bg-white px-3 py-2 text-sm outline-none"
-              placeholder="রোগীর নাম, ফোন অথবা অ্যাপয়েন্টমেন্ট নং..."
+              placeholder="Patient name, phone, or appointment no..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <button type="submit" className="icon-btn !rounded-none border-l border-slate-200 px-3" aria-label="খুঁজুন">
+            <button type="submit" className="icon-btn !rounded-none border-l border-slate-200 px-3" aria-label="Search">
               <i className="bi bi-search"></i>
             </button>
           </div>
@@ -220,7 +220,7 @@ function DoctorAppointmentsContent() {
             }}
             className="text-xs font-medium text-slate-400 underline-offset-2 hover:text-slate-600 hover:underline"
           >
-            রিসেট
+            Reset
           </button>
         </form>
       </div>
@@ -235,15 +235,15 @@ function DoctorAppointmentsContent() {
               <table className="w-full min-w-[860px] border-collapse text-left" style={{ fontSize: '0.85rem' }}>
                 <thead>
                   <tr className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-                    <th className="px-3 py-3 font-semibold">সিরিয়াল নং</th>
-                    <th className="px-3 py-3 font-semibold">রোগীর নাম</th>
-                    <th className="px-3 py-3 font-semibold">ফোন</th>
-                    <th className="px-3 py-3 font-semibold">চেম্বার</th>
-                    <th className="px-3 py-3 font-semibold">তারিখ</th>
-                    <th className="px-3 py-3 font-semibold">উৎস</th>
-                    <th className="px-3 py-3 font-semibold">ফি ও পেমেন্ট</th>
-                    <th className="px-3 py-3 font-semibold">কিউ স্ট্যাটাস</th>
-                    <th className="px-3 py-3 text-right font-semibold">অ্যাকশন</th>
+                    <th className="px-3 py-3 font-semibold">Serial No.</th>
+                    <th className="px-3 py-3 font-semibold">Patient Name</th>
+                    <th className="px-3 py-3 font-semibold">Phone</th>
+                    <th className="px-3 py-3 font-semibold">Chamber</th>
+                    <th className="px-3 py-3 font-semibold">Date</th>
+                    <th className="px-3 py-3 font-semibold">Source</th>
+                    <th className="px-3 py-3 font-semibold">Fee & Payment</th>
+                    <th className="px-3 py-3 font-semibold">Queue Status</th>
+                    <th className="px-3 py-3 text-right font-semibold">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -258,7 +258,7 @@ function DoctorAppointmentsContent() {
                       <td className="px-3 py-3">
                         <strong className="block text-slate-800">{apt.patient_name}</strong>
                         <span className="text-slate-500" style={{ fontSize: '0.75rem' }}>
-                          {apt.patient_type === 'new' ? 'নতুন রোগী' : 'পুরাতন রোগী'} • {apt.patient_gender === 'male' ? 'পুরুষ' : 'মহিলা'}
+                          {apt.patient_type === 'new' ? 'New Patient' : 'Old Patient'} • {apt.patient_gender === 'male' ? 'Male' : 'Female'}
                         </span>
                       </td>
 
@@ -272,22 +272,22 @@ function DoctorAppointmentsContent() {
 
                       <td className="px-3 py-3">
                         <span className="badge !border-slate-200 bg-slate-50 text-slate-700">
-                          {apt.booking_source === 'online' ? 'অনলাইন' : 'কাউন্টার'}
+                          {apt.booking_source === 'online' ? 'Online' : 'Counter'}
                         </span>
                       </td>
 
                       <td className="px-3 py-3">
                         <strong className="block text-slate-800">৳ {apt.consultation_fee}</strong>
                         {apt.payment_status === 'paid' ? (
-                          <span className="badge badge-green">পরিশোধিত</span>
+                          <span className="badge badge-green">Paid</span>
                         ) : (
                           <button
                             type="button"
                             onClick={() => handleMarkPayment(apt.id)}
                             className="badge badge-amber cursor-pointer border-0 underline"
-                            title="পেমেন্ট রিসিভ করুন"
+                            title="Mark payment received"
                           >
-                            বকেয়া (গৃহীত?)
+                            Due (Mark Paid?)
                           </button>
                         )}
                       </td>
@@ -308,13 +308,13 @@ function DoctorAppointmentsContent() {
                               : '!border-slate-200 bg-slate-50 text-slate-700'
                           }`}
                         >
-                          {apt.queue_status === 'waiting' && 'অপেক্ষমান'}
-                          {apt.queue_status === 'called' && 'ডাকা হয়েছে'}
-                          {apt.queue_status === 'consulting' && 'পরামর্শ চলছে'}
-                          {apt.queue_status === 'completed' && 'সম্পন্ন'}
-                          {apt.queue_status === 'skipped' && 'স্কিপড'}
-                          {apt.queue_status === 'cancelled' && 'বাতিল'}
-                          {apt.queue_status === 'no_show' && 'অনুপস্থিত'}
+                          {apt.queue_status === 'waiting' && 'Waiting'}
+                          {apt.queue_status === 'called' && 'Called'}
+                          {apt.queue_status === 'consulting' && 'Consulting'}
+                          {apt.queue_status === 'completed' && 'Completed'}
+                          {apt.queue_status === 'skipped' && 'Skipped'}
+                          {apt.queue_status === 'cancelled' && 'Cancelled'}
+                          {apt.queue_status === 'no_show' && 'No Show'}
                         </span>
                       </td>
 
@@ -323,7 +323,7 @@ function DoctorAppointmentsContent() {
                           href={`/doctor/queue?chamber=${apt.chamber_id}`}
                           className="btn btn-outline-success !px-2.5 !py-1 text-xs"
                         >
-                          লাইভ কিউ
+                          Live Queue
                         </Link>
                       </td>
                     </tr>
@@ -336,7 +336,7 @@ function DoctorAppointmentsContent() {
             {meta && meta.last_page > 1 && (
               <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
                 <span className="text-xs text-slate-500">
-                  মোট {meta.total} টি অ্যাপয়েন্টমেন্ট (পৃষ্ঠা {meta.current_page} / {meta.last_page})
+                  Total {meta.total} appointments (Page {meta.current_page} / {meta.last_page})
                 </span>
                 <div className="flex gap-2">
                   <button
@@ -344,14 +344,14 @@ function DoctorAppointmentsContent() {
                     disabled={page <= 1}
                     onClick={() => loadAppointments(page - 1)}
                   >
-                    পূর্ববর্তী
+                    Previous
                   </button>
                   <button
                     className="btn-sm rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                     disabled={page >= meta.last_page}
                     onClick={() => loadAppointments(page + 1)}
                   >
-                    পরবর্তী
+                    Next
                   </button>
                 </div>
               </div>
@@ -360,7 +360,7 @@ function DoctorAppointmentsContent() {
         ) : (
           <div className="py-12 text-center text-slate-400">
             <i className="bi bi-calendar-x mb-2 block text-5xl opacity-50"></i>
-            <p className="mb-0">কোনো অ্যাপয়েন্টমেন্ট পাওয়া যায়নি।</p>
+            <p className="mb-0">No appointments found.</p>
           </div>
         )}
       </div>
@@ -370,7 +370,7 @@ function DoctorAppointmentsContent() {
         <div className="border-b border-slate-100 px-4 pb-3 pt-4 sm:px-6">
           <h5 className="m-0 pr-10 text-base font-bold text-slate-800">
             <i className="bi bi-person-plus-fill mr-2 text-emerald-600"></i>
-            নতুন অফলাইন সিরিয়াল বুকিং (কাউন্টার)
+            New Walk-in Serial Booking (Counter)
           </h5>
         </div>
         <ModalCloseButton onClose={() => setShowModal(false)} />
@@ -385,7 +385,7 @@ function DoctorAppointmentsContent() {
 
             <div className="mb-3 grid grid-cols-1 gap-3 md:grid-cols-2">
               <div>
-                <label className="label-tl">চেম্বার নির্বাচন *</label>
+                <label className="label-tl">Select Chamber *</label>
                 <select
                   className="select-tl"
                   value={modalChamberId}
@@ -401,7 +401,7 @@ function DoctorAppointmentsContent() {
               </div>
 
               <div>
-                <label className="label-tl">অ্যাপয়েন্টমেন্ট তারিখ *</label>
+                <label className="label-tl">Appointment Date *</label>
                 <input
                   type="date"
                   className="input-tl"
@@ -414,11 +414,11 @@ function DoctorAppointmentsContent() {
 
             <div className="mb-3 grid grid-cols-1 gap-3 md:grid-cols-2">
               <div>
-                <label className="label-tl">রোগীর পুরো নাম *</label>
+                <label className="label-tl">Patient Full Name *</label>
                 <input
                   type="text"
                   className="input-tl"
-                  placeholder="যেমন: মোঃ জসিম উদ্দিন"
+                  placeholder="e.g., Md. Jasim Uddin"
                   value={modalName}
                   onChange={(e) => setModalName(e.target.value)}
                   required
@@ -426,7 +426,7 @@ function DoctorAppointmentsContent() {
               </div>
 
               <div>
-                <label className="label-tl">মোবাইল নম্বর *</label>
+                <label className="label-tl">Mobile Number *</label>
                 <input
                   type="text"
                   inputMode="tel"
@@ -441,32 +441,32 @@ function DoctorAppointmentsContent() {
 
             <div className="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
-                <label className="label-tl">লিঙ্গ *</label>
+                <label className="label-tl">Gender *</label>
                 <select
                   className="select-tl"
                   value={modalGender}
                   onChange={(e) => setModalGender(e.target.value)}
                 >
-                  <option value="male">পুরুষ (Male)</option>
-                  <option value="female">মহিলা (Female)</option>
-                  <option value="other">অন্যান্য</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
                 </select>
               </div>
 
               <div>
-                <label className="label-tl">রোগীর ধরণ *</label>
+                <label className="label-tl">Patient Type *</label>
                 <select
                   className="select-tl"
                   value={modalPatientType}
                   onChange={(e) => setModalPatientType(e.target.value as any)}
                 >
-                  <option value="new">নতুন রোগী</option>
-                  <option value="old">পুরাতন রোগী</option>
+                  <option value="new">New Patient</option>
+                  <option value="old">Old Patient</option>
                 </select>
               </div>
 
               <div>
-                <label className="label-tl">জন্ম তারিখ (ঐচ্ছিক)</label>
+                <label className="label-tl">Date of Birth (Optional)</label>
                 <input
                   type="date"
                   className="input-tl"
@@ -479,7 +479,7 @@ function DoctorAppointmentsContent() {
             {/* Fee Preview & Payment Receipt */}
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
               <div>
-                <span className="block text-xs text-slate-500">নির্ধারিত পরামর্শ ফি:</span>
+                <span className="block text-xs text-slate-500">Consultation Fee:</span>
                 <strong className="text-lg text-emerald-600">৳ {estimatedFee}</strong>
               </div>
 
@@ -494,16 +494,16 @@ function DoctorAppointmentsContent() {
                   <span className="h-6 w-11 rounded-full bg-slate-300 transition-colors peer-checked:bg-emerald-600" />
                   <span className="absolute left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5" />
                 </span>
-                চেম্বারে ফি নগদ গ্রহণ করা হয়েছে
+                Fee collected in cash at chamber
               </label>
             </div>
 
             <div>
-              <label className="label-tl">রোগীর লক্ষণ / নোট (ঐচ্ছিক)</label>
+              <label className="label-tl">Symptoms / Notes (Optional)</label>
               <textarea
                 className="input-tl resize-y"
                 rows={2}
-                placeholder="অতিরিক্ত কোনো তথ্য থাকলে লিখুন..."
+                placeholder="Add any additional notes..."
                 value={modalNotes}
                 onChange={(e) => setModalNotes(e.target.value)}
               ></textarea>
@@ -516,7 +516,7 @@ function DoctorAppointmentsContent() {
               className="btn btn-ghost rounded-xl"
               onClick={() => setShowModal(false)}
             >
-              বাতিল
+              Cancel
             </button>
             <button
               type="submit"
@@ -526,10 +526,10 @@ function DoctorAppointmentsContent() {
               {submittingModal ? (
                 <span className="inline-flex items-center gap-2">
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" role="status"></span>
-                  সিরিয়াল বরাদ্দ হচ্ছে...
+                  Assigning serial...
                 </span>
               ) : (
-                'সিরিয়াল বরাদ্দ নিশ্চিত করুন'
+                'Confirm Serial'
               )}
             </button>
           </div>

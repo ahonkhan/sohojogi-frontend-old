@@ -83,7 +83,7 @@ export default function DoctorChambersPage() {
     setError(null);
 
     if (!districtId || !upazilaId) {
-      setError('অনুগ্রহ করে জেলা ও উপজেলা / থানা নির্বাচন করুন।');
+      setError('Please select a district and upazila / thana.');
       return;
     }
 
@@ -118,7 +118,7 @@ export default function DoctorChambersPage() {
       if (errors) {
         setError(Object.values(errors).flat()[0] as string);
       } else {
-        setError(err.response?.data?.message || 'চেম্বার তৈরি করতে ব্যর্থ হয়েছে।');
+        setError(err.response?.data?.message || 'Failed to create chamber.');
       }
     } finally {
       setSubmitting(false);
@@ -130,8 +130,8 @@ export default function DoctorChambersPage() {
       {/* Header */}
       <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-center">
         <div>
-          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">চেম্বার ব্যবস্থাপনা</h1>
-          <p className="mb-0 text-sm text-slate-500">আপনার পরিচালিত সকল হাসপাতাল, ডায়াগনস্টিক ও ব্যক্তিগত চেম্বার তালিকা</p>
+          <h1 className="mb-1 text-xl font-bold text-slate-900 sm:text-2xl">Chamber Management</h1>
+          <p className="mb-0 text-sm text-slate-500">All hospital, diagnostic, and individual chambers you manage</p>
         </div>
 
         <button
@@ -140,7 +140,7 @@ export default function DoctorChambersPage() {
           className="btn-primary"
         >
           <i className="bi bi-plus-circle-fill"></i>
-          <span>নতুন চেম্বার যুক্ত করুন</span>
+          <span>Add New Chamber</span>
         </button>
       </div>
 
@@ -156,9 +156,9 @@ export default function DoctorChambersPage() {
                   <div className="mb-2 flex items-start justify-between gap-2">
                     <div>
                       <span className="badge-slate mb-1">
-                        {chamber.chamber_type === 'hospital' && 'হাসপাতাল চেম্বার'}
-                        {chamber.chamber_type === 'diagnostic' && 'ডায়াগনস্টিক সেন্টার'}
-                        {chamber.chamber_type === 'individual' && 'ব্যক্তিগত ক্লিনিক'}
+                        {chamber.chamber_type === 'hospital' && 'Hospital Chamber'}
+                        {chamber.chamber_type === 'diagnostic' && 'Diagnostic Center'}
+                        {chamber.chamber_type === 'individual' && 'Individual Clinic'}
                       </span>
                       <h5 className="mb-0 text-xl font-bold text-slate-900">{chamber.name}</h5>
                     </div>
@@ -170,7 +170,7 @@ export default function DoctorChambersPage() {
                           : 'bg-slate-500 text-white'
                       }`}
                     >
-                      {chamber.status === 'active' ? 'সক্রিয়' : 'নিষ্ক্রিয়'}
+                      {chamber.status === 'active' ? 'Active' : 'Inactive'}
                     </span>
                   </div>
 
@@ -181,26 +181,26 @@ export default function DoctorChambersPage() {
 
                   <div className="mb-4 grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-slate-100 p-4 text-sm sm:grid-cols-2">
                     <div>
-                      <span className="block text-xs text-slate-500">নতুন রোগী ফি:</span>
+                      <span className="block text-xs text-slate-500">New Patient Fee:</span>
                       <strong className="text-slate-900">৳ {chamber.new_patient_fee}</strong>
                     </div>
                     <div>
-                      <span className="block text-xs text-slate-500">পুরাতন রোগী ফি:</span>
+                      <span className="block text-xs text-slate-500">Old Patient Fee:</span>
                       <strong className="text-slate-900">৳ {chamber.old_patient_fee}</strong>
                     </div>
                     <div>
-                      <span className="block text-xs text-slate-500">দৈনিক ধারণক্ষমতা:</span>
-                      <strong className="text-slate-900">{chamber.max_capacity} জন</strong>
+                      <span className="block text-xs text-slate-500">Daily Capacity:</span>
+                      <strong className="text-slate-900">{chamber.max_capacity} patients</strong>
                     </div>
                     <div>
-                      <span className="block text-xs text-slate-500">হটলাইন:</span>
+                      <span className="block text-xs text-slate-500">Hotline:</span>
                       <strong className="text-slate-900">{chamber.contact_phone}</strong>
                     </div>
                   </div>
 
                   {/* Schedules mini list */}
                   <div className="mb-4">
-                    <span className="mb-1 block text-sm font-semibold text-slate-500">সাপ্তাহিক ভিজিটিং শিডিউল:</span>
+                    <span className="mb-1 block text-sm font-semibold text-slate-500">Weekly Visiting Schedule:</span>
                     {chamber.schedules && chamber.schedules.length > 0 ? (
                       <div className="flex flex-wrap gap-1">
                         {chamber.schedules.map((s: any) => (
@@ -210,7 +210,7 @@ export default function DoctorChambersPage() {
                         ))}
                       </div>
                     ) : (
-                      <span className="text-sm text-red-600">কোনো শিডিউল সংরক্ষিত নেই</span>
+                      <span className="text-sm text-red-600">No schedule saved</span>
                     )}
                   </div>
                 </div>
@@ -220,14 +220,14 @@ export default function DoctorChambersPage() {
                     href={`/doctor/queue?chamber=${chamber.id}`}
                     className="btn-sm btn-primary rounded-full px-3"
                   >
-                    <i className="bi bi-broadcast mr-1"></i>লাইভ কিউ
+                    <i className="bi bi-broadcast mr-1"></i>Live Queue
                   </Link>
 
                   <Link
                     href={`/doctor/chambers/${chamber.id}`}
                     className="btn-sm btn-outline rounded-full px-3"
                   >
-                    <i className="bi bi-pencil-square mr-1"></i>শিডিউল ও এডিট
+                    <i className="bi bi-pencil-square mr-1"></i>Schedule & Edit
                   </Link>
                 </div>
               </div>
@@ -237,14 +237,14 @@ export default function DoctorChambersPage() {
       ) : (
         <div className="card-tl p-12 text-center text-slate-500">
           <i className="bi bi-hospital mb-4 block text-4xl text-slate-500 opacity-50"></i>
-          <h5 className="text-xl font-bold text-slate-900">কোনো চেম্বার পাওয়া যায়নি</h5>
-          <p className="mb-6 text-sm">আপনার পরামর্শ প্রদানের জন্য প্রথম চেম্বারটি যুক্ত করুন।</p>
+          <h5 className="text-xl font-bold text-slate-900">No chambers found</h5>
+          <p className="mb-6 text-sm">Add your first chamber to start accepting consultations.</p>
           <button
             type="button"
             onClick={() => setShowModal(true)}
             className="btn-primary"
           >
-            + প্রথম চেম্বার যোগ করুন
+            + Add First Chamber
           </button>
         </div>
       )}
@@ -253,7 +253,7 @@ export default function DoctorChambersPage() {
       <Modal open={showModal} onClose={() => setShowModal(false)} size="lg">
         <ModalCloseButton onClose={() => setShowModal(false)} />
         <div className="border-b border-slate-100 px-5 pb-3 pt-4">
-          <h5 className="text-xl font-bold text-slate-900">নতুন চেম্বার যুক্ত করুন</h5>
+          <h5 className="text-xl font-bold text-slate-900">Add New Chamber</h5>
         </div>
 
         <form onSubmit={handleCreateChamber}>
@@ -265,12 +265,12 @@ export default function DoctorChambersPage() {
             )}
 
             <div>
-              <label className="label-tl">চেম্বারের ধরন *</label>
+              <label className="label-tl">Chamber Type *</label>
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 {[
-                  { val: 'individual', label: 'ব্যক্তিগত ক্লিনিক / চেম্বার' },
-                  { val: 'hospital', label: 'হাসপাতাল ভিত্তিক চেম্বার' },
-                  { val: 'diagnostic', label: 'ডায়াগনস্টিক সেন্টার চেম্বার' },
+                  { val: 'individual', label: 'Individual Clinic / Chamber' },
+                  { val: 'hospital', label: 'Hospital-based Chamber' },
+                  { val: 'diagnostic', label: 'Diagnostic Center Chamber' },
                 ].map((t) => (
                   <div key={t.val} className="flex items-center gap-2">
                     <input
@@ -291,14 +291,14 @@ export default function DoctorChambersPage() {
 
             {chamberType === 'hospital' && (
               <div>
-                <label className="label-tl">সংযুক্ত হাসপাতাল নির্বাচন *</label>
+                <label className="label-tl">Select Affiliated Hospital *</label>
                 <select
                   className="select-tl"
                   value={hospitalId}
                   onChange={(e) => setHospitalId(e.target.value)}
                   required
                 >
-                  <option value="">হাসপাতাল সিলেক্ট করুন...</option>
+                  <option value="">Select hospital...</option>
                   {hospitals.map((h) => (
                     <option key={h.id} value={h.id}>
                       {h.name} ({h.district?.name})
@@ -310,14 +310,14 @@ export default function DoctorChambersPage() {
 
             {chamberType === 'diagnostic' && (
               <div>
-                <label className="label-tl">সংযুক্ত ডায়াগনস্টিক সেন্টার নির্বাচন *</label>
+                <label className="label-tl">Select Affiliated Diagnostic Center *</label>
                 <select
                   className="select-tl"
                   value={diagnosticId}
                   onChange={(e) => setDiagnosticId(e.target.value)}
                   required
                 >
-                  <option value="">ডায়াগনস্টিক সিলেক্ট করুন...</option>
+                  <option value="">Select diagnostic center...</option>
                   {diagnostics.map((d) => (
                     <option key={d.id} value={d.id}>
                       {d.name} ({d.district?.name})
@@ -328,11 +328,11 @@ export default function DoctorChambersPage() {
             )}
 
             <div>
-              <label className="label-tl">চেম্বারের নাম *</label>
+              <label className="label-tl">Chamber Name *</label>
               <input
                 type="text"
                 className="input-tl"
-                placeholder="যেমন: ধানমন্ডি ল্যাব এইড চেম্বার"
+                placeholder="e.g., Dhanmondi LabAid Chamber"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -341,41 +341,41 @@ export default function DoctorChambersPage() {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <label className="label-tl">জেলা *</label>
+                <label className="label-tl">District *</label>
                 <SearchableSelect
                   options={districts.map((d) => ({
                     value: d.id,
-                    label: d.bn_name ? `${d.bn_name} (${d.name})` : d.name,
+                    label: d.name,
                   }))}
                   value={districtId}
                   onChange={handleDistrictChange}
-                  placeholder="জেলা নির্বাচন করুন..."
-                  searchPlaceholder="জেলা সার্চ করুন..."
+                  placeholder="Select district..."
+                  searchPlaceholder="Search district..."
                 />
               </div>
 
               <div>
-                <label className="label-tl">উপজেলা / থানা *</label>
+                <label className="label-tl">Upazila / Thana *</label>
                 <SearchableSelect
                   options={upazilas.map((u) => ({
                     value: u.id,
-                    label: u.bn_name ? `${u.bn_name} (${u.name})` : u.name,
+                    label: u.name,
                   }))}
                   value={upazilaId}
                   onChange={(val) => setUpazilaId(val)}
                   disabled={!districtId}
-                  placeholder="উপজেলা নির্বাচন করুন..."
-                  searchPlaceholder="উপজেলা সার্চ করুন..."
+                  placeholder="Select upazila..."
+                  searchPlaceholder="Search upazila..."
                 />
               </div>
             </div>
 
             <div>
-              <label className="label-tl">পূর্ণ ঠিকানা *</label>
+              <label className="label-tl">Full Address *</label>
               <input
                 type="text"
                 className="input-tl"
-                placeholder="বাড়ি নং, রোড নং, এলাকা..."
+                placeholder="House no., road no., area..."
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 required
@@ -384,7 +384,7 @@ export default function DoctorChambersPage() {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <label className="label-tl">যোগাযোগের ফোন নম্বর *</label>
+                <label className="label-tl">Contact Phone Number *</label>
                 <input
                   type="text"
                   className="input-tl"
@@ -396,7 +396,7 @@ export default function DoctorChambersPage() {
               </div>
 
               <div>
-                <label className="label-tl">সিরিয়াল হটলাইন (ঐচ্ছিক)</label>
+                <label className="label-tl">Serial Hotline (Optional)</label>
                 <input
                   type="text"
                   className="input-tl"
@@ -409,7 +409,7 @@ export default function DoctorChambersPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
               <div>
-                <label className="label-tl">নতুন রোগী ফি (৳) *</label>
+                <label className="label-tl">New Patient Fee (৳) *</label>
                 <input
                   type="number"
                   min="0"
@@ -421,7 +421,7 @@ export default function DoctorChambersPage() {
               </div>
 
               <div>
-                <label className="label-tl">পুরাতন রোগী ফি (৳) *</label>
+                <label className="label-tl">Old Patient Fee (৳) *</label>
                 <input
                   type="number"
                   min="0"
@@ -433,7 +433,7 @@ export default function DoctorChambersPage() {
               </div>
 
               <div>
-                <label className="label-tl">দৈনিক ধারণক্ষমতা *</label>
+                <label className="label-tl">Daily Capacity *</label>
                 <input
                   type="number"
                   min="1"
@@ -446,7 +446,7 @@ export default function DoctorChambersPage() {
               </div>
 
               <div>
-                <label className="label-tl">স্লট সময় (মিনিট) *</label>
+                <label className="label-tl">Slot Duration (mins) *</label>
                 <input
                   type="number"
                   min="5"
@@ -466,7 +466,7 @@ export default function DoctorChambersPage() {
               className="btn-outline w-full sm:w-auto"
               onClick={() => setShowModal(false)}
             >
-              বাতিল
+              Cancel
             </button>
             <button
               type="submit"
@@ -476,10 +476,10 @@ export default function DoctorChambersPage() {
               {submitting ? (
                 <span className="inline-flex items-center gap-2">
                   <span className="spinner h-4 w-4" role="status"></span>
-                  তৈরি হচ্ছে...
+                  Creating...
                 </span>
               ) : (
-                'চেম্বার সংরক্ষণ করুন'
+                'Save Chamber'
               )}
             </button>
           </div>

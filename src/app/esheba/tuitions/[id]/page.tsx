@@ -51,12 +51,12 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
             setSubjects(data.tutor.interested_subjects.split(',')[0].trim());
           }
         } else {
-          setError('শিক্ষকের প্রোফাইল পাওয়া যায়নি।');
+          setError('Tutor profile not found.');
         }
       })
       .catch(err => {
         console.error(err);
-        setError('শিক্ষকের তথ্য লোড করতে সমস্যা হয়েছে।');
+        setError('Failed to load tutor details.');
       })
       .finally(() => setLoading(false));
   }, [id]);
@@ -79,7 +79,7 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
       setPhone('');
       setMessage('');
     } catch (err: any) {
-      setRequestError(err.response?.data?.message || 'রিকোয়েস্ট পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+      setRequestError(err.response?.data?.message || 'Failed to send request. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -90,7 +90,7 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center py-20">
         <div className="flex flex-col items-center gap-3">
           <div className="w-10 h-10 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
-          <span className="text-slate-500 font-semibold text-sm">শিক্ষকের প্রোফাইল লোড হচ্ছে...</span>
+          <span className="text-slate-500 font-semibold text-sm">Loading tutor profile...</span>
         </div>
       </div>
     );
@@ -102,9 +102,9 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
         <div className="bg-white rounded-3xl p-8 max-w-md w-full text-center border shadow-sm">
           <div className="w-16 h-16 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl font-black">!</div>
           <h2 className="text-lg font-bold text-slate-800 mb-2">{error || 'Tutor not found'}</h2>
-          <p className="text-xs text-slate-500 mb-6">অনুরোধকৃত শিক্ষকের প্রোফাইলটি এই মুহূর্তে সক্রিয় নেই।</p>
+          <p className="text-xs text-slate-500 mb-6">The requested tutor profile is currently unavailable.</p>
           <Link href="/esheba/tuitions" className="bg-[#14532D] text-white font-semibold px-5 py-2.5 rounded-xl text-sm hover:bg-emerald-900 transition">
-            টিউটর তালিকায় ফিরে যান
+            Back to Tutor List
           </Link>
         </div>
       </div>
@@ -123,7 +123,7 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
             href="/esheba/tuitions"
             className="inline-flex items-center gap-1.5 text-xs text-emerald-200 hover:text-white mb-4 transition font-medium"
           >
-            <FiArrowLeft /> সকল টিউটর তালিকায় ফিরুন
+            <FiArrowLeft /> Back to All Tutors
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -150,11 +150,11 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
                   )}
                 </div>
                 <p className="text-emerald-200 font-bold text-xs md:text-sm mt-0.5">
-                  {tutor.qualification || 'শিক্ষক / টিউটর'}
+                  {tutor.qualification || 'Tutor'}
                 </p>
                 <p className="text-emerald-100/90 text-xs mt-1 flex items-center gap-1.5">
                   <FaGraduationCap />
-                  {tutor.institution || 'শীর্ষ বিশ্ববিদ্যালয়'} • {tutor.department || 'General'}
+                  {tutor.institution || 'Top University'} • {tutor.department || 'General'}
                 </p>
               </div>
             </div>
@@ -169,12 +169,12 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
               {tutor.medium && (
                 <span className="inline-flex items-center gap-1.5 bg-white/15 text-white text-xs px-3.5 py-1.5 rounded-full border border-white/20 backdrop-blur-xs">
                   <FaLanguage />
-                  {tutor.medium} মাধ্যম
+                  {tutor.medium} Medium
                 </span>
               )}
               <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-200 text-xs px-3.5 py-1.5 rounded-full border border-emerald-400/30">
                 <FiCheckCircle className="text-emerald-300" />
-                ভেরিফাইড শিক্ষক
+                Verified Tutor
               </span>
             </div>
           </div>
@@ -191,7 +191,7 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
               <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
                 <h3 className="font-extrabold text-slate-900 text-base mb-3 flex items-center gap-2">
                   <FiUser className="text-[#14532D]" />
-                  শিক্ষকের পরিচিতি ও পাঠদান পদ্ধতি
+                  About & Teaching Approach
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed whitespace-pre-line">
                   {tutor.about_me}
@@ -203,11 +203,11 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
             <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
               <h3 className="font-extrabold text-slate-900 text-base mb-4 flex items-center gap-2">
                 <FaChalkboardTeacher className="text-[#14532D]" />
-                পাঠদানের বিষয় ও শ্রেণী স্পেশালাইজেশন
+                Subjects & Class Specialization
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span className="text-slate-400 block mb-1.5 font-bold uppercase tracking-wider">যেসব বিষয় পড়ান:</span>
+                  <span className="text-slate-400 block mb-1.5 font-bold uppercase tracking-wider">Subjects Taught:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {tutor.interested_subjects ? (
                       tutor.interested_subjects.split(',').map((sub: string, idx: number) => (
@@ -216,12 +216,12 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
                         </span>
                       ))
                     ) : (
-                      <span className="text-slate-500">সকল সাধারণ বিষয়</span>
+                      <span className="text-slate-500">All General Subjects</span>
                     )}
                   </div>
                 </div>
                 <div>
-                  <span className="text-slate-400 block mb-1.5 font-bold uppercase tracking-wider">শ্রেণীসমূহ (Class Levels):</span>
+                  <span className="text-slate-400 block mb-1.5 font-bold uppercase tracking-wider">Class Levels:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {tutor.class_levels ? (
                       tutor.class_levels.split(',').map((lvl: string, idx: number) => (
@@ -230,13 +230,13 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
                         </span>
                       ))
                     ) : (
-                      <span className="text-slate-500">সকল শ্রেণী</span>
+                      <span className="text-slate-500">All Classes</span>
                     )}
                   </div>
                 </div>
                 <div className="md:col-span-2 pt-3 border-t border-slate-100">
-                  <span className="text-slate-400 block mb-1 font-bold uppercase tracking-wider">যেসব এলাকায় গিয়ে পড়াতে পারবেন:</span>
-                  <p className="text-slate-700 font-semibold">{tutor.teaching_area || `${tutor.upazila?.name || ''}, ${tutor.district?.name || 'রংপুর'}`}</p>
+                  <span className="text-slate-400 block mb-1 font-bold uppercase tracking-wider">Preferred Teaching Areas:</span>
+                  <p className="text-slate-700 font-semibold">{tutor.teaching_area || `${tutor.upazila?.name || ''}, ${tutor.district?.name || 'Rangpur'}`}</p>
                 </div>
               </div>
             </div>
@@ -245,7 +245,7 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
             <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
               <h3 className="font-extrabold text-slate-900 text-base mb-4 flex items-center gap-2">
                 <FiDollarSign className="text-emerald-700" />
-                টিউশন পারিশ্রমিক ও রেটচার্ট
+                Tuition Fee & Rate Chart
               </h3>
               {tutor.prices && tutor.prices.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -261,15 +261,15 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
                         </span>
                       </div>
                       <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-200/60">
-                        <span>{pr.days_per_week || '৩-৪ দিন / সপ্তাহ'}</span>
-                        <span className="font-bold text-emerald-800">{pr.duration_type || 'মাসিক'}</span>
+                        <span>{pr.days_per_week || '3-4 days / week'}</span>
+                        <span className="font-bold text-emerald-800">{pr.duration_type || 'Monthly'}</span>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center text-slate-500 text-xs">
-                  শিক্ষার্থীর ক্লাস ও দূরত্ব অনুযায়ী পারিশ্রমিক আলোচনা সাপেক্ষ। বিস্তারিত জানতে সরাসরি রিকোয়েস্ট পাঠান।
+                  Fees are negotiable based on class level and distance. Send a request for details.
                 </div>
               )}
             </div>
@@ -279,7 +279,7 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
               <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
                 <h3 className="font-extrabold text-slate-900 text-base mb-4 flex items-center gap-2">
                   <FaGraduationCap className="text-[#14532D]" />
-                  শিক্ষাগত যোগ্যতা
+                  Educational Qualifications
                 </h3>
                 <div className="space-y-3">
                   {tutor.educations.map((edu: any) => (
@@ -307,23 +307,23 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
                   <FiSend />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-sm">টিউশন রিকোয়েস্ট পাঠান</h3>
-                  <p className="text-[11px] text-slate-500">{tutor.name}-এর সাথে যোগাযোগ করুন</p>
+                  <h3 className="font-extrabold text-slate-900 text-sm">Send Tuition Request</h3>
+                  <p className="text-[11px] text-slate-500">Contact {tutor.name}</p>
                 </div>
               </div>
 
               {requestSuccess ? (
                 <div className="text-center py-6">
                   <FiCheckCircle className="text-5xl text-emerald-600 mx-auto mb-2" />
-                  <h4 className="font-extrabold text-slate-900 text-base mb-1">রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!</h4>
+                  <h4 className="font-extrabold text-slate-900 text-base mb-1">Request Sent Successfully!</h4>
                   <p className="text-xs text-slate-600 mb-5 leading-relaxed">
-                    আপনার অনুসন্ধান শিক্ষকের নিকট পৌঁছে দেওয়া হয়েছে। আমাদের প্রতিনিধি এবং শিক্ষক দ্রুত যোগাযোগ করবেন।
+                    Your inquiry has been forwarded to the tutor. Our representative and the tutor will contact you soon.
                   </p>
                   <button
                     onClick={() => setRequestSuccess(false)}
                     className="text-xs text-emerald-800 font-bold hover:underline"
                   >
-                    আরেকটি রিকোয়েস্ট পাঠান
+                    Send Another Request
                   </button>
                 </div>
               ) : (
@@ -335,19 +335,19 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
                   )}
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">আপনার নাম *</label>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
                     <input
                       type="text"
                       required
                       value={contactName}
                       onChange={e => setContactName(e.target.value)}
-                      placeholder="অভিভাবক বা শিক্ষার্থীর নাম..."
+                      placeholder="Guardian or student name..."
                       className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
                     <input
                       type="tel"
                       required
@@ -360,36 +360,36 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
 
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">শ্রেণী *</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Class *</label>
                       <input
                         type="text"
                         required
                         value={classLevel}
                         onChange={e => setClassLevel(e.target.value)}
-                        placeholder="যেমন: Class 9"
+                        placeholder="e.g. Class 9"
                         className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">বিষয় *</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Subject *</label>
                       <input
                         type="text"
                         required
                         value={subjects}
                         onChange={e => setSubjects(e.target.value)}
-                        placeholder="যেমন: Math, Physics"
+                        placeholder="e.g. Math, Physics"
                         className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">বার্তা বা এলাকা সম্পর্কে</label>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Message or Area Details</label>
                     <textarea
                       rows={2}
                       value={message}
                       onChange={e => setMessage(e.target.value)}
-                      placeholder="বাসার এলাকা, সময় ইত্যাদি..."
+                      placeholder="Area, preferred time, etc..."
                       className="w-full text-xs p-3 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                     />
                   </div>
@@ -399,7 +399,7 @@ function TutorProfileContent({ params }: { params: Promise<{ id: string }> }) {
                     disabled={submitting}
                     className="w-full bg-[#14532D] hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-xs transition disabled:opacity-50 mt-2 shadow-sm"
                   >
-                    {submitting ? 'পাঠানো হচ্ছে...' : 'হায়ার রিকোয়েস্ট পাঠান →'}
+                    {submitting ? 'Sending...' : 'Send Hire Request →'}
                   </button>
                 </form>
               )}

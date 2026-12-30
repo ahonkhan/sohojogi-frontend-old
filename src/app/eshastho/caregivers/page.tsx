@@ -184,12 +184,12 @@ export default function CaregiversPage() {
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!customerName.trim() || !customerPhone.trim()) {
-      setOrderError('অনুগ্রহ করে নাম এবং মোবাইল নম্বর লিখুন।');
+      setOrderError('Please enter your name and mobile number.');
       return;
     }
     const selectedItems = cart.filter((i) => i.selected);
     if (selectedItems.length === 0) {
-      setOrderError('অনুগ্রহ করে অন্তত একটি সার্ভিস সিলেক্ট করুন।');
+      setOrderError('Please select at least one service.');
       return;
     }
     setSubmitting(true);
@@ -207,7 +207,7 @@ export default function CaregiversPage() {
       setOrderSuccess(true);
       setCart([]);
     } catch {
-      setOrderError('অর্ডার সাবমিট করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।');
+      setOrderError('Failed to submit order. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -233,8 +233,8 @@ export default function CaregiversPage() {
               <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white">
                 <i className="bi bi-check-lg text-2xl" />
               </div>
-              <h2 className="text-xl font-extrabold text-slate-900">আপনার কেয়ারগিভার অর্ডার কনফার্ম হয়েছে!</h2>
-              <p className="mt-1 text-sm text-slate-600">আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে যোগাযোগ করবেন।</p>
+              <h2 className="text-xl font-extrabold text-slate-900">Your caregiver order is confirmed!</h2>
+              <p className="mt-1 text-sm text-slate-600">Our representative will contact you shortly.</p>
               <button
                 type="button"
                 onClick={() => {
@@ -243,7 +243,7 @@ export default function CaregiversPage() {
                 }}
                 className="mt-5 rounded-xl bg-emerald-700 px-6 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
               >
-                হোমে ফিরে যান
+                Back to Home
               </button>
             </div>
           ) : (

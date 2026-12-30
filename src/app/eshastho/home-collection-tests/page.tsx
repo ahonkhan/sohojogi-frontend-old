@@ -163,14 +163,14 @@ function HomeCollectionContent() {
                         }}
                         className="rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 px-6 py-2.5 text-xs sm:text-sm font-extrabold shadow-md transition transform active:scale-95 cursor-pointer"
                       >
-                        প্যাকেজ বুক করুন ৳{activePkg.rate}
+                        Book Package ৳{activePkg.rate}
                       </button>
 
                       <Link
                         href="/eshastho/home-collection-tests/tests"
                         className="rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 text-xs sm:text-sm font-bold backdrop-blur-xs transition"
                       >
-                        সকল টেস্ট দেখুন
+                        View All Tests
                       </Link>
                     </div>
                   </div>
@@ -202,20 +202,20 @@ function HomeCollectionContent() {
           <div className="relative rounded-3xl bg-linear-to-r from-emerald-800 via-teal-800 to-emerald-950 p-6 sm:p-8 md:p-10 text-white shadow-xl overflow-hidden">
             <div className="max-w-2xl text-left">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3.5 py-1 text-xs font-black uppercase tracking-wider text-emerald-200 backdrop-blur-md mb-3 border border-white/20">
-                <FiShield /> সহজোগী হোম স্যাম্পল কালেকশন
+                <FiShield /> Sohojogi Home Sample Collection
               </span>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight mb-2">
-                ঘরে বসেই দিন প্যাথলজি টেস্টের স্যাম্পল
+                Pathology Sample Collection at Home
               </h1>
               <p className="text-emerald-100 text-xs sm:text-sm font-medium mb-6 leading-relaxed">
-                বিশেষজ্ঞ ফ্লেবোটোমিস্ট আপনার বাড়ি বা অফিসে এসে নমুনা সংগ্রহ করবেন। নিরাপদ ও নির্ভুল ডিজিটাল রিপোর্ট পাবেন অনলাইনে।
+                Our certified phlebotomists will collect samples from your home or office. Receive safe and accurate digital reports online.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/eshastho/home-collection-tests/tests"
                   className="rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 px-6 py-2.5 text-xs sm:text-sm font-extrabold shadow-md transition"
                 >
-                  সকল টেস্ট ব্রাউজ করুন
+                  Browse All Tests
                 </Link>
               </div>
             </div>
@@ -243,7 +243,7 @@ function HomeCollectionContent() {
                 <FiMessageCircle className="text-sm" />
               </div>
               <div className="text-left">
-                <span className="block text-[10px] font-bold text-slate-500 uppercase">WhatsApp এ বুক করুন</span>
+                <span className="block text-[10px] font-bold text-slate-500 uppercase">Book via WhatsApp</span>
                 <span className="block text-xs sm:text-sm font-black text-emerald-900">+880 1822 333 444</span>
               </div>
             </a>
@@ -256,7 +256,7 @@ function HomeCollectionContent() {
                 <FiPhone className="text-sm" />
               </div>
               <div className="text-left">
-                <span className="block text-[10px] font-bold text-slate-500 uppercase">সরাসরি কল দিয়ে অর্ডার</span>
+                <span className="block text-[10px] font-bold text-slate-500 uppercase">Order by Phone Call</span>
                 <span className="block text-xs sm:text-sm font-black text-sky-900">16454 / 09610010615</span>
               </div>
             </a>
@@ -272,7 +272,7 @@ function HomeCollectionContent() {
               Most Booked Tests from Home
             </h2>
             <p className="text-xs text-slate-500 mb-0">
-              বাসায় বসে নিয়মিত নমুনা সংগ্রহ ও নির্ভরযোগ্য ল্যাব রিপোর্ট সেবা
+              Regular home sample collection and reliable lab report service
             </p>
           </div>
           <Link
@@ -375,7 +375,7 @@ function HomeCollectionContent() {
               Browse Tests by Trusted Lab Partners
             </h2>
             <p className="text-xs text-slate-500 mb-0">
-              দেশের শীর্ষস্থানীয় ও আন্তর্জাতিক মানসম্মত ডায়াগনস্টিক ল্যাবসমূহ
+              Leading diagnostic labs meeting international standards
             </p>
           </div>
         </div>
@@ -420,7 +420,7 @@ function HomeCollectionContent() {
                 Affordable Health Packages
               </h2>
               <p className="text-xs text-slate-500 mb-0">
-                প্যাকেজে এক সাথে সব প্রয়োজনীয় টেস্ট ও বিশেষ সাশ্রয়
+                All essential tests together in one package with special savings
               </p>
             </div>
           </div>
@@ -511,7 +511,7 @@ function HomeCollectionContent() {
         <div className="text-center mb-8">
           <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-1">How We Work</h2>
           <p className="text-xs text-slate-500 mb-0">
-            নিরাপদ নমুনা সংগ্রহ থেকে শুরু করে ডিজিটাল রিপোর্ট ডেলিভারি পর্যন্ত ৪টি সহজ ধাপ
+            4 simple steps from safe sample collection to digital report delivery
           </p>
         </div>
 

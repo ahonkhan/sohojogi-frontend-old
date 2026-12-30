@@ -1,7 +1,7 @@
 {
-  "name": "সহযোগী - One Platform, Every Solution",
-  "short_name": "সহযোগী",
-  "description": "দেশের সবচেয়ে বড় স্মার্ট সেবা প্লাটফর্ম - ডাক্তার অ্যাপয়েন্টমেন্ট, লাইভ সিরিয়াল, ব্লাড ডোনার, কেয়ারগিভার, হোম প্যাথলজি ও নাগরিক সেবা।",
+  "name": "Sohojogi - One Platform, Every Solution",
+  "short_name": "Sohojogi",
+  "description": "Bangladesh's largest smart service platform - doctor appointments, live serials, blood donors, caregivers, home pathology, and citizen services.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",

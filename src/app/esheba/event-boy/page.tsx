@@ -110,7 +110,7 @@ function EventBoyContent() {
       });
       setBookingSuccess(res);
     } catch (err: any) {
-      alert(err?.response?.data?.message || 'সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।');
+      alert(err?.response?.data?.message || 'Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -128,32 +128,32 @@ function EventBoyContent() {
             href="/"
             className="inline-flex items-center gap-1.5 text-xs text-teal-200 hover:text-white mb-4 transition font-medium"
           >
-            <FiArrowLeft /> হোম পেজে ফিরে যান
+            <FiArrowLeft /> Back to Home
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 border border-white/20 mb-3 backdrop-blur-xs">
                 <FiUsers className="text-amber-300" />
-                <span>ই-সেবা ইভেন্ট বয় ও কর্মী প্যাকেজ সিস্টেম</span>
+                <span>eSheba Event Boy & Staff Packages</span>
               </div>
               <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight">
-                ইভেন্ট বয় সার্ভিস প্যাকেজ ও বুকিং
+                Event Boy Service Packages & Booking
               </h1>
               <p className="mt-2 text-teal-100 text-sm md:text-base max-w-2xl leading-relaxed">
-                প্যাকেজ নির্বাচন করুন, কর্মী সংখ্যা ও শিফট নির্ধারণ করুন। সহযোগীর দক্ষ টিম অথবা পছন্দের কর্মী নিশ্চিত করুন।
+                Select a package, set staff count & shift, and confirm Sohojogi's skilled team or your preferred staff.
               </p>
             </div>
 
             <div className="flex items-center gap-4 bg-white/10 p-4 rounded-2xl border border-white/15 backdrop-blur-sm shrink-0">
               <div className="text-center px-2">
                 <div className="text-2xl font-black text-amber-300">{totalStaff}+</div>
-                <div className="text-[11px] text-teal-100">প্রশিক্ষিত কর্মী সক্রিয়</div>
+                <div className="text-[11px] text-teal-100">Trained Staff Active</div>
               </div>
               <div className="h-8 w-px bg-white/20" />
               <div className="text-center px-2">
-                <div className="text-2xl font-black text-white">১০০%</div>
-                <div className="text-[11px] text-teal-100">এনআইডি ভেরিফাইড</div>
+                <div className="text-2xl font-black text-white">100%</div>
+                <div className="text-[11px] text-teal-100">NID Verified</div>
               </div>
             </div>
           </div>
@@ -173,7 +173,7 @@ function EventBoyContent() {
             }`}
           >
             <FiAward className="text-base" />
-            <span>ইভেন্ট বয় প্যাকেজ ও শিডিউল (Caregiver স্টাইল)</span>
+            <span>Event Boy Packages & Schedule</span>
           </button>
           <button
             onClick={() => setActiveTab('directory')}
@@ -184,7 +184,7 @@ function EventBoyContent() {
             }`}
           >
             <FiUsers className="text-base" />
-            <span>কর্মী ও সহকারী ডিরেক্টরি ({staffMembers.length})</span>
+            <span>Staff & Assistants Directory ({staffMembers.length})</span>
           </button>
         </div>
 
@@ -196,7 +196,7 @@ function EventBoyContent() {
               <div>
                 <h2 className="text-xl font-extrabold text-slate-900 mb-1">Select a service</h2>
                 <p className="text-xs text-slate-500 mb-4">
-                  আপনার ইভেন্টের জন্য প্যাকেজ নির্বাচন করুন:
+                  Choose a package for your event:
                 </p>
 
                 {/* Package Cards with Accordion (Image 1 & 2 Style) */}
@@ -226,7 +226,7 @@ function EventBoyContent() {
                             <div>
                               <h3 className="text-base font-bold text-slate-900">{pkg.name}</h3>
                               <div className="text-xs text-slate-500 font-medium mt-0.5">
-                                Starts from <b className="text-teal-700 text-sm font-extrabold">৳{Number(pkg.starts_from_price).toLocaleString('bn-BD')}</b>
+                                Starts from <b className="text-teal-700 text-sm font-extrabold">৳{Number(pkg.starts_from_price).toLocaleString('en-US')}</b>
                               </div>
                             </div>
                           </div>
@@ -302,7 +302,7 @@ function EventBoyContent() {
                                     <div>
                                       <h5 className="text-xs font-bold text-slate-800">{opt.name}</h5>
                                       <div className="text-sm font-black text-teal-700 mt-1">
-                                        ৳ {Number(opt.price).toLocaleString('bn-BD')} <span className="text-[10px] text-slate-400 font-normal">/ জন</span>
+                                        ৳ {Number(opt.price).toLocaleString('en-US')} <span className="text-[10px] text-slate-400 font-normal">/ person</span>
                                       </div>
                                     </div>
                                   </div>
@@ -320,10 +320,10 @@ function EventBoyContent() {
               {/* Assignment Mode: Sohojogi vs Choose Specific Staff */}
               <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
                 <h3 className="text-base font-bold text-slate-900 mb-1">
-                  কর্মী নিয়োগ পদ্ধতি
+                  Staff Assignment Method
                 </h3>
                 <p className="text-xs text-slate-500 mb-4">
-                  সহযোগীর অভিজ্ঞ টিম পাঠানো হবে অথবা আপনি সরাসরি প্রোফাইল দেখে কর্মী নির্বাচন করতে পারেন:
+                  Have Sohojogi send an experienced team, or pick your preferred staff directly from profiles:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
@@ -348,10 +348,10 @@ function EventBoyContent() {
                       >
                         {assignmentMode === 'sohojogi_assigned' && <FiCheck className="text-[10px]" />}
                       </div>
-                      সহযোগীর পক্ষ থেকে পাঠানো হবে
+                      Assigned by Sohojogi
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1 pl-6">
-                      (আমরা ভেরিফাইড এবং প্রশিক্ষিত কর্মী টিম সঠিক সময়ে ভেন্যুতে নিশ্চিত করব)
+                      (We will ensure a verified, trained staff team arrives at your venue on time)
                     </p>
                   </div>
 
@@ -373,10 +373,10 @@ function EventBoyContent() {
                       >
                         {assignmentMode === 'direct' && <FiCheck className="text-[10px]" />}
                       </div>
-                      নির্দিষ্ট কর্মী নির্বাচন করুন
+                      Choose Specific Staff
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1 pl-6">
-                      (প্রোফাইল ও শিডিউল দেখে পছন্দের প্রধান কর্মীকে বেছে নিন)
+                      (Browse profiles and schedules to choose your lead staff member)
                     </p>
                   </div>
                 </div>
@@ -385,7 +385,7 @@ function EventBoyContent() {
                 {assignmentMode === 'direct' && (
                   <div className="pt-3 border-t border-slate-100">
                     <div className="text-xs font-bold text-slate-800 mb-2">
-                      উপলব্ধ কর্মী তালিকা (শিডিউল সক্রিয়):
+                      Available Staff List (Active Schedule):
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-64 overflow-y-auto p-1">
                       {staffMembers.map((staff) => {
@@ -408,7 +408,7 @@ function EventBoyContent() {
                             <div className="flex-1 min-w-0">
                               <h5 className="text-xs font-bold text-slate-900 truncate">{staff.name}</h5>
                               <div className="text-[11px] text-teal-700 font-medium">
-                                {staff.category === 'vip' ? 'ভিআইপি প্রটোকল' : 'ক্যাটারিং ও সার্ভিস'}
+                                {staff.category === 'vip' ? 'VIP Protocol' : 'Catering & Service'}
                               </div>
                               <div className="text-[10px] text-amber-600 font-bold flex items-center gap-1 mt-0.5">
                                 ★ {staff.rating} ({staff.experience})
@@ -434,47 +434,47 @@ function EventBoyContent() {
             <div className="lg:col-span-5">
               <div className="bg-white rounded-2xl border border-slate-200 shadow-md p-6 sticky top-6">
                 <h3 className="text-base font-bold text-slate-900 mb-1">
-                  বুকিং ক্যালকুলেটর ও অর্ডার
+                  Booking Calculator & Order
                 </h3>
                 <p className="text-xs text-slate-500 mb-4">
-                  কর্মী সংখ্যা ও তারিখ দিয়ে তৎক্ষণাৎ হিসাব দেখুন ও কনফার্ম করুন।
+                  Enter staff count and date for an instant estimate and confirmation.
                 </p>
 
                 {bookingSuccess ? (
                   <div className="p-5 rounded-2xl bg-teal-50 border border-teal-200 text-center text-teal-950">
                     <FiCheckCircle className="text-4xl text-teal-600 mx-auto mb-2" />
-                    <h4 className="text-base font-bold">বুকিং নিশ্চিত হয়েছে!</h4>
+                    <h4 className="text-base font-bold">Booking Confirmed!</h4>
                     <p className="text-xs text-teal-800 mt-1">{bookingSuccess.message}</p>
                     <div className="mt-3 py-2 px-3 bg-white rounded-xl border border-teal-200 text-xs font-mono font-bold text-teal-700">
-                      বুকিং আইডি: {bookingSuccess.booking_id}
+                      Booking ID: {bookingSuccess.booking_id}
                     </div>
                     <button
                       onClick={() => setBookingSuccess(null)}
                       className="mt-4 px-5 py-2 rounded-xl bg-teal-700 text-white font-bold text-xs hover:bg-teal-800 transition"
                     >
-                      আরেকটি বুকিং করুন
+                      Make Another Booking
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleBookingSubmit} className="space-y-3">
                     {/* Selected Summary Card */}
                     <div className="p-3.5 rounded-xl bg-teal-50/70 border border-teal-100 text-xs space-y-1">
-                      <div className="text-slate-500 text-[11px]">নির্বাচিত প্যাকেজ ও অপশন:</div>
+                      <div className="text-slate-500 text-[11px]">Selected Package & Option:</div>
                       <div className="font-bold text-teal-950 text-sm">
                         {selectedPackage?.name}
                       </div>
                       <div className="font-semibold text-slate-700">
-                        {selectedOption ? selectedOption.name : 'স্ট্যান্ডার্ড অপশন'}
+                        {selectedOption ? selectedOption.name : 'Standard Option'}
                       </div>
                       <div className="text-teal-800 font-bold text-xs">
-                        ৳ {unitPrice} / প্রতি কর্মী
+                        ৳ {unitPrice} / per staff
                       </div>
                     </div>
 
                     {/* Staff Counter */}
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                        প্রয়োজনীয় কর্মী সংখ্যা:
+                        Required Staff Count:
                       </label>
                       <div className="flex items-center gap-3">
                         <button
@@ -485,7 +485,7 @@ function EventBoyContent() {
                           <FiMinus />
                         </button>
                         <div className="flex-1 text-center py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-base text-slate-900">
-                          {staffCount} জন
+                          {staffCount} {staffCount === 1 ? 'person' : 'people'}
                         </div>
                         <button
                           type="button"
@@ -500,17 +500,17 @@ function EventBoyContent() {
                     {/* Total Cost Display */}
                     <div className="p-3.5 rounded-xl bg-teal-700 text-white flex items-center justify-between">
                       <div>
-                        <div className="text-[11px] text-teal-100">আনুমানিক মোট খরচ:</div>
-                        <div className="text-xl font-black">৳ {totalCost.toLocaleString('bn-BD')}</div>
+                        <div className="text-[11px] text-teal-100">Estimated Total Cost:</div>
+                        <div className="text-xl font-black">৳ {totalCost.toLocaleString('en-US')}</div>
                       </div>
                       <span className="text-[11px] text-teal-100 px-2 py-1 rounded bg-teal-800/60 font-medium">
-                        {staffCount} জন × ৳ {unitPrice}
+                        {staffCount} × ৳ {unitPrice}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">ইভেন্টের তারিখ *</label>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">Event Date *</label>
                         <input
                           type="date"
                           required
@@ -520,34 +520,34 @@ function EventBoyContent() {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">ইভেন্টের ধরন</label>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">Event Type</label>
                         <select
                           value={eventType}
                           onChange={(e) => setEventType(e.target.value)}
                           className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-teal-500 bg-white"
                         >
-                          <option value="wedding">বিয়ে / বৌভাত / মেজবান</option>
-                          <option value="birthday">জন্মদিন / ফ্যামিলি পার্টি</option>
-                          <option value="corporate">কর্পোরেট কনফারেন্স</option>
-                          <option value="exhibition">মেলা ও প্রদর্শনী</option>
+                          <option value="wedding">Wedding / Reception / Feast</option>
+                          <option value="birthday">Birthday / Family Party</option>
+                          <option value="corporate">Corporate Conference</option>
+                          <option value="exhibition">Fair & Exhibition</option>
                         </select>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">আপনার নাম *</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
                       <input
                         type="text"
                         required
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        placeholder="নাম"
+                        placeholder="Name"
                         className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-teal-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
                       <input
                         type="tel"
                         required
@@ -559,13 +559,13 @@ function EventBoyContent() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">ইভেন্ট ভেন্যু / এলাকা *</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Event Venue / Area *</label>
                       <input
                         type="text"
                         required
                         value={venue}
                         onChange={(e) => setVenue(e.target.value)}
-                        placeholder="যেমন: পুলিশ লাইন কমিউনিটি সেন্টার, রংপুর"
+                        placeholder="e.g. Police Line Community Center, Rangpur"
                         className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-teal-500"
                       />
                     </div>
@@ -575,7 +575,7 @@ function EventBoyContent() {
                       disabled={submitting}
                       className="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md transition disabled:opacity-50 mt-2"
                     >
-                      {submitting ? 'বুকিং পাঠানো হচ্ছে...' : 'ইভেন্ট কর্মী বুক করুন'}
+                      {submitting ? 'Submitting Booking...' : 'Book Event Staff'}
                     </button>
                   </form>
                 )}
@@ -602,11 +602,11 @@ function EventBoyContent() {
                       />
                       <div className="flex-1 min-w-0">
                         <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-100">
-                          {staff.category === 'vip' ? 'ভিআইপি প্রটোকল' : 'ক্যাটারিং ও সার্ভিস'}
+                          {staff.category === 'vip' ? 'VIP Protocol' : 'Catering & Service'}
                         </span>
                         <h3 className="text-sm font-bold text-slate-900 mt-1 truncate">{staff.name}</h3>
                         <div className="text-[11px] text-slate-500 mt-0.5">
-                          {staff.experience} • ★ {staff.rating} ({staff.reviews_count} কাজ)
+                          {staff.experience} • ★ {staff.rating} ({staff.reviews_count} jobs)
                         </div>
                       </div>
                     </div>
@@ -621,7 +621,7 @@ function EventBoyContent() {
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-xs text-emerald-700 font-bold">ভেরিফাইড কর্মী</span>
+                    <span className="text-xs text-emerald-700 font-bold">Verified Staff</span>
                     <button
                       onClick={() => {
                         setActiveTab('packages');
@@ -630,7 +630,7 @@ function EventBoyContent() {
                       }}
                       className="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-xs transition"
                     >
-                      প্যাকেজ বুকিং
+                      Book Package
                     </button>
                   </div>
                 </div>
@@ -645,7 +645,7 @@ function EventBoyContent() {
 
 export default function EventBoyPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-slate-400">লোড হচ্ছে...</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-slate-400">Loading...</div>}>
       <EventBoyContent />
     </Suspense>
   );

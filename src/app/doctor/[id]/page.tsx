@@ -179,7 +179,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
 
       // Require slot selection if slots are available
       if (availability?.slots && availability.available_count > 0 && !selectedSlot) {
-        setBookingError('অনুগ্রহ করে নিচের চার্ট থেকে আপনার পছন্দের একটি ফাঁকা সিরিয়াল নির্বাচন করুন।');
+        setBookingError('Please select an available serial from the chart below.');
         setSubmittingBooking(false);
         return;
       }
@@ -208,7 +208,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
       if (errors) {
         setBookingError(Object.values(errors).flat()[0] as string);
       } else {
-        setBookingError(err.response?.data?.message || 'সিরিয়াল বুকিং ব্যর্থ হয়েছে।');
+        setBookingError(err.response?.data?.message || 'Serial booking failed.');
       }
     } finally {
       setSubmittingBooking(false);
@@ -231,17 +231,17 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
 
   const getWorkingDaysSummary = (chamber: any) => {
     if (!chamber?.schedules || chamber.schedules.length === 0) {
-      return 'সরাসরি চেম্বারে যোগাযোগ করুন';
+      return 'Contact the chamber directly';
     }
     const activeSchedules = chamber.schedules.filter((s: any) => s.is_active !== false);
-    if (activeSchedules.length === 0) return 'চেম্বার শিডিউল আপডেট হচ্ছে';
+    if (activeSchedules.length === 0) return 'Schedule updating';
 
     // Group days by timing
     const timeGroups: Record<string, string[]> = {};
     for (const sched of activeSchedules) {
       const timeKey = sched.start_time && sched.end_time
         ? `${formatTime(sched.start_time)} - ${formatTime(sched.end_time)}`
-        : 'নিয়মিত সময়';
+        : 'Regular hours';
       if (!timeGroups[timeKey]) timeGroups[timeKey] = [];
       if (!timeGroups[timeKey].includes(sched.day_of_week)) {
         timeGroups[timeKey].push(sched.day_of_week);
@@ -261,7 +261,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
         url: `/eshastho/hospitals/${chamber.hospital.slug}`,
         name: chamber.hospital.name || chamber.name,
         type: 'hospital',
-        label: 'হাসপাতাল',
+        label: 'Hospital',
       };
     }
     if (chamber.hospital?.id || chamber.hospital_id) {
@@ -270,7 +270,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
         url: `/eshastho/hospitals/${hid}`,
         name: chamber.hospital?.name || chamber.name,
         type: 'hospital',
-        label: 'হাসপাতাল',
+        label: 'Hospital',
       };
     }
 
@@ -280,7 +280,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
         url: `/eshastho/diagnostic-centers/${chamber.diagnostic.slug}`,
         name: chamber.diagnostic.name || chamber.name,
         type: 'diagnostic',
-        label: 'ডায়াগনস্টিক সেন্টার',
+        label: 'Diagnostic Center',
       };
     }
     if (chamber.diagnostic?.id || chamber.diagnostic_id) {
@@ -289,25 +289,25 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
         url: `/eshastho/diagnostic-centers/${did}`,
         name: chamber.diagnostic?.name || chamber.name,
         type: 'diagnostic',
-        label: 'ডায়াগনস্টিক সেন্টার',
+        label: 'Diagnostic Center',
       };
     }
 
     // 3. Fallback by chamber_type or name keywords
-    if (chamber.chamber_type === 'hospital' || /hospital|হাসপাতাল/i.test(chamber.name)) {
+    if (chamber.chamber_type === 'hospital' || /hospital/i.test(chamber.name)) {
       return {
         url: `/eshastho/hospitals`,
         name: chamber.name,
         type: 'hospital',
-        label: 'হাসপাতাল',
+        label: 'Hospital',
       };
     }
-    if (chamber.chamber_type === 'diagnostic' || /diagnostic|ডায়াগনস্টিক|lab|ল্যাব/i.test(chamber.name)) {
+    if (chamber.chamber_type === 'diagnostic' || /diagnostic|lab/i.test(chamber.name)) {
       return {
         url: `/eshastho/diagnostic-centers`,
         name: chamber.name,
         type: 'diagnostic',
-        label: 'ডায়াগনস্টিক সেন্টার',
+        label: 'Diagnostic Center',
       };
     }
 
@@ -342,9 +342,9 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
   if (!doctor) {
     return (
       <div className="mx-auto w-full max-w-[1240px] px-4 py-10 text-center sm:px-5">
-        <h4 className="text-xl font-bold text-slate-900">ডাক্তার খুঁজে পাওয়া যায়নি</h4>
+        <h4 className="text-xl font-bold text-slate-900">Doctor not found</h4>
         <Link href="/doctor" className="btn-sm btn-outline-success mt-4">
-          ডাক্তারদের তালিকায় ফিরে যান
+          Back to Doctors
         </Link>
       </div>
     );
@@ -468,7 +468,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
               <div className="card-tl border-0 bg-white p-5 sm:p-6 shadow-sm">
                 <h5 className="mb-2 text-base font-bold text-slate-900 flex items-center gap-2">
                   <i className="bi bi-info-circle-fill text-emerald-600" />
-                  ডাক্তার পরিচিতি (About Doctor)
+                  About Doctor
                 </h5>
                 <p className="mb-0 text-sm leading-relaxed text-slate-600">
                   {doctor.bio}
@@ -484,10 +484,10 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
                       <i className="bi bi-megaphone-fill text-[0.85rem]"></i>
                     </span>
-                    প্রমোশন ও স্বাস্থ্য সেবা
+                    Promotions & Health Services
                   </h6>
                   <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-[0.72rem] font-semibold text-slate-600">
-                    স্পন্সরড
+                    Sponsored
                   </span>
                 </div>
 
@@ -534,7 +534,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                               onClick={() => handleAdClick(currentAd)}
                               className="btn-sm inline-flex items-center gap-1.5 bg-brand px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-brand-deep text-xs"
                             >
-                              <span>{currentAd.cta_text || 'বিস্তারিত দেখুন'}</span>
+                              <span>{currentAd.cta_text || 'View Details'}</span>
                               <i className="bi bi-arrow-right text-[0.85rem]"></i>
                             </a>
 
@@ -597,7 +597,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                     </h4>
                     <p className="mb-0 text-xs text-emerald-100/90">
                       {doctor.chambers && doctor.chambers.length > 0
-                        ? 'অনলাইন সিরিয়াল বুকিং ও চেম্বার সময়সূচী'
+                        ? 'Online serial booking and chamber schedules'
                         : 'Online booking is not available. Please call to book an appointment.'}
                     </p>
                   </div>
@@ -610,7 +610,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 {doctor.chambers && doctor.chambers.length > 1 && (
                   <div className="mb-4">
                     <label className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 block">
-                      চেম্বার নির্বাচন করুন:
+                      Select Chamber:
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {doctor.chambers.map((ch: any) => (
@@ -642,7 +642,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                             <Link
                               href={target.url}
                               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors shadow-2xs"
-                              title={`${target.label} প্রোফাইল দেখুন`}
+                              title={`View ${target.label} profile`}
                             >
                               <i className={target.type === 'diagnostic' ? 'bi bi-clipboard2-pulse-fill text-base' : 'bi bi-hospital-fill text-base'} />
                             </Link>
@@ -658,7 +658,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                 <Link
                                   href={target.url}
                                   className="group inline-flex items-center gap-1.5 text-base font-bold text-slate-900 hover:text-emerald-700 transition-colors"
-                                  title={`${target.label} প্রোফাইল দেখুন`}
+                                  title={`View ${target.label} profile`}
                                 >
                                   <span className="truncate">{selectedChamber.name}</span>
                                   <i className="bi bi-box-arrow-up-right text-xs text-emerald-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -674,7 +674,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                   href={target.url}
                                   className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 hover:bg-emerald-100 transition-all shadow-2xs"
                                 >
-                                  <span>{target.label} প্রোফাইল</span>
+                                  <span>{target.label} Profile</span>
                                   <i className="bi bi-arrow-right text-[10px]" />
                                 </Link>
                               )}
@@ -706,7 +706,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                   })()
                 ) : (
                   <div className="rounded-xl bg-amber-50 p-4 text-xs text-amber-800 mb-4">
-                    কোনো চেম্বার তথ্য উপলব্ধ নেই।
+                    No chamber information available.
                   </div>
                 )}
 
@@ -715,7 +715,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                     {/* Date Input */}
                     <div className="mb-4">
                       <label className="mb-1.5 block text-xs font-bold text-slate-700">
-                        <i className="bi bi-calendar-event mr-1 text-emerald-600" /> অ্যাপয়েন্টমেন্টের তারিখ নির্বাচন করুন
+                        <i className="bi bi-calendar-event mr-1 text-emerald-600" /> Select Appointment Date
                       </label>
                       <input
                         type="date"
@@ -730,7 +730,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                     {checkingAvailability ? (
                       <div className="flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-3 text-xs sm:text-sm">
                         <div className="spinner h-4 w-4 text-slate-500" role="status"></div>
-                        <span>তারিখের প্রাপ্যতা ও স্লট তথ্য যাচাই করা হচ্ছে...</span>
+                        <span>Checking date availability and slots...</span>
                       </div>
                     ) : availability ? (
                       availability.is_open ? (
@@ -739,7 +739,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs text-emerald-800">
                             <div>
                               <strong className="flex items-center gap-1 text-emerald-700">
-                                <i className="bi bi-check-circle-fill" /> চেম্বার খোলা
+                                <i className="bi bi-check-circle-fill" /> Chamber Open
                               </strong>
                               <span className="text-[11px] text-emerald-600">
                                 {availability.start_time} - {availability.end_time}
@@ -747,10 +747,10 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                             </div>
                             <div className="flex items-center gap-1.5 text-xs">
                               <span className="rounded bg-emerald-700 px-2 py-0.5 text-white font-bold text-[11px]">
-                                সিট: {availability.max_capacity}
+                                Seats: {availability.max_capacity}
                               </span>
                               <span className="rounded bg-sky-600 px-2 py-0.5 text-white font-bold text-[11px]">
-                                ফাঁকা: {availability.available_count ?? (availability.max_capacity - (availability.booked_count || 0) - (availability.reserved_count || 0))}
+                                Open: {availability.available_count ?? (availability.max_capacity - (availability.booked_count || 0) - (availability.reserved_count || 0))}
                               </span>
                             </div>
                           </div>
@@ -758,7 +758,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                           {/* 1. SELECT PATIENT CATEGORY: General, New, Old */}
                           <div className="mb-3.5">
                             <label className="mb-1.5 block text-xs font-bold text-slate-800">
-                              রোগীর ক্যাটাগরি বেছে নিন:
+                              Select Patient Category:
                             </label>
                             {(() => {
                               const isTypedMode = selectedChamber?.slot_mode === 'typed';
@@ -786,7 +786,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                   <i className="bi bi-people-fill text-emerald-600" />
                                   General
                                 </span>
-                                <span className="text-[10px] text-slate-500 mt-0.5">সব স্লট উন্মুক্ত</span>
+                                <span className="text-[10px] text-slate-500 mt-0.5">All slots open</span>
                               </button>
 
                               <button
@@ -810,7 +810,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                   <i className="bi bi-person-plus-fill text-emerald-600" />
                                   New
                                 </span>
-                                <span className="text-[10px] text-slate-500 mt-0.5">নতুন রোগী</span>
+                                <span className="text-[10px] text-slate-500 mt-0.5">New patient</span>
                               </button>
 
                               <button
@@ -834,7 +834,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                   <i className="bi bi-person-check-fill text-emerald-600" />
                                   Old
                                 </span>
-                                <span className="text-[10px] text-slate-500 mt-0.5">পুরাতন রোগী</span>
+                                <span className="text-[10px] text-slate-500 mt-0.5">Old patient</span>
                               </button>
                             </div>
                               );
@@ -848,23 +848,23 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                 <i className="bi bi-ticket-perforated-fill text-emerald-600" />
                                 <span>
                                   {patientSlotCategory === 'general'
-                                    ? 'সকল সিরিয়াল স্লট (General)'
+                                    ? 'All Serial Slots (General)'
                                     : patientSlotCategory === 'new'
-                                    ? 'নতুন রোগীর সিরিয়াল স্লট (New)'
-                                    : 'পুরাতন রোগীর সিরিয়াল স্লট (Old)'}
+                                    ? 'New Patient Slots (New)'
+                                    : 'Old Patient Slots (Old)'}
                                 </span>
                               </div>
 
                               {/* Tiny Legend */}
                               <div className="flex items-center gap-2.5 text-[11px] text-slate-500">
                                 <span className="flex items-center gap-1">
-                                  <span className="inline-block h-2 w-2 rounded-full border border-slate-300 bg-white" /> ফাঁকা
+                                  <span className="inline-block h-2 w-2 rounded-full border border-slate-300 bg-white" /> Available
                                 </span>
                                 <span className="flex items-center gap-1">
-                                  <span className="inline-block h-2 w-2 rounded-full bg-emerald-700" /> নির্বাচিত
+                                  <span className="inline-block h-2 w-2 rounded-full bg-emerald-700" /> Selected
                                 </span>
                                 <span className="flex items-center gap-1">
-                                  <span className="inline-block h-2 w-2 rounded-full bg-red-400" /> বুকড
+                                  <span className="inline-block h-2 w-2 rounded-full bg-red-400" /> Booked
                                 </span>
                               </div>
                             </div>
@@ -876,7 +876,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                 : Array.from({ length: availability.max_capacity }).map((_, i) => ({
                                   serial: i + 1,
                                   status: 'available',
-                                  label: 'ফাঁকা',
+                                  label: 'Available',
                                   slot_type: 'general',
                                 })));
 
@@ -894,7 +894,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                               if (displaySlots.length === 0) {
                                 return (
                                   <div className="py-4 text-center text-xs text-slate-500">
-                                    এই ক্যাটাগরির জন্য কোনো নির্ধারিত স্লট ফাঁকা নেই। অনুগ্রহ করে General বা অন্য ক্যাটাগরি বেছে নিন।
+                                    No available slots for this category. Please select General or another category.
                                   </div>
                                 );
                               }
@@ -922,7 +922,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                             ? 'border border-amber-200 bg-amber-50 text-amber-700 cursor-not-allowed'
                                             : 'border border-slate-300 bg-white text-slate-700 hover:border-emerald-600 hover:bg-emerald-50'
                                         } ${isAvailable ? 'cursor-pointer' : 'cursor-not-allowed'}`}
-                                        title={`সিরিয়াল ${slot.serial} (${slot.label || slot.slot_type || 'ফাঁকা'})`}
+                                        title={`Serial ${slot.serial} (${slot.label || slot.slot_type || 'Available'})`}
                                       >
                                         {slot.serial}
                                       </button>
@@ -937,15 +937,15 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                               <div className="mt-2 text-xs font-semibold text-emerald-700 flex items-center justify-between">
                                 <span className="flex items-center gap-1">
                                   <i className="bi bi-patch-check-fill text-emerald-600" />
-                                  নির্বাচিত সিরিয়াল: <strong className="text-slate-900 text-sm">#{selectedSlot}</strong>
+                                  Selected Serial: <strong className="text-slate-900 text-sm">#{selectedSlot}</strong>
                                 </span>
                                 <span className="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-bold">
-                                  নির্বাচিত
+                                  Selected
                                 </span>
                               </div>
                             ) : (
                               <div className="mt-1.5 text-center text-[11px] text-slate-400">
-                                পছন্দের ফাঁকা সিরিয়ালে ক্লিক করে বেছে নিন
+                                Click an available serial to select it
                               </div>
                             )}
                           </div>
@@ -953,7 +953,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                       ) : (
                         <div className="alert-warning mb-5 flex items-start gap-2 text-xs sm:text-sm">
                           <i className="bi bi-exclamation-triangle-fill mt-0.5 text-amber-500"></i>
-                          <span>{availability.closure_reason || 'নির্বাচিত তারিখে চেম্বার বন্ধ থাকবে। অনুগ্রহ করে অন্য দিন নির্বাচন করুন।'}</span>
+                          <span>{availability.closure_reason || 'Chamber is closed on the selected date. Please choose another day.'}</span>
                         </div>
                       )
                     ) : null}
@@ -962,22 +962,22 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                     {bookingSuccess ? (
                       <div className="rounded-2xl border border-green-300 bg-green-50 p-6 text-center">
                         <i className="bi bi-check-circle-fill mb-2 block text-4xl text-emerald-600"></i>
-                        <h4 className="mb-1 text-lg font-bold text-emerald-700">সিরিয়াল বুকিং নিশ্চিত হয়েছে!</h4>
+                        <h4 className="mb-1 text-lg font-bold text-emerald-700">Serial Booking Confirmed!</h4>
                         <p className="mb-3 text-xs text-slate-500">
-                          ট্র্যাকিং আইডি: <strong className="text-slate-900">{bookingSuccess.tracking_id}</strong>
+                          Tracking ID: <strong className="text-slate-900">{bookingSuccess.tracking_id}</strong>
                         </p>
 
                         <div className="mx-auto mb-4 w-full max-w-[320px] rounded-xl border border-slate-200 bg-white p-4 text-left shadow-2xs text-xs">
                           <div className="mb-1.5 flex justify-between">
-                            <span className="text-slate-500">টোকেন নং:</span>
+                            <span className="text-slate-500">Token No.:</span>
                             <strong className="text-base font-bold text-emerald-600">{bookingSuccess.serial_number}</strong>
                           </div>
                           <div className="mb-1.5 flex justify-between">
-                            <span className="text-slate-500">তারিখ:</span>
+                            <span className="text-slate-500">Date:</span>
                             <strong className="text-slate-900">{bookingSuccess.date}</strong>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-slate-500">ফি (কাউন্টারে প্রদেয়):</span>
+                            <span className="text-slate-500">Fee (Pay at counter):</span>
                             <strong className="text-slate-900">৳ {bookingSuccess.fee}</strong>
                           </div>
                         </div>
@@ -986,7 +986,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                           className="btn-outline-success text-xs font-bold px-4 py-2"
                           onClick={() => setBookingSuccess(null)}
                         >
-                          আরেকটি বুকিং করুন
+                          Book Another
                         </button>
                       </div>
                     ) : (
@@ -1000,19 +1000,19 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
 
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-800">রোগীর নাম *</label>
+                              <label className="mb-1 block text-xs font-bold text-slate-800">Patient Name *</label>
                               <input
                                 type="text"
                                 required
                                 className="input-tl py-2 text-xs sm:text-sm"
-                                placeholder="রোগীর পূর্ণ নাম"
+                                placeholder="Full name of the patient"
                                 value={patientName}
                                 onChange={(e) => setPatientName(e.target.value)}
                               />
                             </div>
 
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-800">মোবাইল নম্বর *</label>
+                              <label className="mb-1 block text-xs font-bold text-slate-800">Mobile Number *</label>
                               <input
                                 type="tel"
                                 required
@@ -1026,7 +1026,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                           </div>
 
                           <div>
-                            <label className="mb-1.5 block text-xs font-bold text-slate-800">রোগীর ধরণ</label>
+                            <label className="mb-1.5 block text-xs font-bold text-slate-800">Patient Type</label>
                             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                               <div
                                 className={`flex cursor-pointer items-center gap-2 rounded-xl border p-2.5 ${
@@ -1043,7 +1043,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                   onChange={() => setPatientType('new')}
                                 />
                                 <label className="cursor-pointer text-xs font-semibold text-slate-800 mb-0" htmlFor="pTypeNew">
-                                  নতুন রোগী (৳ {selectedChamber.new_patient_fee})
+                                  New Patient (৳ {selectedChamber.new_patient_fee})
                                 </label>
                               </div>
 
@@ -1062,7 +1062,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                                   onChange={() => setPatientType('old')}
                                 />
                                 <label className="cursor-pointer text-xs font-semibold text-slate-800 mb-0" htmlFor="pTypeOld">
-                                  পুরাতন রোগী (৳ {selectedChamber.old_patient_fee})
+                                  Old Patient (৳ {selectedChamber.old_patient_fee})
                                 </label>
                               </div>
                             </div>
@@ -1070,7 +1070,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
 
                           <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-[11px] leading-relaxed text-slate-600">
                             <i className="bi bi-wallet2 mr-1 text-emerald-600" />
-                            <strong>পেমেন্ট নিয়ম:</strong> কোনো অগ্রিম ফি নেই। চেম্বারের সিরিয়াল কাউন্টারে সরাসরি ফি পরিশোধ করবেন।
+                            <strong>Payment Rule:</strong> No advance fee. Pay directly at the chamber serial counter.
                           </div>
 
                           <button
@@ -1081,10 +1081,10 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                             {submittingBooking ? (
                               <>
                                 <span className="spinner mr-2 h-4 w-4" role="status"></span>
-                                বুকিং প্রসেস হচ্ছে...
+                                Processing booking...
                               </>
                             ) : (
-                              'সিরিয়াল নিশ্চিত করুন'
+                              'Confirm Serial'
                             )}
                           </button>
                         </form>
@@ -1167,14 +1167,14 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
               <div className="mb-1 flex items-center gap-2">
                 <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
                   <i className="bi bi-heart-pulse-fill mr-1"></i>
-                  {doctor.specializations?.[0]?.name ? `${doctor.specializations[0].name} বিশেষজ্ঞ` : 'সম্পর্কিত বিশেষজ্ঞ'}
+                  {doctor.specializations?.[0]?.name ? `${doctor.specializations[0].name} Specialist` : 'Related Specialists'}
                 </span>
               </div>
               <h3 className="mb-1 text-[1.4rem] font-bold tracking-tight text-slate-900">
-                অনুরূপ অন্যান্য বিশেষজ্ঞ ডাক্তার (Similar Doctors)
+                Similar Doctors
               </h3>
               <p className="mb-0 text-sm text-slate-500">
-                একই বিভাগের অন্যান্য অভিজ্ঞ ও ভেরিফাইড ডাক্তারদের প্রোফাইল ও চেম্বার শিডিউল দেখুন
+                Browse profiles and chamber schedules of other experienced, verified doctors in this department
               </p>
             </div>
 
@@ -1204,7 +1204,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 href="/doctor"
                 className="inline-flex items-center gap-1 text-sm font-bold text-brand transition-all"
               >
-                <span>সকল ডাক্তার</span>
+                <span>All Doctors</span>
                 <span className="font-extrabold">&gt;</span>
               </Link>
             </div>
@@ -1246,7 +1246,7 @@ function DoctorDetailContent({ params }: { params: Promise<{ id: string }> }) {
               ) : (
                 <div className="w-full rounded-2xl border border-slate-200 bg-slate-100 px-4 py-8 text-center text-sm text-slate-500">
                   <i className="bi bi-person-x mb-2 block text-3xl text-slate-500"></i>
-                  এই মুহূর্তে একই বিষয়ের আর কোনো সক্রিয় ডাক্তার পাওয়া যায়নি।
+                  No other active doctors found in this specialty at the moment.
                 </div>
               )}
             </div>

@@ -64,7 +64,7 @@ export default function UserDashboardPage() {
         router.push('/auth/login?redirect=/dashboard');
         return;
       }
-      setError('ড্যাশবোর্ড ডেটা লোড করা যায়নি। অনুগ্রহ করে পেজটি রিফ্রেশ করুন।');
+      setError('Failed to load dashboard data. Please refresh the page.');
     } finally {
       setLoading(false);
     }
@@ -77,9 +77,9 @@ export default function UserDashboardPage() {
     try {
       const updatedUser = await userDashboardApi.updateProfile(profileForm);
       setUser(updatedUser);
-      setProfileMsg({ type: 'success', text: 'প্রোফাইল সফলভাবে আপডেট করা হয়েছে।' });
+      setProfileMsg({ type: 'success', text: 'Profile updated successfully.' });
     } catch (err: any) {
-      const msg = err.response?.data?.message || 'প্রোফাইল আপডেট করা যায়নি।';
+      const msg = err.response?.data?.message || 'Failed to update profile.';
       setProfileMsg({ type: 'error', text: msg });
     } finally {
       setProfileLoading(false);
@@ -89,17 +89,17 @@ export default function UserDashboardPage() {
   const handlePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (passwordForm.password !== passwordForm.password_confirmation) {
-      setPasswordMsg({ type: 'error', text: 'নতুন পাসওয়ার্ড দুটি মিলছে না।' });
+      setPasswordMsg({ type: 'error', text: 'The two new passwords do not match.' });
       return;
     }
     setPasswordLoading(true);
     setPasswordMsg(null);
     try {
       await userDashboardApi.updatePassword(passwordForm);
-      setPasswordMsg({ type: 'success', text: 'পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।' });
+      setPasswordMsg({ type: 'success', text: 'Password changed successfully.' });
       setPasswordForm({ current_password: '', password: '', password_confirmation: '' });
     } catch (err: any) {
-      const msg = err.response?.data?.message || 'পাসওয়ার্ড পরিবর্তন ব্যর্থ হয়েছে।';
+      const msg = err.response?.data?.message || 'Failed to change password.';
       setPasswordMsg({ type: 'error', text: msg });
     } finally {
       setPasswordLoading(false);
@@ -107,7 +107,7 @@ export default function UserDashboardPage() {
   };
 
   const handleLogout = async () => {
-    if (window.confirm('আপনি কি নিশ্চিত যে আপনি লগআউট করতে চান?')) {
+    if (window.confirm('Are you sure you want to log out?')) {
       await logout();
       router.push('/auth/login');
     }
@@ -143,10 +143,10 @@ export default function UserDashboardPage() {
                   <div>
                     <div className="mb-1 flex flex-wrap items-center gap-2">
                       <h1 className="text-xl font-bold text-white">
-                        {currentUser?.name || 'সম্মানিত নাগরিক'}
+                        {currentUser?.name || 'Valued Citizen'}
                       </h1>
                       <span className="badge rounded-full bg-white px-2 py-0.5 font-semibold text-emerald-700" style={{ fontSize: '0.75rem' }}>
-                        ডিজিটাল নাগরিক
+                        Digital Citizen
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center gap-3 text-sm text-white/50">
@@ -170,7 +170,7 @@ export default function UserDashboardPage() {
                         <span className="material-symbols-rounded" style={{ fontSize: '16px' }}>
                           tag
                         </span>
-                        আইডি: #{currentUser?.id ? `SHJ-${String(currentUser.id).padStart(5, '0')}` : 'SHJ-USER'}
+                        ID: #{currentUser?.id ? `SHJ-${String(currentUser.id).padStart(5, '0')}` : 'SHJ-USER'}
                       </span>
                     </div>
                   </div>
@@ -187,7 +187,7 @@ export default function UserDashboardPage() {
                     <span className="material-symbols-rounded" style={{ fontSize: '18px' }}>
                       settings
                     </span>
-                    প্রোফাইল সেটিংস
+                    Profile Settings
                   </button>
                   <button
                     onClick={handleLogout}
@@ -197,7 +197,7 @@ export default function UserDashboardPage() {
                     <span className="material-symbols-rounded" style={{ fontSize: '18px' }}>
                       logout
                     </span>
-                    লগআউট
+                    Log Out
                   </button>
                 </div>
               </div>
@@ -207,7 +207,7 @@ export default function UserDashboardPage() {
           {/* Quick Action Shortcuts Bar */}
           <div className="border-t border-slate-200 bg-white px-4 py-2.5">
             <div className="flex items-center gap-2 overflow-x-auto py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <span className="mr-2 shrink-0 text-sm font-semibold text-slate-500">দ্রুত সেবা:</span>
+              <span className="mr-2 shrink-0 text-sm font-semibold text-slate-500">Quick Services:</span>
               <Link
                 href="/eshastho/doctors"
                 className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 font-semibold text-slate-900 transition hover:bg-slate-200"
@@ -216,7 +216,7 @@ export default function UserDashboardPage() {
                 <span className="material-symbols-rounded text-emerald-700" style={{ fontSize: '16px' }}>
                   stethoscope
                 </span>
-                ডাক্তার খুঁজুন
+                Find Doctors
               </Link>
               <Link
                 href="/eshastho/diagnostic-centers"
@@ -226,7 +226,7 @@ export default function UserDashboardPage() {
                 <span className="material-symbols-rounded text-cyan-600" style={{ fontSize: '16px' }}>
                   biotech
                 </span>
-                ল্যাব টেস্ট বুকিং
+                Lab Test Booking
               </Link>
               <Link
                 href="/eshastho/health-card"
@@ -236,7 +236,7 @@ export default function UserDashboardPage() {
                 <span className="material-symbols-rounded text-amber-500" style={{ fontSize: '16px' }}>
                   credit_card
                 </span>
-                ভিআইপি হেলথ কার্ড
+                VIP Health Card
               </Link>
               <Link
                 href="/eshastho/blood-donors"
@@ -246,7 +246,7 @@ export default function UserDashboardPage() {
                 <span className="material-symbols-rounded text-red-600" style={{ fontSize: '16px' }}>
                   bloodtype
                 </span>
-                রক্তদাতা নেটওয়ার্ক
+                Blood Donor Network
               </Link>
               <Link
                 href="/eshurokkha/cctv-packages"
@@ -256,7 +256,7 @@ export default function UserDashboardPage() {
                 <span className="material-symbols-rounded text-slate-500" style={{ fontSize: '16px' }}>
                   videocam
                 </span>
-                সিসিটিভি প্যাকেজ
+                CCTV Packages
               </Link>
             </div>
           </div>
@@ -273,7 +273,7 @@ export default function UserDashboardPage() {
               onClick={() => setActiveTab('appointments')}
             >
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-500">ডাক্তার সিরিয়াল</span>
+                <span className="text-sm font-semibold text-slate-500">Doctor Serials</span>
                 <div
                   className="flex items-center justify-center rounded-xl p-2"
                   style={{ backgroundColor: '#DCFCE7', color: '#15803D' }}
@@ -288,7 +288,7 @@ export default function UserDashboardPage() {
                 <span className="material-symbols-rounded text-emerald-600" style={{ fontSize: '14px' }}>
                   check_circle
                 </span>
-                বুকিং হিস্ট্রি দেখুন
+                View booking history
               </span>
             </div>
           </div>
@@ -302,7 +302,7 @@ export default function UserDashboardPage() {
               onClick={() => setActiveTab('diagnostics')}
             >
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-500">ল্যাব টেস্ট বুকিং</span>
+                <span className="text-sm font-semibold text-slate-500">Lab Test Bookings</span>
                 <div
                   className="flex items-center justify-center rounded-xl p-2"
                   style={{ backgroundColor: '#E0F2FE', color: '#0369A1' }}
@@ -317,7 +317,7 @@ export default function UserDashboardPage() {
                 <span className="material-symbols-rounded text-cyan-600" style={{ fontSize: '14px' }}>
                   science
                 </span>
-                হোম কালেকশন
+                Home collection
               </span>
             </div>
           </div>
@@ -331,7 +331,7 @@ export default function UserDashboardPage() {
               onClick={() => setActiveTab('card')}
             >
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-500">ভিআইপি হেলথ কার্ড</span>
+                <span className="text-sm font-semibold text-slate-500">VIP Health Card</span>
                 <div
                   className="flex items-center justify-center rounded-xl p-2"
                   style={{ backgroundColor: '#FEF3C7', color: '#B45309' }}
@@ -343,18 +343,18 @@ export default function UserDashboardPage() {
               </div>
               <h3 className="mb-1 text-xl font-bold text-slate-900">
                 {stats.has_health_card ? (
-                  <span className="badge rounded-full bg-emerald-100 px-2 py-1 text-emerald-700">অ্যাক্টিভ</span>
+                  <span className="badge rounded-full bg-emerald-100 px-2 py-1 text-emerald-700">Active</span>
                 ) : stats.health_card_status === 'pending' ? (
-                  <span className="badge rounded-full bg-amber-100 px-2 py-1 text-amber-700">অপেক্ষমান</span>
+                  <span className="badge rounded-full bg-amber-100 px-2 py-1 text-amber-700">Pending</span>
                 ) : (
-                  <span className="badge rounded-full bg-slate-100 px-2 py-1 text-slate-600">আবেদন নেই</span>
+                  <span className="badge rounded-full bg-slate-100 px-2 py-1 text-slate-600">Not Applied</span>
                 )}
               </h3>
               <span className="flex items-center gap-1 text-sm text-slate-500">
                 <span className="material-symbols-rounded text-amber-500" style={{ fontSize: '14px' }}>
                   verified
                 </span>
-                ৩৫% পর্যন্ত ছাড়
+                Up to 35% off
               </span>
             </div>
           </div>
@@ -368,7 +368,7 @@ export default function UserDashboardPage() {
               onClick={() => setActiveTab('services')}
             >
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-500">নিরাপত্তা ও অন্যান্য</span>
+                <span className="text-sm font-semibold text-slate-500">Security & Others</span>
                 <div
                   className="flex items-center justify-center rounded-xl p-2"
                   style={{ backgroundColor: '#F1F5F9', color: '#475569' }}
@@ -385,7 +385,7 @@ export default function UserDashboardPage() {
                 <span className="material-symbols-rounded" style={{ fontSize: '14px' }}>
                   shield
                 </span>
-                সিসিটিভি ও অন্যান্য সেবা
+                CCTV & other services
               </span>
             </div>
           </div>
@@ -409,7 +409,7 @@ export default function UserDashboardPage() {
                   <span className="material-symbols-rounded" style={{ fontSize: '18px' }}>
                     dashboard
                   </span>
-                  সারসংক্ষেপ
+                  Overview
                 </button>
               </li>
               <li className="shrink-0">
@@ -426,7 +426,7 @@ export default function UserDashboardPage() {
                   <span className="material-symbols-rounded" style={{ fontSize: '18px' }}>
                     stethoscope
                   </span>
-                  ডাক্তার অ্যাপয়েন্টমেন্ট
+                  Doctor Appointments
                   {stats.appointments_count > 0 && (
                     <span className="badge ml-1 rounded-full bg-white px-1.5 py-0.5 text-slate-900">{stats.appointments_count}</span>
                   )}
@@ -446,7 +446,7 @@ export default function UserDashboardPage() {
                   <span className="material-symbols-rounded" style={{ fontSize: '18px' }}>
                     biotech
                   </span>
-                  ডায়াগনস্টিক টেস্ট
+                  Diagnostic Tests
                 </button>
               </li>
               <li className="shrink-0">
@@ -463,7 +463,7 @@ export default function UserDashboardPage() {
                   <span className="material-symbols-rounded" style={{ fontSize: '18px' }}>
                     credit_card
                   </span>
-                  হেলথ কার্ড
+                  Health Card
                 </button>
               </li>
               <li className="shrink-0">
@@ -480,7 +480,7 @@ export default function UserDashboardPage() {
                   <span className="material-symbols-rounded" style={{ fontSize: '18px' }}>
                     home_repair_service
                   </span>
-                  অন্যান্য সেবা
+                  Other Services
                 </button>
               </li>
               <li className="shrink-0 md:ms-auto">
@@ -497,7 +497,7 @@ export default function UserDashboardPage() {
                   <span className="material-symbols-rounded" style={{ fontSize: '18px' }}>
                     tune
                   </span>
-                  প্রোফাইল ও সেটিংস
+                  Profile & Settings
                 </button>
               </li>
             </ul>
@@ -507,13 +507,13 @@ export default function UserDashboardPage() {
             {loading ? (
               <div className="py-12 text-center">
                 <span className="spinner text-emerald-600" role="status" />
-                <p className="mt-2 text-sm text-slate-500">আপনার তথ্য লোড করা হচ্ছে...</p>
+                <p className="mt-2 text-sm text-slate-500">Loading your information...</p>
               </div>
             ) : error ? (
               <div className="alert-danger flex flex-col items-center justify-between gap-3 rounded-xl px-4 py-3 sm:flex-row sm:px-6">
                 <span>{error}</span>
                 <button onClick={loadDashboard} className="btn btn-outline-danger shrink-0 rounded-full">
-                  পুনরায় চেষ্টা করুন
+                  Try Again
                 </button>
               </div>
             ) : (
@@ -528,14 +528,14 @@ export default function UserDashboardPage() {
                           <span className="material-symbols-rounded text-emerald-600" style={{ fontSize: '22px' }}>
                             calendar_month
                           </span>
-                          সাম্প্রতিক ডাক্তার অ্যাপয়েন্টমেন্ট
+                          Recent Doctor Appointments
                         </h5>
                         <Link
                           href="/eshastho/doctors"
                           className="inline-flex items-center rounded-full px-3 py-1.5 font-semibold text-white shadow-2xs transition hover:opacity-90"
                           style={{ backgroundColor: '#14532D', fontSize: '0.82rem' }}
                         >
-                          + নতুন সিরিয়াল নিন
+                          + Book New Serial
                         </Link>
                       </div>
 
@@ -544,14 +544,14 @@ export default function UserDashboardPage() {
                           <table className="table-tl">
                             <thead>
                               <tr>
-                                <th>সিরিয়াল নম্বর</th>
-                                <th>তারিখ</th>
-                                <th>ডাক্তারের নাম</th>
-                                <th>চেম্বার</th>
-                                <th>রোগীর নাম</th>
-                                <th>ফি</th>
-                                <th>পেমেন্ট</th>
-                                <th>স্ট্যাটাস</th>
+                                <th>Serial No.</th>
+                                <th>Date</th>
+                                <th>Doctor Name</th>
+                                <th>Chamber</th>
+                                <th>Patient Name</th>
+                                <th>Fee</th>
+                                <th>Payment</th>
+                                <th>Status</th>
                               </tr>
                             </thead>
                             <tbody className="text-sm">
@@ -560,7 +560,7 @@ export default function UserDashboardPage() {
                                   <td className="font-bold text-emerald-700">#{app.serial_number || 'N/A'}</td>
                                   <td>
                                     {app.appointment_date
-                                      ? new Date(app.appointment_date).toLocaleDateString('bn-BD', {
+                                      ? new Date(app.appointment_date).toLocaleDateString('en-US', {
                                           day: 'numeric',
                                           month: 'short',
                                           year: 'numeric',
@@ -568,7 +568,7 @@ export default function UserDashboardPage() {
                                       : '-'}
                                   </td>
                                   <td className="font-semibold text-slate-900">
-                                    {app.doctor?.name || 'ডাক্তার'}
+                                    {app.doctor?.name || 'Doctor'}
                                   </td>
                                   <td>{app.chamber?.name || '-'}</td>
                                   <td>{app.patient_name}</td>
@@ -581,7 +581,7 @@ export default function UserDashboardPage() {
                                           : 'bg-amber-100 text-amber-700'
                                       }`}
                                     >
-                                      {app.payment_status === 'paid' ? 'পরিশোধিত' : 'বকেয়া'}
+                                      {app.payment_status === 'paid' ? 'Paid' : 'Due'}
                                     </span>
                                   </td>
                                   <td>
@@ -595,10 +595,10 @@ export default function UserDashboardPage() {
                                       }`}
                                     >
                                       {app.queue_status === 'completed'
-                                        ? 'সম্পন্ন'
+                                        ? 'Completed'
                                         : app.queue_status === 'in_progress'
-                                        ? 'চলমান'
-                                        : 'অপেক্ষমান'}
+                                        ? 'In Progress'
+                                        : 'Pending'}
                                     </span>
                                   </td>
                                 </tr>
@@ -614,16 +614,16 @@ export default function UserDashboardPage() {
                           >
                             event_available
                           </span>
-                          <h6 className="mb-1 font-bold text-slate-900">কোনো পূর্ববর্তী অ্যাপয়েন্টমেন্ট পাওয়া যায়নি</h6>
+                          <h6 className="mb-1 font-bold text-slate-900">No previous appointments found</h6>
                           <p className="mx-auto mb-3 max-w-md text-sm text-slate-500">
-                            বিশেষজ্ঞ চিকিৎসকদের চেম্বারে সিরিয়াল দিতে ও লাইভ সিরিয়াল ট্র্যাক করতে নিচের বাটনে চাপুন।
+                            Click the button below to book a serial with specialist doctors and track live queues.
                           </p>
                           <Link
                             href="/eshastho/doctors"
                             className="inline-flex items-center justify-center rounded-full px-4 py-2 font-bold text-white transition hover:opacity-90"
                             style={{ backgroundColor: '#14532D' }}
                           >
-                            ডাক্তার খুঁজুন ও সিরিয়াল নিন
+                            Find Doctor & Book Serial
                           </Link>
                         </div>
                       )}
@@ -636,14 +636,14 @@ export default function UserDashboardPage() {
                           <span className="material-symbols-rounded text-cyan-600" style={{ fontSize: '22px' }}>
                             biotech
                           </span>
-                          সাম্প্রতিক ডায়াগনস্টিক টেস্ট বুকিং
+                          Recent Diagnostic Test Bookings
                         </h5>
                         <Link
                           href="/eshastho/diagnostic-centers"
                           className="btn btn-sm btn-outline-success rounded-full px-3"
                           style={{ fontSize: '0.82rem' }}
                         >
-                          + টেস্ট বুক করুন
+                          + Book Test
                         </Link>
                       </div>
 
@@ -652,12 +652,12 @@ export default function UserDashboardPage() {
                           <table className="table-tl">
                             <thead>
                               <tr>
-                                <th>বুকিং আইডি</th>
-                                <th>তারিখ ও সময়</th>
-                                <th>রোগীর নাম ও ঠিকানা</th>
-                                <th>মোট মূল্য</th>
-                                <th>পেমেন্ট</th>
-                                <th>স্ট্যাটাস</th>
+                                <th>Booking ID</th>
+                                <th>Date & Time</th>
+                                <th>Patient Name & Address</th>
+                                <th>Total Price</th>
+                                <th>Payment</th>
+                                <th>Status</th>
                               </tr>
                             </thead>
                             <tbody className="text-sm">
@@ -666,7 +666,7 @@ export default function UserDashboardPage() {
                                   <td className="font-bold text-blue-700">{booking.booking_number}</td>
                                   <td>
                                     {booking.requested_date
-                                      ? new Date(booking.requested_date).toLocaleDateString('bn-BD', {
+                                      ? new Date(booking.requested_date).toLocaleDateString('en-US', {
                                           day: 'numeric',
                                           month: 'short',
                                           year: 'numeric',
@@ -687,7 +687,7 @@ export default function UserDashboardPage() {
                                           : 'bg-amber-100 text-amber-700'
                                       }`}
                                     >
-                                      {booking.payment_status === 'paid' ? 'পরিশোধিত' : 'ক্যাশ অন কালেকশন'}
+                                      {booking.payment_status === 'paid' ? 'Paid' : 'Cash on Collection'}
                                     </span>
                                   </td>
                                   <td>
@@ -708,15 +708,15 @@ export default function UserDashboardPage() {
                           >
                             science
                           </span>
-                          <h6 className="mb-1 font-bold text-slate-900">কোনো ল্যাব টেস্ট বুকিং নেই</h6>
+                          <h6 className="mb-1 font-bold text-slate-900">No lab test bookings yet</h6>
                           <p className="mx-auto mb-3 max-w-md text-sm text-slate-500">
-                            ঘরে বসেই বিশ্বস্ত ল্যাব থেকে ব্লাড টেস্টের নমুনা সংগ্রহ করান অথবা ডায়াগনস্টিক সেন্টারে অ্যাপয়েন্টমেন্ট নিন।
+                            Get blood samples collected from home by trusted labs or book an appointment at a diagnostic center.
                           </p>
                           <Link
                             href="/eshastho/diagnostic-centers"
                             className="btn btn-sm btn-outline-success rounded-full px-4 py-2 font-bold"
                           >
-                            ল্যাব টেস্ট ও সেন্টার তালিকা
+                            Lab Tests & Centers
                           </Link>
                         </div>
                       )}
@@ -729,15 +729,15 @@ export default function UserDashboardPage() {
                   <div>
                     <div className="mb-3 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
                       <div>
-                        <h5 className="mb-1 text-lg font-bold text-slate-900">আমার সকল ডাক্তার সিরিয়াল</h5>
-                        <p className="text-sm text-slate-500">আপনার অতীতের ও আসন্ন সকল কনসালটেশন তালিকা</p>
+                        <h5 className="mb-1 text-lg font-bold text-slate-900">All My Doctor Serials</h5>
+                        <p className="text-sm text-slate-500">Your past and upcoming consultations</p>
                       </div>
                       <Link
                         href="/eshastho/doctors"
                         className="inline-flex items-center rounded-full px-3 py-1.5 font-bold text-white transition hover:opacity-90"
                         style={{ backgroundColor: '#14532D' }}
                       >
-                        + নতুন অ্যাপয়েন্টমেন্ট
+                        + New Appointment
                       </Link>
                     </div>
 
@@ -749,10 +749,10 @@ export default function UserDashboardPage() {
                               <div className="mb-2 flex items-start justify-between">
                                 <div>
                                   <span className="badge mb-2 rounded-full bg-emerald-100 px-2.5 py-1 text-emerald-700">
-                                    সিরিয়াল: #{app.serial_number}
+                                    Serial: #{app.serial_number}
                                   </span>
-                                  <h6 className="mb-0 font-bold text-slate-900">{app.doctor?.name || 'ডাক্তার'}</h6>
-                                  <small className="text-slate-500">{app.chamber?.name || 'চেম্বার'}</small>
+                                  <h6 className="mb-0 font-bold text-slate-900">{app.doctor?.name || 'Doctor'}</h6>
+                                  <small className="text-slate-500">{app.chamber?.name || 'Chamber'}</small>
                                 </div>
                                 <span
                                   className={`badge rounded-full px-2.5 py-1 ${
@@ -761,22 +761,22 @@ export default function UserDashboardPage() {
                                       : 'bg-blue-600 text-white'
                                   }`}
                                 >
-                                  {app.queue_status === 'completed' ? 'সম্পন্ন' : 'অপেক্ষমান'}
+                                  {app.queue_status === 'completed' ? 'Completed' : 'Pending'}
                                 </span>
                               </div>
                               <hr className="my-2 border-slate-200 opacity-25" />
                               <div className="flex justify-between text-sm text-slate-500">
-                                <span>তারিখ: {app.appointment_date || '-'}</span>
-                                <span className="font-bold text-slate-900">ফি: ৳{app.consultation_fee || 0}</span>
+                                <span>Date: {app.appointment_date || '-'}</span>
+                                <span className="font-bold text-slate-900">Fee: ৳{app.consultation_fee || 0}</span>
                               </div>
                               <div className="mt-2 flex items-center justify-between pt-1">
-                                <span className="text-sm text-slate-500">রোগী: {app.patient_name}</span>
+                                <span className="text-sm text-slate-500">Patient: {app.patient_name}</span>
                                 <Link
                                   href={`/live-waiting-room?chamber=${app.chamber_id}`}
                                   className="btn btn-sm btn-outline-success rounded-full px-2.5 py-0.5"
                                   style={{ fontSize: '0.75rem' }}
                                 >
-                                  লাইভ কিউ দেখুন
+                                  View Live Queue
                                 </Link>
                               </div>
                             </div>
@@ -788,9 +788,9 @@ export default function UserDashboardPage() {
                         <span className="material-symbols-rounded mb-2" style={{ fontSize: '48px', opacity: 0.5 }}>
                           event_busy
                         </span>
-                        <h6>কোনো ডাক্তার সিরিয়াল রেকর্ড নেই</h6>
+                        <h6>No doctor serial records found</h6>
                         <Link href="/eshastho/doctors" className="btn btn-outline-success mt-2 rounded-full">
-                          ডাক্তার খুঁজুন
+                          Find Doctors
                         </Link>
                       </div>
                     )}
@@ -802,15 +802,15 @@ export default function UserDashboardPage() {
                   <div>
                     <div className="mb-3 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
                       <div>
-                        <h5 className="mb-1 text-lg font-bold text-slate-900">আমার ল্যাব ও ডায়াগনস্টিক টেস্ট</h5>
-                        <p className="text-sm text-slate-500">হোম স্যাম্পল কালেকশন ও রিপোর্ট স্ট্যাটাস</p>
+                        <h5 className="mb-1 text-lg font-bold text-slate-900">My Lab & Diagnostic Tests</h5>
+                        <p className="text-sm text-slate-500">Home sample collection and report status</p>
                       </div>
                       <Link
                         href="/eshastho/diagnostic-centers"
                         className="inline-flex items-center rounded-full px-3 py-1.5 font-bold text-white transition hover:opacity-90"
                         style={{ backgroundColor: '#14532D' }}
                       >
-                        + নতুন টেস্ট বুক করুন
+                        + Book New Test
                       </Link>
                     </div>
 
@@ -822,7 +822,7 @@ export default function UserDashboardPage() {
                               <div className="mb-2 flex items-start justify-between">
                                 <div>
                                   <span className="badge mb-2 rounded-full bg-blue-100 px-2.5 py-1 text-blue-700">
-                                    বুকিং: {booking.booking_number}
+                                    Booking: {booking.booking_number}
                                   </span>
                                   <h6 className="mb-0 font-bold text-slate-900">{booking.name}</h6>
                                   <small className="text-slate-500">{booking.address}</small>
@@ -833,8 +833,8 @@ export default function UserDashboardPage() {
                               </div>
                               <hr className="my-2 border-slate-200 opacity-25" />
                               <div className="flex justify-between text-sm text-slate-500">
-                                <span>তারিখ: {booking.requested_date}</span>
-                                <span className="font-bold text-slate-900">মোট: ৳{booking.grand_total}</span>
+                                <span>Date: {booking.requested_date}</span>
+                                <span className="font-bold text-slate-900">Total: ৳{booking.grand_total}</span>
                               </div>
                             </div>
                           </div>
@@ -845,9 +845,9 @@ export default function UserDashboardPage() {
                         <span className="material-symbols-rounded mb-2" style={{ fontSize: '48px', opacity: 0.5 }}>
                           biotech
                         </span>
-                        <h6>কোনো টেস্ট বুকিং রেকর্ড নেই</h6>
+                        <h6>No test booking records found</h6>
                         <Link href="/eshastho/diagnostic-centers" className="btn btn-outline-success mt-2 rounded-full">
-                          ডায়াগনস্টিক সেন্টার দেখুন
+                          View Diagnostic Centers
                         </Link>
                       </div>
                     )}
@@ -857,7 +857,7 @@ export default function UserDashboardPage() {
                 {/* 4. HEALTH CARD TAB */}
                 {activeTab === 'card' && (
                   <div>
-                    <h5 className="mb-3 text-lg font-bold text-slate-900">সহযোগী ভিআইপি হেলথ কার্ড</h5>
+                    <h5 className="mb-3 text-lg font-bold text-slate-900">Sohojogi VIP Health Card</h5>
                     {dashboardData?.active_health_card ? (
                       <div
                         className="relative mb-4 overflow-hidden rounded-2xl p-4 text-white shadow-sm"
@@ -870,7 +870,7 @@ export default function UserDashboardPage() {
                           <span className="badge rounded-full bg-amber-400 px-3 py-1 font-bold text-slate-900">
                             VIP HEALTH CARD
                           </span>
-                          <span className="badge rounded-full bg-emerald-100 px-2.5 py-1 text-emerald-700">সক্রিয়</span>
+                          <span className="badge rounded-full bg-emerald-100 px-2.5 py-1 text-emerald-700">Active</span>
                         </div>
                         <h4 className="mb-3 text-2xl font-bold tracking-wider">
                           {dashboardData.active_health_card.card_number}
@@ -878,15 +878,15 @@ export default function UserDashboardPage() {
                         <div className="flex items-end justify-between text-sm text-white/50">
                           <div>
                             <span className="block text-xs uppercase" style={{ fontSize: '0.7rem' }}>
-                              কার্ডধারী
+                              Cardholder
                             </span>
                             <span className="font-bold text-white">{currentUser?.name}</span>
                           </div>
                           <div>
                             <span className="block text-xs uppercase" style={{ fontSize: '0.7rem' }}>
-                              মেয়াদ উত্তীর্ণ
+                              Expires On
                             </span>
-                            <span className="text-white">{dashboardData.active_health_card.expires_at || '১ বছর'}</span>
+                            <span className="text-white">{dashboardData.active_health_card.expires_at || '1 year'}</span>
                           </div>
                         </div>
                       </div>
@@ -897,15 +897,15 @@ export default function UserDashboardPage() {
                             credit_card
                           </span>
                         </div>
-                        <h5 className="mb-2 text-lg font-bold text-slate-900">আপনি এখনও সহযোগী হেলথ কার্ড গ্রহণ করেননি</h5>
+                        <h5 className="mb-2 text-lg font-bold text-slate-900">You don&apos;t have a Sohojogi Health Card yet</h5>
                         <p className="mx-auto mb-4 max-w-[480px] text-sm text-slate-500">
-                          সহযোগী ভিআইপি কার্ড দিয়ে দেশের শীর্ষস্থানীয় ১০০+ হাসপাতাল ও ডায়াগনস্টিক সেন্টারে ডাক্তারের ভিজিট ও সকল টেস্টে ৩৫% পর্যন্ত নিশ্চিত ক্যাশলেস ছাড় উপভোগ করুন।
+                          Enjoy up to 35% guaranteed cashless discount on doctor visits and all diagnostic tests at 100+ leading hospitals and labs nationwide with the Sohojogi VIP Card.
                         </p>
                         <Link
                           href="/eshastho/health-card"
                           className="btn btn-primary rounded-full px-4 py-2.5 font-bold shadow-sm"
                         >
-                          হেলথ কার্ডের জন্য আবেদন করুন
+                          Apply for Health Card
                         </Link>
                       </div>
                     )}
@@ -915,7 +915,7 @@ export default function UserDashboardPage() {
                 {/* 5. OTHER SERVICES TAB */}
                 {activeTab === 'services' && (
                   <div>
-                    <h5 className="mb-3 text-lg font-bold text-slate-900">আমার নিরাপত্তা ও হোম সার্ভিস সমূহ</h5>
+                    <h5 className="mb-3 text-lg font-bold text-slate-900">My Security & Home Services</h5>
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                       {/* CCTV */}
                       <div>
@@ -925,10 +925,10 @@ export default function UserDashboardPage() {
                               <span className="material-symbols-rounded text-blue-600" style={{ fontSize: '20px' }}>
                                 videocam
                               </span>
-                              সিসিটিভি ইনস্টলেশন
+                              CCTV Installation
                             </h6>
                             <Link href="/eshurokkha/cctv-packages" className="btn btn-sm btn-outline rounded-full px-2.5 py-0.5" style={{ fontSize: '0.75rem' }}>
-                              + বুক করুন
+                              + Book
                             </Link>
                           </div>
                           {dashboardData?.recent_cctv_orders && dashboardData.recent_cctv_orders.length > 0 ? (
@@ -937,16 +937,16 @@ export default function UserDashboardPage() {
                                 <li className="flex items-center justify-between border-b border-slate-100 py-2 last:border-0" key={order.id}>
                                   <div>
                                     <span className="block font-semibold text-slate-900">
-                                      {order.package_title || 'কাস্টম প্যাকেজ'}
+                                      {order.package_title || 'Custom Package'}
                                     </span>
-                                    <small className="text-slate-500">{order.premise_type || 'বাসা/অফিস'}</small>
+                                    <small className="text-slate-500">{order.premise_type || 'Home/Office'}</small>
                                   </div>
                                   <span className="badge rounded-lg border border-slate-200 bg-slate-100 text-slate-900">{order.status || 'Pending'}</span>
                                 </li>
                               ))}
                             </ul>
                           ) : (
-                            <p className="my-3 text-sm text-slate-500">কোনো সিসিটিভি অর্ডার পাওয়া যায়নি।</p>
+                            <p className="my-3 text-sm text-slate-500">No CCTV orders found.</p>
                           )}
                         </div>
                       </div>
@@ -959,10 +959,10 @@ export default function UserDashboardPage() {
                               <span className="material-symbols-rounded text-emerald-600" style={{ fontSize: '20px' }}>
                                 directions_car
                               </span>
-                              কার রেন্টাল
+                              Car Rental
                             </h6>
                             <Link href="/esheba/car-rental" className="btn btn-sm btn-outline-success rounded-full px-2.5 py-0.5" style={{ fontSize: '0.75rem' }}>
-                              + বুক করুন
+                              + Book
                             </Link>
                           </div>
                           {dashboardData?.recent_car_rentals && dashboardData.recent_car_rentals.length > 0 ? (
@@ -978,7 +978,7 @@ export default function UserDashboardPage() {
                               ))}
                             </ul>
                           ) : (
-                            <p className="my-3 text-sm text-slate-500">কোনো কার রেন্টাল অর্ডার পাওয়া যায়নি।</p>
+                            <p className="my-3 text-sm text-slate-500">No car rental orders found.</p>
                           )}
                         </div>
                       </div>
@@ -989,12 +989,12 @@ export default function UserDashboardPage() {
                 {/* 6. SETTINGS TAB */}
                 {activeTab === 'settings' && (
                   <div>
-                    <h5 className="mb-4 text-lg font-bold text-slate-900">প্রোফাইল তথ্য ও নিরাপত্তা সেটিংস</h5>
+                    <h5 className="mb-4 text-lg font-bold text-slate-900">Profile Info & Security Settings</h5>
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                       {/* Profile details */}
                       <div>
                         <div className="card-tl h-full rounded-2xl p-4 shadow-2xs">
-                          <h6 className="mb-3 font-bold text-slate-900">ব্যক্তিগত তথ্য আপডেট</h6>
+                          <h6 className="mb-3 font-bold text-slate-900">Update Personal Information</h6>
 
                           {profileMsg && (
                             <div
@@ -1008,7 +1008,7 @@ export default function UserDashboardPage() {
 
                           <form onSubmit={handleProfileSubmit}>
                             <div className="mb-4">
-                              <label className="label-tl">আপনার নাম</label>
+                              <label className="label-tl">Your Name</label>
                               <input
                                 type="text"
                                 className="input-tl"
@@ -1019,7 +1019,7 @@ export default function UserDashboardPage() {
                             </div>
 
                             <div className="mb-4">
-                              <label className="label-tl">মোবাইল নম্বর</label>
+                              <label className="label-tl">Mobile Number</label>
                               <input
                                 type="tel"
                                 className="input-tl"
@@ -1030,7 +1030,7 @@ export default function UserDashboardPage() {
                             </div>
 
                             <div className="mb-6">
-                              <label className="label-tl">ইমেইল ঠিকানা</label>
+                              <label className="label-tl">Email Address</label>
                               <input
                                 type="email"
                                 className="input-tl"
@@ -1044,7 +1044,7 @@ export default function UserDashboardPage() {
                               disabled={profileLoading}
                               className="btn btn-primary w-full rounded-full px-4 py-2 font-bold"
                             >
-                              {profileLoading ? 'সংরক্ষণ হচ্ছে...' : 'প্রোফাইল পরিবর্তন সংরক্ষণ করুন'}
+                              {profileLoading ? 'Saving...' : 'Save Profile Changes'}
                             </button>
                           </form>
                         </div>
@@ -1053,7 +1053,7 @@ export default function UserDashboardPage() {
                       {/* Password change */}
                       <div>
                         <div className="card-tl h-full rounded-2xl p-4 shadow-2xs">
-                          <h6 className="mb-3 font-bold text-slate-900">পাসওয়ার্ড পরিবর্তন</h6>
+                          <h6 className="mb-3 font-bold text-slate-900">Change Password</h6>
 
                           {passwordMsg && (
                             <div
@@ -1067,7 +1067,7 @@ export default function UserDashboardPage() {
 
                           <form onSubmit={handlePasswordSubmit}>
                             <div className="mb-4">
-                              <label className="label-tl">বর্তমান পাসওয়ার্ড</label>
+                              <label className="label-tl">Current Password</label>
                               <input
                                 type="password"
                                 className="input-tl"
@@ -1081,11 +1081,11 @@ export default function UserDashboardPage() {
                             </div>
 
                             <div className="mb-4">
-                              <label className="label-tl">নতুন পাসওয়ার্ড</label>
+                              <label className="label-tl">New Password</label>
                               <input
                                 type="password"
                                 className="input-tl"
-                                placeholder="কমপক্ষে ৬ অক্ষর"
+                                placeholder="At least 6 characters"
                                 value={passwordForm.password}
                                 onChange={(e) =>
                                   setPasswordForm({ ...passwordForm, password: e.target.value })
@@ -1096,12 +1096,12 @@ export default function UserDashboardPage() {
 
                             <div className="mb-6">
                               <label className="label-tl">
-                                নতুন পাসওয়ার্ড নিশ্চিত করুন
+                                Confirm New Password
                               </label>
                               <input
                                 type="password"
                                 className="input-tl"
-                                placeholder="পুনরায় লিখুন"
+                                placeholder="Re-enter password"
                                 value={passwordForm.password_confirmation}
                                 onChange={(e) =>
                                   setPasswordForm({ ...passwordForm, password_confirmation: e.target.value })
@@ -1115,7 +1115,7 @@ export default function UserDashboardPage() {
                               disabled={passwordLoading}
                               className="btn w-full rounded-full border border-slate-300 bg-white px-4 py-2 font-bold text-slate-800 transition hover:bg-slate-100"
                             >
-                              {passwordLoading ? 'পরিবর্তন হচ্ছে...' : 'পাসওয়ার্ড পরিবর্তন করুন'}
+                              {passwordLoading ? 'Changing...' : 'Change Password'}
                             </button>
                           </form>
                         </div>

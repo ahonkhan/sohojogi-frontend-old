@@ -109,10 +109,10 @@ export default function LocationModal() {
           <span className="material-symbols-rounded" style={{ fontSize: 30 }}>explore</span>
         </div>
         <h4 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
-          {district ? district.name : 'আপনার লোকেশন বেছে নিন'}
+          {district ? district.name : 'Select Your Location'}
         </h4>
         <p className="mt-1 text-sm text-slate-500">
-          {district ? 'আপনার এলাকা নির্বাচন করুন' : 'কাছের সেবা খুঁজে পেতে জেলা নির্বাচন করুন'}
+          {district ? 'Select your area' : 'Select a district to find nearby services'}
         </p>
       </div>
 
@@ -123,7 +123,7 @@ export default function LocationModal() {
           </span>
           <input
             type="text"
-            placeholder="জেলা বা এলাকা খুঁজুন..."
+            placeholder="Search district or area..."
             value={term}
             onChange={(e) => setTerm(e.target.value)}
             className="input-tl !h-13 !rounded-2xl !border-2 !pl-12 text-base"
@@ -137,16 +137,16 @@ export default function LocationModal() {
           <div className="flex flex-col items-center py-10 text-slate-400">
             <span className="spinner mb-3 !h-9 !w-9 !border-2 !border-emerald-500 !border-t-transparent" />
             <h6 className="text-sm font-semibold text-slate-500">
-              {district ? 'এলাকা লোড হচ্ছে...' : 'লোকেশন লোড হচ্ছে...'}
+              {district ? 'Loading areas...' : 'Loading locations...'}
             </h6>
           </div>
         ) : filtered.length === 0 ? (
           <div className="py-10 text-center text-slate-400">
             <span className="material-symbols-rounded mb-2 block opacity-50" style={{ fontSize: 36 }}>location_off</span>
             <p className="mb-0 text-sm font-semibold text-slate-500">
-              {term ? `"${term}" এর সাথে কোনো এলাকা পাওয়া যায়নি` : 'বর্তমানে কোনো সক্রিয় এলাকা চালু নেই।'}
+              {term ? `No areas found matching "${term}"` : 'No active areas available right now.'}
             </p>
-            <small className="mt-1 block text-xs">এডমিন প্যানেল থেকে যে জেলা সক্রিয় (Enable) করবেন, শুধুমাত্র সেগুলোই এখানে প্রদর্শিত হবে।</small>
+            <small className="mt-1 block text-xs">Only districts enabled from the admin panel will be displayed here.</small>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">

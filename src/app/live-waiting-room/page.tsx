@@ -24,7 +24,7 @@ function LiveWaitingRoomContent() {
       setLastUpdated(new Date());
     } catch (err: any) {
       console.error('Queue load error:', err);
-      setError('লাইভ কিউ তথ্য লোড করতে সমস্যা হয়েছে।');
+      setError('Failed to load live queue information.');
     } finally {
       setLoading(false);
     }
@@ -50,20 +50,20 @@ function LiveWaitingRoomContent() {
             <span className="badge animate-pulse rounded-full bg-red-600 px-3 py-1 text-white">
               <i className="bi bi-broadcast mr-1"></i>LIVE QUEUE
             </span>
-            <span className="text-sm text-slate-500">রিয়েল-টাইম অটো রিফ্রেশ (প্রতি ১০ সেকেন্ডে)</span>
+            <span className="text-sm text-slate-500">Real-time auto refresh (every 10 seconds)</span>
           </div>
-          <h1 className="mb-1 text-2xl font-bold text-slate-900 sm:text-3xl md:text-4xl">পাবলিক লাইভ সিরিয়াল ওয়েটিং রুম</h1>
-          <p className="text-sm text-slate-500">চেম্বারের লাইভ সিরিয়াল কলিং ও অপেক্ষারত রোগীদের টোকেন মনিটর</p>
+          <h1 className="mb-1 text-2xl font-bold text-slate-900 sm:text-3xl md:text-4xl">Public Live Serial Waiting Room</h1>
+          <p className="text-sm text-slate-500">Live serial calling and waiting patient token monitor</p>
         </div>
 
         {/* Chamber ID input selector */}
         <div className="mx-auto mb-4 w-full md:max-w-1/2 lg:max-w-1/3">
           <div className="flex overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-            <span className="border-r border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-500">চেম্বার আইডি:</span>
+            <span className="border-r border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-500">Chamber ID:</span>
             <input
               type="number"
               className="w-full min-w-0 border-0 px-3 py-1.5 text-center font-mono text-sm font-bold outline-none focus:ring-2 focus:ring-emerald-500/30"
-              placeholder="চেম্বার নম্বর..."
+              placeholder="Chamber number..."
               value={chamberId}
               onChange={(e) => setChamberId(e.target.value)}
             />
@@ -72,7 +72,7 @@ function LiveWaitingRoomContent() {
               onClick={fetchQueue}
               className="shrink-0 cursor-pointer bg-brand px-3 text-sm font-semibold text-white transition hover:bg-brand-deep"
             >
-              দেখুন
+              View
             </button>
           </div>
         </div>
@@ -91,8 +91,8 @@ function LiveWaitingRoomContent() {
           <div className="mx-auto w-full md:max-w-1/2">
             <div className="alert-warning rounded-2xl p-4 text-center shadow-sm">
               <i className="bi bi-exclamation-triangle-fill mb-2 block text-4xl text-amber-500"></i>
-              <h6 className="text-base font-bold text-slate-900">কোনো লাইভ কিউ সক্রিয় পাওয়া যায়নি</h6>
-              <p className="mb-0 text-sm text-slate-500">{error || 'চেম্বার আইডি সঠিক কিনা তা পরীক্ষা করুন।'}</p>
+              <h6 className="text-base font-bold text-slate-900">No Active Live Queue Found</h6>
+              <p className="mb-0 text-sm text-slate-500">{error || 'Please check if the chamber ID is correct.'}</p>
             </div>
           </div>
         ) : (
@@ -103,7 +103,7 @@ function LiveWaitingRoomContent() {
               <div className="mb-6 border-b border-slate-200 pb-4 text-center">
                 <h3 className="mb-1 text-2xl font-bold text-slate-900">{chamber?.name}</h3>
                 <span className="block text-sm text-slate-500">
-                  ডাক্তার: <strong className="text-slate-900">{chamber?.doctor_name}</strong> • {chamber?.designation}
+                  Doctor: <strong className="text-slate-900">{chamber?.doctor_name}</strong> • {chamber?.designation}
                 </span>
                 <span className="text-[0.8rem] text-slate-500">
                   <i className="bi bi-geo-alt mr-1 text-red-600"></i>{chamber?.address}
@@ -114,41 +114,41 @@ function LiveWaitingRoomContent() {
               <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="h-full rounded-2xl p-4 text-white shadow-sm" style={{ backgroundColor: '#14532D' }}>
                   <span className="mb-1 block text-xs font-bold uppercase tracking-wide opacity-75">
-                    বর্তমানে পরামর্শরত
+                    Currently Consulting
                   </span>
                   <div className="my-2 font-mono text-5xl font-bold sm:text-6xl md:text-7xl">
                     {summary?.current_consulting_serial
                       ? `#${String(summary.current_consulting_serial).padStart(3, '0')}`
                       : '—'}
                   </div>
-                  <span className="badge bg-emerald-50 text-emerald-700 text-xs">চেম্বারে উপস্থিত</span>
+                  <span className="badge bg-emerald-50 text-emerald-700 text-xs">In Chamber</span>
                 </div>
 
                 <div className="h-full rounded-2xl border border-amber-400 bg-slate-100 p-4 shadow-sm">
                   <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-amber-700">
-                    পরবর্তী কল (ডাকা হয়েছে)
+                    Next Call (Called)
                   </span>
                   <div className="my-2 font-mono text-5xl font-bold text-amber-700 sm:text-6xl md:text-7xl">
                     {summary?.current_called_serial
                       ? `#${String(summary.current_called_serial).padStart(3, '0')}`
                       : '—'}
                   </div>
-                  <span className="badge bg-amber-50 text-amber-700 text-xs">প্রস্তুত থাকুন</span>
+                  <span className="badge bg-amber-50 text-amber-700 text-xs">Please Be Ready</span>
                 </div>
               </div>
 
               {/* Summary Strip */}
               <div className="grid grid-cols-3 gap-2 border-t border-slate-200 pt-3 text-center text-sm text-slate-500">
                 <div>
-                  <span className="block text-[0.75rem]">মোট বুকিং:</span>
+                  <span className="block text-[0.75rem]">Total Bookings:</span>
                   <strong className="font-mono text-base text-slate-900">{summary?.total_booked || 0}</strong>
                 </div>
                 <div>
-                  <span className="block text-[0.75rem]">অপেক্ষমান রোগী:</span>
+                  <span className="block text-[0.75rem]">Waiting Patients:</span>
                   <strong className="font-mono text-base text-amber-700">{summary?.waiting_count || 0}</strong>
                 </div>
                 <div>
-                  <span className="block text-[0.75rem]">পরামর্শ সম্পন্ন:</span>
+                  <span className="block text-[0.75rem]">Completed:</span>
                   <strong className="font-mono text-base text-emerald-600">{summary?.completed_count || 0}</strong>
                 </div>
               </div>
@@ -157,9 +157,9 @@ function LiveWaitingRoomContent() {
             {/* ANONYMIZED TOKEN GRID */}
             <div className="card-tl border-0 p-4">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <h6 className="mb-0 text-base font-bold text-slate-900">সকল সিরিয়াল টোকেন স্থিতি (গোপনীয়তা সংরক্ষিত)</h6>
+                <h6 className="mb-0 text-base font-bold text-slate-900">All Serial Token Statuses (Privacy Protected)</h6>
                 <span className="text-[0.75rem] text-slate-500">
-                  আপডেট: {lastUpdated.toLocaleTimeString()}
+                  Updated: {lastUpdated.toLocaleTimeString()}
                 </span>
               </div>
 
@@ -186,10 +186,10 @@ function LiveWaitingRoomContent() {
                         #{String(token.serial_number).padStart(3, '0')}
                       </span>
                       <span className="block text-[0.65rem]">
-                        {isConsulting && 'পরামর্শ চলছে'}
-                        {isCalled && 'ডাকা হয়েছে'}
-                        {isCompleted && 'সম্পন্ন'}
-                        {!isConsulting && !isCalled && !isCompleted && 'অপেক্ষমান'}
+                        {isConsulting && 'Consulting'}
+                        {isCalled && 'Called'}
+                        {isCompleted && 'Completed'}
+                        {!isConsulting && !isCalled && !isCompleted && 'Waiting'}
                       </span>
                     </div>
                   );

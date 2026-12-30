@@ -288,15 +288,15 @@ export default function CaregiverJoinPage() {
             <div className="mb-3 rounded-xl border border-slate-200 bg-slate-100 p-3.5">
               <h6 className="mb-2 flex items-center gap-1.5 text-sm font-bold text-slate-900">
                 <span className="material-symbols-rounded text-[18px] text-blue-600">schedule</span>
-                কাজের সময়সূচী ও শিফট (Working Hours &amp; Shifts) *
+                Working Hours &amp; Shifts *
               </h6>
               <div className="mb-2.5">
-                <label className="mb-1 block text-sm font-semibold text-slate-500">কাজের শিফট নির্বাচন করুন:</label>
+                <label className="mb-1 block text-sm font-semibold text-slate-500">Select work shift:</label>
                 <div className="flex flex-wrap gap-2">
                   {[
-                    { id: '12_hours_day', label: '১২ ঘণ্টা (দিন: সকাল ৮টা - রাত ৮টা)' },
-                    { id: '12_hours_night', label: '১২ ঘণ্টা (রাত: রাত ৮টা - সকাল ৮টা)' },
-                    { id: '24_hours', label: '২৪ ঘণ্টা (ফুল ডে / লিভ-ইন)' },
+                    { id: '12_hours_day', label: '12 Hours (Day: 8:00 AM - 8:00 PM)' },
+                    { id: '12_hours_night', label: '12 Hours (Night: 8:00 PM - 8:00 AM)' },
+                    { id: '24_hours', label: '24 Hours (Full Day / Live-in)' },
                   ].map((s) => (
                     <label key={s.id} className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${availableShifts.includes(s.id) ? 'border-transparent bg-brand text-white' : 'border-slate-200 bg-white text-slate-900'}`}>
                       <input
@@ -320,7 +320,7 @@ export default function CaregiverJoinPage() {
 
               <div className="mb-2 grid grid-cols-2 gap-2">
                 <div>
-                  <label className="mb-1 block text-sm font-semibold text-slate-500">কাজের শুরুর সময়</label>
+                  <label className="mb-1 block text-sm font-semibold text-slate-500">Work Start Time</label>
                   <input
                     type="time"
                     className="input-tl py-1.5 text-xs"
@@ -329,7 +329,7 @@ export default function CaregiverJoinPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-sm font-semibold text-slate-500">কাজের শেষ সময়</label>
+                  <label className="mb-1 block text-sm font-semibold text-slate-500">Work End Time</label>
                   <input
                     type="time"
                     className="input-tl py-1.5 text-xs"
@@ -340,7 +340,7 @@ export default function CaregiverJoinPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-semibold text-slate-500">সাপ্তাহিক কর্মদিবস:</label>
+                <label className="mb-1 block text-sm font-semibold text-slate-500">Weekly Working Days:</label>
                 <div className="flex flex-wrap gap-1">
                   {['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map((day) => (
                     <button

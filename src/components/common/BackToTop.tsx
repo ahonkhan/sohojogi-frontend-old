@@ -45,7 +45,7 @@ export default function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Back to top"
-      title="উপরে যান (Back to top)"
+      title="Back to top"
       className={`app-float fixed z-50 inline-flex items-center justify-center rounded-full transition-all duration-300 ${
         isVisible
           ? 'pointer-events-auto translate-y-0 opacity-100'

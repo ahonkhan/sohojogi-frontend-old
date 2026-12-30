@@ -112,12 +112,12 @@ export default function DoctorRegisterPage() {
     setError(null);
 
     if (!selectedPackageId) {
-      setError('অনুগ্রহ করে একটি সাবস্ক্রিপশন প্যাকেজ নির্বাচন করুন।');
+      setError('Please select a subscription package.');
       return;
     }
 
     if (isPaid && (!trxId || !senderNumber)) {
-      setError('পেইড প্যাকেজের ক্ষেত্রে পেমেন্ট সেন্ডার নম্বর ও ট্রানজেকশন আইডি প্রদান আবশ্যক।');
+      setError('Sender number and transaction ID are required for paid packages.');
       return;
     }
 
@@ -169,7 +169,7 @@ export default function DoctorRegisterPage() {
         const firstErr = Object.values(errors).flat()[0] as string;
         setError(firstErr);
       } else {
-        setError(err.response?.data?.message || 'নিবন্ধন সম্পন্ন করতে ব্যর্থ হয়েছে। অনুগ্রহ করে সকল তথ্য যাচাই করুন।');
+        setError(err.response?.data?.message || 'Registration failed. Please verify all details.');
       }
     } finally {
       setSubmitting(false);
@@ -184,17 +184,17 @@ export default function DoctorRegisterPage() {
             <div className="mb-5 inline-flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
               <i className="bi bi-check-circle-fill text-4xl text-emerald-600"></i>
             </div>
-            <h2 className="mb-2 text-2xl font-bold text-slate-900">অভিনন্দন, ড. {successResult.user?.name}!</h2>
+            <h2 className="mb-2 text-2xl font-bold text-slate-900">Congratulations, Dr. {successResult.user?.name}!</h2>
             <p className="mb-6 text-sm text-slate-500">
-              আপনার ডাক্তার একাউন্ট আবেদনটি সফলভাবে গৃহীত হয়েছে।
+              Your doctor account application has been received successfully.
               {successResult.registration_status === 'payment_verification' && (
                 <span className="mt-2 block font-semibold text-amber-800">
-                  পেমেন্ট ভেরিফিকেশন সম্পন্ন হওয়ার পর আপনার সাবস্ক্রিপশন সক্রিয় হবে।
+                  Your subscription will be activated after payment verification.
                 </span>
               )}
               {successResult.registration_status === 'under_review' && (
                 <span className="mt-2 block font-semibold text-blue-600">
-                  আপনার বিএমডিসি ভেরিফিকেশন সম্পন্ন হলে প্রোফাইলে ভেরিফাইড ব্যাজ যুক্ত হবে।
+                  A verified badge will be added to your profile once BMDC verification is complete.
                 </span>
               )}
             </p>
@@ -204,10 +204,10 @@ export default function DoctorRegisterPage() {
                 href="/doctor/dashboard"
                 className="btn-primary w-full sm:w-auto"
               >
-                ডাক্তার ড্যাশবোর্ডে প্রবেশ করুন
+                Go to Doctor Dashboard
               </Link>
               <Link href="/" className="btn-outline w-full sm:w-auto">
-                মূল ওয়েবসাইটে ফিরুন
+                Back to Home
               </Link>
             </div>
           </div>
@@ -227,10 +227,10 @@ export default function DoctorRegisterPage() {
               alt="Sohojogi"
               className="mb-2 h-[52px] w-auto rounded-xl object-contain shadow-sm"
             />
-            <span className="badge-green">ডাক্তার পোর্টাল</span>
+            <span className="badge-green">Doctor Portal</span>
           </Link>
-          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">নতুন ডাক্তার নিবন্ধন ফরম</h1>
-          <p className="mt-1 text-sm text-slate-500">সহযোগী হেলথকেয়ার নেটওয়ার্কে যুক্ত হয়ে স্মার্ট চেম্বার ও ডিজিটাল প্রেসক্রিপশন পরিচালনা করুন</p>
+          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Doctor Registration Form</h1>
+          <p className="mt-1 text-sm text-slate-500">Join the Sohojogi Healthcare network to manage smart chambers and digital prescriptions</p>
         </div>
 
         {/* Wizard Steps indicator */}
@@ -243,9 +243,9 @@ export default function DoctorRegisterPage() {
             ></div>
 
             {[
-              { s: 1, label: 'ব্যক্তিগত তথ্য' },
-              { s: 2, label: 'পেশাগত তথ্য' },
-              { s: 3, label: 'প্যাকেজ ও পেমেন্ট' },
+              { s: 1, label: 'Personal Info' },
+              { s: 2, label: 'Professional Info' },
+              { s: 3, label: 'Package & Payment' },
             ].map(({ s, label }) => (
               <div key={s} className="relative z-10 flex flex-col items-center">
                 <button
@@ -279,11 +279,11 @@ export default function DoctorRegisterPage() {
               {/* STEP 1: PERSONAL INFORMATION */}
               {step === 1 && (
                 <div className="animate-fade">
-                  <h5 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-900">১. ব্যক্তিগত তথ্য ও লগইন ক্রেডেনশিয়াল</h5>
+                  <h5 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-900">1. Personal Information & Login Credentials</h5>
 
                   <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                      <label className="label-tl">পুরো নাম (ডাক্তার) *</label>
+                      <label className="label-tl">Full Name (Doctor) *</label>
                       <input
                         type="text"
                         className="input-tl"
@@ -294,7 +294,7 @@ export default function DoctorRegisterPage() {
                       />
                     </div>
                     <div>
-                      <label className="label-tl">ইমেইল ঠিকানা *</label>
+                      <label className="label-tl">Email Address *</label>
                       <input
                         type="email"
                         className="input-tl"
@@ -308,7 +308,7 @@ export default function DoctorRegisterPage() {
 
                   <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                      <label className="label-tl">মোবাইল নম্বর *</label>
+                      <label className="label-tl">Mobile Number *</label>
                       <input
                         type="text"
                         className="input-tl"
@@ -319,11 +319,11 @@ export default function DoctorRegisterPage() {
                       />
                     </div>
                     <div>
-                      <label className="label-tl">পাসওয়ার্ড (লগইনের জন্য) *</label>
+                      <label className="label-tl">Password (for login) *</label>
                       <input
                         type="password"
                         className="input-tl"
-                        placeholder="নূন্যতম ৬ অক্ষর"
+                        placeholder="Minimum 6 characters"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
@@ -333,19 +333,19 @@ export default function DoctorRegisterPage() {
 
                   <div className="mb-5 grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                      <label className="label-tl">লিঙ্গ *</label>
+                      <label className="label-tl">Gender *</label>
                       <select
                         className="select-tl"
                         value={gender}
                         onChange={(e) => setGender(e.target.value)}
                       >
-                        <option value="male">পুরুষ (Male)</option>
-                        <option value="female">মহিলা (Female)</option>
-                        <option value="other">অন্যান্য</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
                       </select>
                     </div>
                     <div>
-                      <label className="label-tl">জন্ম তারিখ</label>
+                      <label className="label-tl">Date of Birth</label>
                       <input
                         type="date"
                         className="input-tl"
@@ -360,7 +360,7 @@ export default function DoctorRegisterPage() {
                       type="button"
                       onClick={() => {
                         if (!name || !email || !phone || !password) {
-                          setError('অনুগ্রহ করে প্রয়োজনীয় সকল তথ্য পূরণ করুন।');
+                          setError('Please fill in all required fields.');
                           return;
                         }
                         setError(null);
@@ -368,7 +368,7 @@ export default function DoctorRegisterPage() {
                       }}
                       className="btn-primary w-full sm:w-auto"
                     >
-                      পরবর্তী ধাপ &rarr;
+                      Next Step &rarr;
                     </button>
                   </div>
                 </div>
@@ -377,11 +377,11 @@ export default function DoctorRegisterPage() {
               {/* STEP 2: PROFESSIONAL INFORMATION */}
               {step === 2 && (
                 <div className="animate-fade">
-                  <h5 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-900">২. পেশাগত তথ্য ও বিএমডিসি সনদ</h5>
+                  <h5 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-900">2. Professional Info & BMDC Registration</h5>
 
                   <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                      <label className="label-tl">BMDC রেজিস্ট্রেশন নম্বর *</label>
+                      <label className="label-tl">BMDC Registration Number *</label>
                       <input
                         type="text"
                         className="input-tl font-mono"
@@ -390,17 +390,17 @@ export default function DoctorRegisterPage() {
                         onChange={(e) => setBmdcNumber(e.target.value)}
                         required
                       />
-                      <div className="mt-1 text-xs text-slate-500">বাংলাদেশ মেডিকেল অ্যান্ড ডেন্টাল কাউন্সিল প্রদত্ত নম্বর</div>
+                      <div className="mt-1 text-xs text-slate-500">Number issued by Bangladesh Medical & Dental Council</div>
                     </div>
                     <div>
-                      <label className="label-tl">বিএমডিসি ধরন *</label>
+                      <label className="label-tl">BMDC Type *</label>
                       <select
                         className="select-tl"
                         value={bmdcType}
                         onChange={(e) => setBmdcType(e.target.value)}
                       >
-                        <option value="medical">মেডিকেল (MBBS)</option>
-                        <option value="dental">ডেন্টাল (BDS)</option>
+                        <option value="medical">Medical (MBBS)</option>
+                        <option value="dental">Dental (BDS)</option>
                       </select>
                     </div>
                   </div>
@@ -408,14 +408,14 @@ export default function DoctorRegisterPage() {
                   <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                     {/* Designation (Select) */}
                     <div>
-                      <label className="label-tl">পদবী / পদমর্যাদা (Designation) *</label>
+                      <label className="label-tl">Designation *</label>
                       <select
                         className="select-tl"
                         value={designation}
                         onChange={(e) => setDesignation(e.target.value)}
                         required
                       >
-                        <option value="">-- পদবী নির্বাচন করুন --</option>
+                        <option value="">-- Select Designation --</option>
                         {STANDARD_DESIGNATIONS.map((d) => (
                           <option key={d.value} value={d.value}>
                             {d.label}
@@ -427,7 +427,7 @@ export default function DoctorRegisterPage() {
                         <input
                           type="text"
                           className="input-tl mt-2"
-                          placeholder="আপনার নির্দিষ্ট পদবী লিখুন..."
+                          placeholder="Enter your designation..."
                           value={customDesignation}
                           onChange={(e) => setCustomDesignation(e.target.value)}
                           required
@@ -437,14 +437,14 @@ export default function DoctorRegisterPage() {
 
                     {/* Department (Select) */}
                     <div>
-                      <label className="label-tl">বিভাগ (Department) *</label>
+                      <label className="label-tl">Department *</label>
                       <select
                         className="select-tl"
                         value={department}
                         onChange={(e) => setDepartment(e.target.value)}
                         required
                       >
-                        <option value="">-- বিভাগ নির্বাচন করুন --</option>
+                        <option value="">-- Select Department --</option>
                         {STANDARD_DEPARTMENTS.map((dept) => (
                           <option key={dept.value} value={dept.value}>
                             {dept.label}
@@ -456,7 +456,7 @@ export default function DoctorRegisterPage() {
                         <input
                           type="text"
                           className="input-tl mt-2"
-                          placeholder="আপনার নির্দিষ্ট বিভাগের নাম লিখুন..."
+                          placeholder="Enter your department name..."
                           value={customDepartment}
                           onChange={(e) => setCustomDepartment(e.target.value)}
                           required
@@ -467,7 +467,7 @@ export default function DoctorRegisterPage() {
 
                   <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                      <label className="label-tl">অভিজ্ঞতা (বছর) *</label>
+                      <label className="label-tl">Experience (Years) *</label>
                       <input
                         type="number"
                         min="0"
@@ -479,11 +479,11 @@ export default function DoctorRegisterPage() {
                       />
                     </div>
                     <div>
-                      <label className="label-tl">ডাক্তার সম্পর্কে পরিচিতি (Bio)</label>
+                      <label className="label-tl">Short Bio</label>
                       <input
                         type="text"
                         className="input-tl"
-                        placeholder="আপনার চিকিৎসা অভিজ্ঞতা ও দক্ষতার সংক্ষিপ্ত বিবরণ..."
+                        placeholder="Brief description of your experience and expertise..."
                         value={bio}
                         onChange={(e) => setBio(e.target.value)}
                       />
@@ -494,7 +494,7 @@ export default function DoctorRegisterPage() {
                   <div className="mb-5">
                     <div className="mb-1 flex items-center justify-between">
                       <label className="label-tl mb-0">
-                        বিশেষজ্ঞ বিভাগ (Speciality) *
+                        Specialty *
                       </label>
                       <button
                         type="button"
@@ -502,7 +502,7 @@ export default function DoctorRegisterPage() {
                         className="cursor-pointer bg-transparent p-0 text-xs font-semibold text-emerald-600"
                       >
                         <i className="bi bi-plus-circle mr-1"></i>
-                        {showCustomSpecialization ? 'কাস্টম ইনপুট বন্ধ করুন' : '+ নতুন স্পেশালিটি ইনপুট'}
+                        {showCustomSpecialization ? 'Close custom input' : '+ New Specialty'}
                       </button>
                     </div>
 
@@ -524,15 +524,15 @@ export default function DoctorRegisterPage() {
                           }
                         }}
                       >
-                        <option value="">-- বিশেষজ্ঞ বিভাগ (Speciality) সিলেক্ট করুন --</option>
+                        <option value="">-- Select Specialty --</option>
                         {specializations
                           .filter((spec) => spec && spec.name && spec.name.trim().length > 0)
                           .map((spec) => (
                             <option key={spec.id} value={spec.id}>
-                              {spec.name} {spec.bn_name ? `(${spec.bn_name})` : ''}
+                              {spec.name}
                             </option>
                           ))}
-                        <option value="other">✍️ তালিকার বাইরে নতুন স্পেশালিটি (Not in list)</option>
+                        <option value="other">Other (Not in list)</option>
                       </select>
                     </div>
 
@@ -541,13 +541,13 @@ export default function DoctorRegisterPage() {
                       <div className="animate-fade mb-3 rounded-xl bg-slate-100 p-4 ring-1 ring-slate-200">
                         <label className="label-tl mb-1">
                           <i className="bi bi-pencil-square mr-1 text-emerald-600"></i>
-                          তালিকার বাইরে আপনার বিশেষজ্ঞ বিষয়ের নাম লিখুন:
+                          Enter custom specialty name:
                         </label>
                         <div className="flex">
                           <input
                             type="text"
                             className="input-tl rounded-r-none"
-                            placeholder="যেমন: Pediatric Cardiology, Interventional Radiology..."
+                            placeholder="e.g., Pediatric Cardiology, Interventional Radiology..."
                             value={customSpecialization}
                             onChange={(e) => setCustomSpecialization(e.target.value)}
                           />
@@ -559,12 +559,12 @@ export default function DoctorRegisterPage() {
                                 // Keep it stored in customSpecialization
                               }}
                             >
-                              <i className="bi bi-check-lg"></i> সংরক্ষিত
+                              <i className="bi bi-check-lg"></i> Saved
                             </button>
                           )}
                         </div>
                         <div className="mt-1 text-xs text-slate-500">
-                          তালিকার বাইরে থাকলে এখানে লিখুন, এটি আপনার প্রোফাইলে এবং সিস্টেমে নতুন বিভাগ হিসেবে যুক্ত হবে।
+                          If your specialty is not listed, enter it here and it will be added to your profile.
                         </div>
                       </div>
                     )}
@@ -573,11 +573,11 @@ export default function DoctorRegisterPage() {
                     {(selectedSpecializations.length > 0 || customSpecialization.trim()) && (
                       <div className="flex flex-wrap items-center gap-2 rounded-xl bg-white p-3 ring-1 ring-slate-200">
                         <span className="mr-1 text-xs font-semibold text-slate-500">
-                          নির্বাচিত স্পেশালিটি:
+                          Selected Specialties:
                         </span>
                         {selectedSpecializations.map((specId) => {
                           const found = specializations.find((s) => s.id === specId);
-                          const label = found ? (found.name || found.bn_name) : `Speciality #${specId}`;
+                          const label = found ? found.name : `Speciality #${specId}`;
                           return (
                             <span
                               key={specId}
@@ -600,7 +600,7 @@ export default function DoctorRegisterPage() {
                         {customSpecialization.trim() && (
                           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-[#E8F3ED] px-3 py-1 text-xs font-semibold text-brand">
                             <i className="bi bi-plus-circle-fill text-[0.75rem] text-emerald-600"></i>
-                            {customSpecialization.trim()} (নতুন)
+                            {customSpecialization.trim()} (New)
                             <button
                               type="button"
                               onClick={() => setCustomSpecialization('')}
@@ -619,15 +619,15 @@ export default function DoctorRegisterPage() {
                   <div className="mb-5">
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <label className="label-tl mb-0">ডিগ্রি ও শিক্ষা প্রতিষ্ঠান (Degree & Institute) *</label>
-                        <div className="text-sm text-slate-500">ডিগ্রি লিখুন এবং তালিকা থেকে মেডিকেল কলেজ / প্রতিষ্ঠান সিলেক্ট করুন</div>
+                        <label className="label-tl mb-0">Degree & Institute *</label>
+                        <div className="text-sm text-slate-500">Enter your degree and select the medical college / institution from the list</div>
                       </div>
                       <button
                         type="button"
                         onClick={() => setQualifications([...qualifications, { degree: '', institute: 'Dhaka Medical College (DMC)', customInstitute: '', passing_year: '' }])}
                         className="btn rounded-full border-slate-200 bg-white px-3 text-xs font-semibold text-brand hover:border-brand"
                       >
-                        + ডিগ্রি যোগ করুন
+                        + Add Degree
                       </button>
                     </div>
 
@@ -636,11 +636,11 @@ export default function DoctorRegisterPage() {
                         <div className="grid grid-cols-1 items-center gap-3 md:grid-cols-12">
                           {/* Degree - input */}
                           <div className="md:col-span-4">
-                            <label className="mb-1 block text-xs font-semibold text-slate-500">ডিগ্রি (Degree) *</label>
+                            <label className="mb-1 block text-xs font-semibold text-slate-500">Degree *</label>
                             <input
                               type="text"
                               className="input-tl py-2 text-xs"
-                              placeholder="যেমন: MBBS, FCPS, MD, MS"
+                              placeholder="e.g., MBBS, FCPS, MD, MS"
                               value={q.degree}
                               onChange={(e) => handleQualificationChange(idx, 'degree', e.target.value)}
                               required
@@ -649,14 +649,14 @@ export default function DoctorRegisterPage() {
 
                           {/* Institute - select */}
                           <div className="md:col-span-5">
-                            <label className="mb-1 block text-xs font-semibold text-slate-500">প্রতিষ্ঠান (Institute) *</label>
+                            <label className="mb-1 block text-xs font-semibold text-slate-500">Institute *</label>
                             <select
                               className="select-tl py-2 text-xs"
                               value={q.institute}
                               onChange={(e) => handleQualificationChange(idx, 'institute', e.target.value)}
                               required
                             >
-                              <option value="">-- প্রতিষ্ঠান সিলেক্ট করুন --</option>
+                              <option value="">-- Select Institution --</option>
                               {STANDARD_INSTITUTIONS.map((group, gIdx) => (
                                 <optgroup key={gIdx} label={group.group}>
                                   {group.items.map((item, iIdx) => (
@@ -666,13 +666,13 @@ export default function DoctorRegisterPage() {
                                   ))}
                                 </optgroup>
                               ))}
-                              <option value="other">✍️ অন্যান্য প্রতিষ্ঠান (তালিকার বাইরে নিজে লিখুন)</option>
+                              <option value="other">Other Institution (Enter manually)</option>
                             </select>
                           </div>
 
                           {/* Passing Year - input */}
                           <div className="md:col-span-2">
-                            <label className="mb-1 block text-xs font-semibold text-slate-500">পাসের সাল</label>
+                            <label className="mb-1 block text-xs font-semibold text-slate-500">Passing Year</label>
                             <input
                               type="text"
                               className="input-tl py-2 font-mono text-xs"
@@ -689,7 +689,7 @@ export default function DoctorRegisterPage() {
                                 type="button"
                                 onClick={() => handleRemoveQualification(idx)}
                                 className="cursor-pointer bg-transparent p-0 text-red-600"
-                                title="মুছে ফেলুন"
+                                title="Delete"
                               >
                                 <i className="bi bi-trash text-lg"></i>
                               </button>
@@ -703,7 +703,7 @@ export default function DoctorRegisterPage() {
                             <input
                               type="text"
                               className="input-tl bg-white py-2 text-xs"
-                              placeholder="আপনার মেডিকেল কলেজ বা বিশ্ববিদ্যালয়ের পূর্ণ নাম লিখুন..."
+                              placeholder="Enter full name of your medical college or university..."
                               value={q.customInstitute || ''}
                               onChange={(e) => handleQualificationChange(idx, 'customInstitute', e.target.value)}
                               required
@@ -720,13 +720,13 @@ export default function DoctorRegisterPage() {
                       onClick={() => setStep(1)}
                       className="btn-outline w-full sm:w-auto"
                     >
-                      &larr; পূর্ববর্তী ধাপ
+                      &larr; Previous Step
                     </button>
                     <button
                       type="button"
                       onClick={() => {
                         if (!bmdcNumber) {
-                          setError('BMDC রেজিস্ট্রেশন নম্বর প্রদান বাধ্যতামূলক।');
+                          setError('BMDC registration number is required.');
                           return;
                         }
                         setError(null);
@@ -734,7 +734,7 @@ export default function DoctorRegisterPage() {
                       }}
                       className="btn-primary w-full sm:w-auto"
                     >
-                      পরবর্তী ধাপ &rarr;
+                      Next Step &rarr;
                     </button>
                   </div>
                 </div>
@@ -743,7 +743,7 @@ export default function DoctorRegisterPage() {
               {/* STEP 3: PACKAGE SELECTION & PAYMENT */}
               {step === 3 && (
                 <div className="animate-fade">
-                  <h5 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-900">৩. সাবস্ক্রিপশন প্যাকেজ নির্বাচন</h5>
+                  <h5 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-900">3. Select Subscription Package</h5>
 
                   {/* Package Cards */}
                   <div className="mb-5 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -769,8 +769,8 @@ export default function DoctorRegisterPage() {
                             </div>
 
                             <div className="mb-2 text-2xl font-bold text-slate-900">
-                              {isFree ? 'ফ্রি' : `৳ ${pkg.price}`}
-                              <small className="text-base font-normal text-slate-500">/{isFree ? 'আজীবন' : 'মাস'}</small>
+                              {isFree ? 'Free' : `৳ ${pkg.price}`}
+                              <small className="text-base font-normal text-slate-500">/{isFree ? 'lifetime' : 'month'}</small>
                             </div>
 
                             <p className="mb-3 text-sm text-slate-500">{pkg.description}</p>
@@ -778,27 +778,27 @@ export default function DoctorRegisterPage() {
                             <ul className="mb-0 list-none text-sm text-slate-600">
                               {pkg.slug === 'starter' && (
                                 <>
-                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>পাবলিক প্রোফাইল লিস্টিং</li>
-                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>চেম্বার ঠিকানা প্রদর্শন</li>
-                                  <li className="text-slate-400 line-through"><i className="bi bi-x mr-1 text-red-600"></i>অনলাইন বুকিং</li>
-                                  <li className="text-slate-400 line-through"><i className="bi bi-x mr-1 text-red-600"></i>প্রেসক্রিপশন ক্রিয়েটর</li>
+                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>Public profile listing</li>
+                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>Chamber address display</li>
+                                  <li className="text-slate-400 line-through"><i className="bi bi-x mr-1 text-red-600"></i>Online booking</li>
+                                  <li className="text-slate-400 line-through"><i className="bi bi-x mr-1 text-red-600"></i>Prescription creator</li>
                                 </>
                               )}
                               {pkg.slug === 'standard' && (
                                 <>
-                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>স্টার্টারের সব সুবিধা</li>
-                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>অনলাইন সিরিয়াল বুকিং</li>
-                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>শেয়ার্ড সিরিয়াল কিউ</li>
-                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>চেম্বার ও রোগী ডিরেক্টরি</li>
-                                  <li className="text-slate-400 line-through"><i className="bi bi-x mr-1 text-red-600"></i>ডিজিটাল প্রেসক্রিপশন</li>
+                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>Everything in Starter</li>
+                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>Online serial booking</li>
+                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>Shared serial queue</li>
+                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>Chamber & patient directory</li>
+                                  <li className="text-slate-400 line-through"><i className="bi bi-x mr-1 text-red-600"></i>Digital prescription</li>
                                 </>
                               )}
                               {pkg.slug === 'premium' && (
                                 <>
-                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>স্ট্যান্ডার্ডের সব সুবিধা</li>
-                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>ডিজিটাল প্রেসক্রিপশন ক্রিয়েটর</li>
-                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>প্রিন্টেবল A4 প্রেসক্রিপশন</li>
-                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>লাইভ কিউ কলিং কন্ট্রোলার</li>
+                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>Everything in Standard</li>
+                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>Digital prescription creator</li>
+                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>Printable A4 prescriptions</li>
+                                  <li><i className="bi bi-check mr-1 text-emerald-600"></i>Live queue calling controller</li>
                                 </>
                               )}
                             </ul>
@@ -815,28 +815,28 @@ export default function DoctorRegisterPage() {
                         <div>
                           <h6 className="mb-0 font-bold text-slate-900">
                             <i className="bi bi-clock-history mr-1.5 text-emerald-600"></i>
-                            সাবস্ক্রিপশনের মেয়াদ নির্বাচন করুন (Duration &amp; Discounts)
+                            Select Subscription Duration &amp; Discounts
                           </h6>
-                          <small className="text-slate-500">একসাথে ৩, ৬ বা ১২ মাসের প্যাকেজ নিলে বিশেষ ছাড় পাবেন</small>
+                          <small className="text-slate-500">Save more with 3, 6, or 12 month plans</small>
                         </div>
                         {durationMonths > 1 && (
                           <span className="badge-red rounded-full px-2.5 py-1 font-semibold">
                             <i className="bi bi-tag-fill mr-1"></i>
                             {durationMonths === 3
-                              ? `${selectedPkgObj?.discount_3_months ?? 5}% ছাড় প্রযোজ্য`
+                              ? `${selectedPkgObj?.discount_3_months ?? 5}% discount applied`
                               : durationMonths === 6
-                                ? `${selectedPkgObj?.discount_6_months ?? 10}% ছাড় প্রযোজ্য`
-                                : `${selectedPkgObj?.discount_12_months ?? 20}% ছাড় প্রযোজ্য`}
+                                ? `${selectedPkgObj?.discount_6_months ?? 10}% discount applied`
+                                : `${selectedPkgObj?.discount_12_months ?? 20}% discount applied`}
                           </span>
                         )}
                       </div>
 
                       <div className="mb-3 grid grid-cols-2 gap-2 md:grid-cols-4">
                         {[
-                          { m: 1, label: '১ মাস', badge: null, desc: 'মাসিক বিলিং' },
-                          { m: 3, label: '৩ মাস', badge: `${selectedPkgObj?.discount_3_months ?? 5}% OFF`, desc: 'ত্রৈমাসিক প্ল্যান' },
-                          { m: 6, label: '৬ মাস', badge: `${selectedPkgObj?.discount_6_months ?? 10}% OFF`, desc: 'অর্ধবার্ষিক প্ল্যান' },
-                          { m: 12, label: '১২ মাস / ১ বছর', badge: `${selectedPkgObj?.discount_12_months ?? 20}% OFF`, desc: 'সর্বোচ্চ সাশ্রয়ী' },
+                          { m: 1, label: '1 Month', badge: null, desc: 'Monthly billing' },
+                          { m: 3, label: '3 Months', badge: `${selectedPkgObj?.discount_3_months ?? 5}% OFF`, desc: 'Quarterly plan' },
+                          { m: 6, label: '6 Months', badge: `${selectedPkgObj?.discount_6_months ?? 10}% OFF`, desc: 'Half-yearly plan' },
+                          { m: 12, label: '12 Months / 1 Year', badge: `${selectedPkgObj?.discount_12_months ?? 20}% OFF`, desc: 'Best value' },
                         ].map((opt) => {
                           const isCurrent = durationMonths === opt.m;
                           const mPrice = Number(selectedPkgObj?.price || 0);
@@ -895,38 +895,38 @@ export default function DoctorRegisterPage() {
                       <div className="mb-5 rounded-2xl border border-amber-200 bg-slate-100 p-4 sm:p-5">
                         <div className="mb-3 flex items-center gap-2">
                           <i className="bi bi-credit-card-2-front text-lg text-amber-600"></i>
-                          <h6 className="mb-0 font-bold text-slate-900">পেমেন্ট নির্দেশনা (MFS Payment)</h6>
+                          <h6 className="mb-0 font-bold text-slate-900">Payment Instructions (MFS Payment)</h6>
                         </div>
 
                         <div className="mb-3 rounded-xl border border-emerald-200 bg-white p-4">
                           <div className="flex flex-wrap items-center gap-3 text-center sm:text-left">
                             <div className="min-w-[120px] flex-1">
-                              <small className="block text-slate-500">নির্বাচিত মেয়াদ</small>
-                              <strong className="text-slate-900">{durationMonths === 1 ? '১ মাস' : durationMonths === 3 ? '৩ মাস' : durationMonths === 6 ? '৬ মাস' : '১২ মাস / ১ বছর'}</strong>
+                              <small className="block text-slate-500">Selected Duration</small>
+                              <strong className="text-slate-900">{durationMonths === 1 ? '1 Month' : durationMonths === 3 ? '3 Months' : durationMonths === 6 ? '6 Months' : '12 Months / 1 Year'}</strong>
                             </div>
                             {dPercent > 0 && (
                               <div className="min-w-[120px] flex-1">
-                                <small className="block text-slate-500">মূল মূল্য ও ছাড়</small>
+                                <small className="block text-slate-500">Base Price & Discount</small>
                                 <span className="mr-1 text-slate-500 line-through">৳ {bTotal}</span>
-                                <span className="badge-green">{dPercent}% ছাড়</span>
+                                <span className="badge-green">{dPercent}% OFF</span>
                               </div>
                             )}
                             <div className="min-w-[120px] flex-1 sm:text-right">
-                              <small className="block text-slate-500">মোট প্রদেয় বিল</small>
+                              <small className="block text-slate-500">Total Payable</small>
                               <strong className="text-xl font-bold text-emerald-600">৳ {fPrice}</strong>
                             </div>
                           </div>
                         </div>
 
                         <p className="mb-3 text-sm text-slate-500">
-                          মোট ফি <strong>৳ {fPrice}</strong> নিচের যেকোনো নম্বরে Send Money / Payment করুন:
+                          Send Money / Payment of <strong>৳ {fPrice}</strong> to any number below:
                           <br />
                           <strong className="text-slate-900">bKash (Merchant): 01700-112233</strong> | <strong className="text-slate-900">Nagad: 01800-445566</strong>
                         </p>
 
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                           <div>
-                            <label className="label-tl">পেমেন্ট মেথড</label>
+                            <label className="label-tl">Payment Method</label>
                             <select
                               className="select-tl py-2 text-xs sm:text-sm"
                               value={paymentMethod}
@@ -939,7 +939,7 @@ export default function DoctorRegisterPage() {
                             </select>
                           </div>
                           <div>
-                            <label className="label-tl">প্রেরকের নম্বর (Sender Phone) *</label>
+                            <label className="label-tl">Sender Phone *</label>
                             <input
                               type="text"
                               className="input-tl py-2 text-xs sm:text-sm"
@@ -950,7 +950,7 @@ export default function DoctorRegisterPage() {
                             />
                           </div>
                           <div>
-                            <label className="label-tl">ট্রানজেকশন আইডি (TrxID) *</label>
+                            <label className="label-tl">Transaction ID (TrxID) *</label>
                             <input
                               type="text"
                               className="input-tl py-2 font-mono text-xs sm:text-sm"
@@ -971,7 +971,7 @@ export default function DoctorRegisterPage() {
                       onClick={() => setStep(2)}
                       className="btn-outline w-full sm:w-auto"
                     >
-                      &larr; পূর্ববর্তী ধাপ
+                      &larr; Previous Step
                     </button>
 
                     <button
@@ -982,10 +982,10 @@ export default function DoctorRegisterPage() {
                       {submitting ? (
                         <span className="inline-flex items-center gap-2">
                           <span className="spinner h-4 w-4" role="status"></span>
-                          নিবন্ধন জমা হচ্ছে...
+                          Submitting registration...
                         </span>
                       ) : (
-                        'নিবন্ধন সম্পন্ন করুন'
+                        'Complete Registration'
                       )}
                     </button>
                   </div>
@@ -996,9 +996,9 @@ export default function DoctorRegisterPage() {
 
           <div className="mt-5 text-center">
             <p className="text-sm text-slate-500">
-              ইতোমধ্যে একাউন্ট আছে?{' '}
+              Already have an account?{' '}
               <Link href="/doctor-login" className="font-bold text-brand">
-                ডাক্তার লগইন করুন
+                Doctor Login
               </Link>
             </p>
           </div>

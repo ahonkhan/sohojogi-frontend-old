@@ -84,7 +84,7 @@ export default function DiagnosticCentersPage() {
           <ol className="flex flex-wrap list-none gap-1 p-0 text-sm text-slate-500">
             <li><Link href="/" className="text-slate-500 no-underline hover:text-brand">Home</Link><span className="mx-1">/</span></li>
             <li><Link href="/" className="text-slate-500 no-underline hover:text-brand">eSastho</Link><span className="mx-1">/</span></li>
-            <li aria-current="page" className="text-slate-700">ডায়াগনস্টিক সেন্টার</li>
+            <li aria-current="page" className="text-slate-700">Diagnostic Centers</li>
           </ol>
         </nav>
 
@@ -105,13 +105,13 @@ export default function DiagnosticCentersPage() {
         <div className="card-tl mb-6 p-4 sm:p-6">
           <form onSubmit={handleFilterSubmit} className="grid grid-cols-1 gap-4 md:grid-cols-12">
             <div className="md:col-span-5">
-              <label className="label-tl text-xs text-slate-500">সেন্টারের নাম বা ঠিকানা</label>
+              <label className="label-tl text-xs text-slate-500">Center Name or Address</label>
               <div className="relative">
                 <span className="bi bi-search pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-400"></span>
                 <input
                   type="text"
                   className="input-tl pl-10"
-                  placeholder="ডায়াগনস্টিক সেন্টারের নাম..."
+                  placeholder="Diagnostic center name..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -119,7 +119,7 @@ export default function DiagnosticCentersPage() {
             </div>
 
             <div className="md:col-span-3">
-              <label className="label-tl text-xs text-slate-500">জেলা</label>
+              <label className="label-tl text-xs text-slate-500">District</label>
               <SearchableSelect
                 options={districts.map((d) => ({
                   value: d.id,
@@ -127,13 +127,13 @@ export default function DiagnosticCentersPage() {
                 }))}
                 value={districtId}
                 onChange={handleDistrictChange}
-                placeholder="সকল জেলা"
-                searchPlaceholder="জেলা সার্চ করুন..."
+                placeholder="All Districts"
+                searchPlaceholder="Search district..."
               />
             </div>
 
             <div className="md:col-span-4">
-              <label className="label-tl text-xs text-slate-500">উপজেলা</label>
+              <label className="label-tl text-xs text-slate-500">Upazila</label>
               <SearchableSelect
                 options={upazilas.map((u) => ({
                   value: u.id,
@@ -142,17 +142,17 @@ export default function DiagnosticCentersPage() {
                 value={upazilaId}
                 onChange={(val) => setUpazilaId(val)}
                 disabled={!districtId || upazilas.length === 0}
-                placeholder="সকল উপজেলা"
-                searchPlaceholder="উপজেলা সার্চ করুন..."
+                placeholder="All Upazilas"
+                searchPlaceholder="Search upazila..."
               />
             </div>
 
             <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-4 md:col-span-12">
               <button type="button" className="btn-outline btn-sm w-full px-3 sm:w-auto" onClick={handleResetFilters}>
-                রিসেট
+                Reset
               </button>
               <button type="submit" className="btn-primary btn-sm w-full px-6 font-semibold text-white sm:w-auto">
-                <i className="bi bi-funnel mr-1"></i> ফিল্টার প্রয়োগ করুন
+                <i className="bi bi-funnel mr-1"></i> Apply Filter
               </button>
             </div>
           </form>
@@ -166,10 +166,10 @@ export default function DiagnosticCentersPage() {
         ) : diagnostics.length === 0 ? (
           <div className="card-tl p-10 text-center">
             <i className="bi bi-hospital mb-2 block text-4xl text-slate-500"></i>
-            <h5 className="text-lg font-bold text-slate-900">কোনো ডায়াগনস্টিক সেন্টার পাওয়া যায়নি</h5>
-            <p className="mb-3 text-sm text-slate-500">অনুগ্রহ করে ভিন্ন জেলা নির্বাচন করে পুনরায় অনুসন্ধান করুন।</p>
+            <h5 className="text-lg font-bold text-slate-900">No Diagnostic Centers Found</h5>
+            <p className="mb-3 text-sm text-slate-500">Please try searching again with a different district.</p>
             <button className="btn-outline-success btn-sm" onClick={handleResetFilters}>
-              সকল সেন্টার দেখুন
+              View All Centers
             </button>
           </div>
         ) : (
@@ -186,11 +186,11 @@ export default function DiagnosticCentersPage() {
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="badge-green border border-emerald-200 text-[11px] font-semibold">
-                            <span className="pulse-dot mr-1"></span>খোলা আছে
+                            <span className="pulse-dot mr-1"></span>Open Now
                           </span>
                         </div>
                         <span className="badge-slate border border-slate-200 font-medium text-[11px]">
-                          <i className="bi bi-clock mr-1 text-blue-600"></i> {diag.opening_hours || 'সকাল ৮:০০ - রাত ১০:০০'}
+                          <i className="bi bi-clock mr-1 text-blue-600"></i> {diag.opening_hours || '8:00 AM - 10:00 PM'}
                         </span>
                       </div>
 
@@ -209,16 +209,16 @@ export default function DiagnosticCentersPage() {
                             </Link>
                           </h4>
                           <p className="mb-1 truncate text-sm text-slate-500" style={{ lineHeight: 1.4 }}>
-                            <i className="bi bi-geo-alt-fill mr-1 text-red-600"></i> {diag.address || (diag.district?.name ? `${diag.district.name}` : 'ধানমন্ডি, ঢাকা')}
+                            <i className="bi bi-geo-alt-fill mr-1 text-red-600"></i> {diag.address || (diag.district?.name ? `${diag.district.name}` : 'Dhanmondi, Dhaka')}
                           </p>
                           <div className="flex items-center gap-3 text-xs text-slate-500">
                             <span className="font-bold text-amber-500">
                               <i className="bi bi-star-fill mr-1"></i>4.8
-                              <span className="ml-1 font-normal text-slate-500">(৮৫+ রিভিউ)</span>
+                              <span className="ml-1 font-normal text-slate-500">(85+ Reviews)</span>
                             </span>
                             <span>•</span>
                             <span className="font-medium text-emerald-600">
-                              <i className="bi bi-check-circle-fill mr-1"></i>ডিজিটাল ল্যাব
+                              <i className="bi bi-check-circle-fill mr-1"></i>Digital Lab
                             </span>
                           </div>
                         </div>
@@ -231,9 +231,9 @@ export default function DiagnosticCentersPage() {
                             <i className="bi bi-person-badge-fill text-emerald-600" style={{ fontSize: '16px' }}></i>
                             <div className="min-w-0">
                               <div className="truncate text-xs font-bold text-slate-900">
-                                {diag.chambers_count > 0 ? `${diag.chambers_count} জন ডাক্তার` : 'বিশেষজ্ঞ চেম্বার'}
+                                {diag.chambers_count > 0 ? `${diag.chambers_count} Doctors` : 'Specialist Chamber'}
                               </div>
-                              <small className="block truncate text-[10px] text-slate-500">নিয়মিত রোগী দেখেন</small>
+                              <small className="block truncate text-[10px] text-slate-500">Regular Consultation</small>
                             </div>
                           </div>
                         </div>
@@ -241,8 +241,8 @@ export default function DiagnosticCentersPage() {
                           <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-100 p-2">
                             <i className="bi bi-house-heart-fill text-red-600" style={{ fontSize: '16px' }}></i>
                             <div className="min-w-0">
-                              <div className="truncate text-xs font-bold text-slate-900">হোম স্যাম্পল</div>
-                              <small className="block truncate text-[10px] text-slate-500">বাসা থেকে রক্ত সংগ্রহ</small>
+                              <div className="truncate text-xs font-bold text-slate-900">Home Sample</div>
+                              <small className="block truncate text-[10px] text-slate-500">Blood Collection at Home</small>
                             </div>
                           </div>
                         </div>
@@ -250,11 +250,11 @@ export default function DiagnosticCentersPage() {
 
                       {/* Services / Tests Pills (with robust fallback) */}
                       <div className="mb-3">
-                        <small className="mb-1.5 block text-[11px] font-bold text-slate-500">উপলব্ধ প্রধান টেস্টসমূহ:</small>
+                        <small className="mb-1.5 block text-[11px] font-bold text-slate-500">Key Available Tests:</small>
                         <div className="flex flex-wrap gap-1.5">
                           {(diag.services && diag.services.length > 0
                             ? diag.services.slice(0, 5)
-                            : ['ডিজিটাল এক্স-রে', '৪ডি আল্ট্রাসনোগ্রাম', 'ইসিজি (ECG)', 'ব্লাড ও হরমোন টেস্ট', 'ইউরিন কালচার']
+                            : ['Digital X-Ray', '4D Ultrasonogram', 'ECG', 'Blood & Hormone Tests', 'Urine Culture']
                           ).map((s: string, idx: number) => (
                             <span
                               key={idx}
@@ -270,9 +270,9 @@ export default function DiagnosticCentersPage() {
                       <div className="mb-3 flex items-center justify-between gap-2 rounded-lg px-3.5 py-2" style={{ background: '#f0fdf4', border: '1px dashed #86efac' }}>
                         <div className="flex min-w-0 items-center gap-2">
                           <i className="bi bi-credit-card-2-front shrink-0 text-emerald-600"></i>
-                          <span className="truncate text-[11.5px] font-semibold text-slate-900">সহযোগী হেলথ কার্ডে টেস্ট ফি-তে ছাড়</span>
+                          <span className="truncate text-[11.5px] font-semibold text-slate-900">Test fee discounts with Sohojogi Health Card</span>
                         </div>
-                        <span className="shrink-0 rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white">১৫-৩০% ছাড়</span>
+                        <span className="shrink-0 rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white">15-30% Off</span>
                       </div>
 
                       {/* Action Footer */}
@@ -281,14 +281,14 @@ export default function DiagnosticCentersPage() {
                           <a
                             href={`tel:${diag.phone_primary}`}
                             className="btn-outline btn-sm inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12.5px] font-semibold"
-                            title="সরাসরি কল করুন"
+                            title="Call Directly"
                           >
                             <i className="bi bi-telephone-fill text-emerald-600"></i>
                             <span>{diag.phone_primary}</span>
                           </a>
                         ) : (
                           <span className="text-sm text-slate-500">
-                            <i className="bi bi-shield-check mr-1 text-emerald-600"></i>অনলাইন বুকিং
+                            <i className="bi bi-shield-check mr-1 text-emerald-600"></i>Online Booking
                           </span>
                         )}
 
@@ -297,7 +297,7 @@ export default function DiagnosticCentersPage() {
                           className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[12.5px] font-bold text-white shadow-2xs transition-all duration-200 hover:opacity-90"
                           style={{ background: 'linear-gradient(135deg, #14532D 0%, #15803d 100%)' }}
                         >
-                          <span>ডাক্তারবৃন্দ ও চেম্বার</span>
+                          <span>Doctors &amp; Chambers</span>
                           <i className="bi bi-arrow-right"></i>
                         </Link>
                       </div>
@@ -315,17 +315,17 @@ export default function DiagnosticCentersPage() {
                   disabled={page <= 1}
                   onClick={() => loadDiagnostics(page - 1)}
                 >
-                  &larr; পূর্ববর্তী
+                  &larr; Previous
                 </button>
                 <span className="flex items-center px-3 text-sm text-slate-500">
-                  পৃষ্ঠা {meta.current_page} / {meta.last_page}
+                  Page {meta.current_page} / {meta.last_page}
                 </span>
                 <button
                   className="btn-outline-success btn-sm"
                   disabled={page >= meta.last_page}
                   onClick={() => loadDiagnostics(page + 1)}
                 >
-                  পরবর্তী &rarr;
+                  Next &rarr;
                 </button>
               </div>
             )}

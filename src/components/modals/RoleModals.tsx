@@ -12,27 +12,27 @@ interface Role {
 }
 
 const joinRoles: Role[] = [
-  { href: '/auth/register', icon: 'person', label: 'সেবা গ্রহীতা', color: 'text-blue-600' },
-  { href: '/doctor-register', icon: 'stethoscope', label: 'ডাক্তার', color: 'text-brand' },
-  { href: '/eshastho/blood-donors/join', icon: 'bloodtype', label: 'রক্তদাতা', color: 'text-red-600' },
-  { href: '/esheba/tutor/join', icon: 'school', label: 'টিউটর', color: 'text-emerald-600' },
-  { href: '/eshastho/diagnostic-centers', icon: 'biotech', label: 'ডায়াগনস্টিক', color: 'text-cyan-600' },
-  { href: '/eshastho/caregiver/join', icon: 'volunteer_activism', label: 'কেয়ারগিভার', color: 'text-amber-600' },
-  { href: '/eshastho/physiotherapist/join', icon: 'directions_walk', label: 'ফিজিওথেরাপিস্ট', color: 'text-blue-600' },
-  { href: '/eshastho/ambulances', icon: 'ambulance', label: 'অ্যাম্বুলেন্স', color: 'text-red-600' },
-  { href: '/auth/register?role=event_boy', icon: 'celebration', label: 'ইভেন্ট বয়', color: 'text-purple-700' },
+  { href: '/auth/register', icon: 'person', label: 'Service Seeker', color: 'text-blue-600' },
+  { href: '/doctor-register', icon: 'stethoscope', label: 'Doctor', color: 'text-brand' },
+  { href: '/eshastho/blood-donors/join', icon: 'bloodtype', label: 'Blood Donor', color: 'text-red-600' },
+  { href: '/esheba/tutor/join', icon: 'school', label: 'Tutor', color: 'text-emerald-600' },
+  { href: '/eshastho/diagnostic-centers', icon: 'biotech', label: 'Diagnostic', color: 'text-cyan-600' },
+  { href: '/eshastho/caregiver/join', icon: 'volunteer_activism', label: 'Caregiver', color: 'text-amber-600' },
+  { href: '/eshastho/physiotherapist/join', icon: 'directions_walk', label: 'Physiotherapist', color: 'text-blue-600' },
+  { href: '/eshastho/ambulances', icon: 'ambulance', label: 'Ambulance', color: 'text-red-600' },
+  { href: '/auth/register?role=event_boy', icon: 'celebration', label: 'Event Boy', color: 'text-purple-700' },
 ];
 
 const loginRoles: Role[] = [
-  { href: '/auth/login', icon: 'person', label: 'ব্যবহারকারী', color: 'text-blue-600' },
-  { href: '/doctor-login', icon: 'stethoscope', label: 'ডাক্তার', color: 'text-cyan-600' },
-  { href: '/auth/login?role=donor', icon: 'bloodtype', label: 'রক্তদাতা', color: 'text-red-600' },
-  { href: '/esheba/tutor/login', icon: 'school', label: 'টিউটর', color: 'text-emerald-600' },
-  { href: '/auth/login?role=diagnostic', icon: 'biotech', label: 'ডায়াগনস্টিক', color: 'text-cyan-600' },
-  { href: '/eshastho/caregiver/login', icon: 'volunteer_activism', label: 'কেয়ারগিভার', color: 'text-amber-600' },
-  { href: '/eshastho/physiotherapist/login', icon: 'directions_walk', label: 'ফিজিওথেরাপিস্ট', color: 'text-blue-600' },
-  { href: '/auth/login?role=ambulance', icon: 'ambulance', label: 'অ্যাম্বুলেন্স', color: 'text-red-600' },
-  { href: '/auth/login?role=event_boy', icon: 'celebration', label: 'ইভেন্ট বয়', color: 'text-purple-700' },
+  { href: '/auth/login', icon: 'person', label: 'User', color: 'text-blue-600' },
+  { href: '/doctor-login', icon: 'stethoscope', label: 'Doctor', color: 'text-cyan-600' },
+  { href: '/auth/login?role=donor', icon: 'bloodtype', label: 'Blood Donor', color: 'text-red-600' },
+  { href: '/esheba/tutor/login', icon: 'school', label: 'Tutor', color: 'text-emerald-600' },
+  { href: '/auth/login?role=diagnostic', icon: 'biotech', label: 'Diagnostic', color: 'text-cyan-600' },
+  { href: '/eshastho/caregiver/login', icon: 'volunteer_activism', label: 'Caregiver', color: 'text-amber-600' },
+  { href: '/eshastho/physiotherapist/login', icon: 'directions_walk', label: 'Physiotherapist', color: 'text-blue-600' },
+  { href: '/auth/login?role=ambulance', icon: 'ambulance', label: 'Ambulance', color: 'text-red-600' },
+  { href: '/auth/login?role=event_boy', icon: 'celebration', label: 'Event Boy', color: 'text-purple-700' },
 ];
 
 function RoleModal({ modalKey, title, subtitle, roles }: { modalKey: 'login' | 'join'; title: string; subtitle: string; roles: Role[] }) {
@@ -76,8 +76,8 @@ export function JoinUsModal() {
   return (
     <RoleModal
       modalKey="join"
-      title="আমাদের নেটওয়ার্কে যুক্ত হোন"
-      subtitle="রেজিস্টার করতে আপনার ভূমিকা নির্বাচন করুন।"
+      title="Join Our Network"
+      subtitle="Select your role to register."
       roles={joinRoles}
     />
   );
@@ -87,8 +87,8 @@ export function LoginModal() {
   return (
     <RoleModal
       modalKey="login"
-      title="আপনার অ্যাকাউন্টে লগইন করুন"
-      subtitle="লগইন করতে আপনার ভূমিকা নির্বাচন করুন।"
+      title="Log in to Your Account"
+      subtitle="Select your role to log in."
       roles={loginRoles}
     />
   );

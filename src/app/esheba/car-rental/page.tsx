@@ -120,7 +120,7 @@ function CarRentalContent() {
       });
       setShowBookingModal(false);
     } catch (err: any) {
-      alert(err?.response?.data?.message || 'বুকিং জমা দিতে সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।');
+      alert(err?.response?.data?.message || 'Failed to submit booking. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -138,33 +138,32 @@ function CarRentalContent() {
             href="/"
             className="inline-flex items-center gap-1.5 text-xs text-emerald-200 hover:text-white mb-4 transition font-medium"
           >
-            <FiArrowLeft /> হোম পেজে ফিরে যান
+            <FiArrowLeft /> Back to Home
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 border border-white/20 mb-3 backdrop-blur-xs">
                 <FaCar className="text-amber-300" />
-                <span>ই-সেবা কার রেন্টাল ও মাইক্রোবাস সার্ভিস</span>
+                <span>eSheba Car Rental & Microbus Service</span>
               </div>
               <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight">
-                পেশাদার রেন্ট-এ-কার ও গাড়ি ভাড়া সার্ভিস
+                Professional Rent-a-Car Service
               </h1>
               <p className="mt-2 text-emerald-100 text-sm md:text-base max-w-2xl leading-relaxed">
-                রংপুর ও সমগ্র বাংলাদেশে পরিবার, অফিস ট্যুর, বিয়ে ও ভিআইপি ভ্রমণের জন্য
-                ১০০% লাইসেন্সধারী দক্ষ ড্রাইভার সহ এসি প্রাইভেট কার ও মাইক্রোবাস ভাড়া।
+                AC private cars & microbuses with licensed, experienced drivers for family trips, office tours, weddings & VIP travel across Rangpur and Bangladesh.
               </p>
             </div>
 
             <div className="flex items-center gap-4 bg-white/10 p-4 rounded-2xl border border-white/15 backdrop-blur-sm shrink-0">
               <div className="text-center px-2">
-                <div className="text-2xl font-black text-amber-300">২০+</div>
-                <div className="text-[11px] text-emerald-100 font-medium">ভেরিফাইড যানবাহন</div>
+                <div className="text-2xl font-black text-amber-300">20+</div>
+                <div className="text-[11px] text-emerald-100 font-medium">Verified Vehicles</div>
               </div>
               <div className="w-[1px] h-9 bg-white/20"></div>
               <div className="text-center px-2">
-                <div className="text-2xl font-black text-white">২৪/৭</div>
-                <div className="text-[11px] text-emerald-100 font-medium">জরুরি সাপোর্ট</div>
+                <div className="text-2xl font-black text-white">24/7</div>
+                <div className="text-[11px] text-emerald-100 font-medium">Emergency Support</div>
               </div>
             </div>
           </div>
@@ -176,10 +175,10 @@ function CarRentalContent() {
         {/* Category Filters Bar */}
         <div className="flex flex-wrap gap-2 p-1.5 bg-white border border-slate-200 rounded-full shadow-sm mb-6 max-w-xl">
           {[
-            { id: 'all', label: 'সকল গাড়ি' },
-            { id: 'sedan', label: 'প্রাইভেট কার / সেডান' },
-            { id: 'microbus', label: 'মাইক্রোবাস (৭-১২ সিট)' },
-            { id: 'suv', label: 'প্রিমিয়াম এসইউভি' },
+            { id: 'all', label: 'All Vehicles' },
+            { id: 'sedan', label: 'Private Car / Sedan' },
+            { id: 'microbus', label: 'Microbus (7–12 Seats)' },
+            { id: 'suv', label: 'Premium SUV' },
           ].map((cat) => (
             <button
               key={cat.id}
@@ -203,40 +202,40 @@ function CarRentalContent() {
               ✓
             </div>
             <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
-              বুকিং রেফারেন্স: #{bookingSuccess.booking_id}
+              Booking Ref: #{bookingSuccess.booking_id}
             </span>
             <h2 className="text-2xl font-black text-slate-800 mb-2">
-              গাড়ি ভাড়ার বুকিং সফলভাবে জমা হয়েছে!
+              Car Rental Booking Submitted!
             </h2>
             <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-              আমাদের রেন্টাল প্রতিনিধি গাড়ি ও ড্রাইভার চূড়ান্ত করতে এবং পিকআপ নিশ্চিত করতে অতি দ্রুত আপনার সাথে ফোনে যোগাযোগ করবেন।
+              Our rental coordinator will call you shortly to finalize the vehicle, driver, and pickup details.
             </p>
 
             <div className="bg-slate-50 rounded-2xl p-4 text-left border border-slate-100 mb-6 space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-500">গাড়ির মডেল:</span>
+                <span className="text-slate-500">Car Model:</span>
                 <span className="font-bold text-slate-800">{bookingSuccess.car_name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">ভ্রমণের ধরন:</span>
+                <span className="text-slate-500">Trip Type:</span>
                 <span className="font-bold text-slate-800">
                   {bookingSuccess.trip_type === 'inside_city'
-                    ? 'ইনসাইড সিটি রাইড'
+                    ? 'Inside City Ride'
                     : bookingSuccess.trip_type === 'outside_city'
-                    ? 'আউটসাইড সিটি ট্যুর'
-                    : 'এয়ারপোর্ট ড্রপ/পিকআপ'}
+                    ? 'Outside City Tour'
+                    : 'Airport Drop/Pickup'}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">পিকআপ তারিখ:</span>
+                <span className="text-slate-500">Pickup Date:</span>
                 <span className="font-bold text-slate-800">{bookingSuccess.pickup_date}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">পিকআপ লোকেশন:</span>
+                <span className="text-slate-500">Pickup Location:</span>
                 <span className="font-bold text-slate-800">{bookingSuccess.pickup_location}</span>
               </div>
               <div className="flex justify-between border-t border-slate-200 pt-2 font-bold text-base">
-                <span className="text-slate-700">আনুমানিক ভাড়া:</span>
+                <span className="text-slate-700">Estimated Fare:</span>
                 <span className="text-emerald-700">৳ {Number(bookingSuccess.estimated_cost).toLocaleString()}</span>
               </div>
             </div>
@@ -247,13 +246,13 @@ function CarRentalContent() {
                 onClick={() => setBookingSuccess(null)}
                 className="px-5 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 text-sm transition"
               >
-                নতুন গাড়ি বুক করুন
+                Book Another Car
               </button>
               <Link
                 href="/"
                 className="px-6 py-2.5 rounded-xl bg-[#14532D] text-white font-semibold text-sm hover:bg-emerald-900 transition"
               >
-                হোমপেজে ফিরুন
+                Back to Home
               </Link>
             </div>
           </div>
@@ -265,9 +264,9 @@ function CarRentalContent() {
             <div className="flex items-center justify-between mb-3.5">
               <div className="flex items-center gap-2">
                 <FiNavigation className="text-emerald-700 text-lg" />
-                <h3 className="font-extrabold text-slate-900 text-base">জনপ্রিয় ইন্টার-সিটি ও এয়ারপোর্ট রুট</h3>
+                <h3 className="font-extrabold text-slate-900 text-base">Popular Inter-City & Airport Routes</h3>
               </div>
-              <span className="text-xs text-slate-500">ফিক্সড ও সাশ্রয়ী ভাড়া</span>
+              <span className="text-xs text-slate-500">Fixed & affordable fares</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -282,8 +281,8 @@ function CarRentalContent() {
                     </span>
                     <h4 className="font-bold text-xs text-slate-900 mt-2 line-clamp-1">{r.route}</h4>
                     <div className="mt-2 text-xs text-slate-500 space-y-1">
-                      <div>সেডান কার: <b className="text-emerald-700">৳ {r.sedan_fare.toLocaleString()}</b></div>
-                      <div>মাইক্রোবাস: <b className="text-emerald-700">৳ {r.microbus_fare.toLocaleString()}</b></div>
+                      <div>Sedan Car: <b className="text-emerald-700">৳ {r.sedan_fare.toLocaleString()}</b></div>
+                      <div>Microbus: <b className="text-emerald-700">৳ {r.microbus_fare.toLocaleString()}</b></div>
                     </div>
                   </div>
                   <button
@@ -294,7 +293,7 @@ function CarRentalContent() {
                     }}
                     className="mt-3 w-full py-1.5 rounded-xl border border-emerald-600 text-emerald-800 text-[11px] font-bold hover:bg-emerald-50 transition text-center"
                   >
-                    এই রুটে গাড়ি নিন →
+                    Book This Route →
                   </button>
                 </div>
               ))}
@@ -306,14 +305,14 @@ function CarRentalContent() {
         {!bookingSuccess && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <h3 className="font-extrabold text-slate-900 text-lg">উপলব্ধ রেন্টাল গাড়ি ও মাইক্রোবাস বহর</h3>
-              <span className="text-xs text-slate-500">{cars.length}টি গাড়ি প্রস্তুত</span>
+              <h3 className="font-extrabold text-slate-900 text-lg">Available Rental Cars & Microbus Fleet</h3>
+              <span className="text-xs text-slate-500">{cars.length} vehicles ready</span>
             </div>
 
             {loading ? (
               <div className="py-16 text-center text-slate-400">
                 <div className="w-8 h-8 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
-                গাড়ি লোড হচ্ছে...
+                Loading vehicles...
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -350,11 +349,11 @@ function CarRentalContent() {
                         <div className="grid grid-cols-2 gap-2 my-3 text-xs text-slate-600">
                           <div className="flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-100">
                             <FiUsers className="text-emerald-600" />
-                            <span>{car.seating_capacity} জন যাত্রী</span>
+                            <span>{car.seating_capacity} Seats</span>
                           </div>
                           <div className="flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-100">
                             <FaSnowflake className="text-blue-500" />
-                            <span>চিল্ড এসি (AC)</span>
+                            <span>Chilled AC</span>
                           </div>
                           <div className="flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-100">
                             <FaGasPump className="text-amber-500" />
@@ -362,7 +361,7 @@ function CarRentalContent() {
                           </div>
                           <div className="flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-100">
                             <FaSuitcase className="text-slate-500" />
-                            <span className="truncate">{car.luggage_capacity || 'লাগেজ স্পেস'}</span>
+                            <span className="truncate">{car.luggage_capacity || 'Luggage Space'}</span>
                           </div>
                         </div>
 
@@ -383,10 +382,10 @@ function CarRentalContent() {
                     {/* Pricing & Booking CTA */}
                     <div className="p-5 pt-0 border-t border-slate-100 flex items-center justify-between mt-2">
                       <div>
-                        <div className="text-[11px] text-slate-400">ইনসাইড সিটি ভাড়া</div>
+                        <div className="text-[11px] text-slate-400">Inside City Rate</div>
                         <div className="text-lg font-black text-emerald-800">
                           ৳ {Number(car.daily_rate_inside_city).toLocaleString()}
-                          <span className="text-[10px] text-slate-400 font-normal"> / দিন</span>
+                          <span className="text-[10px] text-slate-400 font-normal"> / day</span>
                         </div>
                       </div>
 
@@ -395,7 +394,7 @@ function CarRentalContent() {
                         onClick={() => handleOpenBooking(car)}
                         className="px-5 py-2.5 rounded-xl bg-[#14532D] text-white font-bold text-xs hover:bg-emerald-900 transition shadow-xs"
                       >
-                        ভাড়া বুক করুন →
+                        Book Now →
                       </button>
                     </div>
                   </div>
@@ -407,7 +406,7 @@ function CarRentalContent() {
             <div className="bg-white p-6 rounded-3xl border border-slate-200 mt-8">
               <h4 className="font-extrabold text-slate-900 text-sm mb-4 flex items-center gap-2">
                 <FiAward className="text-emerald-600 text-base" />
-                কেন সহযোগীর কার রেন্টাল সেবা বেছে নেবেন?
+                Why Choose Sohojogi Car Rental?
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs text-slate-600">
                 {features.map((feat, i) => (
@@ -428,8 +427,8 @@ function CarRentalContent() {
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
               <div>
-                <h3 className="font-extrabold text-slate-900 text-base">গাড়ি ভাড়া বুকিং</h3>
-                <p className="text-xs text-slate-500">আপনার ভ্রমণ পরিকল্পনা দিন, ড্রাইভার সহ গাড়ি কনফার্ম হবে</p>
+                <h3 className="font-extrabold text-slate-900 text-base">Book a Car Rental</h3>
+                <p className="text-xs text-slate-500">Enter your trip plan to confirm a car with driver</p>
               </div>
               <button
                 type="button"
@@ -445,10 +444,10 @@ function CarRentalContent() {
               <div className="p-3 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs flex justify-between items-center">
                 <div>
                   <span className="text-emerald-900 font-bold">{selectedCar.name}</span>
-                  <div className="text-[11px] text-emerald-700">{selectedCar.seating_capacity} সিট • ড্রাইভার সহ</div>
+                  <div className="text-[11px] text-emerald-700">{selectedCar.seating_capacity} Seats • With Driver</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[10px] text-emerald-800">প্রাক্কলিত ভাড়া</div>
+                  <div className="text-[10px] text-emerald-800">Estimated Fare</div>
                   <span className="text-base font-black text-emerald-950">
                     ৳ {estimatedCost.toLocaleString()}
                   </span>
@@ -457,12 +456,12 @@ function CarRentalContent() {
 
               {/* Trip Type Selector */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">ভ্রমণের ধরন (Trip Type)</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">Trip Type</label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    { id: 'inside_city', label: 'ইনসাইড সিটি' },
-                    { id: 'outside_city', label: 'আউটসাইড সিটি' },
-                    { id: 'airport_transfer', label: 'এয়ারপোর্ট ড্রপ' },
+                    { id: 'inside_city', label: 'Inside City' },
+                    { id: 'outside_city', label: 'Outside City' },
+                    { id: 'airport_transfer', label: 'Airport Drop' },
                   ].map((t) => (
                     <button
                       key={t.id}
@@ -483,17 +482,17 @@ function CarRentalContent() {
               {/* Duration Days */}
               {tripType !== 'airport_transfer' && (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">ভ্রমণের মেয়াদ (দিন)</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Trip Duration (Days)</label>
                   <select
                     value={durationDays}
                     onChange={(e) => setDurationDays(Number(e.target.value))}
                     className="w-full h-11 px-3 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   >
-                    <option value={1}>১ দিন (Full Day)</option>
-                    <option value={2}>২ দিন</option>
-                    <option value={3}>৩ দিন</option>
-                    <option value={4}>৪ দিন</option>
-                    <option value={5}>৫ দিন বা ততোধিক</option>
+                    <option value={1}>1 Day (Full Day)</option>
+                    <option value={2}>2 Days</option>
+                    <option value={3}>3 Days</option>
+                    <option value={4}>4 Days</option>
+                    <option value={5}>5 Days or More</option>
                   </select>
                 </div>
               )}
@@ -501,7 +500,7 @@ function CarRentalContent() {
               {/* Date & Time */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">পিকআপের তারিখ *</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Pickup Date *</label>
                   <input
                     type="date"
                     required
@@ -511,12 +510,12 @@ function CarRentalContent() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">পিকআপের সময়</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Pickup Time</label>
                   <input
                     type="text"
                     value={pickupTime}
                     onChange={(e) => setPickupTime(e.target.value)}
-                    placeholder="যেমন: সকাল ৮:০০ টা"
+                    placeholder="e.g. 08:00 AM"
                     className="w-full h-11 px-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
@@ -525,23 +524,23 @@ function CarRentalContent() {
               {/* Locations */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">পিকআপের ঠিকানা *</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Pickup Address *</label>
                   <input
                     type="text"
                     required
                     value={pickupLocation}
                     onChange={(e) => setPickupLocation(e.target.value)}
-                    placeholder="যেমন: আরডিআরএস মোড়, রংপুর"
+                    placeholder="e.g. RDRS Mor, Rangpur"
                     className="w-full h-11 px-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">গন্তব্য / ড্রপ লোকেশন</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Destination / Drop Location</label>
                   <input
                     type="text"
                     value={dropLocation}
                     onChange={(e) => setDropLocation(e.target.value)}
-                    placeholder="যেমন: সৈয়দপুর এয়ারপোর্ট বা পুরো রংপুর"
+                    placeholder="e.g. Saidpur Airport or Rangpur City"
                     className="w-full h-11 px-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
@@ -550,36 +549,36 @@ function CarRentalContent() {
               {/* Customer Info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">আপনার নাম *</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
                   <input
                     type="text"
                     required
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="যেমন: মোঃ সাকিব হাসান"
+                    placeholder="e.g. Md. Sakib Hasan"
                     className="w-full h-11 px-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
                   <input
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="যেমন: 017xxxxxxxx"
+                    placeholder="e.g. 017xxxxxxxx"
                     className="w-full h-11 px-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">অতিরিক্ত নোট (ঐচ্ছিক)</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Additional Notes (Optional)</label>
                 <input
                   type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="যেমন: শিশু সহ ভ্রমণ, লাগেজ সংখ্যা..."
+                  placeholder="e.g. Traveling with kids, luggage count..."
                   className="w-full h-10 px-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
@@ -590,14 +589,14 @@ function CarRentalContent() {
                   onClick={() => setShowBookingModal(false)}
                   className="flex-1 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 transition"
                 >
-                  বাতিল
+                  Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
                   className="flex-1 py-3 rounded-xl bg-[#14532D] text-white font-bold text-xs hover:bg-emerald-900 transition disabled:opacity-50"
                 >
-                  {submitting ? 'বুকিং জমা হচ্ছে...' : 'বুকিং নিশ্চিত করুন →'}
+                  {submitting ? 'Submitting...' : 'Confirm Booking →'}
                 </button>
               </div>
             </form>
@@ -613,7 +612,7 @@ export default function CarRentalPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-500 text-sm">
-          লোড হচ্ছে...
+          Loading...
         </div>
       }
     >

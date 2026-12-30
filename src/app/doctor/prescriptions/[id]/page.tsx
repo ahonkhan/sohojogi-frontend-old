@@ -34,7 +34,7 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
     return (
       <div className="py-12 text-center">
         <div className="spinner text-emerald-600" role="status"></div>
-        <p className="mt-2 text-sm text-slate-500">প্রেসক্রিপশন লোড হচ্ছে...</p>
+        <p className="mt-2 text-sm text-slate-500">Loading prescription...</p>
       </div>
     );
   }
@@ -48,7 +48,7 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
       <div className="card-tl mb-6 flex flex-col items-center justify-between gap-4 p-4 print:hidden sm:flex-row">
         <div className="flex items-center gap-2">
           <Link href="/doctor/prescriptions" className="btn-sm btn-outline">
-            &larr; সকল প্রেসক্রিপশন
+            &larr; All Prescriptions
           </Link>
           <span className="badge border border-slate-200 bg-slate-100 font-mono text-slate-900">
             {prescription.prescription_number}
@@ -62,7 +62,7 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
             className="btn-primary w-full px-6 sm:w-auto"
           >
             <i className="bi bi-printer-fill"></i>
-            <span>A4 প্রিন্ট করুন (Print)</span>
+            <span>Print A4</span>
           </button>
         </div>
       </div>
@@ -74,13 +74,13 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
           <div className="mb-4 flex items-start justify-between border-b border-slate-200 pb-6">
             <div>
               <h3 className="mb-1 text-2xl font-bold text-brand">
-                {user?.name || 'ডাক্তার'}
+                {user?.name || 'Doctor'}
               </h3>
               <div className="mb-1 text-sm font-semibold text-slate-500">
                 {doctor?.qualifications?.map((q: any) => `${q.degree} (${q.institute})`).join(', ') || 'MBBS'}
               </div>
               <span className="block text-sm font-bold text-slate-900">
-                {doctor?.designation || 'কনসালট্যান্ট'}
+                {doctor?.designation || 'Consultant'}
               </span>
               <span className="badge-green mt-1">
                 BMDC Reg: {doctor?.bmdc_number}
@@ -95,9 +95,9 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
                 className="h-[42px] w-auto rounded-lg shadow-2xs"
               />
               <div className="text-right">
-                <span className="block text-lg font-bold leading-none text-emerald-600">সহযোগী হেলথকেয়ার</span>
-                <span className="block text-sm text-slate-500">ডিজিটাল প্রেসক্রিপশন নেটওয়ার্ক</span>
-                <span className="block text-[0.75rem] text-slate-500">হেল্পলাইন: ০৯৬১০-০১০৬১৬</span>
+                <span className="block text-lg font-bold leading-none text-emerald-600">Sohojogi Healthcare</span>
+                <span className="block text-sm text-slate-500">Digital Prescription Network</span>
+                <span className="block text-[0.75rem] text-slate-500">Helpline: 09610-010616</span>
               </div>
             </div>
           </div>
@@ -105,23 +105,23 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
           {/* 2. PATIENT STRIP BAR */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border border-slate-200 bg-slate-100 px-3 py-2.5 text-sm text-slate-900">
             <div>
-              <span className="text-slate-500">রোগীর নাম: </span>
+              <span className="text-slate-500">Patient Name: </span>
               <strong>{prescription.patient_name}</strong>
             </div>
             <div>
-              <span className="text-slate-500">বয়স: </span>
-              <strong>{prescription.patient_age ? `${prescription.patient_age} বছর` : '—'}</strong>
+              <span className="text-slate-500">Age: </span>
+              <strong>{prescription.patient_age ? `${prescription.patient_age} yrs` : '—'}</strong>
             </div>
             <div>
-              <span className="text-slate-500">লিঙ্গ: </span>
-              <strong>{prescription.patient_gender === 'male' ? 'পুরুষ' : 'মহিলা'}</strong>
+              <span className="text-slate-500">Gender: </span>
+              <strong>{prescription.patient_gender === 'male' ? 'Male' : 'Female'}</strong>
             </div>
             <div>
-              <span className="text-slate-500">তারিখ: </span>
-              <strong>{new Date(prescription.created_at).toLocaleDateString('bn-BD')}</strong>
+              <span className="text-slate-500">Date: </span>
+              <strong>{new Date(prescription.created_at).toLocaleDateString('en-US')}</strong>
             </div>
             <div>
-              <span className="text-slate-500">প্রেসক্রিপশন নং: </span>
+              <span className="text-slate-500">Prescription No: </span>
               <strong className="font-mono text-emerald-600">{prescription.prescription_number}</strong>
             </div>
           </div>
@@ -133,7 +133,7 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
               {prescription.symptoms && (
                 <div className="mb-6">
                   <h6 className="mb-2 border-b border-slate-200 pb-1 text-sm font-bold uppercase text-slate-900">
-                    উপসর্গ (Symptoms)
+                    Symptoms
                   </h6>
                   <p className="mb-0 whitespace-pre-line text-sm text-slate-600">
                     {prescription.symptoms}
@@ -144,7 +144,7 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
               {prescription.clinical_findings && (
                 <div className="mb-6">
                   <h6 className="mb-2 border-b border-slate-200 pb-1 text-sm font-bold uppercase text-slate-900">
-                    পরীক্ষার ফলাফল (O/E)
+                    Clinical Findings (O/E)
                   </h6>
                   <p className="mb-0 whitespace-pre-line text-sm text-slate-600">
                     {prescription.clinical_findings}
@@ -155,7 +155,7 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
               {prescription.diagnosis && (
                 <div className="mb-6">
                   <h6 className="mb-2 border-b border-slate-200 pb-1 text-sm font-bold uppercase text-slate-900">
-                    রোগ নির্ণয় (Diagnosis)
+                    Diagnosis
                   </h6>
                   <p className="mb-0 text-sm font-semibold text-slate-900">
                     {prescription.diagnosis}
@@ -166,7 +166,7 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
               {prescription.investigations && prescription.investigations.length > 0 && (
                 <div className="mb-6">
                   <h6 className="mb-2 border-b border-slate-200 pb-1 text-sm font-bold uppercase text-slate-900">
-                    প্রয়োজনীয় টেস্ট (Investigation)
+                    Investigation
                   </h6>
                   <ul className="mb-0 list-none p-0 text-sm text-slate-600">
                     {prescription.investigations.map((inv: any, idx: number) => (
@@ -199,11 +199,11 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
                     </div>
 
                     <div className="mt-1 flex items-center gap-4 pl-4 text-sm text-slate-600">
-                      <span className="font-mono font-bold text-slate-900">{item.frequency || '১+০+১'}</span>
+                      <span className="font-mono font-bold text-slate-900">{item.frequency || '1+0+1'}</span>
                       <span>—</span>
-                      <span>{item.duration || '৭ দিন'}</span>
+                      <span>{item.duration || '7 days'}</span>
                       <span>—</span>
-                      <span className="italic text-slate-500">{item.instructions || 'খাবার পর'}</span>
+                      <span className="italic text-slate-500">{item.instructions || 'After meal'}</span>
                     </div>
                   </div>
                 ))}
@@ -212,7 +212,7 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
               {/* Advice */}
               {prescription.advice && (
                 <div className="mt-12 border-t border-slate-200 pt-6">
-                  <h6 className="mb-2 text-sm font-bold uppercase text-slate-900">উপদেশ (Advice):</h6>
+                  <h6 className="mb-2 text-sm font-bold uppercase text-slate-900">Advice:</h6>
                   <p className="mb-0 whitespace-pre-line text-sm text-slate-600">
                     {prescription.advice}
                   </p>
@@ -222,7 +222,7 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
               {/* Follow-up Date */}
               {prescription.follow_up_date && (
                 <div className="mt-6 inline-block rounded-lg border border-slate-200 bg-slate-100 p-2 text-sm">
-                  <span className="text-slate-500">পরবর্তী সাক্ষাতের তারিখ: </span>
+                  <span className="text-slate-500">Follow-up Date: </span>
                   <strong className="text-emerald-600">{prescription.follow_up_date}</strong>
                 </div>
               )}
@@ -233,8 +233,8 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
           <div className="absolute right-0 bottom-0 left-0 p-12 pt-0">
             <div className="flex items-end justify-between border-t border-slate-200 pt-4">
               <div className="text-sm text-slate-500">
-                <span>সহযোগী হেলথকেয়ার ডিজিটাল প্রেসক্রিপশন সিস্টেম</span>
-                <span className="block text-[0.75rem]">* এই প্রেসক্রিপশনটি ডাক্তারের ডিজিটাল অনুমোদন প্রাপ্ত।</span>
+                <span>Sohojogi Healthcare Digital Prescription System</span>
+                <span className="block text-[0.75rem]">* This prescription is digitally verified by the doctor.</span>
               </div>
 
               <div className="w-[220px] text-center">
@@ -242,7 +242,7 @@ function PrescriptionDetailContent({ params }: { params: Promise<{ id: string }>
                   <strong className="block text-sm text-slate-900">{user?.name}</strong>
                   <span className="text-[0.75rem] text-slate-500">BMDC: {doctor?.bmdc_number}</span>
                 </div>
-                <span className="text-[0.75rem] text-slate-500">ডাক্তারের স্বাক্ষর</span>
+                <span className="text-[0.75rem] text-slate-500">Doctor&apos;s Signature</span>
               </div>
             </div>
           </div>

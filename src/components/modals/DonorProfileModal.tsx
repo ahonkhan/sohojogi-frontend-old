@@ -82,27 +82,27 @@ export default function DonorProfileModal() {
             <div className="mb-4 text-center">
               {d.available ? (
                 <span className="badge-green !rounded-full !px-3.5 !py-1.5 !text-sm">
-                  <i className="bi bi-check-circle-fill" /> ডোनेশনের জন্য অ্যাভেইলেবল
+                  <i className="bi bi-check-circle-fill" /> Available to Donate
                 </span>
               ) : (
                 <span className="badge-red !rounded-full !px-3.5 !py-1.5 !text-sm">
-                  <i className="bi bi-x-circle-fill" /> রেস্ট নিচ্ছে (অনুপস্থিত)
+                  <i className="bi bi-x-circle-fill" /> Resting (Unavailable)
                 </span>
               )}
             </div>
             <div className="mb-4 grid grid-cols-3 gap-2.5 text-center">
-              {meta('বয়স', `${d.age} Years`)}
-              {meta('ওজন', `${d.weight} Kg`)}
-              {meta('শেষ দান', d.lastDonation)}
+              {meta('Age', `${d.age} Years`)}
+              {meta('Weight', `${d.weight} Kg`)}
+              {meta('Last Donation', d.lastDonation)}
             </div>
             <div className="mb-4 text-sm">
-              {row('call', 'ফোন নম্বর', d.phone)}
-              {row('mail', 'ইমেইল', d.email)}
-              {row('home', 'ঠিকানা', d.address)}
+              {row('call', 'Phone Number', d.phone)}
+              {row('mail', 'Email', d.email)}
+              {row('home', 'Address', d.address)}
             </div>
             <a href={`tel:${d.phone}`} className="btn-danger w-full !rounded-xl !py-2.5">
               <span className="material-symbols-rounded" style={{ fontSize: 20 }}>call</span>
-              এখনই কল করুন
+              Call Now
             </a>
           </div>
         </>

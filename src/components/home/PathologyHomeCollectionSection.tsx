@@ -390,7 +390,7 @@ export default function PathologyHomeCollectionSection() {
   // Booking flow
   const handleOpenBooking = (lab?: PartnerLab) => {
     if (selectedTests.length === 0) {
-      alert('অনুগ্রহ করে অন্তত একটি প্যাথলজি টেস্ট নির্বাচন করুন।');
+      alert('Please select at least one pathology test.');
       return;
     }
     if (lab) setSelectedLab(lab);
@@ -401,7 +401,7 @@ export default function PathologyHomeCollectionSection() {
   const handleStep1Next = (e: React.FormEvent) => {
     e.preventDefault();
     if (!patientName.trim() || !patientPhone.trim() || !patientAddress.trim()) {
-      alert('অনুগ্রহ করে রোগীর নাম, ফোন নম্বর ও সম্পূর্ণ ঠিকানা পূরণ করুন।');
+      alert('Please fill in the patient\'s name, phone number, and full address.');
       return;
     }
     setBookingStep(2);
@@ -431,7 +431,7 @@ export default function PathologyHomeCollectionSection() {
       const res = await homeCollectionApi.book(payload);
       const bookingNumber = res?.data?.booking_number;
       if (!bookingNumber) {
-        throw new Error(res?.message || 'বুকিং সম্পন্ন করতে ব্যর্থ হয়েছে।');
+        throw new Error(res?.message || 'Failed to complete booking.');
       }
       setConfirmedBookingId(bookingNumber);
       setBookingStep(3);
@@ -440,7 +440,7 @@ export default function PathologyHomeCollectionSection() {
       const msg =
         err?.response?.data?.message ||
         err?.message ||
-        'বুকিং সম্পন্ন করতে ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
+        'Failed to complete booking. Please try again.';
       alert(msg);
     } finally {
       setIsSubmitting(false);
@@ -583,7 +583,7 @@ export default function PathologyHomeCollectionSection() {
                 {paginatedTests.length === 0 ? (
                   <div className="py-12 text-center text-slate-500">
                     <i className="bi bi-search mb-2 block text-5xl text-emerald-600 opacity-50"></i>
-                    <p className="font-semibold">কোনো টেস্ট পাওয়া যায়নি।</p>
+                    <p className="font-semibold">No tests found.</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
@@ -612,7 +612,7 @@ export default function PathologyHomeCollectionSection() {
                             {selected && (
                               <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-xs">
                                 <span>✓</span>
-                                <span>সিলেক্টেড</span>
+                                <span>Selected</span>
                               </div>
                             )}
 
@@ -620,7 +620,7 @@ export default function PathologyHomeCollectionSection() {
                               {/* Specimen Tag */}
                               <div className="mb-2 flex items-center gap-1.5">
                                 <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-                                  <span className="text-[10px]">🧪</span> {test.specimen || 'রক্ত / ইউরিন নমুনা'}
+                                  <span className="text-[10px]">🧪</span> {test.specimen || 'Blood / Urine Sample'}
                                 </span>
                               </div>
 
@@ -640,7 +640,7 @@ export default function PathologyHomeCollectionSection() {
                                 <div className="flex items-center justify-between gap-2">
                                   <div>
                                     <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                                      মূল্য / ফি
+                                      Price / Fee
                                     </span>
                                     <span className="text-base font-extrabold text-emerald-600 sm:text-lg">
                                       ৳{test.rate.toLocaleString()}
@@ -649,7 +649,7 @@ export default function PathologyHomeCollectionSection() {
 
                                   <div className="text-right">
                                     <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                                      রিপোর্ট ডেলিভারি
+                                      Report Delivery
                                     </span>
                                     <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-700 shadow-2xs">
                                       <i className="bi bi-clock-history text-emerald-600"></i>
@@ -668,7 +668,7 @@ export default function PathologyHomeCollectionSection() {
                                   onClick={(e) => toggleDetails(e, test.id)}
                                   className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-[0.78rem] font-semibold text-slate-500 transition hover:text-emerald-700"
                                 >
-                                  <span>{isExpanded ? 'বিবরণ লুকান' : 'বিস্তারিত বিবরণ'}</span>
+                                  <span>{isExpanded ? 'Hide Details' : 'View Details'}</span>
                                   <i className={`bi bi-chevron-${isExpanded ? 'up' : 'down'}`} style={{ fontSize: '10px' }}></i>
                                 </button>
 
@@ -679,7 +679,7 @@ export default function PathologyHomeCollectionSection() {
                                       : 'border border-emerald-200 bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white'
                                   }`}
                                 >
-                                  {selected ? '✓ যোগ হয়েছে' : '+ টেস্ট নির্বাচন'}
+                                  {selected ? '✓ Added' : '+ Select Test'}
                                 </span>
                               </div>
 
@@ -687,10 +687,10 @@ export default function PathologyHomeCollectionSection() {
                               {isExpanded && (
                                 <div className="mt-2.5 rounded-lg border border-slate-100 bg-white p-2.5 text-left text-[0.78rem] leading-[1.45] text-slate-600 animate-in fade-in duration-150">
                                   <div className="mb-1">
-                                    <strong className="text-slate-900">নমুনা (Specimen):</strong> {test.specimen || 'Blood Sample'}
+                                    <strong className="text-slate-900">Specimen:</strong> {test.specimen || 'Blood Sample'}
                                   </div>
                                   <div className="mb-1">
-                                    <strong className="text-slate-900">রিপোর্ট প্রদান:</strong> {test.report_delivery_time || '২৪ ঘণ্টার মধ্যে'}
+                                    <strong className="text-slate-900">Report Delivery:</strong> {test.report_delivery_time || 'Within 24 hours'}
                                   </div>
                                   {test.short_description && (
                                     <p className="mb-0 text-[0.75rem] text-slate-500">
@@ -895,7 +895,7 @@ export default function PathologyHomeCollectionSection() {
             href="/eshastho/home-collection-tests"
             className="btn-outline-success inline-flex items-center gap-2 rounded-full px-4 py-2 font-bold shadow-sm"
           >
-            <span>সকল প্যাথলজি টেস্ট ও বিস্তারিত প্যাকেজ দেখুন</span>
+            <span>View All Pathology Tests & Packages</span>
             <i className="bi bi-arrow-right"></i>
           </Link>
         </div>
@@ -913,9 +913,9 @@ export default function PathologyHomeCollectionSection() {
             </div>
             <div>
               <h5 className="mb-0 text-base font-bold text-slate-900">
-                হোম স্যাম্পল কালেকশন বুকিং
+                Home Sample Collection Booking
               </h5>
-              <small className="text-slate-500">ল্যাব: {selectedLab.name}</small>
+              <small className="text-slate-500">Lab: {selectedLab.name}</small>
             </div>
           </div>
           <button
@@ -935,19 +935,19 @@ export default function PathologyHomeCollectionSection() {
                   <form onSubmit={handleStep1Next}>
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                       <div>
-                        <label className="mb-1.5 block text-xs font-bold text-slate-900">রোগীর পূর্ণ নাম *</label>
+                        <label className="mb-1.5 block text-xs font-bold text-slate-900">Patient Full Name *</label>
                         <input
                           type="text"
                           required
                           className="input-tl"
-                          placeholder="উদাঃ মোঃ রফিকুল ইসলাম"
+                          placeholder="e.g. Md. Rafiqul Islam"
                           value={patientName}
                           onChange={(e) => setPatientName(e.target.value)}
                         />
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-xs font-bold text-slate-900">মোবাইল নম্বর *</label>
+                        <label className="mb-1.5 block text-xs font-bold text-slate-900">Mobile Number *</label>
                         <input
                           type="tel"
                           required
@@ -959,19 +959,19 @@ export default function PathologyHomeCollectionSection() {
                       </div>
 
                       <div className="md:col-span-2">
-                        <label className="mb-1.5 block text-xs font-bold text-slate-900">স্যাম্পল কালেকশনের পূর্ণ ঠিকানা *</label>
+                        <label className="mb-1.5 block text-xs font-bold text-slate-900">Full Sample Collection Address *</label>
                         <textarea
                           required
                           rows={2}
                           className="input-tl"
-                          placeholder="বাসা নং, রোড নং, এলাকা, উপজেলা ও জেলা..."
+                          placeholder="House No., Road No., Area, Upazila & District..."
                           value={patientAddress}
                           onChange={(e) => setPatientAddress(e.target.value)}
                         />
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-xs font-bold text-slate-900">তারিখ নির্বাচন করুন</label>
+                        <label className="mb-1.5 block text-xs font-bold text-slate-900">Select Date</label>
                         <input
                           type="date"
                           className="input-tl"
@@ -981,16 +981,16 @@ export default function PathologyHomeCollectionSection() {
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-xs font-bold text-slate-900">পছন্দের সময়</label>
+                        <label className="mb-1.5 block text-xs font-bold text-slate-900">Preferred Time</label>
                         <select
                           className="select-tl"
                           value={preferredSlot}
                           onChange={(e) => setPreferredSlot(e.target.value)}
                         >
-                          <option value="07:00 AM - 09:00 AM">সকাল ০৭:০০ - ০৯:০০</option>
-                          <option value="09:00 AM - 11:00 AM">সকাল ০৯:০০ - ১১:০০</option>
-                          <option value="11:00 AM - 01:00 PM">দুপুর ১১:০০ - ০১:০০</option>
-                          <option value="04:00 PM - 06:00 PM">বিকাল ০৪:০০ - ০৬:০০</option>
+                          <option value="07:00 AM - 09:00 AM">Morning 07:00 AM - 09:00 AM</option>
+                          <option value="09:00 AM - 11:00 AM">Morning 09:00 AM - 11:00 AM</option>
+                          <option value="11:00 AM - 01:00 PM">Noon 11:00 AM - 01:00 PM</option>
+                          <option value="04:00 PM - 06:00 PM">Afternoon 04:00 PM - 06:00 PM</option>
                         </select>
                       </div>
                     </div>
@@ -998,15 +998,15 @@ export default function PathologyHomeCollectionSection() {
                     {/* Order summary row */}
                     <div className="mt-4 rounded-xl border bg-slate-50 p-3">
                       <div className="mb-1 flex justify-between text-xs text-slate-600">
-                        <span>নির্বাচিত টেস্ট ({selectedTests.length}টি):</span>
+                        <span>Selected Tests ({selectedTests.length}):</span>
                         <span>৳{testsTotalPrice}</span>
                       </div>
                       <div className="mb-1 flex justify-between text-xs text-slate-600">
-                        <span>হোম কালেকশন ফি:</span>
+                        <span>Home Collection Fee:</span>
                         <span>৳{selectedLab.home_collection_charge}</span>
                       </div>
                       <div className="mt-2 flex justify-between border-t border-slate-200 pt-2 font-bold text-slate-900">
-                        <span>সর্বমোট প্রদেয়:</span>
+                        <span>Total Payable:</span>
                         <span className="text-base text-emerald-600">৳{grandTotal}</span>
                       </div>
                     </div>
@@ -1017,13 +1017,13 @@ export default function PathologyHomeCollectionSection() {
                         className="btn w-full border border-slate-200 bg-slate-50 px-4 text-slate-700 hover:bg-slate-100 sm:w-auto"
                         onClick={() => setIsModalOpen(false)}
                       >
-                        বাতিল
+                        Cancel
                       </button>
                       <button
                         type="submit"
                         className="btn w-full bg-brand px-4 font-bold text-white hover:bg-brand-deep sm:w-auto"
                       >
-                        পরবর্তী ধাপ <i className="bi bi-arrow-right ml-1"></i>
+                        Next Step <i className="bi bi-arrow-right ml-1"></i>
                       </button>
                     </div>
                   </form>
@@ -1035,20 +1035,20 @@ export default function PathologyHomeCollectionSection() {
                     <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
                       <i className="bi bi-shield-check shrink-0 text-lg text-emerald-600"></i>
                       <div>
-                        আপনার নম্বর <strong>{patientPhone}</strong> এ একটি ভেরিফিকেশন কোড পাঠানো হয়েছে (পরীক্ষামূলক কোড: <strong>1234</strong>)।
+                        A verification code has been sent to <strong>{patientPhone}</strong> (Demo code: <strong>1234</strong>).
                       </div>
                     </div>
 
                     <div className="mb-3 rounded-xl border bg-slate-50 p-3 text-xs">
-                      <div className="mb-1"><strong>রোগীর নাম:</strong> {patientName}</div>
-                      <div className="mb-1"><strong>ঠিকানা:</strong> {patientAddress}</div>
-                      <div className="mb-1"><strong>তারিখ ও সময়:</strong> {preferredDate} ({preferredSlot})</div>
-                      <div className="mb-1"><strong>ল্যাব:</strong> {selectedLab.name}</div>
-                      <div className="mt-2 font-bold text-emerald-600">মোট বিল: ৳{grandTotal} (ক্যাশ অন ডেলিভারি)</div>
+                      <div className="mb-1"><strong>Patient Name:</strong> {patientName}</div>
+                      <div className="mb-1"><strong>Address:</strong> {patientAddress}</div>
+                      <div className="mb-1"><strong>Date & Time:</strong> {preferredDate} ({preferredSlot})</div>
+                      <div className="mb-1"><strong>Lab:</strong> {selectedLab.name}</div>
+                      <div className="mt-2 font-bold text-emerald-600">Total Bill: ৳{grandTotal} (Cash on Delivery)</div>
                     </div>
 
                     <div className="mb-3">
-                      <label className="mb-1.5 block text-xs font-bold text-slate-900">৪ ডিজিটের OTP কোড লিখুন</label>
+                      <label className="mb-1.5 block text-xs font-bold text-slate-900">Enter 4-digit OTP Code</label>
                       <input
                         type="text"
                         inputMode="numeric"
@@ -1067,7 +1067,7 @@ export default function PathologyHomeCollectionSection() {
                         className="btn w-full border border-slate-200 bg-slate-50 px-3 text-slate-700 hover:bg-slate-100 sm:w-auto"
                         onClick={() => setBookingStep(1)}
                       >
-                        <i className="bi bi-arrow-left mr-1"></i> পূর্ববর্তী
+                        <i className="bi bi-arrow-left mr-1"></i> Back
                       </button>
                       <button
                         type="button"
@@ -1075,7 +1075,7 @@ export default function PathologyHomeCollectionSection() {
                         onClick={handleConfirmBooking}
                         className="btn w-full bg-brand px-4 font-bold text-white hover:bg-brand-deep sm:w-auto"
                       >
-                        {isSubmitting ? 'প্রসেসিং হচ্ছে...' : 'বুকিং নিশ্চিত করুন'}
+                        {isSubmitting ? 'Processing...' : 'Confirm Booking'}
                       </button>
                     </div>
                   </div>
@@ -1089,12 +1089,12 @@ export default function PathologyHomeCollectionSection() {
                     >
                       ✓
                     </div>
-                    <h4 className="mb-1 text-lg font-bold text-slate-900">হোম স্যাম্পল কালেকশন বুকিং সফল হয়েছে!</h4>
+                    <h4 className="mb-1 text-lg font-bold text-slate-900">Home Sample Collection Booking Successful!</h4>
                     <p className="mb-3 text-xs text-slate-500">
-                      বুকিং আইডি: <strong className="text-slate-900">{confirmedBookingId}</strong>
+                      Booking ID: <strong className="text-slate-900">{confirmedBookingId}</strong>
                     </p>
                     <p className="mx-auto mb-4 max-w-md text-xs leading-relaxed text-slate-600">
-                      আমাদের সার্টিফাইড ফ্লেবোটোমিস্ট নির্ধারিত সময়ে আপনার ঠিকানায় উপস্থিত হয়ে স্যাম্পল সংগ্রহ করবেন। ল্যাবের সাথে সরাসরি যোগাযোগ ও রিপোর্ট ট্র্যাক করতে পারবেন।
+                      Our certified phlebotomist will visit your address at the scheduled time to collect the sample. You can contact the lab directly and track your report.
                     </p>
 
                     <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
@@ -1106,7 +1106,7 @@ export default function PathologyHomeCollectionSection() {
                           clearAllSelected();
                         }}
                       >
-                        বন্ধ করুন
+                        Close
                       </button>
                       <button
                         type="button"
@@ -1116,7 +1116,7 @@ export default function PathologyHomeCollectionSection() {
                           router.push(`/eshastho/diagnostic-centers/track?id=${encodeURIComponent(confirmedBookingId)}&phone=${encodeURIComponent(patientPhone)}&success=1`);
                         }}
                       >
-                        অর্ডার ট্র্যাক করুন
+                        Track Order
                       </button>
                     </div>
                   </div>

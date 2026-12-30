@@ -370,13 +370,13 @@ function AllTestsCatalogContent() {
 
             {loading ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-slate-500 text-sm">
-                টেস্ট তালিকা লোড হচ্ছে...
+                Loading test list...
               </div>
             ) : filteredTests.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
                 <MdOutlineScience className="mx-auto text-4xl text-slate-300 mb-2" />
-                <p className="text-sm font-bold text-slate-600 mb-1">কোনো টেস্ট পাওয়া যায়নি</p>
-                <p className="text-xs text-slate-400 mb-3">অনুগ্রহ করে ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।</p>
+                <p className="text-sm font-bold text-slate-600 mb-1">No tests found</p>
+                <p className="text-xs text-slate-400 mb-3">Please adjust the filters and try again.</p>
                 <button
                   type="button"
                   onClick={handleClearFilters}

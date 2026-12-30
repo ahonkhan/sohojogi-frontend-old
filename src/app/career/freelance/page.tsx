@@ -28,51 +28,51 @@ interface Gig {
 const INITIAL_GIGS: Gig[] = [
   {
     id: 1,
-    title: 'প্রফেশনাল ওয়ার্ডপ্রেস ও ই-কমার্স ওয়েবসাইট সেটআপ',
-    freelancer: 'আরিফুল ইসলাম',
+    title: 'Professional WordPress & E-Commerce Website Setup',
+    freelancer: 'Ariful Islam',
     rating: 4.9,
     reviews: 42,
     startingPrice: 5000,
-    deliveryDays: '৫ দিন',
-    category: 'ওয়েব ডেভেলপমেন্ট',
-    badge: 'টপ রেটেড',
-    description: 'রেসপন্সিভ ই-কমার্স ওয়েবসাইট, বিকাশ/নগদ পেমেন্ট গেটওয়ে এবং এসইও অপ্টিমাইজড ডিজাইন।',
+    deliveryDays: '5 days',
+    category: 'Web Development',
+    badge: 'Top Rated',
+    description: 'Responsive e-commerce website with bKash/Nagad payment gateway and SEO-optimized design.',
   },
   {
     id: 2,
-    title: 'সোশ্যাল মিডিয়া ব্যানার ও ফেসবুক পোস্ট ডিজাইন',
-    freelancer: 'নাদিয়া সুলতানা',
+    title: 'Social Media Banner & Facebook Post Design',
+    freelancer: 'Nadia Sultana',
     rating: 4.8,
     reviews: 29,
     startingPrice: 1500,
-    deliveryDays: '২ দিন',
-    category: 'গ্রাফিক্স',
-    badge: 'লেভেল ২',
-    description: 'ব্র্যান্ডের সাথে মানানসই আধুনিক সোশ্যাল মিডিয়া ক্রিয়েটিভ এবং প্রিন্ট-রেডি ফাইল।',
+    deliveryDays: '2 days',
+    category: 'Graphics',
+    badge: 'Level 2',
+    description: 'Modern, on-brand social media creatives and print-ready files.',
   },
   {
     id: 3,
-    title: 'ইউটিউব ও ফেসবুক ভিডিও এডিটিং ও কালার গ্রেডিং',
-    freelancer: 'মেহেদী হাসান',
+    title: 'YouTube & Facebook Video Editing and Color Grading',
+    freelancer: 'Mehedi Hasan',
     rating: 5.0,
     reviews: 18,
     startingPrice: 2500,
-    deliveryDays: '৩ দিন',
-    category: 'ভিডিও এডিটিং',
-    badge: 'টপ রেটেড',
-    description: 'মোশন গ্রাফিক্স, সাবটাইটেল এবং সাউন্ড ডিজাইনসহ প্রফেশনাল ভিডিও এডিটিং।',
+    deliveryDays: '3 days',
+    category: 'Video Editing',
+    badge: 'Top Rated',
+    description: 'Professional video editing including motion graphics, subtitles, and sound design.',
   },
   {
     id: 4,
-    title: 'বাংলা ও ইংরেজি কনটেন্ট রাইটিং এবং ব্লগ এসইও',
-    freelancer: 'শাফায়েত আহমেদ',
+    title: 'Bangla & English Content Writing and Blog SEO',
+    freelancer: 'Shafayet Ahmed',
     rating: 4.9,
     reviews: 35,
     startingPrice: 1000,
-    deliveryDays: '২ দিন',
-    category: 'কনটেন্ট রাইটিং',
-    badge: 'লেভেল ২',
-    description: '১০০% ইউনিক, রিসার্চ-ভিত্তিক এবং এসইও-ফ্রেন্ডলি আর্টিকেল ও প্রোডাক্ট ডিসক্রিপশন।',
+    deliveryDays: '2 days',
+    category: 'Content Writing',
+    badge: 'Level 2',
+    description: '100% unique, research-based, and SEO-friendly articles and product descriptions.',
   },
 ];
 
@@ -89,12 +89,12 @@ export default function CareerFreelancePage() {
     title: '',
     freelancer: '',
     startingPrice: '',
-    deliveryDays: '৩ দিন',
-    category: 'ওয়েব ডেভেলপমেন্ট',
+    deliveryDays: '3 days',
+    category: 'Web Development',
     description: '',
   });
 
-  const categories = ['all', 'ওয়েব ডেভেলপমেন্ট', 'গ্রাফিক্স', 'ভিডিও এডিটিং', 'কনটেন্ট রাইটিং'];
+  const categories = ['all', 'Web Development', 'Graphics', 'Video Editing', 'Content Writing'];
 
   const filtered = useMemo(() => {
     return gigs.filter((g) => {
@@ -124,7 +124,7 @@ export default function CareerFreelancePage() {
         startingPrice: Number(newGig.startingPrice) || 1500,
         deliveryDays: newGig.deliveryDays,
         category: newGig.category,
-        badge: 'নতুন',
+        badge: 'New',
         description: newGig.description,
       },
       ...prev,
@@ -140,16 +140,16 @@ export default function CareerFreelancePage() {
       >
         <div className="max-w-7xl mx-auto">
           <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-teal-100 hover:text-white mb-3">
-            <FiArrowLeft /> হোম পেজে ফিরে যান
+            <FiArrowLeft /> Back to Home
           </Link>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amber-300 mb-2">
-                💻 ফ্রিল্যান্সার মার্কেটপ্লেস
+                💻 Freelancer Marketplace
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold mb-1">দক্ষ ফ্রিল্যান্সার খুঁজুন ও প্রজেক্ট অর্ডার করুন</h1>
+              <h1 className="text-2xl sm:text-3xl font-extrabold mb-1">Find Skilled Freelancers & Order Projects</h1>
               <p className="text-xs sm:text-sm text-teal-100 mb-0">
-                ডিজাইন, ডেভেলপমেন্ট, ভিডিও এডিটিং ও কনটেন্ট রাইটিংয়ের জন্য দেশি ফ্রিল্যান্সারদের সরাসরি হায়ার করুন।
+                Directly hire local freelancers for design, development, video editing, and content writing.
               </p>
             </div>
             <button
@@ -157,7 +157,7 @@ export default function CareerFreelancePage() {
               onClick={() => setShowPostGig(true)}
               className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 px-5 py-3 text-xs sm:text-sm font-extrabold shadow cursor-pointer"
             >
-              <FiPlusCircle /> ফ্রিল্যান্সার সার্ভিস (Gig) যোগ করুন
+              <FiPlusCircle /> Add Freelancer Service (Gig)
             </button>
           </div>
         </div>
@@ -169,7 +169,7 @@ export default function CareerFreelancePage() {
             <FiSearch className="absolute left-3.5 top-3 text-slate-400" />
             <input
               type="text"
-              placeholder="সার্ভিস বা ফ্রিল্যান্সারের নাম খুঁজুন..."
+              placeholder="Search services or freelancer name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 py-2 text-xs sm:text-sm outline-none"
@@ -188,7 +188,7 @@ export default function CareerFreelancePage() {
                     : 'bg-white text-slate-700 border-slate-200'
                 }`}
               >
-                {c === 'all' ? 'সকল ক্যাটাগরি' : c}
+                {c === 'all' ? 'All Categories' : c}
               </button>
             ))}
           </div>
@@ -218,7 +218,7 @@ export default function CareerFreelancePage() {
 
               <div className="border-t border-slate-100 pt-3 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] text-slate-400 block">শুরু মাত্র</span>
+                  <span className="text-[10px] text-slate-400 block">Starting at</span>
                   <span className="text-base font-black text-teal-800">৳{gig.startingPrice.toLocaleString()}</span>
                 </div>
                 <button
@@ -229,7 +229,7 @@ export default function CareerFreelancePage() {
                   }}
                   className="rounded-xl bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 text-xs font-bold cursor-pointer"
                 >
-                  হায়ার করুন
+                  Hire Now
                 </button>
               </div>
             </div>
@@ -242,7 +242,7 @@ export default function CareerFreelancePage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
           <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-black text-slate-900 mb-0">অর্ডার / প্রজেক্ট রিকোয়েস্ট</h3>
+              <h3 className="text-base font-black text-slate-900 mb-0">Order / Project Request</h3>
               <button type="button" onClick={() => setHireGig(null)} className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer">
                 <FiX />
               </button>
@@ -250,21 +250,21 @@ export default function CareerFreelancePage() {
             {hireSent ? (
               <div className="py-6 text-center space-y-3">
                 <FiCheckCircle className="mx-auto text-5xl text-emerald-600" />
-                <h4 className="text-base font-extrabold text-slate-900">প্রজেক্ট রিকোয়েস্ট পাঠানো হয়েছে!</h4>
-                <p className="text-xs text-slate-500">{hireGig.freelancer} শীঘ্রই আপনার সাথে যোগাযোগ করবেন।</p>
+                <h4 className="text-base font-extrabold text-slate-900">Project request sent!</h4>
+                <p className="text-xs text-slate-500">{hireGig.freelancer} will contact you shortly.</p>
                 <button type="button" onClick={() => setHireGig(null)} className="rounded-xl bg-teal-700 text-white px-5 py-2 text-xs font-bold cursor-pointer">
-                  বন্ধ করুন
+                  Close
                 </button>
               </div>
             ) : (
               <form onSubmit={handleHireSubmit} className="space-y-3 text-xs">
                 <p className="font-bold text-teal-800 mb-1">{hireGig.title}</p>
-                <input type="text" required placeholder="আপনার নাম *" value={hireForm.name} onChange={(e) => setHireForm({ ...hireForm, name: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-                <input type="tel" required placeholder="মোবাইল নম্বর *" value={hireForm.phone} onChange={(e) => setHireForm({ ...hireForm, phone: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-                <input type="text" placeholder={`বাজেট (শুরু ৳${hireGig.startingPrice})`} value={hireForm.budget} onChange={(e) => setHireForm({ ...hireForm, budget: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-                <textarea rows={3} required placeholder="প্রজেক্টের বিস্তারিত লিখুন *" value={hireForm.brief} onChange={(e) => setHireForm({ ...hireForm, brief: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                <input type="text" required placeholder="Your Name *" value={hireForm.name} onChange={(e) => setHireForm({ ...hireForm, name: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                <input type="tel" required placeholder="Mobile Number *" value={hireForm.phone} onChange={(e) => setHireForm({ ...hireForm, phone: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                <input type="text" placeholder={`Budget (starting ৳${hireGig.startingPrice})`} value={hireForm.budget} onChange={(e) => setHireForm({ ...hireForm, budget: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+                <textarea rows={3} required placeholder="Describe your project details *" value={hireForm.brief} onChange={(e) => setHireForm({ ...hireForm, brief: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
                 <button type="submit" className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 text-white py-2.5 font-bold cursor-pointer">
-                  অর্ডার কনফার্ম করুন
+                  Confirm Order
                 </button>
               </form>
             )}
@@ -277,24 +277,24 @@ export default function CareerFreelancePage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
           <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-black text-slate-900 mb-0">নতুন ফ্রিল্যান্সিং সার্ভিস (Gig) যোগ করুন</h3>
+              <h3 className="text-base font-black text-slate-900 mb-0">Add New Freelance Service (Gig)</h3>
               <button type="button" onClick={() => setShowPostGig(false)} className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer">
                 <FiX />
               </button>
             </div>
             <form onSubmit={handleCreateGig} className="space-y-3 text-xs">
-              <input type="text" required placeholder="সার্ভিসের শিরোনাম *" value={newGig.title} onChange={(e) => setNewGig({ ...newGig, title: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-              <input type="text" required placeholder="আপনার নাম *" value={newGig.freelancer} onChange={(e) => setNewGig({ ...newGig, freelancer: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+              <input type="text" required placeholder="Service Title *" value={newGig.title} onChange={(e) => setNewGig({ ...newGig, title: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+              <input type="text" required placeholder="Your Name *" value={newGig.freelancer} onChange={(e) => setNewGig({ ...newGig, freelancer: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
               <select value={newGig.category} onChange={(e) => setNewGig({ ...newGig, category: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5">
-                <option value="ওয়েব ডেভেলপমেন্ট">ওয়েব ডেভেলপমেন্ট</option>
-                <option value="গ্রাফিক্স">গ্রাফিক্স</option>
-                <option value="ভিডিও এডিটিং">ভিডিও এডিটিং</option>
-                <option value="কনটেন্ট রাইটিং">কনটেন্ট রাইটিং</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Graphics">Graphics</option>
+                <option value="Video Editing">Video Editing</option>
+                <option value="Content Writing">Content Writing</option>
               </select>
-              <input type="number" required placeholder="শুরুর মূল্য (৳) *" value={newGig.startingPrice} onChange={(e) => setNewGig({ ...newGig, startingPrice: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
-              <textarea rows={3} required placeholder="সার্ভিস বিবরণ *" value={newGig.description} onChange={(e) => setNewGig({ ...newGig, description: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+              <input type="number" required placeholder="Starting Price (৳) *" value={newGig.startingPrice} onChange={(e) => setNewGig({ ...newGig, startingPrice: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
+              <textarea rows={3} required placeholder="Service Description *" value={newGig.description} onChange={(e) => setNewGig({ ...newGig, description: e.target.value })} className="w-full rounded-xl border border-slate-200 px-3 py-2.5" />
               <button type="submit" className="w-full rounded-xl bg-teal-700 text-white py-2.5 font-bold cursor-pointer">
-                গিগ পাবলিশ করুন
+                Publish Gig
               </button>
             </form>
           </div>

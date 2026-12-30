@@ -75,12 +75,12 @@ export default function JoinBloodDonorPage() {
 
     const cleanPhone = formData.phone.trim().replace(/^(?:\+88|88)/, '');
     if (!/^01[3-9]\d{8}$/.test(cleanPhone)) {
-      setError('অনুগ্রহ করে সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 01712345678)।');
+      setError('Please enter a valid 11-digit mobile number (e.g., 01712345678).');
       return;
     }
 
     if (!formData.district_id || !formData.upazila_id) {
-      setError('অনুগ্রহ করে আপনার জেলা ও উপজেলা নির্বাচন করুন।');
+      setError('Please select your district and upazila.');
       return;
     }
 
@@ -100,7 +100,7 @@ export default function JoinBloodDonorPage() {
       setSuccess(true);
     } catch (err: any) {
       console.error(err);
-      const msg = err.response?.data?.message || 'নিবন্ধন সম্পন্ন করা সম্ভব হয়নি। অনুগ্রহ করে পুনরায় চেষ্টা করুন।';
+      const msg = err.response?.data?.message || 'Registration could not be completed. Please try again.';
       setError(msg);
     } finally {
       setSubmitting(false);
@@ -120,12 +120,12 @@ export default function JoinBloodDonorPage() {
                 </span>
               </div>
               <span className="badge-red border border-red-200 font-semibold">
-                স্বেচ্ছাসেবী রক্তদাতা নেটওয়ার্ক
+                Volunteer Blood Donor Network
               </span>
             </Link>
-            <h1 className="mt-2 mb-1 text-2xl font-bold text-slate-900">রক্তদাতা হিসেবে যুক্ত হোন</h1>
+            <h1 className="mt-2 mb-1 text-2xl font-bold text-slate-900">Join as a Blood Donor</h1>
             <p className="mb-0 text-sm text-slate-500">
-              আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি মুমূর্ষু রোগীর জীবন। আজই আমাদের ভেরিফায়েড রক্তদাতা নেটওয়ার্কে যুক্ত হোন।
+              One bag of your blood can save a life. Join our verified blood donor network today.
             </p>
           </div>
 
@@ -136,19 +136,19 @@ export default function JoinBloodDonorPage() {
                 <span className="material-symbols-rounded mb-4 text-[64px] text-emerald-600">
                   volunteer_activism
                 </span>
-                <h4 className="mb-2 text-xl font-bold text-slate-900">অভিনন্দন ও আন্তরিক ধন্যবাদ!</h4>
+                <h4 className="mb-2 text-xl font-bold text-slate-900">Congratulations &amp; Thank You!</h4>
                 <p className="mb-6 text-sm text-slate-500">
-                  স্বেচ্ছাসেবী রক্তদাতা হিসেবে আপনার তথ্য সফলভাবে যুক্ত হয়েছে। রক্তের জরুরি প্রয়োজনে সাহায্যপ্রার্থীরা আপনার সাথে যোগাযোগ করতে পারবেন।
+                  Your information has been successfully added as a volunteer blood donor. Patients in urgent need of blood can now contact you.
                 </p>
                 <div className="flex flex-col justify-center gap-2 sm:flex-row">
                   <Link
                     href="/eshastho/blood-donors"
                     className="btn-danger rounded-full px-6 py-2 font-bold text-white shadow-sm"
                   >
-                    রক্তদাতা তালিকা দেখুন
+                    View Donor List
                   </Link>
                   <Link href="/" className="btn-outline rounded-full px-6 py-2">
-                    মূল পাতা
+                    Home Page
                   </Link>
                 </div>
               </div>
@@ -166,12 +166,12 @@ export default function JoinBloodDonorPage() {
                 {/* Name */}
                 <div className="mb-3">
                   <label className="label-tl text-sm font-semibold text-slate-900">
-                    আপনার পূর্ণ নাম <span className="text-red-600">*</span>
+                    Full Name <span className="text-red-600">*</span>
                   </label>
                   <input
                     type="text"
                     className="input-tl"
-                    placeholder="যেমন: মোঃ রাশেদুল ইসলাম"
+                    placeholder="e.g., Md. Rashedul Islam"
                     value={formData.full_name}
                     onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
                     required
@@ -181,7 +181,7 @@ export default function JoinBloodDonorPage() {
                 {/* Blood Group */}
                 <div className="mb-3">
                   <label className="label-tl text-sm font-semibold text-slate-900">
-                    রক্তের গ্রুপ <span className="text-red-600">*</span>
+                    Blood Group <span className="text-red-600">*</span>
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {BLOOD_GROUPS.map((bg) => (
@@ -206,7 +206,7 @@ export default function JoinBloodDonorPage() {
                 <div className="mb-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label className="label-tl text-sm font-semibold text-slate-900">
-                      জেলা <span className="text-red-600">*</span>
+                      District <span className="text-red-600">*</span>
                     </label>
                     <SearchableSelect
                       options={districts.map((d) => ({
@@ -216,14 +216,14 @@ export default function JoinBloodDonorPage() {
                       value={formData.district_id}
                       onChange={handleDistrictChange}
                       disabled={loadingLocations}
-                      placeholder="জেলা নির্বাচন করুন..."
-                      searchPlaceholder="জেলা সার্চ করুন..."
+                      placeholder="Select district..."
+                      searchPlaceholder="Search district..."
                     />
                   </div>
 
                   <div>
                     <label className="label-tl text-sm font-semibold text-slate-900">
-                      উপজেলা / থানা <span className="text-red-600">*</span>
+                      Upazila / Thana <span className="text-red-600">*</span>
                     </label>
                     <SearchableSelect
                       options={upazilas.map((u) => ({
@@ -233,8 +233,8 @@ export default function JoinBloodDonorPage() {
                       value={formData.upazila_id}
                       onChange={(val) => setFormData({ ...formData, upazila_id: val })}
                       disabled={!formData.district_id}
-                      placeholder="উপজেলা নির্বাচন করুন..."
-                      searchPlaceholder="উপজেলা সার্চ করুন..."
+                      placeholder="Select upazila..."
+                      searchPlaceholder="Search upazila..."
                     />
                   </div>
                 </div>
@@ -242,7 +242,7 @@ export default function JoinBloodDonorPage() {
                 {/* Phone */}
                 <div className="mb-3">
                   <label className="label-tl text-sm font-semibold text-slate-900">
-                    মোবাইল নম্বর <span className="text-red-600">*</span>
+                    Mobile Number <span className="text-red-600">*</span>
                   </label>
                   <input
                     type="tel"
@@ -253,14 +253,14 @@ export default function JoinBloodDonorPage() {
                     required
                   />
                   <div className="text-xs text-slate-500">
-                    রক্তের জরুরি প্রয়োজনে রোগীরা এই নম্বরে যোগাযোগ করবেন
+                    Patients will contact this number during blood emergencies
                   </div>
                 </div>
 
                 {/* Optional Email */}
                 <div className="mb-3">
                   <label className="label-tl text-sm font-semibold text-slate-900">
-                    ইমেইল <span className="text-slate-500">(ঐচ্ছিক)</span>
+                    Email <span className="text-slate-500">(Optional)</span>
                   </label>
                   <input
                     type="email"
@@ -274,7 +274,7 @@ export default function JoinBloodDonorPage() {
                 {/* Last Donation Date */}
                 <div className="mb-4">
                   <label className="label-tl text-sm font-semibold text-slate-900">
-                    সর্বশেষ রক্তদানের তারিখ <span className="text-slate-500">(যদি পূর্বে দিয়ে থাকেন)</span>
+                    Last Donation Date <span className="text-slate-500">(if donated before)</span>
                   </label>
                   <input
                     type="date"
@@ -296,7 +296,7 @@ export default function JoinBloodDonorPage() {
                       required
                     />
                     <span className="text-sm text-slate-500">
-                      আমি স্বেচ্ছায় ও বিনামূল্যে রক্তের প্রয়োজনে রোগীদের সাহায্য করার অঙ্গীকার করছি
+                      I pledge to donate blood voluntarily and free of charge to help patients in need
                     </span>
                   </label>
                 </div>
@@ -309,11 +309,11 @@ export default function JoinBloodDonorPage() {
                   {submitting ? (
                     <>
                       <span className="spinner h-4 w-4" role="status" />
-                      <span>নিবন্ধন সম্পন্ন হচ্ছে...</span>
+                      <span>Registering...</span>
                     </>
                   ) : (
                     <>
-                      <span>রক্তদাতা হিসেবে নিবন্ধন করুন</span>
+                      <span>Register as Blood Donor</span>
                       <span className="material-symbols-rounded text-[20px]">
                         arrow_forward
                       </span>
@@ -326,7 +326,7 @@ export default function JoinBloodDonorPage() {
 
           <div className="mt-6 text-center">
             <Link href="/eshastho/blood-donors" className="text-sm text-slate-500 no-underline">
-              ← রক্তদাতা তালিকায় ফিরে যান
+              ← Back to Blood Donor List
             </Link>
           </div>
         </div>

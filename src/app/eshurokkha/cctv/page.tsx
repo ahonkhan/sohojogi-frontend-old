@@ -13,30 +13,30 @@ const DEFAULT_CATALOGUE = {
       name: '2MP Full HD Indoor Dome IR',
       brand: 'Hikvision / Dahua',
       resolution: '2.0 MP 1080P',
-      description: '২০ মিটার স্মার্ট নাইট ভিশন, ইনডোর প্লাস্টিক ডোম, স্পষ্ট ডে/নাইট ভিউ',
+      description: '20m smart night vision, indoor plastic dome, clear day/night view',
       price: 1450,
       unit_price: 1450,
-      badge: 'সাশ্রয়ী',
+      badge: 'Budget',
     },
     {
       id: 'cam_in_2mp_audio',
       name: '2MP Built-in Audio Recording Dome',
       brand: 'Hikvision Audio Series',
       resolution: '2.0 MP Mic Included',
-      description: 'বিল্ট-ইন হাই সেন্সিটিভিটি মাইক্রোফোন (ক্লিয়ার কথা রেকর্ড হয়) + নাইট ভিশন',
+      description: 'Built-in high-sensitivity microphone (clear voice recording) + night vision',
       price: 1850,
       unit_price: 1850,
-      badge: 'জনপ্রিয় অডিও',
+      badge: 'Popular Audio',
     },
     {
       id: 'cam_in_colorvu',
-      name: '2MP ColorVu 24/7 রঙিন নাইট ভিশন',
+      name: '2MP ColorVu 24/7 Color Night Vision',
       brand: 'Hikvision ColorVu Series',
       resolution: '2.0 MP Full-Color',
-      description: 'ঘুটঘুটে অন্ধকারেও দিনের মতো ১০০% কালারফুল ঝকঝকে ছবি ও ভিডিও',
+      description: '100% full-color crisp photos and video even in complete darkness',
       price: 2400,
       unit_price: 2400,
-      badge: 'কালারফুল নাইট',
+      badge: 'Color Night',
     },
   ],
   outdoor_cameras: [
@@ -45,30 +45,30 @@ const DEFAULT_CATALOGUE = {
       name: '2MP Weatherproof Outdoor Bullet',
       brand: 'Hikvision / Dahua',
       resolution: '2.0 MP IP67 Weatherproof',
-      description: 'IP67 ওয়াটারপ্রুফ মেটাল বডি, ঝড়-বৃষ্টি-রোদে ১০০% টেকসই, ২৫ মিটার নাইট ভিশন',
+      description: 'IP67 waterproof metal body, durable in rain, wind & sun, 25m night vision',
       price: 1650,
       unit_price: 1650,
-      badge: 'আউটডোর মেটাল',
+      badge: 'Outdoor Metal',
     },
     {
       id: 'cam_out_2mp_audio',
       name: '2MP Outdoor Audio Recording Bullet',
       brand: 'Hikvision Outdoor Audio',
       resolution: '2.0 MP Mic Included',
-      description: 'বাইরের আওয়াজ ও সাউন্ড রেকর্ডিং মাইক্রোফোন সহ মেটাল ওয়াটারপ্রুফ বুলেট',
+      description: 'Waterproof metal bullet with outdoor sound recording microphone',
       price: 2050,
       unit_price: 2050,
-      badge: 'বেস্টসেলার',
+      badge: 'Bestseller',
     },
     {
       id: 'cam_out_colorvu',
-      name: '2MP ColorVu 24/7 ফুল কালার বুলেট',
+      name: '2MP ColorVu 24/7 Full-Color Bullet',
       brand: 'Hikvision ColorVu Bullet',
       resolution: '2.0 MP 24/7 Color',
-      description: 'রাতে গাড়ির নাম্বার প্লেট ও মানুষের চেহারা রঙিন ও পরিষ্কার দেখার জন্য সেরা',
+      description: 'Best for clearly viewing car number plates and faces in full color at night',
       price: 2650,
       unit_price: 2650,
-      badge: 'প্রো কালার',
+      badge: 'Pro Color',
     },
   ],
   dvrs: [
@@ -77,52 +77,52 @@ const DEFAULT_CATALOGUE = {
       name: 'Hikvision / Dahua 4-Channel Full HD DVR',
       channels: 4,
       price: 3200,
-      specs: '৪টি ক্যামেরা সাপোর্ট, 1080P রেজোলিউশন, HDMI & VGA, মোবাইল অ্যাপ ভিউ',
+      specs: 'Supports 4 cameras, 1080P resolution, HDMI & VGA, mobile app view',
     },
     {
       id: 'dvr_8ch',
       name: 'Hikvision / Dahua 8-Channel Full HD DVR',
       channels: 8,
       price: 4400,
-      specs: '৮টি ক্যামেরা সাপোর্ট, 1080P রেজোলিউশন, 4K HDMI আউটপুট, মোবাইল অ্যাপ ভিউ',
-      badge: 'ভবিষ্যতের জন্য সেরা',
+      specs: 'Supports 8 cameras, 1080P resolution, 4K HDMI output, mobile app view',
+      badge: 'Future-Proof',
     },
     {
       id: 'dvr_16ch',
       name: 'Hikvision / Dahua 16-Channel Heavy Duty DVR',
       channels: 16,
       price: 7800,
-      specs: '১৬টি ক্যামেরা সাপোর্ট, বড় বাড়ি/অফিস/মার্কেটের জন্য মেটাল বডি',
+      specs: 'Supports 16 cameras, metal body ideal for large homes, offices & markets',
     },
   ],
   storage: [
     {
       id: 'hdd_none',
-      name: 'হার্ডডিস্ক প্রয়োজন নেই (নিজস্ব রয়েছে)',
-      capacity: '০ জিবি',
-      days_estimate: 'কোনো স্টোরেজ নেই',
+      name: 'No Hard Disk Needed (Have My Own)',
+      capacity: '0 GB',
+      days_estimate: 'No storage included',
       price: 0,
     },
     {
       id: 'hdd_500gb',
       name: '500 GB Surveillance Hard Drive',
       capacity: '500 GB',
-      days_estimate: '৭-১০ দিন রেকর্ডিং (২ ক্যামেরা)',
+      days_estimate: '7-10 days recording (2 cameras)',
       price: 1400,
     },
     {
       id: 'hdd_1tb',
       name: '1 TB Western Digital Purple 24/7',
       capacity: '1 TB (1000 GB)',
-      days_estimate: '১৫-২০ দিন রেকর্ডিং (৪ ক্যামেরা)',
+      days_estimate: '15-20 days recording (4 cameras)',
       price: 3800,
-      badge: 'সর্বাধিক জনপ্রিয়',
+      badge: 'Most Popular',
     },
     {
       id: 'hdd_2tb',
       name: '2 TB WD Purple Surveillance 24/7',
       capacity: '2 TB (2000 GB)',
-      days_estimate: '৩০-৪৫ দিন রেকর্ডিং (৪-৮ ক্যামেরা)',
+      days_estimate: '30-45 days recording (4-8 cameras)',
       price: 5800,
     },
   ],
@@ -130,19 +130,19 @@ const DEFAULT_CATALOGUE = {
     {
       id: 'psu_5a',
       name: '12V 5A Central Metal Power Supply Box',
-      capacity: '১ থেকে ৪টি ক্যামেরার জন্য উপযুক্ত',
+      capacity: 'Suitable for 1 to 4 cameras',
       price: 850,
     },
     {
       id: 'psu_10a',
       name: '12V 10A Heavy Central Power Supply Box',
-      capacity: '৫ থেকে ৮টি ক্যামেরার জন্য উপযুক্ত',
+      capacity: 'Suitable for 5 to 8 cameras',
       price: 1450,
     },
     {
       id: 'psu_20a',
       name: '12V 20A Industrial Power Supply Box',
-      capacity: '৯ থেকে ১৬টি ক্যামেরার জন্য উপযুক্ত',
+      capacity: 'Suitable for 9 to 16 cameras',
       price: 2400,
     },
   ],
@@ -308,7 +308,7 @@ function CctvContent() {
   const handleBuilderSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (totalCameras === 0) {
-      alert('অনুগ্রহ করে কমপক্ষে ১টি ক্যামেরা নির্বাচন করুন।');
+      alert('Please select at least 1 camera.');
       return;
     }
 
@@ -321,8 +321,8 @@ function CctvContent() {
       power_supply: `${selectedPsu?.name} - ৳ ${psuCost}`,
       cables: `${cableMeters}m 3+1 Cable & ${totalCameras} Pairs BNC Connectors - ৳ ${cableCost + connectorPrice}`,
       installation_service: includeInstallation
-        ? `হ্যাঁ, টেকনিশিয়ান ফিটিং ও মোবাইল অ্যাপ কনফিগারেশন - ৳ ${installationCost}`
-        : 'না (শুধুমাত্র হার্ডওয়্যার ডেলিভারি)',
+        ? `Yes, technician fitting & mobile app setup - ৳ ${installationCost}`
+        : 'No (hardware delivery only)',
       grand_total: totalBuilderCost,
     };
 
@@ -336,7 +336,7 @@ function CctvContent() {
         preferred_date: preferredDate,
         notes,
         is_custom_build: true,
-        package_title: `কাস্টম সিসিটিভি বিল্ড (${totalCameras} ক্যামেরা সেটআপ)`,
+        package_title: `Custom CCTV Build (${totalCameras}-Camera Setup)`,
         total_price: totalBuilderCost,
         camera_count: totalCameras,
         dvr_option: selectedDvr?.name,
@@ -354,11 +354,11 @@ function CctvContent() {
         storage_name: selectedStorage?.name,
         installation: includeInstallation,
         address,
-        date: preferredDate || 'অতি দ্রুত',
+        date: preferredDate || 'ASAP',
       });
       setShowOrderModal(false);
     } catch (err: any) {
-      alert(err?.response?.data?.message || 'সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।');
+      alert(err?.response?.data?.message || 'Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -385,7 +385,7 @@ function CctvContent() {
             <span className="material-symbols-rounded text-[18px]">
               arrow_back
             </span>
-            <span>হোম পেজে ফিরে যান</span>
+            <span>Back to Home</span>
           </Link>
 
           <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-3">
@@ -397,13 +397,13 @@ function CctvContent() {
                 <span className="material-symbols-rounded text-[15px] text-amber-400">
                   security
                 </span>
-                <span>ই-সুরক্ষা সিসিটিভি</span>
+                <span>eSurokkha CCTV</span>
               </div>
               <h1 className="mb-1 text-xl font-bold tracking-[-0.3px] text-white sm:text-2xl md:text-3xl">
-                সিসিটিভি সিস্টেম বিল্ডার
+                CCTV System Builder
               </h1>
               <p className="mb-0 text-sm" style={{ color: '#f0fdf4' }}>
-                প্রয়োজন অনুযায়ী ক্যামেরা ও যন্ত্রাংশ বেছে নিন এবং লাইভ বাজেট দেখুন।
+                Choose cameras and components for your needs and view a live budget.
               </p>
             </div>
 
@@ -413,16 +413,16 @@ function CctvContent() {
                 style={{ backgroundColor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.2)' }}
               >
                 <div className="px-2 text-center">
-                  <div className="mb-0 text-lg font-bold text-amber-400">১০০%</div>
+                  <div className="mb-0 text-lg font-bold text-amber-400">100%</div>
                   <small className="text-[0.72rem] font-medium text-white">
-                    অরিজিনাল ব্র্যান্ড
+                    Original Brand
                   </small>
                 </div>
                 <div style={{ width: '1px', height: '30px', backgroundColor: 'rgba(255,255,255,0.25)' }} />
                 <div className="px-2 text-center">
-                  <div className="mb-0 text-lg font-bold text-white">২ বছর</div>
+                  <div className="mb-0 text-lg font-bold text-white">2 Years</div>
                   <small className="text-[0.72rem] font-medium text-white">
-                    অফিসিয়াল ওয়ারেন্টি
+                    Official Warranty
                   </small>
                 </div>
               </div>
@@ -450,7 +450,7 @@ function CctvContent() {
             <span className="material-symbols-rounded text-[18px]">
               tune
             </span>
-            সিসিটিভি পিসি বিল্ডার
+            CCTV PC Builder
           </button>
           <button
             type="button"
@@ -468,7 +468,7 @@ function CctvContent() {
             <span className="material-symbols-rounded text-[18px]">
               inventory_2
             </span>
-            রেডিমেড প্যাকেজ ({packages.length})
+            Ready Packages ({packages.length})
           </button>
         </div>
 
@@ -483,28 +483,28 @@ function CctvContent() {
               </span>
             </div>
             <span className="badge-green mb-2 rounded-full px-3 py-1 font-semibold">
-              অর্ডার রেফারেন্স: #{bookingSuccess.booking_id}
+              Order Ref: #{bookingSuccess.booking_id}
             </span>
-            <h3 className="mb-2 text-xl font-bold text-slate-900 sm:text-2xl">আপনার সিসিটিভি সেটআপ অর্ডার সফল হয়েছে!</h3>
+            <h3 className="mb-2 text-xl font-bold text-slate-900 sm:text-2xl">Your CCTV Setup Order Was Successful!</h3>
             <p className="mb-6 text-sm text-slate-500">
-              আমাদের সার্টিফায়েড সিসিটিভি টেকনিক্যাল টিম আপনার ভেন্যু পরিদর্শনের তারিখ অনুযায়ী যোগাযোগ করবে এবং ফ্রি সাইট সার্ভে সম্পন্ন করবে।
+              Our certified CCTV technical team will contact you on your preferred date and complete a free site survey.
             </p>
 
             <div className="mb-6 rounded-xl bg-slate-100 p-4 text-left text-sm">
               <div className="mb-1.5 flex justify-between">
-                <span className="text-slate-500">ক্যামেরা সংখ্যা:</span>
-                <strong className="text-slate-900">{bookingSuccess.total_cameras} টি</strong>
+                <span className="text-slate-500">Camera Count:</span>
+                <strong className="text-slate-900">{bookingSuccess.total_cameras} pcs</strong>
               </div>
               <div className="mb-1.5 flex justify-between">
-                <span className="text-slate-500">ডিভিআর রেকর্ডার:</span>
+                <span className="text-slate-500">DVR Recorder:</span>
                 <strong className="text-slate-900">{bookingSuccess.dvr_name}</strong>
               </div>
               <div className="mb-1.5 flex justify-between">
-                <span className="text-slate-500">হার্ডডিস্ক স্টোরেজ:</span>
+                <span className="text-slate-500">Hard Disk Storage:</span>
                 <strong className="text-slate-900">{bookingSuccess.storage_name}</strong>
               </div>
               <div className="mt-2 flex justify-between border-t border-slate-200 pt-2">
-                <span className="font-bold text-slate-900">সর্বমোট বাজেট:</span>
+                <span className="font-bold text-slate-900">Total Budget:</span>
                 <span className="mb-0 text-lg font-bold text-emerald-600">৳ {Number(bookingSuccess.total_price).toLocaleString()}</span>
               </div>
             </div>
@@ -515,13 +515,13 @@ function CctvContent() {
                 onClick={() => setBookingSuccess(null)}
                 className="btn rounded-full border border-slate-300 bg-white px-4 py-2 font-semibold text-slate-800 hover:border-slate-500 w-full sm:w-auto"
               >
-                নতুন বিল্ড তৈরি করুন
+                Create New Build
               </button>
               <Link
                 href="/dashboard"
                 className="btn-primary w-full rounded-full px-4 py-2 font-bold sm:w-auto"
               >
-                ড্যাশবোর্ডে দেখুন
+                View in Dashboard
               </Link>
             </div>
           </div>
@@ -538,7 +538,7 @@ function CctvContent() {
                     bolt
                   </span>
                   <span className="text-sm font-bold uppercase tracking-wide text-slate-900">
-                    ১-ক্লিকে জনপ্রিয় প্রিসেট লোড করুন:
+                    Load Popular Presets in 1 Click:
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -547,7 +547,7 @@ function CctvContent() {
                     onClick={() => applyPreset('2cam')}
                     className="btn-sm btn-outline rounded-full px-3 py-1.5 font-bold text-slate-900 shadow-sm"
                   >
-                    🏠 ২-ক্যামেরা হোম স্টার্টার
+                    🏠 2-Camera Home Starter
                   </button>
                   <button
                     type="button"
@@ -555,21 +555,21 @@ function CctvContent() {
                     className="btn-sm rounded-full border border-emerald-200 px-3 py-1.5 font-bold text-emerald-700 shadow-sm"
                     style={{ backgroundColor: '#DCFCE7' }}
                   >
-                    ⭐ ৪-ক্যামেরা অডিও ফুল এইচডি (জনপ্রিয়)
+                    ⭐ 4-Camera Audio Full HD (Popular)
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset('8cam')}
                     className="btn-sm btn-outline rounded-full px-3 py-1.5 font-bold text-slate-900 shadow-sm"
                   >
-                    🏢 ৮-ক্যামেরা কালার নাইট ভিশন
+                    🏢 8-Camera Color Night Vision
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset('custom_clear')}
                     className="btn-sm btn-ghost rounded-full px-3 py-1.5"
                   >
-                    রিসেট
+                    Reset
                   </button>
                 </div>
               </div>
@@ -590,18 +590,18 @@ function CctvContent() {
                   {hasChannelOverflow ? 'warning' : 'verified'}
                 </span>
                 <div className="text-sm">
-                  <strong>সিস্টেম কনফিগারেশন স্ট্যাটাস:</strong> মোট{' '}
-                  <span className="font-bold underline">{totalCameras}টি ক্যামেরা</span> (ইনডোর: {indoorCount}, আউটডোর: {outdoorCount}) • ডিভিআর:{' '}
-                  <strong>{dvrChannelLimit}-চ্যানেল</strong> • হার্ডডিস্ক: <strong>{selectedStorage?.capacity}</strong>
+                  <strong>System Configuration Status:</strong> Total{' '}
+                  <span className="font-bold underline">{totalCameras} cameras</span> (Indoor: {indoorCount}, Outdoor: {outdoorCount}) • DVR:{' '}
+                  <strong>{dvrChannelLimit}-Channel</strong> • Hard Disk: <strong>{selectedStorage?.capacity}</strong>
                   {hasChannelOverflow && (
                     <div className="mt-1 font-bold text-red-600">
-                      সতর্কতা: ক্যামেরার সংখ্যা ডিভিআর চ্যানেলের চেয়ে বেশি! অনুগ্রহ করে ৮ বা ১৬ চ্যানেল ডিভিআর সিলেক্ট করুন।
+                      Warning: Camera count exceeds DVR channels! Please select an 8 or 16-channel DVR.
                     </div>
                   )}
                 </div>
               </div>
               <span className="badge rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 shadow-sm">
-                কানেক্টর জোড়া: {totalCameras} সেট
+                Connector Pairs: {totalCameras} sets
               </span>
             </div>
 
@@ -617,12 +617,12 @@ function CctvContent() {
                         className="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white"
                         style={{ backgroundColor: '#14532D' }}
                       >
-                        ১
+                        1
                       </span>
                       <div>
-                        <h5 className="mb-0 text-base font-bold text-slate-900">ইনডোর সিসিটিভি ক্যামেরা (Indoor Dome)</h5>
+                        <h5 className="mb-0 text-base font-bold text-slate-900">Indoor CCTV Camera (Indoor Dome)</h5>
                         <p className="mb-0 text-[0.8rem] text-slate-500">
-                          বাসা, রুম, ক্যাশ কাউন্টার ও ইনডোর স্পেসের জন্য ডোম ক্যামেরা
+                          Dome cameras for homes, rooms, cash counters & indoor spaces
                         </p>
                       </div>
                     </div>
@@ -682,7 +682,7 @@ function CctvContent() {
                             <div className="mt-auto flex items-center justify-between border-t border-slate-200 pt-2">
                               <span className="font-bold" style={{ color: '#14532D', fontSize: '0.9rem' }}>
                                 ৳ {Number(price).toLocaleString()}
-                                <small className="font-normal text-slate-500" style={{ fontSize: '0.7rem' }}> / পিস</small>
+                                <small className="font-normal text-slate-500" style={{ fontSize: '0.7rem' }}> / pc</small>
                               </span>
                               <span className="badge bg-slate-100 text-slate-500" style={{ fontSize: '0.7rem' }}>{cam.resolution}</span>
                             </div>
@@ -701,12 +701,12 @@ function CctvContent() {
                         className="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white"
                         style={{ backgroundColor: '#14532D' }}
                       >
-                        ২
+                        2
                       </span>
                       <div>
-                        <h5 className="mb-0 text-base font-bold text-slate-900">আউটডোর সিসিটিভি ক্যামেরা (Outdoor Bullet)</h5>
+                        <h5 className="mb-0 text-base font-bold text-slate-900">Outdoor CCTV Camera (Outdoor Bullet)</h5>
                         <p className="mb-0 text-[0.8rem] text-slate-500">
-                          মেইন গেট, রাস্তা, ছাদ ও বাইরের আবহাওয়ার জন্য মেটাল ওয়াটারপ্রুফ
+                          Waterproof metal cameras for main gates, roads, rooftops & outdoor weather
                         </p>
                       </div>
                     </div>
@@ -765,7 +765,7 @@ function CctvContent() {
                             <div className="mt-auto flex items-center justify-between border-t border-slate-200 pt-2">
                               <span className="font-bold" style={{ color: '#14532D', fontSize: '0.9rem' }}>
                                 ৳ {Number(price).toLocaleString()}
-                                <small className="font-normal text-slate-500" style={{ fontSize: '0.7rem' }}> / পিস</small>
+                                <small className="font-normal text-slate-500" style={{ fontSize: '0.7rem' }}> / pc</small>
                               </span>
                               <span className="badge bg-slate-100 text-slate-500" style={{ fontSize: '0.7rem' }}>{cam.resolution}</span>
                             </div>
@@ -783,12 +783,12 @@ function CctvContent() {
                       className="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white"
                       style={{ backgroundColor: '#14532D' }}
                     >
-                      ৩
+                      3
                     </span>
                     <div>
-                      <h5 className="mb-0 text-base font-bold text-slate-900">ডিভিআর রেকর্ডার (Digital Video Recorder)</h5>
+                      <h5 className="mb-0 text-base font-bold text-slate-900">DVR Recorder (Digital Video Recorder)</h5>
                       <p className="mb-0 text-[0.8rem] text-slate-500">
-                        ক্যামেরা ফুটেজ রেকর্ডিং ও মোবাইল অ্যাপ কানেকশন ডিভাইস
+                        Footage recording & mobile app connection device
                       </p>
                     </div>
                   </div>
@@ -809,7 +809,7 @@ function CctvContent() {
                           >
                             <div className="mb-1 flex items-center justify-between">
                               <span className="badge rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-blue-700" style={{ fontSize: '0.72rem' }}>
-                                {dvr.channels} চ্যানেল ডিভিআর
+                                {dvr.channels}-Channel DVR
                               </span>
                               {isSelected && (
                                 <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-emerald-600 p-1 text-xs text-white">
@@ -847,12 +847,12 @@ function CctvContent() {
                       className="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white"
                       style={{ backgroundColor: '#14532D' }}
                     >
-                      ৪
+                      4
                     </span>
                     <div>
-                      <h5 className="mb-0 text-base font-bold text-slate-900">সার্ভিল্যান্স হার্ডডিস্ক (Storage HDD)</h5>
+                      <h5 className="mb-0 text-base font-bold text-slate-900">Surveillance Hard Disk (Storage HDD)</h5>
                       <p className="mb-0 text-[0.8rem] text-slate-500">
-                        ২৪/৭ বিরতিহীন সিসিটিভি রেকর্ডিংয়ের জন্য অফিসিয়াল ড্রাইভ
+                        Official drive for 24/7 continuous CCTV recording
                       </p>
                     </div>
                   </div>
@@ -888,7 +888,7 @@ function CctvContent() {
                               {hdd.days_estimate}
                             </p>
                             <div className="mt-auto border-t border-slate-200 pt-2 font-bold" style={{ color: '#14532D', fontSize: '0.85rem' }}>
-                              {hdd.price === 0 ? 'ফ্রি / নিজস্ব' : `৳ ${Number(hdd.price).toLocaleString()}`}
+                              {hdd.price === 0 ? 'Free / Own' : `৳ ${Number(hdd.price).toLocaleString()}`}
                             </div>
                           </div>
                         </div>
@@ -906,9 +906,9 @@ function CctvContent() {
                         className="flex h-7 w-7 items-center justify-center rounded-lg text-sm font-bold text-white"
                         style={{ backgroundColor: '#14532D' }}
                       >
-                        ৫
+                        5
                       </span>
-                      <h6 className="mb-0 text-base font-bold text-slate-900">সেন্ট্রাল পাওয়ার সাপ্লাই মেটাল বক্স</h6>
+                      <h6 className="mb-0 text-base font-bold text-slate-900">Central Power Supply Metal Box</h6>
                     </div>
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                       {catalogue.power_supplies?.map((psu: any) => {
@@ -947,12 +947,12 @@ function CctvContent() {
                           className="flex h-7 w-7 items-center justify-center rounded-lg text-sm font-bold text-white"
                           style={{ backgroundColor: '#14532D' }}
                         >
-                          ৬
+                          6
                         </span>
-                        <h6 className="mb-0 text-base font-bold text-slate-900">ভিডিও ও পাওয়ার ৩+১ প্রিমিয়াম ক্যাবল (মিটার)</h6>
+                        <h6 className="mb-0 text-base font-bold text-slate-900">Video & Power 3+1 Premium Cable (meters)</h6>
                       </div>
                       <span className="badge rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-base font-bold text-emerald-700">
-                        {cableMeters} মিটার (৳ {cableCost.toLocaleString()})
+                        {cableMeters} m (৳ {cableCost.toLocaleString()})
                       </span>
                     </div>
                     <input
@@ -966,10 +966,10 @@ function CctvContent() {
                       style={{ accentColor: '#14532D' }}
                     />
                     <div className="flex justify-between text-[0.75rem] text-slate-500">
-                      <span>২০ মি (ছোট ফ্ল্যাট)</span>
-                      <span>৮০ মি (৪ ক্যামেরা বাসা)</span>
-                      <span>১৬০ মি (বড় বাড়ি/অফিস)</span>
-                      <span>৩০০ মিটার</span>
+                      <span>20m (Small flat)</span>
+                      <span>80m (4-cam home)</span>
+                      <span>160m (Large home/office)</span>
+                      <span>300m</span>
                     </div>
                   </div>
 
@@ -993,10 +993,10 @@ function CctvContent() {
                         />
                         <div className="flex-1">
                           <h6 className="mb-1 text-sm font-bold text-slate-900">
-                            সহযোগীর দক্ষ টেকনিশিয়ান দ্বারা নিখুঁত ইনস্টলেশন ও মোবাইল অ্যাপ সেটআপ চাই
+                            Include professional installation & mobile app setup by Sohojogi technician
                           </h6>
                           <p className="mb-0 text-[0.78rem] text-slate-500">
-                            ওয়্যারিং, ড্রিলিং, ক্যামেরা অ্যাঙ্গেল ফিক্সিং, ডিভিআর কনফিগারেশন ও অ্যান্ড্রয়েড/আইফোনে লাইভ স্ট্রিমিং সাপোর্ট।
+                            Wiring, drilling, camera angle fixing, DVR configuration & Android/iPhone live streaming support.
                           </p>
                         </div>
                         <span className="whitespace-nowrap text-base font-bold text-emerald-600">
@@ -1016,18 +1016,18 @@ function CctvContent() {
                       <span className="material-symbols-rounded text-[20px] text-emerald-600">
                         receipt_long
                       </span>
-                      সিসিটিভি সিস্টেম সামারি
+                      CCTV System Summary
                     </h5>
                     <button
                       type="button"
                       onClick={handlePrintQuote}
                       className="btn-sm btn-outline inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm"
-                      title="কোটেশন প্রিন্ট করুন"
+                      title="Print quotation"
                     >
                       <span className="material-symbols-rounded text-[16px]">
                         print
                       </span>
-                      প্রিন্ট
+                      Print
                     </button>
                   </div>
 
@@ -1059,20 +1059,20 @@ function CctvContent() {
                     <div className="flex justify-between border-b border-slate-100 py-1">
                       <span className="text-slate-500">{selectedStorage?.name}</span>
                       <strong className="text-slate-900">
-                        {storageCost === 0 ? '০ ৳' : `৳ ${storageCost.toLocaleString()}`}
+                        {storageCost === 0 ? '৳ 0' : `৳ ${storageCost.toLocaleString()}`}
                       </strong>
                     </div>
 
                     <div className="flex justify-between border-b border-slate-100 py-1">
                       <span className="text-slate-500">{selectedPsu?.name}</span>
                       <strong className="text-slate-900">
-                        {psuCost === 0 ? '০ ৳' : `৳ ${psuCost.toLocaleString()}`}
+                        {psuCost === 0 ? '৳ 0' : `৳ ${psuCost.toLocaleString()}`}
                       </strong>
                     </div>
 
                     <div className="flex justify-between border-b border-slate-100 py-1">
                       <span className="text-slate-500">
-                        {cableMeters}m ক্যাবল + {totalCameras} কানেক্টর সেট
+                        {cableMeters}m Cable + {totalCameras} Connector Sets
                       </span>
                       <strong className="text-slate-900">
                         ৳ {(cableCost + connectorPrice).toLocaleString()}
@@ -1080,21 +1080,21 @@ function CctvContent() {
                     </div>
 
                     <div className="flex justify-between border-b border-slate-100 py-1">
-                      <span className="text-slate-500">প্রফেশনাল ইনস্টলেশন ফি</span>
+                      <span className="text-slate-500">Professional Installation Fee</span>
                       <strong className="text-emerald-600">
-                        {includeInstallation ? `৳ ${installationCost.toLocaleString()}` : '০ ৳'}
+                        {includeInstallation ? `৳ ${installationCost.toLocaleString()}` : '৳ 0'}
                       </strong>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-3">
                       <div>
-                        <div className="text-sm text-slate-500">সর্বমোট প্রাক্কলিত বাজেট</div>
+                        <div className="text-sm text-slate-500">Estimated Total Budget</div>
                         <div className="mb-0 text-2xl font-bold" style={{ color: '#14532D' }}>
                           ৳ {totalBuilderCost.toLocaleString()}
                         </div>
                       </div>
                       <span className="badge rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-emerald-700">
-                        ভ্যাট সহ
+                        Incl. VAT
                       </span>
                     </div>
                   </div>
@@ -1105,12 +1105,12 @@ function CctvContent() {
                     disabled={totalCameras === 0 || hasChannelOverflow}
                     className="btn-primary mt-4 w-full rounded-full py-2.5 font-bold shadow-sm"
                   >
-                    ইনস্টলেশন অর্ডার কনফার্ম করুন →
+                    Confirm Installation Order →
                   </button>
 
                   <div className="mt-2 text-center">
                     <small className="text-[0.75rem] text-slate-500">
-                      কোনো অগ্রিম পেমেন্ট নেই • কাজের পর সন্তুষ্ট হয়ে পরিশোধ করুন
+                      No advance payment • Pay after satisfied completion
                     </small>
                   </div>
                 </div>
@@ -1121,11 +1121,11 @@ function CctvContent() {
                     <span className="material-symbols-rounded text-[18px] text-emerald-600">
                       verified
                     </span>
-                    সহযোগী সিসিটিভি ওয়ারেন্টি
+                    Sohojogi CCTV Warranty
                   </div>
-                  <div className="mb-1">✓ ক্যামেরা ও ডিভিআরে ২ বছরের অফিসিয়াল রিপ্লেসমেন্ট</div>
-                  <div className="mb-1">✓ ১ বছর ফ্রি হোম সার্ভিস ও ফল্ট ফিক্সিং সাপোর্ট</div>
-                  <div>✓ লাইফটাইম রিমোট অ্যাপ কনফিগারেশন সহায়তা</div>
+                  <div className="mb-1">✓ 2-year official replacement on cameras & DVR</div>
+                  <div className="mb-1">✓ 1-year free home service & fault fixing support</div>
+                  <div>✓ Lifetime remote app configuration assistance</div>
                 </div>
               </div>
             </div>
@@ -1137,9 +1137,9 @@ function CctvContent() {
           <div>
             <div className="card-tl mb-4 flex flex-col justify-between gap-3 border-0 p-4 md:flex-row md:items-center">
               <div>
-                <h4 className="mb-1 text-xl font-bold text-slate-900">রেডিমেড সিসিটিভি কম্বো প্যাকেজ</h4>
+                <h4 className="mb-1 text-xl font-bold text-slate-900">Ready-Made CCTV Combo Packages</h4>
                 <p className="mb-0 text-sm text-slate-500">
-                  বাসা, শপ ও অফিসের জন্য সর্বাধিক বিক্রিত রেডিমেড বান্ডেল। পছন্দ অনুযায়ী বেছে নিন।
+                  Best-selling ready-made bundles for homes, shops & offices. Choose your fit.
                 </p>
               </div>
               <button
@@ -1147,7 +1147,7 @@ function CctvContent() {
                 onClick={() => setActiveTab('builder')}
                 className="btn-outline-success w-full rounded-full px-4 py-2 text-sm font-bold md:w-auto"
               >
-                পিসি বিল্ডার দিয়ে নিজে কাস্টমাইজ করুন →
+                Customize with PC Builder →
               </button>
             </div>
 
@@ -1157,7 +1157,7 @@ function CctvContent() {
                   <div>
                     <div className="mb-2 flex items-start justify-between">
                       <span className="badge rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-700">
-                        {pkg.badge || `${pkg.camera_count} ক্যামেরা প্যাকেজ`}
+                        {pkg.badge || `${pkg.camera_count}-Camera Package`}
                       </span>
                       <small className="font-semibold text-slate-500">{pkg.brand}</small>
                     </div>
@@ -1176,7 +1176,7 @@ function CctvContent() {
                           </div>
                         ))
                       ) : (
-                        <div>প্যাকেজের বিবরণ সংযুক্ত রয়েছে</div>
+                        <div>Package details are included</div>
                       )}
                     </div>
                   </div>
@@ -1200,7 +1200,7 @@ function CctvContent() {
                       }}
                       className="btn-primary w-full rounded-full px-3.5 py-2 text-sm font-bold shadow-sm md:w-auto"
                     >
-                      বিল্ডারে লোড করুন ও অর্ডার দিন →
+                      Load in Builder & Order →
                     </button>
                   </div>
                 </div>
@@ -1214,14 +1214,14 @@ function CctvContent() {
       <Modal open={showOrderModal} onClose={() => setShowOrderModal(false)} size="md">
         <div className="p-5 sm:p-6">
           <ModalCloseButton onClose={() => setShowOrderModal(false)} />
-          <h5 className="mb-1 pr-8 text-lg font-bold text-slate-900">সিসিটিভি ইনস্টলেশন বুকিং</h5>
-          <p className="mb-4 text-sm text-slate-500">আপনার ঠিকানা দিন, টেকনিশিয়ান সাইট পরিদর্শনে আসবেন</p>
+          <h5 className="mb-1 pr-8 text-lg font-bold text-slate-900">CCTV Installation Booking</h5>
+          <p className="mb-4 text-sm text-slate-500">Provide your address and a technician will visit your site</p>
 
           <form onSubmit={handleBuilderSubmit}>
             <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm">
               <div>
-                <strong className="block text-emerald-700">{totalCameras}টি ক্যামেরা কাস্টম সেটআপ</strong>
-                <small className="text-slate-500">ডিভিআর: {selectedDvr?.name}</small>
+                <strong className="block text-emerald-700">{totalCameras}-Camera Custom Setup</strong>
+                <small className="text-slate-500">DVR: {selectedDvr?.name}</small>
               </div>
               <span className="mb-0 whitespace-nowrap text-lg font-bold text-emerald-700">
                 ৳ {totalBuilderCost.toLocaleString()}
@@ -1229,45 +1229,45 @@ function CctvContent() {
             </div>
 
             <div className="mb-4">
-              <label className="label-tl text-xs">আপনার নাম <span className="text-red-600">*</span></label>
+              <label className="label-tl text-xs">Your Name <span className="text-red-600">*</span></label>
               <input
                 type="text"
                 required
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
-                placeholder="যেমন: ইঞ্জিনিয়ার মাহমুদ হাসান"
+                placeholder="e.g. Engineer Mahmud Hasan"
                 className="input-tl"
               />
             </div>
 
             <div className="mb-4">
-              <label className="label-tl text-xs">মোবাইল নম্বর <span className="text-red-600">*</span></label>
+              <label className="label-tl text-xs">Mobile Number <span className="text-red-600">*</span></label>
               <input
                 type="tel"
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="যেমন: 017xxxxxxxx"
+                placeholder="e.g. 017xxxxxxxx"
                 className="input-tl"
               />
             </div>
 
             <div className="mb-4 grid grid-cols-2 gap-2">
               <div>
-                <label className="label-tl text-xs">ভেন্যুর ধরন</label>
+                <label className="label-tl text-xs">Premise Type</label>
                 <select
                   value={premiseType}
                   onChange={(e) => setPremiseType(e.target.value)}
                   className="select-tl"
                 >
-                  <option value="home">আবাসিক বাড়ি / ফ্ল্যাট</option>
-                  <option value="shop">দোকান / শোরুম / রেস্টুরেন্ট</option>
-                  <option value="office">কর্পোরেট অফিস</option>
-                  <option value="factory">ফ্যাক্টরি / গুদাম / খামার</option>
+                  <option value="home">Residential Home / Flat</option>
+                  <option value="shop">Shop / Showroom / Restaurant</option>
+                  <option value="office">Corporate Office</option>
+                  <option value="factory">Factory / Warehouse / Farm</option>
                 </select>
               </div>
               <div>
-                <label className="label-tl text-xs">সম্ভাব্য তারিখ</label>
+                <label className="label-tl text-xs">Preferred Date</label>
                 <input
                   type="date"
                   value={preferredDate}
@@ -1278,24 +1278,24 @@ function CctvContent() {
             </div>
 
             <div className="mb-4">
-              <label className="label-tl text-xs">ইনস্টলেশনের পূর্ণাঙ্গ ঠিকানা <span className="text-red-600">*</span></label>
+              <label className="label-tl text-xs">Full Installation Address <span className="text-red-600">*</span></label>
               <textarea
                 rows={2}
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="যেমন: বাড়ি নং ৪, রোড নং ২, ধাপ ইঞ্জিনিয়ার পাড়া, রংপুর"
+                placeholder="e.g. House 4, Road 2, Dhap Engineer Para, Rangpur"
                 className="input-tl"
               />
             </div>
 
             <div className="mb-6">
-              <label className="label-tl text-xs">বিশেষ কোনো নির্দেশনা (ঐচ্ছিক)</label>
+              <label className="label-tl text-xs">Special Instructions (Optional)</label>
               <input
                 type="text"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="যেমন: ওয়াইফাই রাউটার নিচতলায় রয়েছে..."
+                placeholder="e.g. WiFi router is on the ground floor..."
                 className="input-tl"
               />
             </div>
@@ -1306,14 +1306,14 @@ function CctvContent() {
                 onClick={() => setShowOrderModal(false)}
                 className="btn-outline w-1/2 rounded-full py-2 font-semibold"
               >
-                বাতিল
+                Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
                 className="btn-primary w-1/2 rounded-full py-2 font-bold shadow-sm"
               >
-                {submitting ? 'অর্ডার হচ্ছে...' : 'অর্ডার কনফার্ম করুন →'}
+                {submitting ? 'Ordering...' : 'Confirm Order →'}
               </button>
             </div>
           </form>
@@ -1328,7 +1328,7 @@ export default function CctvPage() {
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center bg-slate-100 text-sm text-slate-500">
-          লোড হচ্ছে...
+          Loading...
         </div>
       }
     >

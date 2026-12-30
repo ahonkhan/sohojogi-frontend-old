@@ -26,7 +26,7 @@ export default function VerifyRegisterOtpPage() {
     e.preventDefault();
     const code = otp.join('');
     if (code.length < 4) {
-      setError('অনুগ্রহ করে ৪ ডিজিটের ওটিপি কোড সম্পূর্ণ লিখুন।');
+      setError('Please enter the complete 4-digit OTP code.');
       return;
     }
 
@@ -45,9 +45,9 @@ export default function VerifyRegisterOtpPage() {
             <span className="material-symbols-rounded text-[32px]">mark_email_read</span>
           </div>
 
-          <h4 className="mb-1 text-xl font-bold text-slate-900">অ্যাকাউন্ট ভেরিফিকেশন</h4>
+          <h4 className="mb-1 text-xl font-bold text-slate-900">Account Verification</h4>
           <p className="mb-5 text-sm text-slate-500">
-            রেজিস্ট্রেশন নিশ্চিত করতে আপনার মোবাইলে পাঠানো ওটিপি (OTP) লিখুন
+            Enter the OTP sent to your mobile to confirm registration
           </p>
 
           {error && (
@@ -78,16 +78,16 @@ export default function VerifyRegisterOtpPage() {
               disabled={loading}
               className="btn-primary btn-lg mb-3 w-full rounded-full"
             >
-              {loading ? 'ভেরিফাই করা হচ্ছে...' : 'রেজিস্ট্রেশন সম্পূর্ণ করুন'}
+              {loading ? 'Verifying...' : 'Complete Registration'}
             </button>
 
             <p className="mb-0 text-sm text-slate-500">
-              কোড পাননি?{' '}
+              Didn't receive the code?{' '}
               <button
                 type="button"
                 className="cursor-pointer bg-transparent p-0 align-baseline text-sm font-semibold text-brand"
               >
-                পুনরায় পাঠান
+                Resend
               </button>
             </p>
           </form>

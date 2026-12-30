@@ -28,20 +28,20 @@ import { MdOutlineScience, MdBiotech } from 'react-icons/md';
 
 const TEST_FAQS = [
   {
-    q: 'হোম স্যাম্পল কালেকশন কীভাবে কাজ করে?',
-    a: 'অর্ডার নিশ্চিত করার পর আমাদের প্রশিক্ষিত ও ভ্যাকসিনেটেড ফ্লেবোটোমিস্ট নির্ধারিত সময়ে আপনার বাসা বা অফিসে গিয়ে জীবাণুমুক্ত ভায়ালে নমুনা সংগ্রহ করবেন।',
+    q: 'How does home sample collection work?',
+    a: 'After confirming your order, our trained and vaccinated phlebotomist will visit your home or office at the scheduled time and collect samples in sterile vials.',
   },
   {
-    q: 'রিপোর্ট কতক্ষণের মধ্যে ও কীভাবে পাওয়া যাবে?',
-    a: 'ল্যাবে পরীক্ষা সম্পন্ন হওয়ার পর নির্ধারিত সময়ের মধ্যেই আপনার অ্যাকাউন্ট ড্যাশবোর্ড এবং হোয়াটসঅ্যাপ/এসএমএস-এর মাধ্যমে ডিজিটাল রিপোর্ট (PDF) পাঠানো হবে।',
+    q: 'How and when will I receive my report?',
+    a: 'Once testing is completed at the lab, your digital report (PDF) will be sent to your account dashboard and via WhatsApp/SMS within the promised timeframe.',
   },
   {
-    q: 'পরীক্ষার আগে কি খালি পেটে থাকতে হবে?',
-    a: 'টেস্টের ধরন অনুযায়ী প্রস্তুতি ভিন্ন হয়। ফাস্টিং লিপিড বা FBS-এর ক্ষেত্রে ১০-১২ ঘণ্টা খালি পেটে থাকতে হয়, তবে CBC-এর মতো সাধারণ রক্ত পরীক্ষায় খালি পেটে থাকার প্রয়োজন নেই।',
+    q: 'Do I need to fast before the test?',
+    a: 'Preparation depends on the test type. Fasting Lipid or FBS requires 10-12 hours of fasting, while routine blood tests like CBC do not.',
   },
   {
-    q: 'ল্যাব পার্টনার পরিবর্তন করলে কি দাম পরিবর্তন হয়?',
-    a: 'হ্যাঁ, প্রতিটি ডায়াগনস্টিক সেন্টারের নিজস্ব রেট রয়েছে। নিচের "Compare Lab Prices" তালিকা থেকে আপনার পছন্দের ল্যাব ও মূল্য বেছে নিতে পারবেন।',
+    q: 'Does the price change if I switch lab partners?',
+    a: 'Yes, each diagnostic center has its own rates. You can choose your preferred lab and price from the "Compare Lab Prices" list below.',
   },
 ];
 
@@ -106,7 +106,7 @@ function SingleTestDetailContent({ params }: { params: Promise<{ slug: string }>
     return (
       <div className="min-h-screen bg-[#f8fafc] py-20 text-center">
         <div className="inline-block w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-xs text-slate-500 mt-3">টেস্টের বিস্তারিত তথ্য লোড হচ্ছে...</p>
+        <p className="text-xs text-slate-500 mt-3">Loading test details...</p>
       </div>
     );
   }
@@ -115,13 +115,13 @@ function SingleTestDetailContent({ params }: { params: Promise<{ slug: string }>
     return (
       <div className="min-h-screen bg-[#f8fafc] py-20 px-4 text-center">
         <MdOutlineScience className="mx-auto text-5xl text-slate-300 mb-3" />
-        <h1 className="text-xl font-black text-slate-900 mb-2">টেস্টটি খুঁজে পাওয়া যায়নি</h1>
-        <p className="text-xs text-slate-500 mb-5">দুঃখিত, এই নামে কোনো ডায়াগনস্টিক টেস্ট পাওয়া যায়নি।</p>
+        <h1 className="text-xl font-black text-slate-900 mb-2">Test Not Found</h1>
+        <p className="text-xs text-slate-500 mb-5">Sorry, no diagnostic test was found with this name.</p>
         <Link
           href="/eshastho/home-collection-tests/tests"
           className="inline-flex items-center gap-2 rounded-xl bg-[#00796B] text-white px-5 py-2.5 text-xs font-bold hover:bg-[#00695c]"
         >
-          সকল টেস্ট দেখুন
+          View All Tests
         </Link>
       </div>
     );
@@ -261,7 +261,7 @@ function SingleTestDetailContent({ params }: { params: Promise<{ slug: string }>
               Compare Lab Prices ({labPrices.length} Labs)
             </h2>
             <p className="text-xs text-slate-500 mb-0">
-              আপনার পছন্দের ডায়াগনস্টিক সেন্টার ও মূল্য নির্বাচন করে সরাসরি বুক করুন
+              Select your preferred diagnostic center and price to book directly
             </p>
           </div>
 
@@ -317,7 +317,7 @@ function SingleTestDetailContent({ params }: { params: Promise<{ slug: string }>
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
               {test.short_description ||
-                `${test.name} একটি গুরুত্বপূর্ণ ডায়াগনস্টিক ল্যাব টেস্ট যা শরীরের স্বাস্থ্য অবস্থা নির্ণয় ও চিকিৎসকদের সঠিক সিদ্ধান্ত নিতে সহায়তা করে।`}
+                `${test.name} is an important diagnostic lab test that helps assess health conditions and supports accurate medical decisions.`}
             </p>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
@@ -357,10 +357,10 @@ function SingleTestDetailContent({ params }: { params: Promise<{ slug: string }>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { step: '1', title: 'Sample Collect', desc: 'সার্টিফাইড ফ্লেবোটোমিস্ট বাসা থেকে নিরাপদে নমুনা সংগ্রহ করেন।', Icon: MdOutlineScience, color: 'bg-amber-50 text-amber-800 border-amber-200' },
-              { step: '2', title: 'Sample Storage', desc: 'কোল্ড-চেইন বক্সে নিরাপদ তাপমাত্রায় নমুনা সংরক্ষণ করা হয়।', Icon: FiTruck, color: 'bg-sky-50 text-sky-800 border-sky-200' },
-              { step: '3', title: 'High-Tech Lab Facility', desc: 'আধুনিক অটোমেটেড অ্যানালাইজারে নির্ভরযোগ্য পরীক্ষা সম্পন্ন হয়।', Icon: MdBiotech, color: 'bg-rose-50 text-rose-800 border-rose-200' },
-              { step: '4', title: 'Accurate Digital Reports', desc: 'ভেরিফায়েড ডিজিটাল রিপোর্ট অনলাইনে ও হোয়াটসঅ্যাপে পান।', Icon: FiCheckCircle, color: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+              { step: '1', title: 'Sample Collect', desc: 'Certified phlebotomists safely collect samples from your home.', Icon: MdOutlineScience, color: 'bg-amber-50 text-amber-800 border-amber-200' },
+              { step: '2', title: 'Sample Storage', desc: 'Samples are stored at safe temperatures in cold-chain boxes.', Icon: FiTruck, color: 'bg-sky-50 text-sky-800 border-sky-200' },
+              { step: '3', title: 'High-Tech Lab Facility', desc: 'Reliable testing is performed on modern automated analyzers.', Icon: MdBiotech, color: 'bg-rose-50 text-rose-800 border-rose-200' },
+              { step: '4', title: 'Accurate Digital Reports', desc: 'Receive verified digital reports online and on WhatsApp.', Icon: FiCheckCircle, color: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
             ].map((s) => (
               <div key={s.step} className="rounded-2xl border border-slate-100 bg-slate-50/50 p-4 text-center">
                 <div className={`mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border ${s.color}`}>

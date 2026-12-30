@@ -38,22 +38,22 @@ export default function UserRegisterPage() {
     // Validation
     const cleanPhone = formData.phone.trim().replace(/^(?:\+88|88)/, '');
     if (!/^01[3-9]\d{8}$/.test(cleanPhone)) {
-      setError('অনুগ্রহ করে সঠিক ১১ ডিজিটের বাংলাদেশী মোবাইল নম্বর দিন (যেমন: 01712345678)।');
+      setError('Please enter a valid 11-digit Bangladeshi mobile number (e.g. 01712345678).');
       return;
     }
 
     if (formData.password.length < 6) {
-      setError('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+      setError('Password must be at least 6 characters.');
       return;
     }
 
     if (formData.password !== formData.password_confirmation) {
-      setError('পাসওয়ার্ড দুটি মিলছে না। অনুগ্রহ করে যাচাই করুন।');
+      setError('Passwords do not match. Please check again.');
       return;
     }
 
     if (!formData.agreeTerms) {
-      setError('সহযোগীর সেবা ব্যবহারের শর্তাবলীতে সম্মতি প্রদান করুন।');
+      setError('Please agree to Sohojogi\'s Terms of Service.');
       return;
     }
 
@@ -76,7 +76,7 @@ export default function UserRegisterPage() {
     } catch (err: any) {
       console.error('Registration error:', err);
       const errors = err.response?.data?.errors;
-      let msg = err.response?.data?.message || 'রেজিস্ট্রেশন সম্পন্ন করা সম্ভব হয়নি।';
+      let msg = err.response?.data?.message || 'Registration could not be completed.';
       if (errors) {
         const firstErrorKey = Object.keys(errors)[0];
         if (firstErrorKey && errors[firstErrorKey]?.[0]) {
@@ -100,11 +100,11 @@ export default function UserRegisterPage() {
               alt="Sohojogi"
               className="mb-2 h-12 w-auto rounded-xl object-contain shadow-sm"
             />
-            <span className="badge-green">নতুন নাগরিক নিবন্ধন</span>
+            <span className="badge-green">New Citizen Registration</span>
           </Link>
-          <h1 className="mt-2 mb-1 text-2xl font-bold text-slate-900">অ্যাকাউন্ট তৈরি করুন</h1>
+          <h1 className="mt-2 mb-1 text-2xl font-bold text-slate-900">Create Account</h1>
           <p className="mb-0 text-sm text-slate-500">
-            সহযোগীর ডিজিটাল নাগরিক নেটওয়ার্কে বিনামূল্যে আপনার অ্যাকাউন্ট খুলুন
+            Create your free account on Sohojogi's digital citizen network
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export default function UserRegisterPage() {
             {/* Full Name */}
             <div className="mb-4">
               <label className="label-tl">
-                আপনার পূর্ণ নাম <span className="text-red-600">*</span>
+                Full Name <span className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <span className="pointer-events-none absolute left-0 top-0 flex h-full w-10 items-center justify-center text-slate-400">
@@ -131,7 +131,7 @@ export default function UserRegisterPage() {
                   type="text"
                   name="name"
                   className="input-tl pl-10"
-                  placeholder="আপনার নাম লিখুন"
+                  placeholder="Enter your name"
                   value={formData.name}
                   onChange={handleChange}
                   required
@@ -142,7 +142,7 @@ export default function UserRegisterPage() {
             {/* Mobile Phone */}
             <div className="mb-4">
               <label className="label-tl">
-                মোবাইল নম্বর <span className="text-red-600">*</span>
+                Mobile Number <span className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <span className="pointer-events-none absolute left-0 top-0 flex h-full w-10 items-center justify-center text-slate-400">
@@ -159,14 +159,14 @@ export default function UserRegisterPage() {
                 />
               </div>
               <div className="mt-1 text-xs text-slate-500">
-                এই নম্বরে অ্যাপয়েন্টমেন্ট কনফার্মেশন ও ওটিপি পাঠানো হবে
+                Appointment confirmations and OTPs will be sent to this number
               </div>
             </div>
 
             {/* Optional Email */}
             <div className="mb-4">
               <label className="label-tl">
-                ইমেইল ঠিকানা <span className="font-normal text-slate-500">(ঐচ্ছিক)</span>
+                Email Address <span className="font-normal text-slate-500">(Optional)</span>
               </label>
               <div className="relative">
                 <span className="pointer-events-none absolute left-0 top-0 flex h-full w-10 items-center justify-center text-slate-400">
@@ -187,14 +187,14 @@ export default function UserRegisterPage() {
             <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="label-tl">
-                  পাসওয়ার্ড <span className="text-red-600">*</span>
+                  Password <span className="text-red-600">*</span>
                 </label>
                 <div className="relative">
                   <input
                     type={showPassword ? 'text' : 'password'}
                     name="password"
                     className="input-tl pr-11"
-                    placeholder="কমপক্ষে ৬ অক্ষর"
+                    placeholder="At least 6 characters"
                     value={formData.password}
                     onChange={handleChange}
                     required
@@ -214,13 +214,13 @@ export default function UserRegisterPage() {
 
               <div>
                 <label className="label-tl">
-                  পাসওয়ার্ড নিশ্চিত করুন <span className="text-red-600">*</span>
+                  Confirm Password <span className="text-red-600">*</span>
                 </label>
                 <input
                   type={showPassword ? 'text' : 'password'}
                   name="password_confirmation"
                   className="input-tl"
-                  placeholder="পুনরায় লিখুন"
+                  placeholder="Re-enter password"
                   value={formData.password_confirmation}
                   onChange={handleChange}
                   required
@@ -240,15 +240,15 @@ export default function UserRegisterPage() {
                 required
               />
               <label className="text-sm text-slate-500" htmlFor="agreeTerms">
-                আমি সহযোগীর{' '}
+                I agree to Sohojogi's{' '}
                 <Link href="/terms" className="font-medium text-brand">
-                  শর্তাবলী
+                  Terms & Conditions
                 </Link>{' '}
-                ও{' '}
+                and{' '}
                 <Link href="/privacy" className="font-medium text-brand">
-                  গোপনীয়তা নীতি
+                  Privacy Policy
                 </Link>{' '}
-                মেনে নিচ্ছি
+                accepted
               </label>
             </div>
 
@@ -260,11 +260,11 @@ export default function UserRegisterPage() {
               {loading ? (
                 <>
                   <span className="spinner h-5 w-5" role="status" aria-hidden="true" />
-                  <span>অ্যাকাউন্ট তৈরি হচ্ছে...</span>
+                  <span>Creating account...</span>
                 </>
               ) : (
                 <>
-                  <span>রেজিস্ট্রেশন সম্পন্ন করুন</span>
+                  <span>Complete Registration</span>
                   <span className="material-symbols-rounded text-[20px]">check_circle</span>
                 </>
               )}
@@ -273,9 +273,9 @@ export default function UserRegisterPage() {
 
           <div className="mt-6 border-t border-slate-200 pt-4 text-center">
             <p className="mb-0 text-sm text-slate-500">
-              ইতিমধ্যে অ্যাকাউন্ট আছে?{' '}
+              Already have an account?{' '}
               <Link href="/auth/login" className="font-bold text-brand">
-                লগইন করুন
+                Log in
               </Link>
             </p>
           </div>
@@ -284,7 +284,7 @@ export default function UserRegisterPage() {
         <div className="mt-6 text-center">
           <Link href="/" className="inline-flex items-center gap-1 text-sm text-slate-500 transition hover:text-brand">
             <span className="material-symbols-rounded text-[16px]">arrow_back</span>
-            মূল ওয়েবসাইটে ফিরে যান
+            Back to main website
           </Link>
         </div>
       </div>

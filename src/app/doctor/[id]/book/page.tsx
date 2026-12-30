@@ -79,7 +79,7 @@ export default function DoctorBookAppointmentPage() {
     e.preventDefault();
     if (!selectedChamber || !selectedDate || !doctor) return;
     if (!patientName.trim() || !patientPhone.trim()) {
-      setBookingError('অনুগ্রহ করে রোগীর নাম এবং মোবাইল নম্বর লিখুন।');
+      setBookingError('Please enter patient name and mobile number.');
       return;
     }
 
@@ -98,7 +98,7 @@ export default function DoctorBookAppointmentPage() {
       });
       setBookingSuccess(res);
     } catch (err: any) {
-      setBookingError(err?.response?.data?.message || 'অ্যাপয়েন্টমেন্ট বুকিং করতে সমস্যা হয়েছে।');
+      setBookingError(err?.response?.data?.message || 'Failed to book appointment.');
     } finally {
       setBookingLoading(false);
     }
@@ -118,9 +118,9 @@ export default function DoctorBookAppointmentPage() {
     return (
       <main className="min-h-screen bg-slate-50 py-12">
         <div className="page-container max-w-xl text-center">
-          <h1 className="text-xl font-bold text-slate-900">ডাক্তার পাওয়া যায়নি</h1>
+          <h1 className="text-xl font-bold text-slate-900">Doctor not found</h1>
           <Link href="/doctor" className="mt-4 inline-block rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white">
-            সকল ডাক্তার দেখুন
+            View All Doctors
           </Link>
         </div>
       </main>
@@ -150,22 +150,22 @@ export default function DoctorBookAppointmentPage() {
             href={`/doctor/${doctor.slug}`}
             className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
           >
-            প্রোফাইল দেখুন
+            View Profile
           </Link>
         </div>
 
         {/* Appointment Booking Card */}
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
-          <h2 className="mb-4 text-lg font-extrabold text-slate-900">অ্যাপয়েন্টমেন্ট বুক করুন</h2>
+          <h2 className="mb-4 text-lg font-extrabold text-slate-900">Book Appointment</h2>
 
           {bookingSuccess ? (
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white">
                 <i className="bi bi-check-lg text-2xl" />
               </div>
-              <h3 className="text-lg font-extrabold text-emerald-900">অ্যাপয়েন্টমেন্ট সফলভাবে বুক হয়েছে!</h3>
+              <h3 className="text-lg font-extrabold text-emerald-900">Appointment booked successfully!</h3>
               <p className="mt-1 text-sm text-emerald-800">
-                সিরিয়াল নম্বর: <span className="font-bold">{bookingSuccess.serial_number ?? selectedSlot ?? 'Confirmed'}</span>
+                Serial Number: <span className="font-bold">{bookingSuccess.serial_number ?? selectedSlot ?? 'Confirmed'}</span>
               </p>
               <div className="mt-4 flex justify-center gap-3">
                 <button
@@ -173,14 +173,14 @@ export default function DoctorBookAppointmentPage() {
                   onClick={() => setBookingSuccess(null)}
                   className="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-800"
                 >
-                  আরেকটি বুক করুন
+                  Book Another
                 </button>
                 <button
                   type="button"
                   onClick={() => router.push(`/doctor/${doctor.slug}`)}
                   className="rounded-xl border border-emerald-300 bg-white px-5 py-2 text-sm font-bold text-emerald-800"
                 >
-                  প্রোফাইলে ফিরুন
+                  Back to Profile
                 </button>
               </div>
             </div>
@@ -189,7 +189,7 @@ export default function DoctorBookAppointmentPage() {
               {/* Chamber Selection */}
               {chambers.length > 0 && (
                 <div>
-                  <label className="mb-1.5 block text-xs font-bold text-slate-800">চেম্বার নির্বাচন করুন:</label>
+                  <label className="mb-1.5 block text-xs font-bold text-slate-800">Select Chamber:</label>
                   <div className="flex flex-wrap gap-2">
                     {chambers.map((ch: any) => (
                       <button
@@ -211,7 +211,7 @@ export default function DoctorBookAppointmentPage() {
 
               {/* Date Selection */}
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-slate-800">তারিখ নির্বাচন করুন:</label>
+                <label className="mb-1.5 block text-xs font-bold text-slate-800">Select Date:</label>
                 <input
                   type="date"
                   value={selectedDate}
@@ -223,7 +223,7 @@ export default function DoctorBookAppointmentPage() {
 
               {/* Patient Category (General / New / Old) */}
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-slate-800">রোগীর ক্যাটাগরি বেছে নিন:</label>
+                <label className="mb-1.5 block text-xs font-bold text-slate-800">Select Patient Category:</label>
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
@@ -286,23 +286,23 @@ export default function DoctorBookAppointmentPage() {
 
               {/* Slots */}
               {availLoading ? (
-                <div className="text-xs text-slate-500">স্লট লোড হচ্ছে...</div>
+                <div className="text-xs text-slate-500">Loading slots...</div>
               ) : availability?.slots?.length > 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-3.5">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-200 pb-1.5 text-xs">
                     <div className="flex items-center gap-1 font-bold text-slate-800">
                       <i className="bi bi-ticket-perforated-fill text-emerald-600" />
-                      <span>সিরিয়াল স্লট বেছে নিন</span>
+                      <span>Select Serial Slot</span>
                     </div>
                     <div className="flex items-center gap-2.5 text-[11px] text-slate-500">
                       <span className="flex items-center gap-1">
-                        <span className="inline-block h-2 w-2 rounded-full border border-slate-300 bg-white" /> ফাঁকা
+                        <span className="inline-block h-2 w-2 rounded-full border border-slate-300 bg-white" /> Available
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="inline-block h-2 w-2 rounded-full bg-emerald-700" /> নির্বাচিত
+                        <span className="inline-block h-2 w-2 rounded-full bg-emerald-700" /> Selected
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="inline-block h-2 w-2 rounded-full bg-red-400" /> বুকড
+                        <span className="inline-block h-2 w-2 rounded-full bg-red-400" /> Booked
                       </span>
                     </div>
                   </div>
@@ -335,18 +335,18 @@ export default function DoctorBookAppointmentPage() {
               {/* Patient Info */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-slate-700">রোগীর নাম *</label>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">Patient Name *</label>
                   <input
                     type="text"
                     required
                     value={patientName}
                     onChange={(e) => setPatientName(e.target.value)}
-                    placeholder="রোগীর পূর্ণ নাম"
+                    placeholder="Full name of the patient"
                     className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-slate-700">মোবাইল নম্বর *</label>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">Mobile Number *</label>
                   <input
                     type="tel"
                     required
@@ -357,36 +357,36 @@ export default function DoctorBookAppointmentPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-slate-700">বয়স</label>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">Age</label>
                   <input
                     type="number"
                     value={patientAge}
                     onChange={(e) => setPatientAge(e.target.value)}
-                    placeholder="যেমন: ৩২"
+                    placeholder="e.g., 32"
                     className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-slate-700">লিঙ্গ</label>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">Gender</label>
                   <select
                     value={patientGender}
                     onChange={(e) => setPatientGender(e.target.value)}
                     className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-500"
                   >
-                    <option value="male">পুরুষ (Male)</option>
-                    <option value="female">মহিলা (Female)</option>
-                    <option value="other">অন্যান্য</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">সমস্যা / নোট (ঐচ্ছিক)</label>
+                <label className="mb-1 block text-xs font-bold text-slate-700">Problem / Notes (Optional)</label>
                 <textarea
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="সংক্ষেপে সমস্যার কথা লিখুন..."
+                  placeholder="Briefly describe the issue..."
                   className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-emerald-500"
                 />
               </div>
@@ -398,7 +398,7 @@ export default function DoctorBookAppointmentPage() {
                 disabled={bookingLoading}
                 className="w-full rounded-xl bg-emerald-700 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-60"
               >
-                {bookingLoading ? 'বুকিং হচ্ছে...' : 'অ্যাপয়েন্টমেন্ট কনফার্ম করুন'}
+                {bookingLoading ? 'Booking...' : 'Confirm Appointment'}
               </button>
             </form>
           )}

@@ -18,7 +18,7 @@ function BiodataListingContent() {
   const searchParams = useSearchParams();
   const initGender = searchParams.get('gender') || '';
   const initMarital = searchParams.get('marital_status') || '';
-  const initDistrict = searchParams.get('district') || 'সকল জেলা';
+  const initDistrict = searchParams.get('district') || 'All Districts';
 
   const { shortlist, ignored, sentProposals, toggleShortlist } = useBiyeshadiInteractions();
 
@@ -35,7 +35,7 @@ function BiodataListingContent() {
   const [minAge, setMinAge] = useState<number>(18);
   const [maxAge, setMaxAge] = useState<number>(60);
   const [selectedDistrict, setSelectedDistrict] = useState<string>(initDistrict);
-  const [selectedMedium, setSelectedMedium] = useState<string>('সকল');
+  const [selectedMedium, setSelectedMedium] = useState<string>('All');
 
   useEffect(() => {
     async function loadBiodatas() {
@@ -68,8 +68,8 @@ function BiodataListingContent() {
     setSelectedMaritalStatuses([]);
     setMinAge(18);
     setMaxAge(60);
-    setSelectedDistrict('সকল জেলা');
-    setSelectedMedium('সকল');
+    setSelectedDistrict('All Districts');
+    setSelectedMedium('All');
   };
 
   const filteredBiodatas = useMemo(() => {
@@ -99,7 +99,7 @@ function BiodataListingContent() {
 
       if (b.age < minAge || b.age > maxAge) return false;
 
-      if (selectedDistrict && selectedDistrict !== 'সকল জেলা') {
+      if (selectedDistrict && selectedDistrict !== 'All Districts') {
         if (
           b.permanent_district !== selectedDistrict &&
           b.present_district !== selectedDistrict
@@ -108,7 +108,7 @@ function BiodataListingContent() {
         }
       }
 
-      if (selectedMedium && selectedMedium !== 'সকল' && b.education_medium !== selectedMedium) {
+      if (selectedMedium && selectedMedium !== 'All' && b.education_medium !== selectedMedium) {
         return false;
       }
 
@@ -137,55 +137,55 @@ function BiodataListingContent() {
           <div className="flex items-center gap-6 whitespace-nowrap">
             <Link href="/biyeshadi" className="hover:text-[#5b2166] flex items-center gap-1.5 transition">
               <i className="bi bi-heart-fill text-[#a21caf]" />
-              <span>বিয়েশাদী হোম</span>
+              <span>Biyeshadi Home</span>
             </Link>
             <Link href="/biyeshadi/biodatas" className="text-[#5b2166] font-extrabold">
-              সকল বায়োডাটা
+              All Biodatas
             </Link>
             <Link href="/biyeshadi/create" className="hover:text-[#5b2166] transition">
-              বায়োডাটা তৈরি করুন
+              Create Biodata
             </Link>
           </div>
           <Link
             href="/biyeshadi/create"
             className="shrink-0 rounded-lg bg-[#5b2166] hover:bg-[#4a1a54] px-4 py-1.5 text-xs font-bold text-white transition"
           >
-            + বায়োডাটা আপলোড
+            + Upload Biodata
           </Link>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pt-6">
         <div className="flex flex-col lg:flex-row gap-6 items-start">
-          {/* LEFT SIDEBAR: ফিল্টার সমূহ */}
+          {/* LEFT SIDEBAR: Filters */}
           <aside className="w-full lg:w-72 shrink-0 rounded-2xl border border-purple-100 bg-white p-4 shadow-xs space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="text-sm font-extrabold text-[#5b2166] mb-0 flex items-center gap-2">
                 <i className="bi bi-sliders" />
-                <span>ফিল্টার সমূহ</span>
+                <span>Filters</span>
               </h2>
               <button
                 type="button"
                 onClick={clearAllFilters}
                 className="text-xs font-bold text-rose-600 hover:text-rose-800 cursor-pointer"
               >
-                রিসেট করুন
+                Reset
               </button>
             </div>
 
-            {/* প্রাথমিক */}
+            {/* Basic */}
             <div className="space-y-3.5">
               <h3 className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5 mb-0">
-                <i className="bi bi-layers text-[#5b2166]" /> প্রাথমিক
+                <i className="bi bi-layers text-[#5b2166]" /> Basic
               </h3>
 
               <div>
                 <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-                  নির্দিষ্ট বায়োডাটা নং দিয়ে খুঁজুন
+                  Search by specific biodata no.
                 </label>
                 <input
                   type="text"
-                  placeholder="যেমন: SHJ-M-32430"
+                  placeholder="e.g. SHJ-M-32430"
                   value={codeSearch}
                   onChange={(e) => setCodeSearch(e.target.value)}
                   className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs outline-none focus:border-[#5b2166]"
@@ -194,7 +194,7 @@ function BiodataListingContent() {
 
               <div>
                 <label className="block text-[11px] font-semibold text-slate-500 mb-1.5">
-                  আমি খুঁজছি
+                  I am looking for
                 </label>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <label className="flex items-center gap-1.5 cursor-pointer">
@@ -205,7 +205,7 @@ function BiodataListingContent() {
                       onChange={() => setSelectedGender('groom')}
                       className="accent-[#5b2166]"
                     />
-                    <span>পাত্রের বায়োডাটা</span>
+                    <span>Groom&apos;s Biodata</span>
                   </label>
                   <label className="flex items-center gap-1.5 cursor-pointer">
                     <input
@@ -215,17 +215,17 @@ function BiodataListingContent() {
                       onChange={() => setSelectedGender('bride')}
                       className="accent-[#5b2166]"
                     />
-                    <span>পাত্রীর বায়োডাটা</span>
+                    <span>Bride&apos;s Biodata</span>
                   </label>
                 </div>
               </div>
 
               <div>
                 <label className="block text-[11px] font-semibold text-slate-500 mb-1.5">
-                  বৈবাহিক অবস্থা
+                  Marital Status
                 </label>
                 <div className="grid grid-cols-2 gap-1.5 text-xs text-slate-700">
-                  {['অবিবাহিত', 'বিবাহিত', 'ডিভোর্সড', 'বিধবা', 'বিপত্নীক'].map((st) => (
+                  {['Unmarried', 'Married', 'Divorced', 'Widow', 'Widower'].map((st) => (
                     <label key={st} className="flex items-center gap-1.5 cursor-pointer">
                       <input
                         type="checkbox"
@@ -241,7 +241,7 @@ function BiodataListingContent() {
 
               <div>
                 <label className="block text-[11px] font-semibold text-slate-500 mb-1.5">
-                  বয়স ({toBnNum(minAge)} - {toBnNum(maxAge)} বছর)
+                  Age ({toBnNum(minAge)} - {toBnNum(maxAge)} yrs)
                 </label>
                 <div className="flex items-center gap-2">
                   <select
@@ -250,27 +250,27 @@ function BiodataListingContent() {
                     className="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs"
                   >
                     {[18, 20, 22, 24, 26, 28, 30, 35, 40].map((a) => (
-                      <option key={a} value={a}>{toBnNum(a)} বছর</option>
+                      <option key={a} value={a}>{toBnNum(a)} yrs</option>
                     ))}
                   </select>
-                  <span className="text-[11px] text-slate-400">থেকে</span>
+                  <span className="text-[11px] text-slate-400">to</span>
                   <select
                     value={maxAge}
                     onChange={(e) => setMaxAge(Number(e.target.value))}
                     className="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs"
                   >
                     {[25, 30, 35, 40, 45, 50, 60].map((a) => (
-                      <option key={a} value={a}>{toBnNum(a)}{a === 60 ? '+' : ''} বছর</option>
+                      <option key={a} value={a}>{toBnNum(a)}{a === 60 ? '+' : ''} yrs</option>
                     ))}
                   </select>
                 </div>
               </div>
             </div>
 
-            {/* ঠিকানা */}
+            {/* Address */}
             <div className="border-t border-slate-100 pt-4 space-y-2.5">
               <h3 className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5 mb-0">
-                <i className="bi bi-geo-alt-fill text-[#5b2166]" /> ঠিকানা
+                <i className="bi bi-geo-alt-fill text-[#5b2166]" /> Address
               </h3>
               <select
                 value={selectedDistrict}
@@ -283,35 +283,35 @@ function BiodataListingContent() {
               </select>
             </div>
 
-            {/* শিক্ষাগত মাধ্যম */}
+            {/* Education Medium */}
             <div className="border-t border-slate-100 pt-4 space-y-2.5">
               <h3 className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5 mb-0">
-                <i className="bi bi-mortarboard-fill text-[#5b2166]" /> শিক্ষাগত মাধ্যম
+                <i className="bi bi-mortarboard-fill text-[#5b2166]" /> Education Medium
               </h3>
               <select
                 value={selectedMedium}
                 onChange={(e) => setSelectedMedium(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs outline-none focus:border-[#5b2166]"
               >
-                <option value="সকল">সকল মাধ্যম</option>
-                <option value="জেনারেল">জেনারেল</option>
-                <option value="কওমি">কওমি</option>
-                <option value="আলিয়া">আলিয়া</option>
+                <option value="All">All Mediums</option>
+                <option value="General">General</option>
+                <option value="Qawmi">Qawmi</option>
+                <option value="Alia">Alia</option>
               </select>
             </div>
           </aside>
 
           {/* RIGHT MAIN AREA */}
           <div className="flex-1 w-full space-y-4">
-            {/* Top Tabs Matching Screenshot 2 */}
+            {/* Top Tabs */}
             <div className="rounded-2xl border border-purple-100 bg-white px-4 pt-3 shadow-xs">
               <div className="flex items-center gap-6 overflow-x-auto text-xs sm:text-sm font-bold border-b border-slate-100 pb-2.5">
                 {[
-                  { key: 'all', label: 'সকল' },
-                  { key: 'shortlist', label: `পছন্দের তালিকা (${toBnNum(shortlist.length)})` },
-                  { key: 'ignored', label: `অপছন্দের তালিকা (${toBnNum(ignored.length)})` },
-                  { key: 'sent', label: `প্রস্তাব পাঠিয়েছি (${toBnNum(sentProposals.length)})` },
-                  { key: 'received', label: 'প্রস্তাব পেয়েছি' },
+                  { key: 'all', label: 'All' },
+                  { key: 'shortlist', label: `Shortlisted (${toBnNum(shortlist.length)})` },
+                  { key: 'ignored', label: `Ignored (${toBnNum(ignored.length)})` },
+                  { key: 'sent', label: `Proposals Sent (${toBnNum(sentProposals.length)})` },
+                  { key: 'received', label: 'Proposals Received' },
                 ].map((t) => (
                   <button
                     key={t.key}
@@ -331,7 +331,7 @@ function BiodataListingContent() {
               <div className="py-2.5 text-xs font-semibold text-slate-600 flex items-center gap-2">
                 <i className="bi bi-people-fill text-[#5b2166]" />
                 <span>
-                  সর্বমোট <strong className="text-[#db2777]">{toBnNum(filteredBiodatas.length)}</strong> টি বায়োডাটা পাওয়া গেছে
+                  Total <strong className="text-[#db2777]">{toBnNum(filteredBiodatas.length)}</strong> biodatas found
                 </span>
               </div>
             </div>
@@ -339,18 +339,18 @@ function BiodataListingContent() {
             {/* 3-Column Biodata Grid */}
             {loading ? (
               <div className="rounded-2xl border border-purple-100 bg-white p-12 text-center text-xs text-slate-500">
-                বায়োডাটা লোড হচ্ছে...
+                Loading biodatas...
               </div>
             ) : filteredBiodatas.length === 0 ? (
               <div className="rounded-2xl border border-purple-100 bg-white p-12 text-center">
-                <p className="text-sm font-bold text-slate-700 mb-1">কোনো বায়োডাটা পাওয়া যায়নি</p>
-                <p className="text-xs text-slate-400 mb-4">ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন অথবা নতুন বায়োডাটা তৈরি করুন।</p>
+                <p className="text-sm font-bold text-slate-700 mb-1">No biodatas found</p>
+                <p className="text-xs text-slate-400 mb-4">Try changing your filters or create a new biodata.</p>
                 <button
                   type="button"
                   onClick={clearAllFilters}
                   className="rounded-xl bg-[#5b2166] text-white px-5 py-2 text-xs font-bold cursor-pointer"
                 >
-                  ফিল্টার রিসেট করুন
+                  Reset Filters
                 </button>
               </div>
             ) : (
@@ -378,13 +378,13 @@ function BiodataListingContent() {
                           <div className="flex items-center justify-between">
                             <span className="flex items-center gap-1.5 font-semibold text-slate-800">
                               <i className="bi bi-calendar3 text-slate-400" />
-                              {toBnNum(bio.age)} বছর
+                              {toBnNum(bio.age)} yrs
                             </span>
                             <button
                               type="button"
                               onClick={() => toggleShortlist(bio.biodata_code)}
                               className="text-slate-400 hover:text-rose-600 cursor-pointer"
-                              title={isFav ? 'পছন্দের তালিকা থেকে সরান' : 'পছন্দের তালিকায় যোগ করুন'}
+                              title={isFav ? 'Remove from shortlist' : 'Add to shortlist'}
                             >
                               <i className={`bi ${isFav ? 'bi-heart-fill text-rose-600' : 'bi-heart'}`} />
                             </button>
@@ -410,7 +410,7 @@ function BiodataListingContent() {
                         </div>
                       </div>
 
-                      {/* Bottom Row: Marital Status + বায়োডাটা → Button */}
+                      {/* Bottom Row: Marital Status + Biodata → Button */}
                       <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                         <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
                           <i className="bi bi-person-check text-[#5b2166]" />
@@ -421,7 +421,7 @@ function BiodataListingContent() {
                           href={`/biyeshadi/biodatas/${encodeURIComponent(bio.biodata_code)}`}
                           className="rounded-lg bg-[#5b2166] hover:bg-[#4a1a54] px-3.5 py-1.5 text-[11px] font-bold text-white transition flex items-center gap-1"
                         >
-                          <span>বায়োডাটা</span>
+                          <span>Biodata</span>
                           <i className="bi bi-arrow-right" />
                         </Link>
                       </div>

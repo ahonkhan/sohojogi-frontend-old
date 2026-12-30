@@ -48,9 +48,9 @@ export default function CaregiverLoginPage() {
             </div>
           </div>
 
-          <h3 className="mb-1 text-center text-2xl font-bold text-slate-900">কেয়ারগিভার লগইন</h3>
+          <h3 className="mb-1 text-center text-2xl font-bold text-slate-900">Caregiver Login</h3>
           <p className="mb-6 text-center text-sm text-slate-500">
-            আপনার কেয়ারগিভার অ্যাকাউন্টে লগইন করুন
+            Sign in to your caregiver account
           </p>
 
           {error && (
@@ -62,11 +62,11 @@ export default function CaregiverLoginPage() {
 
           <form onSubmit={handleLogin}>
             <div className="mb-3">
-              <label className="label-tl mb-1.5 text-sm font-semibold text-slate-900">ফোন নম্বর বা ইমেইল</label>
+              <label className="label-tl mb-1.5 text-sm font-semibold text-slate-900">Phone Number or Email</label>
               <input
                 type="text"
                 className="input-tl py-2"
-                placeholder="01XXXXXXXXX বা email@example.com"
+                placeholder="01XXXXXXXXX or email@example.com"
                 value={phoneOrEmail}
                 onChange={(e) => setPhoneOrEmail(e.target.value)}
                 required
@@ -75,7 +75,7 @@ export default function CaregiverLoginPage() {
 
             <div className="mb-4">
               <div className="flex justify-between">
-                <label className="label-tl mb-1.5 text-sm font-semibold text-slate-900">পাসওয়ার্ড</label>
+                <label className="label-tl mb-1.5 text-sm font-semibold text-slate-900">Password</label>
               </div>
               <input
                 type="password"
@@ -92,15 +92,15 @@ export default function CaregiverLoginPage() {
               disabled={submitting}
               className="btn-accent w-full rounded-xl py-2.5 font-bold text-white shadow-sm transition-all duration-200"
             >
-              {submitting ? 'লগইন হচ্ছে...' : 'লগইন করুন'}
+              {submitting ? 'Logging in...' : 'Login'}
             </button>
           </form>
 
           <div className="mt-6 text-center">
             <p className="mb-0 text-sm text-slate-500">
-              নতুন কেয়ারগিভার?{' '}
+              New caregiver?{' '}
               <Link href="/eshastho/caregiver/join" className="font-semibold text-blue-600 no-underline">
-                রেজিস্ট্রেশন করুন
+                Register
               </Link>
             </p>
           </div>

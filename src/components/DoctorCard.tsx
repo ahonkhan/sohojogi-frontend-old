@@ -27,7 +27,7 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
     const withoutParentheses = name.replace(/\([^)]*\)/g, '').trim();
     // Remove common prefixes/titles
     const cleaned = withoutParentheses
-      .replace(/^(Dr\.|Prof\.|Professor|Doctor|ডাক্তার|প্রফেসর)\s*/i, '')
+      .replace(/^(Dr\.|Prof\.|Professor|Doctor)\s*/i, '')
       .replace(/^(Md\.|Md|Mohammad|Mohammod|Mohammed)\s+/i, '')
       .replace(/[^a-zA-Z\s]/g, '')
       .trim();
