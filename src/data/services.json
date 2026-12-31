@@ -185,9 +185,40 @@
     "icon": "fa-solid fa-magnifying-glass",
     "services": [
       {
-        "name": "Onushondhan Service",
+        "name": "Lost Something",
         "icon": "fa-solid fa-magnifying-glass",
-        "url": "/onushondhan"
+        "url": "/onushondhan?type=lost"
+      },
+      {
+        "name": "Found Something",
+        "icon": "fa-solid fa-circle-check",
+        "url": "/onushondhan?type=found"
+      },
+      {
+        "name": "Want to Know",
+        "icon": "fa-solid fa-circle-question",
+        "url": "/onushondhan?type=inquiry"
+      }
+    ]
+  },
+  {
+    "category": "Moner Janala",
+    "icon": "fa-solid fa-book-open",
+    "services": [
+      {
+        "name": "Read Reflections",
+        "icon": "fa-solid fa-book-open",
+        "url": "/moner-janala"
+      },
+      {
+        "name": "Share Your Feelings",
+        "icon": "fa-solid fa-pen-to-square",
+        "url": "/moner-janala?tab=write"
+      },
+      {
+        "name": "Anonymous Note",
+        "icon": "fa-solid fa-user-secret",
+        "url": "/moner-janala?tab=anonymous"
       }
     ]
   }

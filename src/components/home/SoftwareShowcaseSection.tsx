@@ -192,17 +192,19 @@ function SoftwareCard({
           <button
             type="button"
             onClick={() => onDetails(item)}
-            className="h-9 rounded-lg bg-accent px-2 text-[0.78rem] font-semibold text-white shadow-sm transition hover:brightness-110 active:scale-[0.98]"
+            className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-accent px-2 text-[0.78rem] font-semibold text-white shadow-sm transition hover:brightness-110 active:scale-[0.98]"
           >
-            Details
+            <i className="bi bi-info-circle-fill text-[0.8rem]" />
+            <span>Details</span>
           </button>
 
           <button
             type="button"
             onClick={() => (item.type === 'ready' ? onDemo(item) : onOrder(item))}
-            className="h-9 rounded-lg bg-brand px-2 text-[0.78rem] font-semibold text-white shadow-sm transition hover:bg-brand-deep active:scale-[0.98]"
+            className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-brand px-2 text-[0.78rem] font-semibold text-white shadow-sm transition hover:bg-brand-deep active:scale-[0.98]"
           >
-            {item.type === 'ready' ? 'Live Demo' : 'Get Quote'}
+            <i className={`bi ${item.type === 'ready' ? 'bi-play-circle-fill' : 'bi-send-fill'} text-[0.8rem]`} />
+            <span>{item.type === 'ready' ? 'Live Demo' : 'Get Quote'}</span>
           </button>
         </div>
       </div>

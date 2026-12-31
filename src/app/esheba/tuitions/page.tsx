@@ -456,19 +456,10 @@ function TuitionsContent() {
         <div id="tutor-list" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Filters Sidebar */}
           <div className="lg:col-span-4 xl:col-span-3">
-            <div className="relative overflow-hidden bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm sticky top-6 space-y-4">
-              {/* Corner Ribbons: Orange top-left & bottom-right, Green bottom-left */}
-              <svg className="pointer-events-none absolute top-0 left-0 h-12 w-12" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-                <path d="M0 0H46C22 6 6 22 0 46V0Z" fill="#f97316" />
-              </svg>
-              <svg className="pointer-events-none absolute bottom-0 left-0 h-12 w-12" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-                <path d="M0 60H46C22 54 6 38 0 14V60Z" fill="#16a34a" />
-              </svg>
-              <svg className="pointer-events-none absolute bottom-0 right-0 h-12 w-12" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-                <path d="M60 60H14C38 54 54 38 60 14V60Z" fill="#f97316" />
-              </svg>
-
-              <div className="relative z-10 flex justify-between items-center pb-3 border-b border-slate-100">
+            <div className="sticky top-6 overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm">
+              <div className="h-1 w-full" style={{ background: 'linear-gradient(90deg, #14532D 0%, #059669 50%, #f97316 100%)' }} />
+              <div className="space-y-4 p-5">
+              <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                 <h3 className="font-extrabold text-slate-900 flex items-center gap-2 text-sm">
                   <FiSliders className="text-emerald-600" />
                   All Filters
@@ -529,7 +520,7 @@ function TuitionsContent() {
                     Select Subject
                   </label>
                   <select
-                    className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="select-tl !text-xs !px-3 !py-2.5 !rounded-xl"
                     value={subject}
                     onChange={(e) => {
                       setSubject(e.target.value);
@@ -539,7 +530,7 @@ function TuitionsContent() {
                     <option value="">All Subjects</option>
                     {subjects.map((s: any) => (
                       <option key={s.id || s.name} value={s.name}>
-                        {s.name} ({s.bn_name || ''})
+                        {s.name}
                       </option>
                     ))}
                   </select>
@@ -601,7 +592,7 @@ function TuitionsContent() {
                   <SearchableSelect
                     options={upazilas?.map((u: any) => ({
                       value: u.id,
-                      label: u.bn_name ? `${u.bn_name} (${u.name})` : u.name,
+                      label: u.name,
                     })) || []}
                     value={upazilaId}
                     onChange={handleUpazilaChange}
@@ -619,6 +610,7 @@ function TuitionsContent() {
                   Apply Filters
                 </button>
               </form>
+              </div>
             </div>
           </div>
 

@@ -264,7 +264,7 @@ export default function PathologyHomeCollectionSection() {
 
   // State
   const [categories, setCategories] = useState<Category[]>(DEFAULT_CATEGORIES);
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | 'all'>(1);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number | 'all'>('all');
   const [categorySearch, setCategorySearch] = useState('');
 
   const [tests, setTests] = useState<DiagnosticTest[]>(DEFAULT_TESTS);
@@ -302,7 +302,6 @@ export default function PathologyHomeCollectionSection() {
 
         if (catsRes && catsRes.length > 0) {
           setCategories(catsRes);
-          if (catsRes[0]?.id) setSelectedCategoryId(catsRes[0].id);
         }
         if (testsRes && testsRes.length > 0) {
           setTests(testsRes);
@@ -500,6 +499,43 @@ export default function PathologyHomeCollectionSection() {
                 className="flex snap-x snap-proximity gap-2.5 overflow-x-auto scroll-smooth pb-1"
                 style={{ scrollbarWidth: 'none' }}
               >
+                {/* Default "Regular Test" pill showing curated/all tests across categories */}
+                <div
+                  onClick={() => {
+                    setSelectedCategoryId('all');
+                    setCurrentPage(1);
+                  }}
+                  className="flex shrink-0 snap-start cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2.5"
+                  style={{
+                    border: selectedCategoryId === 'all' ? '1.5px solid #14532d' : '1.5px solid #e2e8f0',
+                    backgroundColor: selectedCategoryId === 'all' ? '#ecfdf5' : '#ffffff',
+                    boxShadow: selectedCategoryId === 'all' ? '0 4px 12px rgba(20,83,45,0.1)' : '0 2px 4px rgba(0,0,0,0.02)',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  <span
+                    className="shrink-0 rounded-full"
+                    style={{
+                      width: '10px',
+                      height: '10px',
+                      backgroundColor: '#16a34a',
+                      transform: selectedCategoryId === 'all' ? 'scale(1.35)' : 'none',
+                      boxShadow: selectedCategoryId === 'all' ? '0 0 8px #16a34a' : 'none',
+                      transition: 'transform 0.2s ease',
+                    }}
+                  />
+                  <span
+                    className="mb-0 whitespace-nowrap font-semibold"
+                    style={{
+                      fontSize: '0.92rem',
+                      color: selectedCategoryId === 'all' ? '#14532d' : '#334155',
+                      fontWeight: selectedCategoryId === 'all' ? 700 : 600,
+                    }}
+                  >
+                    Regular Test
+                  </span>
+                </div>
+
                 {filteredCategories.map((cat, idx) => {
                   const variant = COLOR_VARIANTS[idx % 5];
                   const isActive = selectedCategoryId === cat.id;

@@ -145,6 +145,13 @@ body.has-bottom-nav .app-float {
 @utility input-tl {
   @apply w-full rounded-lg border border-[#ff4500]/65 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#ff4500] focus:ring-[3px] focus:ring-[#ff4500]/20;
 }
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
 @utility select-tl {
   @apply input-tl appearance-none pr-9;
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
