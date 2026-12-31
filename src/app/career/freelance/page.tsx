@@ -1,5 +1,6 @@
 "use client";
 
+import { careerApi } from '@/lib/api';
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
@@ -77,7 +78,10 @@ const INITIAL_GIGS: Gig[] = [
 ];
 
 export default function CareerFreelancePage() {
-  const [gigs, setGigs] = useState<Gig[]>(INITIAL_GIGS);
+  const [gigs, setGigs] = useState<Gig[]>([]);
+  React.useEffect(() => {
+    careerApi.getGigs().then((data) => setGigs(Array.isArray(data) ? data.map((g: any) => ({ id: g.id, title: g.title, freelancer: g.seller_name || 'Freelancer', rating: Number(g.rating || 5), reviews: Number(g.orders_count || 0), startingPrice: Number(String(g.budget || '0').replace(/[^0-9.]/g, '')) || 0, deliveryDays: g.delivery_time || '3 Days', category: g.category || 'General', badge: 'Verified', description: g.description || '' })) : [])).catch(() => setGigs([]));
+  }, []);
   const [selectedCat, setSelectedCat] = useState('all');
   const [search, setSearch] = useState('');
   const [hireGig, setHireGig] = useState<Gig | null>(null);
@@ -107,29 +111,37 @@ export default function CareerFreelancePage() {
     });
   }, [gigs, selectedCat, search]);
 
-  const handleHireSubmit = (e: React.FormEvent) => {
+  const handleHireSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setHireSent(true);
+    if (!hireGig) return;
+    try {
+      await careerApi.hireGig(hireGig.id, {
+        client_name: 'Client',
+        phone: 'N/A',
+        project_details: 'Hire request from Freelance Marketplace',
+      });
+      setHireSent(true);
+    } catch {
+      alert('Failed to send hire request. Please try again.');
+    }
   };
 
-  const handleCreateGig = (e: React.FormEvent) => {
+  const handleCreateGig = async (e: React.FormEvent) => {
     e.preventDefault();
-    setGigs((prev) => [
-      {
-        id: Date.now(),
+    try {
+      await careerApi.postGig({
         title: newGig.title,
-        freelancer: newGig.freelancer,
-        rating: 5.0,
-        reviews: 1,
-        startingPrice: Number(newGig.startingPrice) || 1500,
-        deliveryDays: newGig.deliveryDays,
+        seller_name: newGig.freelancer,
         category: newGig.category,
-        badge: 'New',
+        budget: String(newGig.startingPrice || 1500),
+        delivery_time: newGig.deliveryDays,
         description: newGig.description,
-      },
-      ...prev,
-    ]);
-    setShowPostGig(false);
+      });
+      alert('Gig submitted for admin approval. It will appear live once approved.');
+      setShowPostGig(false);
+    } catch {
+      alert('Failed to submit gig. Please try again.');
+    }
   };
 
   return (

@@ -126,111 +126,32 @@ const MAIN_CATEGORIES: MainCategory[] = [
       { name: 'Bridal Makeover', icon: 'wand-magic-sparkles', iconType: 'fa', url: '/biyeshadi/makeover' },
     ],
   },
+  {
+    id: 'Onushondhan',
+    title: 'Onushondhan',
+    bnSubtitle: 'Lost, Found & Inquiry',
+    mainIcon: 'search_insights',
+    services: [
+      { name: 'Lost Something', icon: 'magnifying-glass', iconType: 'fa', url: '/onushondhan?type=lost' },
+      { name: 'Found Something', icon: 'circle-check', iconType: 'fa', url: '/onushondhan?type=found' },
+      { name: 'Want to Know', icon: 'circle-question', iconType: 'fa', url: '/onushondhan?type=inquiry' },
+    ],
+  },
+  {
+    id: 'MonerJanala',
+    title: 'Moner Janala',
+    bnSubtitle: 'Express Your Feelings',
+    mainIcon: 'auto_stories',
+    services: [
+      { name: 'Share Your Feelings', icon: 'pen-to-square', iconType: 'fa', url: '/moner-janala?tab=write' },
+      { name: 'Read Reflections', icon: 'book-open', iconType: 'fa', url: '/moner-janala' },
+      { name: 'Anonymous Note', icon: 'user-secret', iconType: 'fa', url: '/moner-janala?tab=anonymous' },
+    ],
+  },
 ];
 
 const hideScrollbarCls =
   '[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden';
-
-// Fallback Image Assets & Data for Hospital & Diagnostic Cards (matching reference)
-const DEFAULT_HOSPITAL_IMAGES = [
-  'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80',
-];
-
-const DEFAULT_DIAGNOSTIC_IMAGES = [
-  'https://images.unsplash.com/photo-1579684389782-64d84b5e905d?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1530026405186-ed1ea0ac7a63?auto=format&fit=crop&w=600&q=80',
-];
-
-const FALLBACK_HOSPITALS = [
-  {
-    id: 1,
-    name: 'Good Health Hospital',
-    slug: 'good-health-hospital',
-    address: 'Rangpur Sadar',
-    rating: 4.8,
-    reviews_count: 320,
-    facilities: ['General', 'Pathology', '24/7'],
-    phone_primary: '+880255165088',
-  },
-  {
-    id: 2,
-    name: 'Dhaka Gastroliver Hospital',
-    slug: 'dhaka-gastroliver-hospital',
-    address: 'Rangpur',
-    rating: 4.7,
-    reviews_count: 280,
-    facilities: ['Liver Care', 'Gastro', '24/7'],
-    phone_primary: '10678',
-  },
-  {
-    id: 3,
-    name: 'Labaid Hospital',
-    slug: 'labaid-hospital',
-    address: 'Rangpur',
-    rating: 4.6,
-    reviews_count: 250,
-    facilities: ['Cardiology', 'Diagnostics', '24/7'],
-    phone_primary: '10616',
-  },
-  {
-    id: 4,
-    name: 'Ahsania Mission Hospital',
-    slug: 'ahsania-mission-hospital',
-    address: 'Uttara, Dhaka',
-    rating: 4.7,
-    reviews_count: 420,
-    facilities: ['Cancer Care', '24/7', 'Ambulance'],
-    phone_primary: '09666767655',
-  },
-];
-
-const FALLBACK_DIAGNOSTICS = [
-  {
-    id: 1,
-    name: 'Popular Diagnostic Centre',
-    slug: 'popular-diagnostic-centre',
-    address: 'Dhamrai, Dhaka',
-    rating: 4.8,
-    reviews_count: 340,
-    services: ['Digital Lab', 'Blood Test', '24/7 Open'],
-    phone_primary: '09613787801',
-  },
-  {
-    id: 2,
-    name: 'Ibn Sina Diagnostic Center',
-    slug: 'ibn-sina-diagnostic-center',
-    address: 'Dhanmondi, Dhaka',
-    rating: 4.9,
-    reviews_count: 510,
-    services: ['MRI & CT', 'Pathology', 'ECG'],
-    phone_primary: '10615',
-  },
-  {
-    id: 3,
-    name: 'Medinova Medical Services',
-    slug: 'medinova-medical-services',
-    address: 'Mirpur, Dhaka',
-    rating: 4.7,
-    reviews_count: 220,
-    services: ['Ultrasound', 'Hormone', 'Dental X-Ray'],
-    phone_primary: '01711223344',
-  },
-  {
-    id: 4,
-    name: 'Evercare Diagnostic & Lab',
-    slug: 'evercare-diagnostic-lab',
-    address: 'Bashundhara, Dhaka',
-    rating: 4.9,
-    reviews_count: 430,
-    services: ['Molecular Lab', 'Biochemistry', 'Home Sample'],
-    phone_primary: '10678',
-  },
-];
 
 export default function HomePage() {
   const router = useRouter();

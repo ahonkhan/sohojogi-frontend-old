@@ -486,6 +486,14 @@ function GuardsContent() {
                         <span className="text-[11px] text-blue-700">{guards.length} ready</span>
                       </div>
 
+                      {guards.length === 0 ? (
+                        <div className="py-6 px-4 text-center rounded-xl bg-amber-50/60 border border-amber-200 text-xs text-amber-900">
+                          <div className="font-bold mb-1">No security guard profiles found yet</div>
+                          <p className="mb-0 text-[11px] text-amber-800">
+                            Please select <strong>Assigned by Sohojogi</strong> to book immediately, or add active guards from the Admin Panel.
+                          </p>
+                        </div>
+                      ) : (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
                         {guards.map((g) => {
                           const isGSelected = selectedGuard?.id === g.id;
@@ -531,6 +539,7 @@ function GuardsContent() {
                           );
                         })}
                       </div>
+                      )}
                     </div>
                   )}
 

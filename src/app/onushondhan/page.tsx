@@ -2,10 +2,12 @@
 
 import React, { useEffect, useState } from 'react';
 import SearchableSelect from '@/components/common/SearchableSelect';
-import { locationApi } from '@/lib/api';
+import { locationApi, onushondhanApi } from '@/lib/api';
 
 export default function OnushondhanPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [districts, setDistricts] = useState<any[]>([]);
   const [formData, setFormData] = useState({
     service_type: 'lost_found',
@@ -19,13 +21,22 @@ export default function OnushondhanPage() {
     locationApi.getDistricts().then(setDistricts).catch(() => null);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.district) {
       alert('Please select your district.');
       return;
     }
-    setSubmitted(true);
+    try {
+      setSubmitting(true);
+      setSubmitError('');
+      await onushondhanApi.submitRequest(formData);
+      setSubmitted(true);
+    } catch (err: any) {
+      setSubmitError(err?.response?.data?.message || 'Failed to submit request. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

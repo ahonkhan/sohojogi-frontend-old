@@ -4,13 +4,12 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Modal from '@/components/common/Modal';
 import SearchableSelect from '@/components/common/SearchableSelect';
-import { locationApi } from '@/lib/api';
-import axios from 'axios';
+import { locationApi, homeCareApi } from '@/lib/api';
 
 interface HomeCareService {
-  id: string;
+  id: number | string;
   name: string;
-  enName: string;
+  enName?: string; en_name?: string;
   category: 'clinical' | 'wound' | 'diagnostic' | 'emergency';
   price: number;
   duration: string;
@@ -20,120 +19,12 @@ interface HomeCareService {
   included: string[];
 }
 
-const HOME_CARE_SERVICES: HomeCareService[] = [
-  {
-    id: 'cannula',
-    name: 'IV Cannula Setup',
-    enName: 'Intravenous Cannula Insertion',
-    category: 'clinical',
-    price: 350,
-    duration: '20-30 min',
-    icon: 'bi-droplet-fill',
-    badge: 'Emergency Nursing',
-    description: 'Safe and painless IV cannula insertion and fixation by experienced registered nurses.',
-    included: ['New sterile cannula', 'Alcohol swab & tape', 'Vein locating & test flush', 'Infection prevention care'],
-  },
-  {
-    id: 'saline',
-    name: 'IV Saline Setup & Monitoring',
-    enName: 'Saline Infusion & Drop Monitoring',
-    category: 'clinical',
-    price: 450,
-    duration: '1-2 hrs',
-    icon: 'bi-water',
-    badge: 'Popular Service',
-    description: 'Normal saline, DNS, or rice saline infusion at the prescribed drip rate as directed by a doctor.',
-    included: ['Infusion set connection', 'Drip rate calculation', 'Patient reaction monitoring', 'Safe removal upon completion'],
-  },
-  {
-    id: 'bp_check',
-    name: 'Blood Pressure (BP) & Vitals Check',
-    enName: 'Blood Pressure & Vital Signs Check',
-    category: 'diagnostic',
-    price: 150,
-    duration: '15-20 min',
-    icon: 'bi-heart-pulse-fill',
-    badge: 'Routine Checkup',
-    description: 'Accurate blood pressure, pulse rate, body temperature, and oxygen level (SpO2) measurement using manual and digital devices.',
-    included: ['Systolic/diastolic BP', 'Pulse oximeter test', 'Body temperature check', 'Health record logging'],
-  },
-  {
-    id: 'dressing',
-    name: 'Wound Dressing & Bandaging',
-    enName: 'Sterile Wound Dressing & Bandage',
-    category: 'wound',
-    price: 400,
-    duration: '30-45 min',
-    icon: 'bi-bandaid-fill',
-    badge: 'Sterile Care',
-    description: '100% antiseptic dressing for surgical sutures, diabetic ulcers, burns, or cut wounds.',
-    included: ['Sterile gauze & cotton', 'Antiseptic wash & ointment', 'Sterile dressing bandage', 'Wound healing advice'],
-  },
-  {
-    id: 'injection',
-    name: 'Injection Push (IV / IM / SC)',
-    enName: 'Medication Injection Administration',
-    category: 'clinical',
-    price: 250,
-    duration: '15-20 min',
-    icon: 'bi-capsule',
-    badge: 'As Prescribed',
-    description: 'IV or intramuscular administration of antibiotics, painkillers, or vitamins as advised by a doctor.',
-    included: ['Sterile disposable syringe', 'Skin sensitivity check', 'Proper angle administration', 'Post-injection observation'],
-  },
-  {
-    id: 'catheter',
-    name: 'Catheter Setup & Replacement',
-    enName: 'Urinary Catheter Insertion / Replacement',
-    category: 'clinical',
-    price: 750,
-    duration: '45-60 min',
-    icon: 'bi-shield-plus',
-    badge: 'Experienced Paramedic',
-    description: 'Sterile urinary Foley catheter insertion, urine bag connection, and bladder wash.',
-    included: ['Urinary catheter tube', 'Sterile jelly & disposable gloves', 'Urine collection bag connection', 'Hygiene & care instructions'],
-  },
-  {
-    id: 'rbs_sugar',
-    name: 'Blood Sugar Test (RBS / FBS)',
-    enName: 'Blood Glucose Test at Home',
-    category: 'diagnostic',
-    price: 150,
-    duration: '10-15 min',
-    icon: 'bi-activity',
-    badge: 'Instant Result',
-    description: 'Instant fasting or random blood sugar test in 1 minute from a single drop of blood using a digital glucometer.',
-    included: ['Sterile lancet needle', 'Glucose test strip', 'Instant result readout', 'Logsheet record entry'],
-  },
-  {
-    id: 'nebulization',
-    name: 'Nebulization (Breathing Support)',
-    enName: 'Home Nebulization for Respiratory Care',
-    category: 'emergency',
-    price: 300,
-    duration: '25-30 min',
-    icon: 'bi-wind',
-    badge: 'Breathing Support',
-    description: 'Nebulizer medication therapy for asthma, bronchitis, or shortness of breath as prescribed by a doctor.',
-    included: ['Nebulizer machine support', 'Disposable mask & tubing', 'Prescribed medicine mixing', 'Oxygen saturation check'],
-  },
-  {
-    id: 'full_day_nurse',
-    name: 'Full-Day Nursing Support (8 Hours)',
-    enName: 'Full-Day Home Nurse (8 Hours Shift)',
-    category: 'emergency',
-    price: 1800,
-    duration: '8-hr duty',
-    icon: 'bi-person-heart',
-    badge: 'Dedicated Care',
-    description: 'Full-day skilled nursing support for post-surgery, bedridden, elderly, or post-ICU patients.',
-    included: ['All medication scheduling', 'Vital signs & BP tracking', 'Feeding & catheter monitoring', 'Doctor-patient coordination'],
-  },
-];
 
 export default function HomeCarePage() {
   const [districts, setDistricts] = useState<any[]>([]);
   const [upazilas, setUpazilas] = useState<any[]>([]);
+  const [services, setServices] = useState<HomeCareService[]>([]);
+  const [loadingServices, setLoadingServices] = useState<boolean>(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   
   // Booking modal state
@@ -154,6 +45,8 @@ export default function HomeCarePage() {
 
   useEffect(() => {
     locationApi.getDistricts().then(setDistricts).catch(console.error);
+    setLoadingServices(true);
+    homeCareApi.getServices().then((data) => setServices(Array.isArray(data) ? data : [])).catch(() => setServices([])).finally(() => setLoadingServices(false));
     const today = new Date().toISOString().split('T')[0];
     setPreferredDate(today);
   }, []);
@@ -208,14 +101,20 @@ export default function HomeCarePage() {
         client_address: fullAddressString,
         start_date: preferredDate || new Date().toISOString().split('T')[0],
         duration: selectedService?.duration || '1 Hour',
-        patient_details: `Service: ${selectedService?.name} (${selectedService?.enName}) | Time: ${preferredTime} | Patient Note: ${patientDetails}`,
+        patient_details: `Service: ${selectedService?.name} (${selectedService?.enName || selectedService?.en_name}) | Time: ${preferredTime} | Patient Note: ${patientDetails}`,
       };
 
-      try {
-        await axios.post('http://127.0.0.1:8000/api/caregivers/book-package', payload);
-      } catch (err) {
-        // Fallback smooth handling
-      }
+      const res = await homeCareApi.bookService({
+        home_care_service_id: Number(selectedService?.id) || null,
+        service_name: selectedService?.name || 'Home Care Service',
+        patient_name: clientName.trim(),
+        phone: clientPhone.trim(),
+        address: fullAddressString,
+        preferred_date: preferredDate || undefined,
+        preferred_time: preferredTime,
+        amount: Number(selectedService?.price || 0),
+        notes: patientDetails.trim() || undefined,
+      });
 
       setBookingSuccess({
         id: 'HC-' + Math.floor(100000 + Math.random() * 900000),
@@ -232,7 +131,7 @@ export default function HomeCarePage() {
     }
   };
 
-  const filteredServices = HOME_CARE_SERVICES.filter(service => {
+  const filteredServices = services.filter((service) => {
     if (selectedCategory === 'all') return true;
     return service.category === selectedCategory;
   });
@@ -403,7 +302,7 @@ export default function HomeCarePage() {
                         {service.name}
                       </h5>
                       <small className="block text-[11px] font-medium text-slate-500">
-                        {service.enName}
+                        {service.enName || service.en_name}
                       </small>
                     </div>
                   </div>
@@ -429,7 +328,7 @@ export default function HomeCarePage() {
                     Included in Service:
                   </span>
                   <div className="space-y-2">
-                    {service.included.map((inc, i) => (
+                    {(service.included || []).map((inc, i) => (
                       <div key={i} className="flex items-start gap-2 text-[12.5px] text-slate-700">
                         <i className="bi bi-check-circle-fill mt-0.5 shrink-0 text-[#0f6b4a] text-[13px]" />
                         <span className="leading-snug">{inc}</span>

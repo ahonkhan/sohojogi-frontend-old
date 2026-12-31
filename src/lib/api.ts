@@ -732,3 +732,117 @@ export const biyeshadiApi = {
   },
 };
 
+export const softwareApi = {
+  getAll: async (type?: 'ready' | 'custom') => {
+    const res = await apiClient.get('/software', { params: type ? { type } : undefined });
+    return res.data?.data || [];
+  },
+  submitOrder: async (payload: {
+    software_product_id?: number | null;
+    software_title: string;
+    order_type?: 'ready' | 'custom';
+    client_name: string;
+    client_phone: string;
+    client_company?: string;
+    notes?: string;
+  }) => {
+    const res = await apiClient.post('/software/orders', payload);
+    return res.data;
+  },
+};
+
+export const homeCareApi = {
+  getServices: async (category?: string) => {
+    const res = await apiClient.get('/home-care/services', {
+      params: category && category !== 'all' ? { category } : undefined,
+    });
+    return res.data?.data || [];
+  },
+  bookService: async (payload: {
+    home_care_service_id?: number | null;
+    service_name: string;
+    patient_name: string;
+    phone: string;
+    address: string;
+    preferred_date?: string;
+    preferred_time?: string;
+    amount?: number;
+    notes?: string;
+  }) => {
+    const res = await apiClient.post('/home-care/bookings', payload);
+    return res.data;
+  },
+};
+
+export const careerApi = {
+  getJobs: async (params?: { search?: string; type?: string; category?: string }) => {
+    const res = await apiClient.get('/career/jobs', { params });
+    return res.data?.data || [];
+  },
+  postJob: async (payload: Record<string, any>) => {
+    const res = await apiClient.post('/career/jobs', payload);
+    return res.data;
+  },
+  applyJob: async (id: number, payload: Record<string, any>) => {
+    const res = await apiClient.post(`/career/jobs/${id}/apply`, payload);
+    return res.data;
+  },
+  getGigs: async (params?: { search?: string; category?: string }) => {
+    const res = await apiClient.get('/career/freelance', { params });
+    return res.data?.data || [];
+  },
+  postGig: async (payload: Record<string, any>) => {
+    const res = await apiClient.post('/career/freelance', payload);
+    return res.data;
+  },
+  hireGig: async (id: number, payload: Record<string, any>) => {
+    const res = await apiClient.post(`/career/freelance/${id}/hire`, payload);
+    return res.data;
+  },
+};
+
+export const onushondhanApi = {
+  getRequests: async (service_type?: string) => {
+    const res = await apiClient.get('/onushondhan/requests', {
+      params: service_type && service_type !== 'all' ? { service_type } : undefined,
+    });
+    return res.data?.data || [];
+  },
+  submitRequest: async (payload: {
+    service_type: string;
+    name: string;
+    phone: string;
+    district: string;
+    details: string;
+  }) => {
+    const res = await apiClient.post('/onushondhan/requests', payload);
+    return res.data;
+  },
+};
+
+export const monerJanalaApi = {
+  getPosts: async (mood?: string) => {
+    const res = await apiClient.get('/moner-janala/posts', {
+      params: mood && mood !== 'all' ? { mood } : undefined,
+    });
+    return res.data?.data || [];
+  },
+  submitPost: async (payload: {
+    mood: string;
+    is_anonymous: boolean;
+    author_name?: string;
+    title?: string;
+    message: string;
+  }) => {
+    const res = await apiClient.post('/moner-janala/posts', payload);
+    return res.data;
+  },
+};
+
+export const forgotPasswordApi = {
+  sendResetLink: async (email: string) => {
+    const res = await apiClient.post('/auth/forgot-password', { email });
+    return res.data;
+  },
+};
+

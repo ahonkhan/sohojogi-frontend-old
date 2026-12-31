@@ -626,71 +626,36 @@ export default function PathologyHomeCollectionSection() {
                             )}
 
                             <div>
-                              {/* Specimen Tag */}
-                              <div className="mb-2 flex items-center gap-1.5">
-                                <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-                                  <span className="text-[10px]">🧪</span> {test.specimen || 'Blood / Urine Sample'}
-                                </span>
-                              </div>
-
                               {/* Test Title */}
                               <h6
-                                className="mb-3 text-left text-[0.95rem] font-bold leading-snug text-slate-900 transition-colors group-hover:text-emerald-700"
+                                className="mb-2 text-left text-[0.98rem] font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-emerald-700"
                                 style={{
-                                  paddingRight: selected ? '65px' : '0',
-                                  minHeight: '42px',
+                                  paddingRight: selected ? '68px' : '0',
                                 }}
                               >
                                 {test.name}
                               </h6>
 
-                              {/* Prominent Price & Report Delivery Time Box */}
-                              <div className="mb-3 rounded-xl border border-slate-100 bg-slate-50/90 p-2.5 transition-colors group-hover:border-emerald-100 group-hover:bg-emerald-50/30">
-                                <div className="flex items-center justify-between gap-2">
-                                  <div>
-                                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                                      Price / Fee
-                                    </span>
-                                    <span className="text-base font-extrabold text-emerald-600 sm:text-lg">
-                                      ৳{test.rate.toLocaleString()}
-                                    </span>
-                                  </div>
-
-                                  <div className="text-right">
-                                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                                      Report Delivery
-                                    </span>
-                                    <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-700 shadow-2xs">
-                                      <i className="bi bi-clock-history text-emerald-600"></i>
-                                      <span>{test.report_delivery_time || 'Same Day'}</span>
-                                    </span>
-                                  </div>
-                                </div>
+                              {/* Compact Rate Row */}
+                              <div className="mb-2.5 flex items-center gap-1.5 text-[0.86rem]">
+                                <i className="bi bi-tag-fill text-emerald-700 text-[0.8rem]" />
+                                <span className="font-medium text-slate-500">Rate:</span>
+                                <span className="font-extrabold text-emerald-700">
+                                  ৳{test.rate.toLocaleString('en-US')}
+                                </span>
                               </div>
                             </div>
 
                             {/* Card Footer Actions */}
-                            <div className="mt-1">
-                              <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
-                                <button
-                                  type="button"
-                                  onClick={(e) => toggleDetails(e, test.id)}
-                                  className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-[0.78rem] font-semibold text-slate-500 transition hover:text-emerald-700"
-                                >
-                                  <span>{isExpanded ? 'Hide Details' : 'View Details'}</span>
-                                  <i className={`bi bi-chevron-${isExpanded ? 'up' : 'down'}`} style={{ fontSize: '10px' }}></i>
-                                </button>
-
-                                <span
-                                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                                    selected
-                                      ? 'bg-emerald-600 text-white'
-                                      : 'border border-emerald-200 bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white'
-                                  }`}
-                                >
-                                  {selected ? '✓ Added' : '+ Select Test'}
-                                </span>
-                              </div>
+                            <div className="mt-auto">
+                              <button
+                                type="button"
+                                onClick={(e) => toggleDetails(e, test.id)}
+                                className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-[0.82rem] font-bold text-emerald-700 transition hover:text-emerald-800"
+                              >
+                                <span>{isExpanded ? 'Hide Details' : 'View Details'}</span>
+                                <i className={`bi bi-chevron-${isExpanded ? 'up' : 'down'}`} style={{ fontSize: '11px' }}></i>
+                              </button>
 
                               {/* Collapsible details drawer */}
                               {isExpanded && (

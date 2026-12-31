@@ -258,9 +258,26 @@ function EventBoyContent() {
                 {/* Direct Selection Grid */}
                 {assignmentMode === 'direct' && (
                   <div className="mt-5 pt-4 border-t border-slate-100">
-                    <div className="text-xs font-bold text-slate-800 mb-2">
-                      Available Staff List (Active Schedule):
+                    <div className="flex items-center justify-between mb-2.5">
+                      <div className="text-xs font-bold text-slate-800">
+                        Available Event Boy Profiles (Active Schedule)
+                      </div>
+                      <span className="text-[11px] font-bold text-[#0f6b4a] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                        {staffMembers.length} available
+                      </span>
                     </div>
+                    {loading ? (
+                      <div className="py-8 text-center text-xs text-slate-500 bg-slate-50 rounded-xl border border-slate-200">
+                        Loading event boy profiles...
+                      </div>
+                    ) : staffMembers.length === 0 ? (
+                      <div className="py-6 px-4 text-center rounded-xl bg-amber-50/60 border border-amber-200 text-xs text-amber-900">
+                        <div className="font-bold mb-1">No event boy profiles found yet</div>
+                        <p className="mb-0 text-[11px] text-amber-800">
+                          Please select <strong>Assigned by Sohojogi</strong> to book immediately, or add active event boys from the Admin Panel.
+                        </p>
+                      </div>
+                    ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-64 overflow-y-auto p-1">
                       {staffMembers.map((staff) => {
                         const isChosen = selectedStaffId === staff.id;
@@ -299,6 +316,7 @@ function EventBoyContent() {
                         );
                       })}
                     </div>
+                    )}
                   </div>
                 )}
               </div>

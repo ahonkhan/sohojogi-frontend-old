@@ -1,5 +1,6 @@
 "use client";
 
+import { careerApi } from '@/lib/api';
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import {
@@ -29,60 +30,7 @@ interface Job {
   skills: string[];
 }
 
-const INITIAL_JOBS: Job[] = [
-  {
-    id: 1,
-    title: 'Lab Technologist (Medical Pathology)',
-    company: 'Sohojogi Healthcare Limited',
-    location: 'Rangpur Sadar',
-    type: 'Full-Time',
-    salary: '৳ 18,000 - 25,000',
-    deadline: '30 December, 2026',
-    category: 'Healthcare',
-    experience: '1-3 years',
-    description: 'Experience in home sample collection and running pathology tests on modern automated analyzers.',
-    skills: ['Diploma in Medical Technology', 'Sample Collection', 'Lab Automation'],
-  },
-  {
-    id: 2,
-    title: 'Security Field Supervisor',
-    company: 'Sohojogi e-Shurokkha Force',
-    location: 'Dhaka & Rangpur',
-    type: 'Full-Time',
-    salary: '৳ 16,000 - 22,000',
-    deadline: '25 December, 2026',
-    category: 'Security',
-    experience: '2+ years',
-    description: 'Manage security guard teams for residential and commercial buildings and supervise CCTV monitoring.',
-    skills: ['Guard Monitoring', 'CCTV Surveillance', 'Reporting'],
-  },
-  {
-    id: 3,
-    title: 'Junior Web & Software Developer',
-    company: 'Sohojogi Digital Lab',
-    location: 'Remote / Dhaka',
-    type: 'Remote',
-    salary: '৳ 25,000 - 40,000',
-    deadline: '15 January, 2027',
-    category: 'IT & Technology',
-    experience: '1-2 years',
-    description: 'Full-stack web application development using Next.js, TypeScript, and Laravel REST APIs.',
-    skills: ['Next.js', 'Laravel PHP', 'MySQL', 'REST API'],
-  },
-  {
-    id: 4,
-    title: 'Customer Care & Support Executive',
-    company: 'Sohojogi Hotline Center',
-    location: 'Dhaka',
-    type: 'Part-Time',
-    salary: '৳ 14,000 - 18,000',
-    deadline: '20 December, 2026',
-    category: 'Customer Support',
-    experience: 'Fresher',
-    description: 'Provide prompt, polite assistance to patients and customers via phone calls and WhatsApp messages.',
-    skills: ['Bangla & English Communication', 'Call Handling', 'Computer Typing'],
-  },
-];
+const INITIAL_JOBS: Job[] = [];
 
 const SAVED_JOBS_KEY = 'sohojogi_saved_jobs_v1';
 const APPLIED_JOBS_KEY = 'sohojogi_applied_jobs_v1';
@@ -118,6 +66,7 @@ export default function CareerJobsPage() {
   });
 
   useEffect(() => {
+    careerApi.getJobs().then((data) => setJobs(Array.isArray(data) ? data : [])).catch(() => setJobs([]));
     try {
       const s = JSON.parse(localStorage.getItem(SAVED_JOBS_KEY) || '[]');
       const a = JSON.parse(localStorage.getItem(APPLIED_JOBS_KEY) || '[]');
@@ -155,38 +104,44 @@ export default function CareerJobsPage() {
     });
   }, [jobs, showSavedOnly, savedIds, selectedCategory, selectedType, searchTerm]);
 
-  const handleApplySubmit = (e: React.FormEvent) => {
+  const handleApplySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (applyModalJob) {
+    if (!applyModalJob) return;
+    try {
+      await careerApi.applyJob(applyModalJob.id, {
+        applicant_name: 'Applicant',
+        phone: 'N/A',
+      });
       setAppliedIds((prev) => {
         const next = prev.includes(applyModalJob.id) ? prev : [...prev, applyModalJob.id];
         localStorage.setItem(APPLIED_JOBS_KEY, JSON.stringify(next));
         return next;
       });
+      setAppliedSuccess(true);
+    } catch {
+      alert('Failed to submit application. Please try again.');
     }
-    setAppliedSuccess(true);
   };
 
-  const handlePostJob = (e: React.FormEvent) => {
+  const handlePostJob = async (e: React.FormEvent) => {
     e.preventDefault();
-    const created: Job = {
-      id: Date.now(),
-      title: newJob.title,
-      company: newJob.company,
-      location: newJob.location,
-      type: newJob.type,
-      salary: newJob.salary || 'Negotiable',
-      deadline: newJob.deadline,
-      category: newJob.category,
-      experience: newJob.experience,
-      description: newJob.description,
-      skills: newJob.skills
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean),
-    };
-    setJobs((prev) => [created, ...prev]);
-    setShowPostModal(false);
+    try {
+      await careerApi.postJob({
+        title: newJob.title,
+        company: newJob.company,
+        location: newJob.location,
+        type: newJob.type,
+        salary: newJob.salary || 'Negotiable',
+        category: newJob.category,
+        deadline: newJob.deadline,
+        description: newJob.description,
+        requirements: newJob.skills,
+      });
+      alert('Job submitted for admin approval. It will appear live once approved.');
+      setShowPostModal(false);
+    } catch {
+      alert('Failed to submit job. Please try again.');
+    }
     setNewJob({
       title: '',
       company: '',

@@ -2,19 +2,26 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { forgotPasswordApi } from '@/lib/api';
 
 export default function ForgotPasswordPage() {
   const [phoneOrEmail, setPhoneOrEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setErrorMsg('');
+    try {
+      await forgotPasswordApi.sendResetLink(phoneOrEmail.trim());
       setSubmitted(true);
-    }, 800);
+    } catch (err: any) {
+      setErrorMsg(err?.response?.data?.message || 'Unable to send reset link. Please enter a valid email address.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
