@@ -580,54 +580,46 @@ export default function HomePage() {
                 })}
               </div>
 
-              {/* Colorful Radius Search Input Bar + External Search Button */}
+              {/* Single-Box Hero Search Bar with Soft Green Focus Border */}
               <form
                 onSubmit={handleSearchSubmit}
-                className="flex max-w-lg flex-col gap-2.5 sm:flex-row sm:items-center"
+                className="flex max-w-lg items-center gap-2 rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm transition-all focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100"
               >
-                <div
-                  className="group relative flex-1 rounded-full p-[2.5px] transition-all duration-300 hover:shadow-xl"
-                  style={{
-                    background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%)',
-                    boxShadow: '0 8px 25px -4px rgba(16, 185, 129, 0.25), 0 4px 10px -2px rgba(6, 182, 212, 0.18)',
-                  }}
-                >
-                  <div className="flex items-center rounded-full bg-white py-1.5 pl-4 pr-2">
-                    <i className="bi bi-search shrink-0 text-emerald-600 text-[1.1rem]" />
-                    <input
-                      type="text"
-                      className="w-full border-0 bg-transparent px-2.5 py-1.5 text-sm text-slate-900 outline-none placeholder:text-slate-400"
-                      placeholder={
-                        searchTab === 'doctor'
-                          ? 'Doctor name, specialty or chamber...'
-                          : searchTab === 'donor'
-                            ? 'Blood group (e.g. O+, A+, B+) or area...'
-                            : searchTab === 'home-collection'
-                              ? 'Pathology test name like RBS, CBC, Lipid Profile...'
-                              : searchTab === 'caregiver'
-                                ? 'Search caregiver or nursing services...'
-                                : searchTab === 'tutor'
-                                  ? 'Search tutor by class, subject or area...'
-                                  : 'Search doctor, blood donor, caregiver...'
-                      }
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                    />
-                    {searchQuery && (
-                      <button
-                        type="button"
-                        className="pr-2 text-slate-400 hover:text-slate-600"
-                        onClick={() => setSearchQuery('')}
-                        aria-label="Clear search"
-                      >
-                        <i className="bi bi-x-circle-fill" />
-                      </button>
-                    )}
-                  </div>
+                <div className="flex flex-1 items-center pl-2.5">
+                  <i className="bi bi-search shrink-0 text-slate-600 text-[1rem]" />
+                  <input
+                    type="text"
+                    className="w-full border-0 bg-transparent px-2.5 py-2 text-sm text-slate-900 outline-none focus:outline-none focus:ring-0 placeholder:text-slate-400"
+                    placeholder={
+                      searchTab === 'doctor'
+                        ? 'Doctor name, specialty or chamber...'
+                        : searchTab === 'donor'
+                          ? 'Blood group (e.g. O+, A+, B+) or area...'
+                          : searchTab === 'home-collection'
+                            ? 'Pathology test name like RBS, CBC, Lipid Profile...'
+                            : searchTab === 'caregiver'
+                              ? 'Search caregiver or nursing services...'
+                              : searchTab === 'tutor'
+                                ? 'Search tutor by class, subject or area...'
+                                : 'Search doctor, blood donor, caregiver...'
+                    }
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      className="pr-2 text-slate-400 hover:text-slate-600"
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Clear search"
+                    >
+                      <i className="bi bi-x-circle-fill" />
+                    </button>
+                  )}
                 </div>
                 <button
                   type="submit"
-                  className="btn w-full shrink-0 rounded-full bg-brand px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-brand-deep active:scale-[0.98] sm:w-auto"
+                  className="shrink-0 rounded-lg bg-brand px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-brand-deep active:scale-[0.98]"
                 >
                   Search
                 </button>
