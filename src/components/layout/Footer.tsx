@@ -76,12 +76,12 @@ export default function Footer() {
             <div className="mb-4">
               <Link
                 href="/"
-                className="inline-flex max-w-[200px] items-center rounded-xl bg-white px-3 py-1.5 shadow-sm"
+                className="inline-flex items-center"
               >
                 <img
-                  src="/assets/images/logo.jpg"
+                  src="/assets/images/logo-footer.png"
                   alt="Sohojogi"
-                  className="h-auto max-h-[38px] w-auto max-w-[170px] object-contain"
+                  className="h-auto max-h-[48px] w-auto max-w-[200px] object-contain"
                 />
               </Link>
             </div>

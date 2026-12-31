@@ -1117,13 +1117,17 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* 4-Column Blood Donor Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          {/* Blood Donor Cards Slideshow (1/row on mobile, 4/row on desktop — matching Doctors) */}
+          <div className="relative">
             {(() => {
               if (loading) {
-                return Array.from({ length: 4 }).map((_, idx) => (
-                  <div key={idx} className="h-64 rounded-2xl border border-[#DCEBE4] bg-white p-4 animate-pulse" />
-                ));
+                return (
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+                    {Array.from({ length: 4 }).map((_, idx) => (
+                      <div key={idx} className="h-72 rounded-2xl border border-[#DCEBE4] bg-white p-4 animate-pulse" />
+                    ))}
+                  </div>
+                );
               }
 
               const filteredList =
@@ -1131,11 +1135,11 @@ export default function HomePage() {
                   ? bloodDonors
                   : bloodDonors.filter((d) => d.blood_group === selectedBloodGroup);
 
-              const displayList = filteredList.slice(0, 4);
+              const displayList = filteredList.slice(0, 12);
 
               if (displayList.length === 0) {
                 return (
-                  <div className="col-span-full text-center py-8 px-4 rounded-2xl bg-[#F2F9F6] border border-[#DCEBE4]">
+                  <div className="text-center py-8 px-4 rounded-2xl bg-[#F2F9F6] border border-[#DCEBE4]">
                     <p className="text-sm font-semibold text-navy">
                       {selectedBloodGroup === 'all'
                         ? 'No registered blood donors found at the moment.'
@@ -1148,9 +1152,42 @@ export default function HomePage() {
                 );
               }
 
-              return displayList.map((donor, idx) => (
-                <BloodDonorCard key={donor.id || idx} donor={donor} index={idx} />
-              ));
+              if (!isMounted) {
+                return (
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+                    {displayList.slice(0, 4).map((donor, idx) => (
+                      <BloodDonorCard key={donor.id || idx} donor={donor} index={idx} />
+                    ))}
+                  </div>
+                );
+              }
+
+              return (
+                <Swiper
+                  key={selectedBloodGroup}
+                  modules={[Autoplay]}
+                  spaceBetween={18}
+                  slidesPerView={1}
+                  loop={displayList.length > 1}
+                  autoplay={
+                    displayList.length > 1
+                      ? { delay: 3800, disableOnInteraction: false, pauseOnMouseEnter: true }
+                      : false
+                  }
+                  breakpoints={{
+                    640: { slidesPerView: 2, spaceBetween: 18 },
+                    1024: { slidesPerView: 3, spaceBetween: 18 },
+                    1280: { slidesPerView: 4, spaceBetween: 20 },
+                  }}
+                  className="!pb-2 !pt-1"
+                >
+                  {displayList.map((donor, idx) => (
+                    <SwiperSlide key={donor.id || idx} className="!h-auto">
+                      <BloodDonorCard donor={donor} index={idx} />
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              );
             })()}
           </div>
 
@@ -1174,29 +1211,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5.5 SMART SOFTWARE SOLUTIONS (READY & CUSTOMIZED SHOWCASE) */}
-      <SoftwareShowcaseSection />
-
       {/* 5.6 PATHOLOGY HOME SAMPLE COLLECTION (INTERACTIVE BOOKING) */}
       <PathologyHomeCollectionSection />
 
-      {/* 5.8 SECURITY GUARD PACKAGES STRIP */}
-      <ServiceStripSection
-        id="security-guards"
-        icon="shield_person"
-        title="Security Guard Service"
-        subtitle="Ensure maximum security"
-        seeAllUrl="/eshurokkha/guards"
-        bg="white"
-        fallbackIcon="shield_person"
-        cards={guardPackages.slice(0, 10).map((p: any) => ({
-          id: p.id,
-          image: p.image || null,
-          title: p.name,
-          subtitle: p.description || undefined,
-          price: p.starts_from_price ? `Starts from ৳ ${Number(p.starts_from_price).toLocaleString('en-US')}` : undefined,
-        }))}
-      />
+      {/* 5.5 SMART SOFTWARE SOLUTIONS (READY & CUSTOMIZED SHOWCASE) */}
+      <SoftwareShowcaseSection />
 
       {/* 5.9 CAREGIVERS STRIP */}
       <ServiceStripSection
@@ -1214,44 +1233,6 @@ export default function HomePage() {
           title: g.name,
           subtitle: g.designation || undefined,
           meta: [g.district ? `District: ${g.district?.name || g.district}` : null, g.experience_years ? `Experience: ${g.experience_years} yrs` : null].filter(Boolean) as string[],
-          badge: 'Available',
-        }))}
-      />
-
-      {/* 5.10 EVENT BOY PACKAGES STRIP */}
-      <ServiceStripSection
-        id="event-boys"
-        icon="celebration"
-        title="Event Boy Service"
-        subtitle="Skilled helpers for weddings, catering & events"
-        seeAllUrl="/esheba/event-boy"
-        bg="white"
-        fallbackIcon="celebration"
-        cards={eventBoys.slice(0, 10).map((p: any) => ({
-          id: p.id,
-          image: p.image || null,
-          title: p.name,
-          subtitle: p.description || undefined,
-          price: p.starts_from_price ? `Starts from ৳ ${Number(p.starts_from_price).toLocaleString('en-US')}` : undefined,
-        }))}
-      />
-
-      {/* 6. TUTORS STRIP (REPLACED HOSPITALS & DIAGNOSTICS) */}
-      <ServiceStripSection
-        id="tutors"
-        icon="school"
-        title="Find the Right Tutor for Your Future"
-        subtitle="Connect with qualified tutors to make learning easier, smarter and more effective."
-        seeAllUrl="/esheba/tuitions"
-        bg="slate"
-        fallbackIcon="school"
-        centerHeader={true}
-        cards={tutors.slice(0, 10).map((t: any) => ({
-          id: t.id,
-          image: t.image_url || t.image || null,
-          title: t.name || 'Tutor',
-          subtitle: t.qualification || undefined,
-          meta: [t.class_levels ? String(t.class_levels) : null, t.medium ? `Medium: ${t.medium}` : null].filter(Boolean) as string[],
           badge: 'Available',
         }))}
       />
@@ -1324,6 +1305,138 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 6. TUTORS STRIP (REPLACED HOSPITALS & DIAGNOSTICS) */}
+      <ServiceStripSection
+        id="tutors"
+        icon="school"
+        title="Find the Right Tutor for Your Future"
+        subtitle="Connect with qualified tutors to make learning easier, smarter and more effective."
+        seeAllUrl="/esheba/tuitions"
+        bg="slate"
+        fallbackIcon="school"
+        centerHeader={true}
+        cards={tutors.slice(0, 10).map((t: any) => ({
+          id: t.id,
+          image: t.image_url || t.image || null,
+          title: t.name || 'Tutor',
+          subtitle: t.qualification || undefined,
+          meta: [t.class_levels ? String(t.class_levels) : null, t.medium ? `Medium: ${t.medium}` : null].filter(Boolean) as string[],
+          badge: 'Available',
+        }))}
+      />
+
+      {/* 6.8 MATRIMONIAL (BIYESHADI) SECTION */}
+      <section className="bg-white py-10 sm:py-12" id="matrimonial">
+        <div className="page-container">
+          <div className="relative overflow-hidden rounded-3xl border border-rose-200/80 bg-gradient-to-br from-rose-50 via-white to-orange-50/60 p-6 sm:p-10 shadow-sm">
+            <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+              <div className="max-w-2xl text-center md:text-left">
+                <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-white px-3.5 py-1 text-xs font-bold text-rose-600 shadow-2xs">
+                  <i className="bi bi-heart-fill" />
+                  <span>Biyeshadi — Matrimonial</span>
+                </span>
+                <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                  Find a Verified, Compatible Life Partner
+                </h2>
+                <p className="mb-0 text-sm leading-relaxed text-slate-600 sm:text-base">
+                  Browse privacy-protected, verified bride and groom biodatas across Bangladesh or publish your own biodata in minutes.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/biyeshadi/biodatas"
+                  className="inline-flex items-center gap-2 rounded-full bg-rose-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-rose-700"
+                >
+                  <i className="bi bi-search-heart" />
+                  <span>Browse Biodatas</span>
+                </Link>
+                <Link
+                  href="/biyeshadi/create"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-rose-300 bg-white px-5 py-2.5 text-sm font-bold text-rose-700 transition hover:bg-rose-50"
+                >
+                  <i className="bi bi-plus-circle" />
+                  <span>Create Biodata</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6.9 TO LET (HOUSE & MESS RENTAL) SECTION */}
+      <section className="bg-slate-50 py-10 sm:py-12" id="to-let">
+        <div className="page-container">
+          <div className="relative overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 p-6 sm:p-10 shadow-sm">
+            <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+              <div className="max-w-2xl text-center md:text-left">
+                <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3.5 py-1 text-xs font-bold text-[#0f6b4a] shadow-2xs">
+                  <i className="bi bi-house-door-fill" />
+                  <span>To Let — House, Flat &amp; Mess</span>
+                </span>
+                <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                  Find Your Next Home or Rental Space Easily
+                </h2>
+                <p className="mb-0 text-sm leading-relaxed text-slate-600 sm:text-base">
+                  Explore verified family flats, bachelor mess seats, sublets, and commercial offices near you with zero hassle.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/esheba/to-let"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-deep"
+                >
+                  <i className="bi bi-building" />
+                  <span>Browse To-Let</span>
+                </Link>
+                <Link
+                  href="/esheba/to-let"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-orange-300 bg-white px-5 py-2.5 text-sm font-bold text-orange-600 transition hover:bg-orange-50"
+                >
+                  <i className="bi bi-plus-circle" />
+                  <span>Post Rental Ad</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5.8 SECURITY GUARD PACKAGES STRIP */}
+      <ServiceStripSection
+        id="security-guards"
+        icon="shield_person"
+        title="Security Guard Service"
+        subtitle="Ensure maximum security"
+        seeAllUrl="/eshurokkha/guards"
+        bg="white"
+        fallbackIcon="shield_person"
+        cards={guardPackages.slice(0, 10).map((p: any) => ({
+          id: p.id,
+          image: p.image || null,
+          title: p.name,
+          subtitle: p.description || undefined,
+          price: p.starts_from_price ? `Starts from ৳ ${Number(p.starts_from_price).toLocaleString('en-US')}` : undefined,
+        }))}
+      />
+
+      {/* 5.10 EVENT BOY PACKAGES STRIP */}
+      <ServiceStripSection
+        id="event-boys"
+        icon="celebration"
+        title="Event Boy Service"
+        subtitle="Skilled helpers for weddings, catering & events"
+        seeAllUrl="/esheba/event-boy"
+        bg="white"
+        fallbackIcon="celebration"
+        cards={eventBoys.slice(0, 10).map((p: any) => ({
+          id: p.id,
+          image: p.image || null,
+          title: p.name,
+          subtitle: p.description || undefined,
+          price: p.starts_from_price ? `Starts from ৳ ${Number(p.starts_from_price).toLocaleString('en-US')}` : undefined,
+        }))}
+      />
 
       {/* 7. WHY SOHOJOGI (THE 4 PILLARS OF TRUST) */}
       <section className="bg-white py-5 sm:py-6">

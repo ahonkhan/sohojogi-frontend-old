@@ -117,70 +117,31 @@ function PhotographerContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-800 pb-16">
-      {/* Hero Header */}
-      <div
-        className="w-full text-white py-12 px-4 shadow-sm"
-        style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%)' }}
-      >
-        <div className="max-w-6xl mx-auto">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs text-indigo-200 hover:text-white mb-4 transition font-medium"
-          >
-            <FiArrowLeft /> Back to Home
-          </Link>
-
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-white/20 mb-3 backdrop-blur-xs">
-                <FiCamera className="text-amber-400" />
-                <span>eSheba Photography & Cinematography Packages</span>
-              </div>
-              <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight">
-                Professional Photography Packages & Booking
-              </h1>
-              <p className="mt-2 text-indigo-100 text-sm md:text-base max-w-2xl leading-relaxed">
-                Select a package, choose a specific photographer, or book a verified photography team assigned by Sohojogi.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-3 bg-white/10 p-4 rounded-2xl border border-white/15 backdrop-blur-sm shrink-0">
-              <div className="text-center px-2">
-                <div className="text-2xl font-black text-amber-300">100%</div>
-                <div className="text-[11px] text-indigo-100">Quality Guarantee</div>
-              </div>
-              <div className="h-8 w-px bg-white/20" />
-              <div className="text-center px-2">
-                <div className="text-2xl font-black text-emerald-400">4K HDR</div>
-                <div className="text-[11px] text-indigo-100">Drone & Cinema</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div className="min-h-screen bg-[#f4f8f7] text-slate-800 pb-16">
+      {/* Slim Green Top Accent Band (Matching Event Boy Reference) */}
+      <div className="w-full h-10 bg-[#0f6b4a]" />
 
       {/* Main Container */}
-      <div className="max-w-6xl mx-auto px-4 -mt-6">
-        {/* Navigation Tabs */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 mb-8 flex items-center gap-2">
+      <div className="max-w-6xl mx-auto px-4 -mt-7">
+        {/* Navigation Tabs (Matching Reference Pill Bar) */}
+        <div className="bg-white rounded-full shadow-md border border-slate-200/80 p-1.5 mb-8 flex items-center gap-2">
           <button
             onClick={() => setActiveTab('packages')}
-            className={`flex-1 py-3 rounded-xl font-bold text-xs md:text-sm transition flex items-center justify-center gap-2 ${
+            className={`flex-1 py-3 rounded-full font-bold text-xs md:text-sm transition flex items-center justify-center gap-2 ${
               activeTab === 'packages'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-100'
+                ? 'bg-[#0f6b4a] text-white shadow-sm'
+                : 'text-slate-700 hover:bg-emerald-50'
             }`}
           >
             <FiAward className="text-base" />
-            <span>Photography Packages & Booking</span>
+            <span>Photography Packages &amp; Booking</span>
           </button>
           <button
             onClick={() => setActiveTab('directory')}
-            className={`flex-1 py-3 rounded-xl font-bold text-xs md:text-sm transition flex items-center justify-center gap-2 ${
+            className={`flex-1 py-3 rounded-full font-bold text-xs md:text-sm transition flex items-center justify-center gap-2 ${
               activeTab === 'directory'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-100'
+                ? 'bg-[#0f6b4a] text-white shadow-sm'
+                : 'text-slate-700 hover:bg-emerald-50'
             }`}
           >
             <FiCamera className="text-base" />
@@ -188,202 +149,115 @@ function PhotographerContent() {
           </button>
         </div>
 
-        {/* TAB 1: Caregiver-Style Packages Workflow */}
+        {/* TAB 1: Photographer Unified Layout (Matching Event Boy Reference) */}
         {activeTab === 'packages' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Left Column: Select Service & Options (7 cols) */}
-            <div className="lg:col-span-7 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Column: Select Service + Mascot & Photographer Selection Card (7 cols) */}
+            <div className="lg:col-span-7 space-y-5">
               <div>
-                <h2 className="text-xl font-extrabold text-slate-900 mb-1">Select a service</h2>
-                <p className="text-xs text-slate-500 mb-4">
+                <h2 className="text-2xl font-extrabold text-slate-900 mb-0.5 tracking-tight">Select a service</h2>
+                <p className="text-sm text-slate-500">
                   Choose the right package for your event:
                 </p>
-
-                {/* Package Cards with Accordion (Image 1 Style) */}
-                <div className="space-y-4">
-                  {packages.map((pkg) => {
-                    const isSelected = selectedPackage?.id === pkg.id;
-                    const isExpanded = expandedPackageId === pkg.id;
-
-                    return (
-                      <div
-                        key={pkg.id}
-                        className={`bg-white rounded-2xl border-2 transition-all shadow-xs overflow-hidden ${
-                          isSelected ? 'border-indigo-600 shadow-indigo-600/10' : 'border-slate-200'
-                        }`}
-                      >
-                        {/* Package Header Row */}
-                        <div
-                          onClick={() => handlePackageSelect(pkg)}
-                          className="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50/50"
-                        >
-                          <div className="flex items-center gap-3">
-                            <img
-                              src={pkg.image || 'https://images.unsplash.com/photo-1519741497674-611481863552?w=400'}
-                              alt={pkg.name}
-                              className="w-16 h-16 rounded-xl object-cover border border-slate-100 shrink-0"
-                            />
-                            <div>
-                              <h3 className="text-base font-bold text-slate-900">{pkg.name}</h3>
-                              <div className="text-xs text-slate-500 font-medium mt-0.5">
-                                Starts from <b className="text-emerald-700 text-sm font-extrabold">৳{Number(pkg.starts_from_price).toLocaleString('en-US')}</b>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-3">
-                            <div
-                              className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                                isSelected ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300'
-                              }`}
-                            >
-                              {isSelected && <FiCheck className="text-xs" />}
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Tap to Schedule Accordion Header */}
-                        <div
-                          onClick={() => setExpandedPackageId(isExpanded ? null : pkg.id)}
-                          className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between cursor-pointer text-xs font-semibold text-slate-600 hover:text-indigo-600 transition"
-                        >
-                          <span className="flex items-center gap-2">
-                            <FiCalendar className="text-indigo-600" /> Tap to Schedule & Options
-                          </span>
-                          {isExpanded ? <FiChevronUp /> : <FiChevronDown />}
-                        </div>
-
-                        {/* Expanded Options Cards (Image 2 Style) */}
-                        {isExpanded && pkg.options && pkg.options.length > 0 && (
-                          <div className="p-4 bg-slate-50/70 border-t border-slate-100">
-                            <div className="flex items-center justify-between mb-3">
-                              <h4 className="text-sm font-bold text-slate-900">{pkg.name}</h4>
-                              <span className="text-xs text-slate-500">
-                                ({pkg.options.length} Options available)
-                              </span>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                              {pkg.options.map((opt: any, optIdx: number) => {
-                                const isOptionSelected =
-                                  isSelected && selectedOption?.name === opt.name;
-
-                                return (
-                                  <div
-                                    key={optIdx}
-                                    onClick={() => {
-                                      setSelectedPackage(pkg);
-                                      setSelectedOption(opt);
-                                    }}
-                                    className={`bg-white rounded-xl p-3 border-2 transition cursor-pointer relative flex flex-col justify-between ${
-                                      isOptionSelected
-                                        ? 'border-pink-600 bg-pink-50/10 shadow-sm'
-                                        : 'border-slate-200 hover:border-slate-300'
-                                    }`}
-                                  >
-                                    <div className="relative h-28 w-full rounded-lg overflow-hidden bg-slate-100 mb-2">
-                                      <img
-                                        src={pkg.image || 'https://images.unsplash.com/photo-1519741497674-611481863552?w=400'}
-                                        alt={opt.name}
-                                        className="w-full h-full object-cover"
-                                      />
-                                      <div className="absolute bottom-2 right-2">
-                                        <button
-                                          type="button"
-                                          className={`px-3 py-1 rounded-full text-xs font-bold text-white shadow-sm transition ${
-                                            isOptionSelected ? 'bg-pink-700' : 'bg-pink-600 hover:bg-pink-700'
-                                          }`}
-                                        >
-                                          {isOptionSelected ? 'Selected ✓' : 'Add'}
-                                        </button>
-                                      </div>
-                                    </div>
-
-                                    <div>
-                                      <h5 className="text-xs font-bold text-slate-800">{opt.name}</h5>
-                                      <div className="text-sm font-black text-emerald-700 mt-1">
-                                        ৳ {Number(opt.price).toLocaleString('en-US')}
-                                      </div>
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
               </div>
 
-              {/* Assignment Mode: Sohojogi vs Choose Photographer */}
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-                <h3 className="text-base font-bold text-slate-900 mb-1">
-                  Photographer Selection Method
-                </h3>
-                <p className="text-xs text-slate-500 mb-4">
-                  Let Sohojogi automatically assign a skilled team, or pick your preferred photographer from the list:
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                  <div
-                    onClick={() => {
-                      setAssignmentMode('sohojogi_assigned');
-                      setSelectedPhotographerId(null);
-                    }}
-                    className={`cursor-pointer rounded-xl p-4 border-2 transition ${
-                      assignmentMode === 'sohojogi_assigned'
-                        ? 'border-indigo-600 bg-indigo-50/20 shadow-xs'
-                        : 'border-slate-200 hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 font-bold text-xs text-indigo-950">
-                      <div
-                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                          assignmentMode === 'sohojogi_assigned'
-                            ? 'border-indigo-600 bg-indigo-600 text-white'
-                            : 'border-slate-300'
-                        }`}
-                      >
-                        {assignmentMode === 'sohojogi_assigned' && <FiCheck className="text-[10px]" />}
-                      </div>
-                      Assigned by Sohojogi
-                    </div>
-                    <p className="text-[11px] text-slate-500 mt-1 pl-6">
-                      (We will send our best verified photographer to your venue on schedule)
+              {/* Unified Photographer Card with Mascot + Selection Method */}
+              <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6 overflow-hidden">
+                {/* Card Header */}
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#0f6b4a] border border-emerald-200/70">
+                    <FiCamera className="text-xl" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#14532D] leading-tight">
+                      Photographer
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500">
+                      Professional photography &amp; cinematography for your event
                     </p>
                   </div>
+                </div>
 
-                  <div
-                    onClick={() => setAssignmentMode('direct')}
-                    className={`cursor-pointer rounded-xl p-4 border-2 transition ${
-                      assignmentMode === 'direct'
-                        ? 'border-indigo-600 bg-indigo-50/20 shadow-xs'
-                        : 'border-slate-200 hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 font-bold text-xs text-indigo-950">
+                {/* Mascot + Selection Side-by-Side */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                  {/* Left: Mascot Illustration */}
+                  <div className="md:col-span-5 flex items-center justify-center">
+                    <img
+                      src="/assets/images/photographer-mascot.jpg"
+                      alt="Sohojogi Photographer"
+                      className="w-full max-w-[240px] h-auto object-contain rounded-2xl"
+                    />
+                  </div>
+
+                  {/* Right: Photographer Selection Method */}
+                  <div className="md:col-span-7 md:border-l md:border-slate-100 md:pl-5">
+                    <h4 className="text-base font-extrabold text-slate-900 mb-1">
+                      Photographer Selection Method
+                    </h4>
+                    <p className="text-xs text-slate-500 mb-4 leading-relaxed">
+                      Let Sohojogi automatically assign a skilled photographer, or pick your preferred photographer directly from profiles:
+                    </p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div
-                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                          assignmentMode === 'direct'
-                            ? 'border-indigo-600 bg-indigo-600 text-white'
-                            : 'border-slate-300'
+                        onClick={() => {
+                          setAssignmentMode('sohojogi_assigned');
+                          setSelectedPhotographerId(null);
+                        }}
+                        className={`cursor-pointer rounded-2xl p-3.5 border-2 transition ${
+                          assignmentMode === 'sohojogi_assigned'
+                            ? 'border-[#0f6b4a] bg-emerald-50/25 shadow-xs'
+                            : 'border-slate-200 hover:border-slate-300 bg-white'
                         }`}
                       >
-                        {assignmentMode === 'direct' && <FiCheck className="text-[10px]" />}
+                        <div className="flex items-start gap-2 font-bold text-xs text-slate-900">
+                          <div
+                            className={`mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                              assignmentMode === 'sohojogi_assigned'
+                                ? 'border-[#0f6b4a] bg-[#0f6b4a] text-white'
+                                : 'border-slate-300'
+                            }`}
+                          >
+                            {assignmentMode === 'sohojogi_assigned' && <FiCheck className="text-[10px]" />}
+                          </div>
+                          <span>Assigned by Sohojogi</span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 mt-1.5 pl-6 leading-snug">
+                          (We will send our best verified photographer to your venue on schedule)
+                        </p>
                       </div>
-                      Choose a Specific Photographer
+
+                      <div
+                        onClick={() => setAssignmentMode('direct')}
+                        className={`cursor-pointer rounded-2xl p-3.5 border-2 transition ${
+                          assignmentMode === 'direct'
+                            ? 'border-[#0f6b4a] bg-emerald-50/25 shadow-xs'
+                            : 'border-slate-200 hover:border-slate-300 bg-white'
+                        }`}
+                      >
+                        <div className="flex items-start gap-2 font-bold text-xs text-slate-900">
+                          <div
+                            className={`mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                              assignmentMode === 'direct'
+                                ? 'border-[#0f6b4a] bg-[#0f6b4a] text-white'
+                                : 'border-slate-300'
+                            }`}
+                          >
+                            {assignmentMode === 'direct' && <FiCheck className="text-[10px]" />}
+                          </div>
+                          <span>Choose Specific Photographer</span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 mt-1.5 pl-6 leading-snug">
+                          (Browse profiles and choose your preferred photographer)
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1 pl-6">
-                      (Select your preferred photographer from the list below)
-                    </p>
                   </div>
                 </div>
 
                 {/* Direct Selection Grid */}
                 {assignmentMode === 'direct' && (
-                  <div className="pt-3 border-t border-slate-100">
+                  <div className="mt-5 pt-4 border-t border-slate-100">
                     <div className="text-xs font-bold text-slate-800 mb-2">
                       Available Photographers (Schedule Matching):
                     </div>
@@ -396,7 +270,7 @@ function PhotographerContent() {
                             onClick={() => setSelectedPhotographerId(p.id)}
                             className={`p-3 rounded-xl border-2 transition cursor-pointer flex items-center gap-3 ${
                               isChosen
-                                ? 'border-indigo-600 bg-indigo-50/30'
+                                ? 'border-[#0f6b4a] bg-emerald-50/30'
                                 : 'border-slate-200 hover:border-slate-300 bg-white'
                             }`}
                           >
@@ -407,7 +281,7 @@ function PhotographerContent() {
                             />
                             <div className="flex-1 min-w-0">
                               <h5 className="text-xs font-bold text-slate-900 truncate">{p.name}</h5>
-                              <div className="text-[11px] text-indigo-700 font-medium">
+                              <div className="text-[11px] text-[#0f6b4a] font-medium">
                                 {p.category_label}
                               </div>
                               <div className="text-[10px] text-amber-600 font-bold flex items-center gap-1 mt-0.5">
@@ -416,7 +290,7 @@ function PhotographerContent() {
                             </div>
                             <div
                               className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                                isChosen ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300'
+                                isChosen ? 'border-[#0f6b4a] bg-[#0f6b4a] text-white' : 'border-slate-300'
                               }`}
                             >
                               {isChosen && <FiCheck className="text-xs" />}
@@ -428,6 +302,72 @@ function PhotographerContent() {
                   </div>
                 )}
               </div>
+
+              {/* Compact Package & Option Selector */}
+              {packages.length > 0 && (
+                <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+                  <div className="text-xs font-bold text-slate-700 mb-2.5">
+                    Available Packages &amp; Options:
+                  </div>
+                  <div className="space-y-2.5">
+                    {packages.map((pkg) => {
+                      const isSelected = selectedPackage?.id === pkg.id;
+                      return (
+                        <div key={pkg.id} className="space-y-2">
+                          <button
+                            type="button"
+                            onClick={() => handlePackageSelect(pkg)}
+                            className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl border-2 text-left transition ${
+                              isSelected
+                                ? 'border-[#0f6b4a] bg-emerald-50/40'
+                                : 'border-slate-200 hover:border-slate-300 bg-white'
+                            }`}
+                          >
+                            <div>
+                              <div className="text-sm font-bold text-slate-900">{pkg.name}</div>
+                              <div className="text-[11px] text-slate-500">
+                                Starts from <strong className="text-[#0f6b4a]">৳ {Number(pkg.starts_from_price).toLocaleString('en-US')}</strong>
+                              </div>
+                            </div>
+                            <span
+                              className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                                isSelected ? 'border-[#0f6b4a] bg-[#0f6b4a] text-white' : 'border-slate-300'
+                              }`}
+                            >
+                              {isSelected && <FiCheck className="text-xs" />}
+                            </span>
+                          </button>
+
+                          {isSelected && pkg.options && pkg.options.length > 0 && (
+                            <div className="flex flex-wrap gap-2 pl-1">
+                              {pkg.options.map((opt: any, optIdx: number) => {
+                                const isOpt = selectedOption?.name === opt.name;
+                                return (
+                                  <button
+                                    key={optIdx}
+                                    type="button"
+                                    onClick={() => {
+                                      setSelectedPackage(pkg);
+                                      setSelectedOption(opt);
+                                    }}
+                                    className={`px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+                                      isOpt
+                                        ? 'bg-[#0f6b4a] text-white border-[#0f6b4a]'
+                                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-emerald-400'
+                                    }`}
+                                  >
+                                    {opt.name} — ৳{Number(opt.price).toLocaleString('en-US')}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Right Column: Sticky Booking Summary Form (5 cols) */}
@@ -441,16 +381,16 @@ function PhotographerContent() {
                 </p>
 
                 {bookingSuccess ? (
-                  <div className="p-5 rounded-2xl bg-indigo-50 border border-indigo-200 text-center text-indigo-950">
-                    <FiCheckCircle className="text-4xl text-indigo-600 mx-auto mb-2" />
+                  <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center text-emerald-950">
+                    <FiCheckCircle className="text-4xl text-[#0f6b4a] mx-auto mb-2" />
                     <h4 className="text-base font-bold">Booking Confirmed!</h4>
-                    <p className="text-xs text-indigo-800 mt-1">{bookingSuccess.message}</p>
-                    <div className="mt-3 py-2 px-3 bg-white rounded-xl border border-indigo-200 text-xs font-mono font-bold text-indigo-700">
+                    <p className="text-xs text-emerald-800 mt-1">{bookingSuccess.message}</p>
+                    <div className="mt-3 py-2 px-3 bg-white rounded-xl border border-emerald-200 text-xs font-mono font-bold text-[#0f6b4a]">
                       Booking ID: {bookingSuccess.booking_id}
                     </div>
                     <button
                       onClick={() => setBookingSuccess(null)}
-                      className="mt-4 px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 transition"
+                      className="mt-4 px-5 py-2 rounded-xl bg-[#0f6b4a] text-white font-bold text-xs hover:bg-[#14532D] transition"
                     >
                       Make Another Booking
                     </button>
@@ -458,23 +398,32 @@ function PhotographerContent() {
                 ) : (
                   <form onSubmit={handleBookingSubmit} className="space-y-3">
                     {/* Selected Summary Card */}
-                    <div className="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 text-xs space-y-1">
-                      <div className="text-slate-500 text-[11px]">Selected Package & Option:</div>
-                      <div className="font-bold text-indigo-950 text-sm">
+                    <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-xs space-y-1">
+                      <div className="text-slate-500 text-[11px] font-medium">Selected Package &amp; Option:</div>
+                      <div className="font-bold text-[#14532D] text-sm">
                         {selectedPackage?.name}
                       </div>
                       <div className="font-semibold text-slate-700">
                         {selectedOption ? selectedOption.name : 'Standard Option'}
                       </div>
-                      <div className="text-emerald-700 font-extrabold text-base pt-1">
-                        ৳ {Number(selectedOption?.price || selectedPackage?.starts_from_price || 0).toLocaleString('en-US')}
-                      </div>
-                      <div className="text-[11px] text-slate-600 pt-1 border-t border-indigo-100">
-                        <b>Photographer:</b>{' '}
+                      <div className="text-[#0f6b4a] font-extrabold text-xs">
                         {assignmentMode === 'sohojogi_assigned'
-                          ? 'Will be assigned by Sohojogi'
-                          : photographers.find((p) => p.id === selectedPhotographerId)?.name || 'Please select'}
+                          ? 'Photographer: Assigned by Sohojogi'
+                          : `Photographer: ${photographers.find((p) => p.id === selectedPhotographerId)?.name || 'Please select'}`}
                       </div>
+                    </div>
+
+                    {/* Total Cost Banner */}
+                    <div className="p-4 rounded-2xl bg-[#0f6b4a] text-white flex items-center justify-between shadow-sm">
+                      <div>
+                        <div className="text-[11px] text-emerald-100">Estimated Package Cost:</div>
+                        <div className="text-2xl font-black leading-tight">
+                          ৳ {Number(selectedOption?.price || selectedPackage?.starts_from_price || 0).toLocaleString('en-US')}
+                        </div>
+                      </div>
+                      <span className="text-xs text-white px-3 py-1.5 rounded-lg bg-[#14532D]/70 font-bold">
+                        {selectedOption ? selectedOption.name : 'Standard'}
+                      </span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
@@ -485,7 +434,7 @@ function PhotographerContent() {
                           required
                           value={eventDate}
                           onChange={(e) => setEventDate(e.target.value)}
-                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500 bg-white"
+                          className="input-tl !px-3 !py-2 !text-xs !rounded-xl"
                         />
                       </div>
                       <div>
@@ -493,13 +442,13 @@ function PhotographerContent() {
                         <select
                           value={eventType}
                           onChange={(e) => setEventType(e.target.value)}
-                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500 bg-white"
+                          className="select-tl !px-3 !py-2 !text-xs !rounded-xl"
                         >
                           <option value="wedding">Wedding / Reception</option>
                           <option value="haldi">Holud / Mehendi</option>
                           <option value="birthday">Birthday / Anniversary</option>
                           <option value="corporate">Corporate Seminar / Meeting</option>
-                          <option value="portrait">Modeling & Portrait</option>
+                          <option value="portrait">Modeling &amp; Portrait</option>
                         </select>
                       </div>
                     </div>
@@ -512,7 +461,7 @@ function PhotographerContent() {
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
                         placeholder="Name"
-                        className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"
+                        className="input-tl !px-3 !py-2 !text-xs !rounded-xl"
                       />
                     </div>
 
