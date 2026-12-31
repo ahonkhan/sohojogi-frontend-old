@@ -292,21 +292,29 @@ function TuitionsContent() {
 
       {/* Main Container with Card Overlap */}
       <div className="max-w-6xl mx-auto px-4 -mt-6">
-        {/* 2. CLASS-WISE FILTER SECTION */}
+        {/* 2. CLASS-WISE FILTER SECTION (Matching Reference) */}
         <div
-          className="bg-white rounded-3xl border border-slate-200/90 shadow-sm mb-6"
+          className="relative overflow-hidden bg-white rounded-3xl border border-slate-200/90 shadow-sm mb-6"
           style={{ padding: '24px 28px' }}
         >
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm shrink-0">
+          {/* Corner Ribbons: Orange top-left, Green top-right */}
+          <svg className="pointer-events-none absolute top-0 left-0 h-14 w-14" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <path d="M0 0H52C24 6 6 24 0 52V0Z" fill="#f97316" />
+          </svg>
+          <svg className="pointer-events-none absolute top-0 right-0 h-14 w-14" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <path d="M60 0H8C36 6 54 24 60 52V0Z" fill="#16a34a" />
+          </svg>
+
+          <div className="relative z-10 flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-full bg-emerald-100 text-[#14532D] flex items-center justify-center text-base shrink-0 shadow-xs">
                 <FaSchool />
               </span>
               <div>
-                <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-0.5">
+                <h3 className="font-extrabold text-slate-900 text-base sm:text-lg mb-0.5">
                   Class-wise Filter
                 </h3>
-                <p className="text-xs text-slate-500 mb-0">Select your student's class to find tutors</p>
+                <p className="text-xs text-slate-500 mb-0">Select your student&apos;s class to find tutors</p>
               </div>
             </div>
             {classLevel && (
@@ -320,7 +328,7 @@ function TuitionsContent() {
           </div>
 
           {/* Horizontal Scrollable Class Pills */}
-          <div className="flex items-center gap-2.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="relative z-10 flex items-center gap-2.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {classLevels.map((cls: any) => {
               const isActive = (classLevel === cls.id) || (!classLevel && cls.id === '');
               return (
@@ -328,34 +336,45 @@ function TuitionsContent() {
                   key={cls.id || 'all'}
                   type="button"
                   onClick={() => handleClassClick(cls.id)}
-                  className="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2 shrink-0 border"
-                  style={{
-                    backgroundColor: isActive ? '#14532D' : '#f8fafc',
-                    color: isActive ? '#ffffff' : '#334155',
-                    borderColor: isActive ? '#14532D' : '#e2e8f0',
-                    boxShadow: isActive ? '0 2px 8px rgba(20, 83, 45, 0.2)' : 'none',
-                  }}
+                  className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2 shrink-0 border"
+                  style={
+                    isActive
+                      ? {
+                          background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
+                          color: '#ffffff',
+                          borderColor: '#ea580c',
+                          boxShadow: '0 4px 14px rgba(234, 88, 12, 0.35)',
+                        }
+                      : {
+                          backgroundColor: '#f8fafc',
+                          color: '#334155',
+                          borderColor: '#e2e8f0',
+                        }
+                  }
                 >
-                  <FaGraduationCap className={isActive ? 'text-amber-300' : 'text-slate-400'} />
-                  <span>{cls.name || cls.shortName || cls.bnName}</span>
+                  <FaGraduationCap className={isActive ? 'text-white' : 'text-slate-500'} />
+                  <span>{cls.name || cls.shortName}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* 3. SUBJECT-WISE FILTER SECTION */}
+        {/* 3. SUBJECT-WISE FILTER SECTION (Matching Reference) */}
         <div
           className="bg-white rounded-3xl border border-slate-200/90 shadow-sm mb-8"
           style={{ padding: '24px 28px' }}
         >
           <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm shrink-0">
+            <div className="flex items-center gap-3">
+              <span
+                className="w-10 h-10 rounded-xl text-white flex items-center justify-center text-base shrink-0 shadow-sm"
+                style={{ background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)' }}
+              >
                 <FaBook />
               </span>
               <div>
-                <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-0.5">
+                <h3 className="font-extrabold text-slate-900 text-base sm:text-lg mb-0.5">
                   Subject-wise Filter
                 </h3>
                 <p className="text-xs text-slate-500 mb-0">Click a subject to find private tutoring</p>
@@ -371,34 +390,47 @@ function TuitionsContent() {
             )}
           </div>
 
-          {/* Subject Cards Grid */}
+          {/* Subject Cards Grid — Alternating Green & Orange Accents */}
           <div
             className="grid gap-3"
             style={{
-              gridTemplateColumns: 'repeat(auto-fill, minmax(165px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(175px, 1fr))',
             }}
           >
-            {subjects.map((sub: any) => {
+            {subjects.map((sub: any, idx: number) => {
               const isActive = subject.toLowerCase() === sub.name.toLowerCase() || (sub.short && subject.toLowerCase() === sub.short.toLowerCase());
+              const isOrange = idx % 2 === 1;
               const IconComp = getSubjectIcon(sub.name);
               return (
                 <button
                   key={sub.id || sub.name}
                   type="button"
                   onClick={() => handleSubjectClick(sub.name)}
-                  className="p-3 rounded-2xl text-left border transition-all flex items-center gap-2.5"
-                  style={{
-                    backgroundColor: isActive ? '#14532D' : '#ffffff',
-                    color: isActive ? '#ffffff' : '#1e293b',
-                    borderColor: isActive ? '#14532D' : '#e2e8f0',
-                    boxShadow: isActive ? '0 2px 10px rgba(20, 83, 45, 0.2)' : 'none',
-                  }}
+                  className="p-3 rounded-2xl text-left border transition-all flex items-center gap-2.5 hover:-translate-y-0.5 hover:shadow-md"
+                  style={
+                    isActive
+                      ? {
+                          backgroundColor: isOrange ? '#ea580c' : '#14532D',
+                          color: '#ffffff',
+                          borderColor: isOrange ? '#ea580c' : '#14532D',
+                          boxShadow: isOrange ? '0 4px 12px rgba(234, 88, 12, 0.25)' : '0 4px 12px rgba(20, 83, 45, 0.25)',
+                        }
+                      : {
+                          backgroundColor: '#ffffff',
+                          color: '#1e293b',
+                          borderColor: isOrange ? '#fdba74' : '#86efac',
+                        }
+                  }
                 >
                   <div
                     className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
                     style={{
-                      backgroundColor: isActive ? 'rgba(255, 255, 255, 0.2)' : '#ecfdf5',
-                      color: isActive ? '#ffffff' : '#047857',
+                      backgroundColor: isActive
+                        ? 'rgba(255, 255, 255, 0.2)'
+                        : isOrange
+                          ? '#fff7ed'
+                          : '#ecfdf5',
+                      color: isActive ? '#ffffff' : isOrange ? '#ea580c' : '#16a34a',
                     }}
                   >
                     <IconComp className="text-base" />
@@ -408,10 +440,10 @@ function TuitionsContent() {
                       {sub.name}
                     </div>
                     <div
-                      className="text-[10px] truncate mt-0.5"
-                      style={{ color: isActive ? '#a7f3d0' : '#64748b' }}
+                      className="text-[10.5px] truncate mt-0.5"
+                      style={{ color: isActive ? 'rgba(255,255,255,0.85)' : '#64748b' }}
                     >
-                      {sub.bn_name || 'Subject'}
+                      Private Tutor
                     </div>
                   </div>
                 </button>
@@ -424,10 +456,21 @@ function TuitionsContent() {
         <div id="tutor-list" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Filters Sidebar */}
           <div className="lg:col-span-4 xl:col-span-3">
-            <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm sticky top-6 space-y-4">
-              <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+            <div className="relative overflow-hidden bg-white p-5 rounded-3xl border border-slate-200/90 shadow-sm sticky top-6 space-y-4">
+              {/* Corner Ribbons: Orange top-left & bottom-right, Green bottom-left */}
+              <svg className="pointer-events-none absolute top-0 left-0 h-12 w-12" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                <path d="M0 0H46C22 6 6 22 0 46V0Z" fill="#f97316" />
+              </svg>
+              <svg className="pointer-events-none absolute bottom-0 left-0 h-12 w-12" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                <path d="M0 60H46C22 54 6 38 0 14V60Z" fill="#16a34a" />
+              </svg>
+              <svg className="pointer-events-none absolute bottom-0 right-0 h-12 w-12" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                <path d="M60 60H14C38 54 54 38 60 14V60Z" fill="#f97316" />
+              </svg>
+
+              <div className="relative z-10 flex justify-between items-center pb-3 border-b border-slate-100">
                 <h3 className="font-extrabold text-slate-900 flex items-center gap-2 text-sm">
-                  <FiSliders className="text-emerald-700" />
+                  <FiSliders className="text-emerald-600" />
                   All Filters
                 </h3>
                 {(query || classLevel || subject || medium || districtId || upazilaId) && (
@@ -440,17 +483,17 @@ function TuitionsContent() {
                 )}
               </div>
 
-              <form onSubmit={handleFilterSubmit} className="space-y-4">
+              <form onSubmit={handleFilterSubmit} className="relative z-10 space-y-4">
                 {/* Keyword / Name Search */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
                     Search Tutor or Keyword
                   </label>
                   <div className="relative">
-                    <FiSearch className="absolute left-3 top-3 text-slate-400 text-sm" />
+                    <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
                     <input
                       type="text"
-                      className="w-full text-xs pl-8 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="input-tl !text-xs !pl-8 !pr-3 !py-2.5 !rounded-xl"
                       placeholder="Tutor name, university or area..."
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
@@ -464,7 +507,7 @@ function TuitionsContent() {
                     Select Class
                   </label>
                   <select
-                    className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="select-tl !text-xs !px-3 !py-2.5 !rounded-xl"
                     value={classLevel}
                     onChange={(e) => {
                       setClassLevel(e.target.value);

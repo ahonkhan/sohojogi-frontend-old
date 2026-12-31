@@ -903,7 +903,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. TRENDING SPECIALISTS SECTION (Doctor Serial & Chamber) */}
-      <section className="bg-slate-50 py-5 sm:py-6">
+      <section className="bg-slate-50 py-10 sm:py-12">
         <div className="page-container">
           <div className="relative mb-6 sm:mb-8">
             {/* Centered Title & Badge */}
@@ -1011,7 +1011,7 @@ export default function HomePage() {
 
       {/* 5. EMERGENCY BLOOD DONOR QUICK SEARCH */}
       {/* 5. DONATE BLOOD, SAVE LIVES (BLOOD DONATION FINDER SHOWCASE) */}
-      <section id="blood-donation" className="section-padding bg-white relative overflow-hidden pb-10 sm:pb-12">
+      <section id="blood-donation" className="relative overflow-hidden bg-white pt-12 pb-12 sm:pt-16 sm:pb-14">
         {/* Background Waves, Botanical Leaves, Medical Crosses & IV Bag Graphic */}
         <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
           <svg className="w-full h-full" viewBox="0 0 1440 760" fill="none" preserveAspectRatio="xMidYMid slice">
