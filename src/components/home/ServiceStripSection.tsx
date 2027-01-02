@@ -47,7 +47,7 @@ export default function ServiceStripSection({
 
   const bgClass =
     bg === 'orange'
-      ? 'bg-[#FFF7F0]'
+      ? 'bg-[#F2F9F6]'
       : bg === 'green'
         ? 'bg-[#F2F9F6]'
         : bg === 'slate'

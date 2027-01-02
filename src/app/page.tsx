@@ -817,7 +817,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. TRENDING SPECIALISTS SECTION (Doctor Serial & Chamber) */}
-      <section className="bg-[#FFF7F0] py-10 sm:py-12">
+      <section className="bg-[#F2F9F6] py-10 sm:py-12">
         <div className="page-container">
           <div className="relative mb-6 sm:mb-8">
             {/* Centered Title & Badge */}
@@ -925,7 +925,7 @@ export default function HomePage() {
 
       {/* 5. EMERGENCY BLOOD DONOR QUICK SEARCH */}
       {/* 5. DONATE BLOOD, SAVE LIVES (BLOOD DONATION FINDER SHOWCASE) */}
-      <section id="blood-donation" className="relative overflow-hidden bg-[#F2F9F6] pt-12 pb-12 sm:pt-16 sm:pb-14">
+      <section id="blood-donation" className="relative overflow-hidden bg-white pt-12 pb-12 sm:pt-16 sm:pb-14">
         {/* Background Waves, Botanical Leaves, Medical Crosses & IV Bag Graphic */}
         <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
           <svg className="w-full h-full" viewBox="0 0 1440 760" fill="none" preserveAspectRatio="xMidYMid slice">
@@ -1155,7 +1155,7 @@ export default function HomePage() {
       />
 
       {/* 6.5 HEALTH CARD SECTION */}
-      <section className="bg-[#FFF7F0] py-8 sm:py-10" id="health-card">
+      <section className="bg-[#F2F9F6] py-8 sm:py-10" id="health-card">
         <div className="page-container">
           <div className="mb-8 text-center">
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-sm">
@@ -1230,7 +1230,7 @@ export default function HomePage() {
         title="Find the Right Tutor for Your Future"
         subtitle="Connect with qualified tutors to make learning easier, smarter and more effective."
         seeAllUrl="/esheba/tuitions"
-        bg="green"
+        bg="white"
         fallbackIcon="school"
         centerHeader={true}
         cards={tutors.slice(0, 10).map((t: any) => ({
@@ -1244,7 +1244,7 @@ export default function HomePage() {
       />
 
       {/* 6.8 MATRIMONIAL (BIYESHADI) SECTION */}
-      <section className="bg-white py-10 sm:py-12" id="matrimonial">
+      <section className="bg-[#F2F9F6] py-10 sm:py-12" id="matrimonial">
         <div className="page-container">
           <div className="relative overflow-hidden rounded-3xl border border-rose-200/80 bg-gradient-to-br from-rose-50 via-white to-orange-50/60 p-6 sm:p-10 shadow-sm">
             <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
@@ -1282,7 +1282,7 @@ export default function HomePage() {
       </section>
 
       {/* 6.9 TO LET (HOUSE & MESS RENTAL) SECTION */}
-      <section className="bg-[#FFF7F0] py-10 sm:py-12" id="to-let">
+      <section className="bg-white py-10 sm:py-12" id="to-let">
         <div className="page-container">
           <div className="relative overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 p-6 sm:p-10 shadow-sm">
             <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
@@ -1356,7 +1356,7 @@ export default function HomePage() {
       />
 
       {/* 7. WHY SOHOJOGI (THE 4 PILLARS OF TRUST) */}
-      <section className="bg-[#FFF7F0] py-8 sm:py-10">
+      <section className="bg-[#F2F9F6] py-8 sm:py-10">
         <div className="page-container py-2 text-center">
           <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 shadow-sm">
             <span className="text-xs font-bold tracking-wider text-emerald-600 uppercase">Smart Healthcare</span>
@@ -1388,7 +1388,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. DOCTOR ONBOARDING BANNER (Digital Chamber Invitation for Doctors) */}
-      <section className="bg-[#F2F9F6] py-8 sm:py-10">
+      <section className="bg-white py-8 sm:py-10">
         <div className="page-container">
           <div
             className="relative overflow-hidden rounded-2xl p-6 text-white shadow-sm sm:p-10"

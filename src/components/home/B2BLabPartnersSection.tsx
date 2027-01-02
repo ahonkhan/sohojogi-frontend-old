@@ -67,7 +67,7 @@ export default function B2BLabPartnersSection() {
 
   if (loading) {
     return (
-      <section className="bg-[#FFF7F0] py-10 sm:py-12" id="b2b-labs">
+      <section className="bg-white py-10 sm:py-12" id="b2b-labs">
         <div className="page-container">
           <div className="mb-6">
             <div className="h-7 w-72 animate-pulse rounded-lg bg-slate-200/80" />
@@ -88,7 +88,7 @@ export default function B2BLabPartnersSection() {
   }
 
   return (
-    <section className="bg-[#FFF7F0] py-10 sm:py-12" id="b2b-labs">
+    <section className="bg-white py-10 sm:py-12" id="b2b-labs">
       <div className="page-container">
         <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
