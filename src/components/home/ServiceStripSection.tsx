@@ -22,7 +22,7 @@ interface ServiceStripSectionProps {
   seeAllUrl: string;
   seeAllLabel?: string;
   cards: StripCard[];
-  bg?: 'white' | 'slate';
+  bg?: 'white' | 'slate' | 'orange' | 'green';
   fallbackIcon?: string;
   centerHeader?: boolean;
 }
@@ -45,8 +45,17 @@ export default function ServiceStripSection({
   const iconClass =
     iconType === 'fa' ? `fa-solid fa-${icon}` : iconType === 'bi' ? `bi bi-${icon}` : 'material-symbols-rounded';
 
+  const bgClass =
+    bg === 'orange'
+      ? 'bg-[#FFF7F0]'
+      : bg === 'green'
+        ? 'bg-[#F2F9F6]'
+        : bg === 'slate'
+          ? 'bg-slate-50'
+          : 'bg-white';
+
   return (
-    <section className={`${bg === 'white' ? 'bg-white' : 'bg-slate-50'} py-5 sm:py-6`} id={id}>
+    <section className={`${bgClass} py-8 sm:py-10`} id={id}>
       <div className="page-container">
         {centerHeader ? (
           <div className="mb-6 text-center">

@@ -275,8 +275,8 @@ export default function PathologyHomeCollectionSection() {
   const [selectedTests, setSelectedTests] = useState<DiagnosticTest[]>([]);
   const [expandedTestIds, setExpandedTestIds] = useState<Record<number, boolean>>({});
 
-  const [labs, setLabs] = useState<PartnerLab[]>(DEFAULT_LABS);
-  const [selectedLab, setSelectedLab] = useState<PartnerLab>(DEFAULT_LABS[0]);
+  const [labs, setLabs] = useState<PartnerLab[]>([]);
+  const [selectedLab, setSelectedLab] = useState<PartnerLab | null>(null);
 
   // Booking Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -306,9 +306,9 @@ export default function PathologyHomeCollectionSection() {
         if (testsRes && testsRes.length > 0) {
           setTests(testsRes);
         }
-        if (labsRes && labsRes.length > 0) {
+        if (Array.isArray(labsRes)) {
           setLabs(labsRes);
-          setSelectedLab(labsRes[0]);
+          setSelectedLab(labsRes.length > 0 ? labsRes[0] : null);
         }
       } catch (e) {
         console.warn('Pathology section using default state:', e);
@@ -384,7 +384,7 @@ export default function PathologyHomeCollectionSection() {
     return selectedTests.reduce((sum, t) => sum + (Number(t.rate) || 0), 0);
   }, [selectedTests]);
 
-  const grandTotal = testsTotalPrice + (selectedLab.home_collection_charge || 0);
+  const grandTotal = testsTotalPrice + (selectedLab?.home_collection_charge || 0);
 
   // Booking flow
   const handleOpenBooking = (lab?: PartnerLab) => {
@@ -417,8 +417,8 @@ export default function PathologyHomeCollectionSection() {
         requested_date: preferredDate,
         time_slot: preferredSlot,
         has_home_collection: true,
-        home_collection_charge: selectedLab.home_collection_charge,
-        diagnostic_id: selectedLab.id,
+        home_collection_charge: selectedLab?.home_collection_charge ?? 100,
+        diagnostic_id: selectedLab?.id ?? null,
         tests: selectedTests.map((t) => ({
           id: t.id,
           name: t.name,
@@ -447,7 +447,7 @@ export default function PathologyHomeCollectionSection() {
   };
 
   return (
-    <section className="bg-slate-50 py-6" id="pathology-home-collection">
+    <section className="bg-white py-8 sm:py-10" id="pathology-home-collection">
       <div className="page-container">
         
         {/* ======================================================== */}
@@ -816,13 +816,21 @@ export default function PathologyHomeCollectionSection() {
                   Choose Laboratory
                 </h5>
                 <span className="text-xs text-slate-500">
-                  Selected Lab: <strong className="text-emerald-700">{selectedLab.name}</strong>
+                  Selected Lab: <strong className="text-emerald-700">{selectedLab ? selectedLab.name : 'None'}</strong>
                 </span>
               </div>
 
+              {labs.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+                  <i className="bi bi-building-exclamation mb-2 block text-3xl text-slate-400" />
+                  <p className="mb-0 text-sm font-semibold text-slate-600">
+                    No B2B diagnostic centers are currently available for home collection.
+                  </p>
+                </div>
+              ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {labs.map((lab, index) => {
-                  const isCurrent = selectedLab.name === lab.name;
+                  const isCurrent = selectedLab?.id === lab.id && selectedLab?.name === lab.name;
 
                   return (
                     <div key={index}>
@@ -895,6 +903,7 @@ export default function PathologyHomeCollectionSection() {
                   );
                 })}
               </div>
+              )}
             </div>
           )}
         </div>
@@ -925,7 +934,7 @@ export default function PathologyHomeCollectionSection() {
               <h5 className="mb-0 text-base font-bold text-slate-900">
                 Home Sample Collection Booking
               </h5>
-              <small className="text-slate-500">Lab: {selectedLab.name}</small>
+              <small className="text-slate-500">Lab: {selectedLab?.name ?? '—'}</small>
             </div>
           </div>
           <button
@@ -1013,7 +1022,7 @@ export default function PathologyHomeCollectionSection() {
                       </div>
                       <div className="mb-1 flex justify-between text-xs text-slate-600">
                         <span>Home Collection Fee:</span>
-                        <span>৳{selectedLab.home_collection_charge}</span>
+                        <span>৳{selectedLab?.home_collection_charge ?? 0}</span>
                       </div>
                       <div className="mt-2 flex justify-between border-t border-slate-200 pt-2 font-bold text-slate-900">
                         <span>Total Payable:</span>
@@ -1053,7 +1062,7 @@ export default function PathologyHomeCollectionSection() {
                       <div className="mb-1"><strong>Patient Name:</strong> {patientName}</div>
                       <div className="mb-1"><strong>Address:</strong> {patientAddress}</div>
                       <div className="mb-1"><strong>Date & Time:</strong> {preferredDate} ({preferredSlot})</div>
-                      <div className="mb-1"><strong>Lab:</strong> {selectedLab.name}</div>
+                      <div className="mb-1"><strong>Lab:</strong> {selectedLab?.name ?? '—'}</div>
                       <div className="mt-2 font-bold text-emerald-600">Total Bill: ৳{grandTotal} (Cash on Delivery)</div>
                     </div>
 

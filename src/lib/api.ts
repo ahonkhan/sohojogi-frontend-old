@@ -66,7 +66,7 @@ export const hospitalApi = {
 };
 
 export const diagnosticApi = {
-  getAll: async (params?: { district_id?: number; upazila_id?: number; search?: string; page?: number }) => {
+  getAll: async (params?: { district_id?: number; upazila_id?: number; search?: string; page?: number; per_page?: number; is_b2b?: boolean | number }) => {
     const res = await apiClient.get('/diagnostics', { params });
     return res.data;
   },
